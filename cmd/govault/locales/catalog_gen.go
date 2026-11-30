@@ -1875,6 +1875,25 @@ const (
 	textLockedTitle
 	textUnlock
 	textOrUseMasterPassword
+	textLocalUnlock
+	textLocalUnlockDetail
+	textSetUpLocalUnlock
+	textChangeLocalUnlock
+	textTurnOffLocalUnlock
+	textLocalUnlockSetupDetail
+	textLocalUnlockDisableDetail
+	textLocalUnlockPasswordRequirements
+	textConfirmLocalCredential
+	textLocalCredentialMismatch
+	textLocalCredentialRequired
+	textIncorrectLocalCredential
+	textLocalUnlockRetry
+	textLocalUnlockFailed
+	textLocalUnlockCredentialStoreRequired
+	textOrUseLocalCredential
+	textUseLocalUnlockPassword
+	textLocalUnlockRetryCleanup
+	textLocalUnlockCleanupPending
 	textLogOutOrSwitchAccount
 	textLogOutOrSwitchAccountLabel
 	textLockFootnote
@@ -2479,6 +2498,25 @@ var keyOfText = [numTexts]string{
 	"lockedTitle",
 	"unlock",
 	"orUseMasterPassword",
+	"localUnlock",
+	"localUnlockDetail",
+	"setUpLocalUnlock",
+	"changeLocalUnlock",
+	"turnOffLocalUnlock",
+	"localUnlockSetupDetail",
+	"localUnlockDisableDetail",
+	"localUnlockPasswordRequirements",
+	"confirmLocalCredential",
+	"localCredentialMismatch",
+	"localCredentialRequired",
+	"incorrectLocalCredential",
+	"localUnlockRetry",
+	"localUnlockFailed",
+	"localUnlockCredentialStoreRequired",
+	"orUseLocalCredential",
+	"useLocalUnlockPassword",
+	"localUnlockRetryCleanup",
+	"localUnlockCleanupPending",
 	"logOutOrSwitchAccount",
 	"logOutOrSwitchAccountLabel",
 	"lockFootnote",
@@ -3081,6 +3119,25 @@ var textsEn = i18n.NewTexts(""+
 	"GoVault is Locked"+
 	"Unlock"+
 	"or use your master password"+
+	"App password"+
+	"Unlock GoVault on this device after locking it or restarting the app."+
+	"Set Up…"+
+	"Change…"+
+	"Turn Off"+
+	"Confirm with your master password to save an app password for this device."+
+	"Confirm with your master password to turn off app password unlock on this device."+
+	"Use 6 to 128 characters with at least 6 after trimming surrounding spaces. You can use just digits."+
+	"Confirm app password"+
+	"The two entries must match."+
+	"Enter your app password."+
+	"Incorrect app password."+
+	"Too many attempts. Wait 30 seconds or use your master password."+
+	"App password unlock is unavailable. Try again or use your master password."+
+	"Local unlock requires access to the system credential store."+
+	"or use your app password"+
+	"Use app password"+
+	"Retry Cleanup"+
+	"Cleanup of your previous app password is still pending. Retry when the system credential store is available."+
 	"Log Out or Switch Account…"+
 	"Log Out or Switch Account"+
 	"Locked vaults stay encrypted at rest on this device."+
@@ -3518,7 +3575,7 @@ var textsEn = i18n.NewTexts(""+
 	"The gv command changed in the meantime. Review its status and try again."+
 	"Could not change the gv command"+
 	"Touch ID unavailable on this Mac — pair a Touch ID keyboard or enroll in System Settings."+
-	"Use your PIN, face, or fingerprint until GoVault exits. Enter your master password once after each restart."+
+	"After unlocking GoVault once per launch, use your Windows PIN, face, or fingerprint."+
 	"Works after you quit and reopen GoVault."+
 	"Unlock with your master password to set up Windows Hello again."+
 	"Windows Hello is unavailable. Check your Windows sign-in options."+
@@ -3680,6 +3737,25 @@ var textsEn = i18n.NewTexts(""+
 		17,
 		6,
 		27,
+		12,
+		69,
+		9,
+		9,
+		8,
+		74,
+		81,
+		99,
+		20,
+		27,
+		24,
+		23,
+		63,
+		74,
+		60,
+		24,
+		16,
+		13,
+		108,
 		28,
 		25,
 		52,
@@ -4117,7 +4193,7 @@ var textsEn = i18n.NewTexts(""+
 		72,
 		31,
 		91,
-		107,
+		84,
 		40,
 		63,
 		65,
@@ -4282,6 +4358,25 @@ var textsDe = i18n.NewTexts(""+
 	"GoVault ist gesperrt"+
 	"Entsperren"+
 	"oder Master-Passwort verwenden"+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Abmelden oder Konto wechseln…"+
 	"Abmelden oder Konto wechseln"+
 	"Gesperrte Tresore bleiben auf diesem Gerät verschlüsselt."+
@@ -4719,7 +4814,7 @@ var textsDe = i18n.NewTexts(""+
 	"Der Befehl gv wurde inzwischen geändert. Prüfe den Status und versuche es erneut."+
 	"Befehl gv konnte nicht geändert werden"+
 	"Touch ID auf diesem Mac nicht verfügbar – kopple eine Touch ID-Tastatur oder richte es in den Systemeinstellungen ein."+
-	"Mit PIN, Gesicht oder Fingerabdruck entsperren, bis GoVault beendet wird. Nach jedem Neustart ist einmal das Master-Passwort erforderlich."+
+	"Nach dem ersten Entsperren von GoVault verwenden Sie bis zum Beenden Ihre Windows-PIN, Ihr Gesicht oder Ihren Fingerabdruck."+
 	"Funktioniert auch nach einem Neustart von GoVault."+
 	"Entsperre mit deinem Master-Passwort, um Windows Hello erneut einzurichten."+
 	"Windows Hello ist nicht verfügbar. Prüfe die Windows-Anmeldeoptionen."+
@@ -4881,6 +4976,25 @@ var textsDe = i18n.NewTexts(""+
 		20,
 		10,
 		30,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		31,
 		28,
 		59,
@@ -5318,7 +5432,7 @@ var textsDe = i18n.NewTexts(""+
 		83,
 		39,
 		121,
-		138,
+		124,
 		50,
 		75,
 		71,
@@ -5483,6 +5597,25 @@ var textsEs = i18n.NewTexts(""+
 	"GoVault está bloqueado"+
 	"Desbloquear"+
 	"o usa tu contraseña maestra"+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Cerrar sesión o cambiar cuenta…"+
 	"Cerrar sesión o cambiar cuenta"+
 	"Las cajas fuertes bloqueadas permanecen cifradas en este dispositivo."+
@@ -5920,7 +6053,7 @@ var textsEs = i18n.NewTexts(""+
 	"El comando gv cambió mientras tanto. Revisa su estado e inténtalo de nuevo."+
 	"No se pudo cambiar el comando gv"+
 	"Touch ID no está disponible en este Mac — enlaza un teclado con Touch ID o configúralo en Ajustes del Sistema."+
-	"Usa tu PIN, rostro o huella hasta que cierres GoVault. Introduce la contraseña maestra una vez después de cada reinicio."+
+	"Tras desbloquear GoVault una vez en cada inicio, puedes usar tu PIN de Windows, tu rostro o tu huella."+
 	"Funciona después de cerrar y volver a abrir GoVault."+
 	"Desbloquea con tu contraseña maestra para volver a configurar Windows Hello."+
 	"Windows Hello no está disponible. Revisa las opciones de inicio de sesión de Windows."+
@@ -6082,6 +6215,25 @@ var textsEs = i18n.NewTexts(""+
 		23,
 		11,
 		28,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		34,
 		31,
 		69,
@@ -6519,7 +6671,7 @@ var textsEs = i18n.NewTexts(""+
 		77,
 		32,
 		114,
-		122,
+		102,
 		53,
 		77,
 		87,
@@ -6684,6 +6836,25 @@ var textsFr = i18n.NewTexts(""+
 	"GoVault est verrouillé"+
 	"Déverrouiller"+
 	"ou utiliser le mot de passe principal"+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Se déconnecter ou changer de compte…"+
 	"Se déconnecter ou changer de compte"+
 	"Les coffres verrouillés restent chiffrés sur cet appareil."+
@@ -7121,7 +7292,7 @@ var textsFr = i18n.NewTexts(""+
 	"La commande gv a été modifiée entre-temps. Vérifiez son état et réessayez."+
 	"Impossible de modifier la commande gv"+
 	"Touch ID indisponible sur ce Mac — jumelez un clavier Touch ID ou configurez-le dans Réglages Système."+
-	"Utilisez votre code PIN, votre visage ou votre empreinte jusqu’à la fermeture de GoVault. Saisissez le mot de passe maître après chaque redémarrage."+
+	"Après avoir déverrouillé GoVault une fois à chaque démarrage, utilisez votre code PIN Windows, votre visage ou votre empreinte."+
 	"Fonctionne après avoir quitté et rouvert GoVault."+
 	"Déverrouillez avec votre mot de passe maître pour reconfigurer Windows Hello."+
 	"Windows Hello est indisponible. Vérifiez les options de connexion de Windows."+
@@ -7283,6 +7454,25 @@ var textsFr = i18n.NewTexts(""+
 		23,
 		14,
 		37,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		39,
 		36,
 		60,
@@ -7720,7 +7910,7 @@ var textsFr = i18n.NewTexts(""+
 		80,
 		37,
 		106,
-		154,
+		132,
 		51,
 		79,
 		78,
@@ -7885,6 +8075,25 @@ var textsJa = i18n.NewTexts(""+
 	"GoVault はロックされています"+
 	"ロック解除"+
 	"またはマスターパスワードを使用"+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"ログアウトまたはアカウント切り替え…"+
 	"ログアウトまたはアカウント切り替え"+
 	"ロックされた保管庫はこのデバイス上で暗号化されたまま保存されます。"+
@@ -8322,7 +8531,7 @@ var textsJa = i18n.NewTexts(""+
 	"gv コマンドの状態が途中で変更されました。状態を確認してやり直してください。"+
 	"gv コマンドを変更できませんでした"+
 	"この Mac では Touch ID を利用できません。Touch ID 対応キーボードをペアリングするか、「システム設定」で登録してください。"+
-	"GoVault を終了するまで、PIN、顔認証、指紋認証で解除できます。再起動後は最初にマスターパスワードを入力してください。"+
+	"GoVault の起動後に一度ロックを解除すると、Windows の PIN、顔認証、指紋認証を使えます。"+
 	"GoVault を終了して再度開いた後も使えます。"+
 	"マスターパスワードで解除して Windows Hello を再設定してください。"+
 	"Windows Hello を利用できません。Windows のサインイン オプションを確認してください。"+
@@ -8484,6 +8693,25 @@ var textsJa = i18n.NewTexts(""+
 		38,
 		15,
 		45,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		54,
 		51,
 		99,
@@ -8921,7 +9149,7 @@ var textsJa = i18n.NewTexts(""+
 		111,
 		48,
 		168,
-		167,
+		119,
 		59,
 		90,
 		113,
@@ -9086,6 +9314,25 @@ var textsKo = i18n.NewTexts(""+
 	"GoVault 잠김"+
 	"잠금 해제"+
 	"또는 마스터 비밀번호 사용"+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"로그아웃 또는 계정 전환…"+
 	"로그아웃 또는 계정 전환"+
 	"잠긴 보관함은 이 기기에 암호화된 상태로 보관됩니다."+
@@ -9523,7 +9770,7 @@ var textsKo = i18n.NewTexts(""+
 	"그 사이에 gv 명령이 변경되었습니다. 상태를 확인한 후 다시 시도하세요."+
 	"gv 명령을 변경할 수 없습니다"+
 	"이 Mac에서 Touch ID를 사용할 수 없습니다. Touch ID 키보드를 페어링하거나 “시스템 설정”에서 등록하세요."+
-	"GoVault를 종료할 때까지 PIN, 얼굴 또는 지문으로 잠금을 해제합니다. 다시 시작하면 마스터 비밀번호를 한 번 입력해야 합니다."+
+	"GoVault를 시작할 때마다 처음 한 번 잠금을 해제하면 Windows PIN, 얼굴 또는 지문을 사용할 수 있습니다."+
 	"GoVault를 종료한 후 다시 열어도 사용할 수 있습니다."+
 	"마스터 비밀번호로 잠금을 해제하여 Windows Hello를 다시 설정하세요."+
 	"Windows Hello를 사용할 수 없습니다. Windows 로그인 옵션을 확인하세요."+
@@ -9685,6 +9932,25 @@ var textsKo = i18n.NewTexts(""+
 		14,
 		13,
 		36,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		36,
 		33,
 		73,
@@ -10122,7 +10388,7 @@ var textsKo = i18n.NewTexts(""+
 		97,
 		39,
 		140,
-		167,
+		133,
 		69,
 		89,
 		89,
@@ -10287,6 +10553,25 @@ var textsPtBR = i18n.NewTexts(""+
 	"O GoVault está bloqueado"+
 	"Desbloquear"+
 	"ou use sua senha principal"+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Sair ou trocar de conta…"+
 	"Sair ou trocar de conta"+
 	"Cofres bloqueados permanecem criptografados neste dispositivo."+
@@ -10724,7 +11009,7 @@ var textsPtBR = i18n.NewTexts(""+
 	"O comando gv foi alterado nesse meio-tempo. Verifique o status e tente novamente."+
 	"Não foi possível alterar o comando gv"+
 	"Touch ID indisponível neste Mac — emparelhe um teclado com Touch ID ou configure nos Ajustes do Sistema."+
-	"Use seu PIN, rosto ou impressão digital até fechar o GoVault. Digite a senha mestra uma vez após cada reinicialização."+
+	"Depois de desbloquear o GoVault uma vez a cada inicialização, use seu PIN do Windows, rosto ou impressão digital."+
 	"Funciona após fechar e reabrir o GoVault."+
 	"Desbloqueie com sua senha mestra para configurar o Windows Hello novamente."+
 	"O Windows Hello está indisponível. Verifique as opções de entrada do Windows."+
@@ -10886,6 +11171,25 @@ var textsPtBR = i18n.NewTexts(""+
 		25,
 		11,
 		26,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		26,
 		23,
 		62,
@@ -11323,7 +11627,7 @@ var textsPtBR = i18n.NewTexts(""+
 		81,
 		39,
 		107,
-		123,
+		116,
 		42,
 		75,
 		81,
@@ -11488,6 +11792,25 @@ var textsRu = i18n.NewTexts(""+
 	"GoVault заблокирован"+
 	"Разблокировать"+
 	"или используйте мастер-пароль"+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Выйти или сменить аккаунт…"+
 	"Выйти или сменить аккаунт"+
 	"Заблокированное хранилище остаётся зашифрованным на этом устройстве."+
@@ -11925,7 +12248,7 @@ var textsRu = i18n.NewTexts(""+
 	"Команда gv тем временем изменилась. Проверьте её состояние и повторите попытку."+
 	"Не удалось изменить команду gv"+
 	"Touch ID недоступен на этом Mac — подключите клавиатуру с Touch ID или настройте его в Системных настройках."+
-	"Используйте ПИН-код, лицо или отпечаток пальца до выхода из GoVault. После каждого запуска один раз введите мастер-пароль."+
+	"После первой разблокировки GoVault при каждом запуске можно использовать ПИН-код Windows, лицо или отпечаток пальца."+
 	"Работает после перезапуска GoVault."+
 	"Разблокируйте хранилище мастер-паролем, чтобы снова настроить Windows Hello."+
 	"Windows Hello недоступен. Проверьте параметры входа в Windows."+
@@ -12087,6 +12410,25 @@ var textsRu = i18n.NewTexts(""+
 		32,
 		28,
 		55,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		50,
 		47,
 		129,
@@ -12524,7 +12866,7 @@ var textsRu = i18n.NewTexts(""+
 		144,
 		54,
 		182,
-		216,
+		201,
 		59,
 		130,
 		96,
@@ -12689,6 +13031,25 @@ var textsZhHans = i18n.NewTexts(""+
 	"GoVault 已锁定"+
 	"解锁"+
 	"或使用主密码"+
+	"应用专属密码"+
+	"锁屏或重启 GoVault 后，用此密码解锁当前设备。"+
+	"设置…"+
+	"更改…"+
+	"关闭"+
+	"输入主密码以确认在此设备上设置应用专属密码。"+
+	"输入主密码以确认关闭此设备上的应用专属密码解锁。"+
+	"使用 6 至 128 个字符，去除首尾空白后至少 6 个字符。可以只用数字。"+
+	"确认应用专属密码"+
+	"两次输入必须一致。"+
+	"请输入应用专属密码。"+
+	"应用专属密码错误。"+
+	"尝试次数过多。请等待 30 秒，或使用主密码。"+
+	"应用专属密码解锁暂时不可用。请重试，或使用主密码。"+
+	"本地解锁需要访问系统凭据库。"+
+	"或使用应用专属密码"+
+	"使用应用专属密码"+
+	"重试清理"+
+	"旧应用专属密码仍待清理。请在系统凭据库可用后重试。"+
 	"退出登录或切换账户…"+
 	"退出登录或切换账户"+
 	"锁定的密码库在此设备上保持静态加密。"+
@@ -13126,7 +13487,7 @@ var textsZhHans = i18n.NewTexts(""+
 	"gv 命令在此期间已更改。请检查其状态后重试。"+
 	"无法更改 gv 命令"+
 	"此 Mac 上 Touch ID 不可用——请配对带有 Touch ID 的键盘或在“系统设置”中注册指纹。"+
-	"退出 GoVault 前可使用 PIN、人脸或指纹解锁。每次重新启动后需先输入一次主密码。"+
+	"每次启动 GoVault 并解锁一次后，即可使用 Windows PIN、人脸或指纹解锁。"+
 	"退出并重新打开 GoVault 后仍可使用。"+
 	"使用主密码解锁以重新设置 Windows Hello。"+
 	"Windows Hello 不可用。请检查 Windows 登录选项。"+
@@ -13288,6 +13649,25 @@ var textsZhHans = i18n.NewTexts(""+
 		17,
 		6,
 		18,
+		18,
+		63,
+		9,
+		9,
+		6,
+		66,
+		72,
+		92,
+		24,
+		27,
+		30,
+		27,
+		61,
+		75,
+		42,
+		27,
+		24,
+		12,
+		75,
 		30,
 		27,
 		54,
@@ -13725,7 +14105,7 @@ var textsZhHans = i18n.NewTexts(""+
 		63,
 		22,
 		112,
-		109,
+		93,
 		48,
 		53,
 		59,
@@ -13890,6 +14270,25 @@ var textsZhHant = i18n.NewTexts(""+
 	"GoVault 已鎖定"+
 	"解鎖"+
 	"或使用主密碼"+
+	"應用程式專用密碼"+
+	"鎖定或重新啟動 GoVault 後，用此密碼解鎖目前的裝置。"+
+	"設定…"+
+	"變更…"+
+	"關閉"+
+	"輸入主密碼以確認在此裝置上設定應用程式專用密碼。"+
+	"輸入主密碼以確認關閉此裝置上的應用程式專用密碼解鎖。"+
+	"使用 6 至 128 個字元，去除前後空白後至少 6 個字元。可以只用數字。"+
+	"確認應用程式專用密碼"+
+	"兩次輸入必須相同。"+
+	"請輸入應用程式專用密碼。"+
+	"應用程式專用密碼不正確。"+
+	"嘗試次數過多。請等待 30 秒，或使用主密碼。"+
+	"應用程式專用密碼解鎖暫時無法使用。請重試，或使用主密碼。"+
+	"本機解鎖需要存取系統憑證庫。"+
+	"或使用應用程式專用密碼"+
+	"使用應用程式專用密碼"+
+	"重試清理"+
+	"舊應用程式專用密碼仍待清理。請在系統憑證庫可用後重試。"+
 	"登出或切換帳戶…"+
 	"登出或切換帳戶"+
 	"鎖定的密碼庫在此裝置上保持靜態加密。"+
@@ -14327,7 +14726,7 @@ var textsZhHant = i18n.NewTexts(""+
 	"gv 指令在此期間已變更。請檢視其狀態後重試。"+
 	"無法變更 gv 指令"+
 	"此 Mac 上無法使用 Touch ID——請配對具備 Touch ID 的鍵盤或在「系統設定」中註冊指紋。"+
-	"結束 GoVault 前可使用 PIN、人臉或指紋解鎖。每次重新啟動後需先輸入一次主密碼。"+
+	"每次啟動 GoVault 並解鎖一次後，即可使用 Windows PIN、人臉或指紋解鎖。"+
 	"結束並重新開啟 GoVault 後仍可使用。"+
 	"請以主密碼解鎖以重新設定 Windows Hello。"+
 	"無法使用 Windows Hello。請檢查 Windows 登入選項。"+
@@ -14489,6 +14888,25 @@ var textsZhHant = i18n.NewTexts(""+
 		17,
 		6,
 		18,
+		24,
+		72,
+		9,
+		9,
+		6,
+		72,
+		78,
+		92,
+		30,
+		27,
+		36,
+		36,
+		61,
+		84,
+		42,
+		33,
+		30,
+		12,
+		81,
 		24,
 		21,
 		54,
@@ -14926,7 +15344,7 @@ var textsZhHant = i18n.NewTexts(""+
 		63,
 		22,
 		114,
-		109,
+		93,
 		48,
 		53,
 		62,
@@ -16395,6 +16813,153 @@ func OrUseMasterPassword(cx *core.Scope) string { return For(cx).OrUseMasterPass
 
 // OrUseMasterPassword is the package's OrUseMasterPassword in the language of msgs.
 func (msgs Messages) OrUseMasterPassword() string { return msgs.text(textOrUseMasterPassword) }
+
+// LocalUnlock says "App password"
+// in the language the app shows under cx.
+func LocalUnlock(cx *core.Scope) string { return For(cx).LocalUnlock() }
+
+// LocalUnlock is the package's LocalUnlock in the language of msgs.
+func (msgs Messages) LocalUnlock() string { return msgs.text(textLocalUnlock) }
+
+// LocalUnlockDetail says "Unlock GoVault on this device after locking it or restarting the app."
+// in the language the app shows under cx.
+func LocalUnlockDetail(cx *core.Scope) string { return For(cx).LocalUnlockDetail() }
+
+// LocalUnlockDetail is the package's LocalUnlockDetail in the language of msgs.
+func (msgs Messages) LocalUnlockDetail() string { return msgs.text(textLocalUnlockDetail) }
+
+// SetUpLocalUnlock says "Set Up…"
+// in the language the app shows under cx.
+func SetUpLocalUnlock(cx *core.Scope) string { return For(cx).SetUpLocalUnlock() }
+
+// SetUpLocalUnlock is the package's SetUpLocalUnlock in the language of msgs.
+func (msgs Messages) SetUpLocalUnlock() string { return msgs.text(textSetUpLocalUnlock) }
+
+// ChangeLocalUnlock says "Change…"
+// in the language the app shows under cx.
+func ChangeLocalUnlock(cx *core.Scope) string { return For(cx).ChangeLocalUnlock() }
+
+// ChangeLocalUnlock is the package's ChangeLocalUnlock in the language of msgs.
+func (msgs Messages) ChangeLocalUnlock() string { return msgs.text(textChangeLocalUnlock) }
+
+// TurnOffLocalUnlock says "Turn Off"
+// in the language the app shows under cx.
+func TurnOffLocalUnlock(cx *core.Scope) string { return For(cx).TurnOffLocalUnlock() }
+
+// TurnOffLocalUnlock is the package's TurnOffLocalUnlock in the language of msgs.
+func (msgs Messages) TurnOffLocalUnlock() string { return msgs.text(textTurnOffLocalUnlock) }
+
+// LocalUnlockSetupDetail says "Confirm with your master password to save an app password for this device."
+// in the language the app shows under cx.
+func LocalUnlockSetupDetail(cx *core.Scope) string { return For(cx).LocalUnlockSetupDetail() }
+
+// LocalUnlockSetupDetail is the package's LocalUnlockSetupDetail in the language of msgs.
+func (msgs Messages) LocalUnlockSetupDetail() string { return msgs.text(textLocalUnlockSetupDetail) }
+
+// LocalUnlockDisableDetail says "Confirm with your master password to turn off app password unlock on this device."
+// in the language the app shows under cx.
+func LocalUnlockDisableDetail(cx *core.Scope) string { return For(cx).LocalUnlockDisableDetail() }
+
+// LocalUnlockDisableDetail is the package's LocalUnlockDisableDetail in the language of msgs.
+func (msgs Messages) LocalUnlockDisableDetail() string {
+	return msgs.text(textLocalUnlockDisableDetail)
+}
+
+// LocalUnlockPasswordRequirements says "Use 6 to 128 characters with at least 6 after trimming surrounding spaces. You can use just digits."
+// in the language the app shows under cx.
+func LocalUnlockPasswordRequirements(cx *core.Scope) string {
+	return For(cx).LocalUnlockPasswordRequirements()
+}
+
+// LocalUnlockPasswordRequirements is the package's LocalUnlockPasswordRequirements in the language of msgs.
+func (msgs Messages) LocalUnlockPasswordRequirements() string {
+	return msgs.text(textLocalUnlockPasswordRequirements)
+}
+
+// ConfirmLocalCredential says "Confirm app password"
+// in the language the app shows under cx.
+func ConfirmLocalCredential(cx *core.Scope) string { return For(cx).ConfirmLocalCredential() }
+
+// ConfirmLocalCredential is the package's ConfirmLocalCredential in the language of msgs.
+func (msgs Messages) ConfirmLocalCredential() string { return msgs.text(textConfirmLocalCredential) }
+
+// LocalCredentialMismatch says "The two entries must match."
+// in the language the app shows under cx.
+func LocalCredentialMismatch(cx *core.Scope) string { return For(cx).LocalCredentialMismatch() }
+
+// LocalCredentialMismatch is the package's LocalCredentialMismatch in the language of msgs.
+func (msgs Messages) LocalCredentialMismatch() string { return msgs.text(textLocalCredentialMismatch) }
+
+// LocalCredentialRequired says "Enter your app password."
+// in the language the app shows under cx.
+func LocalCredentialRequired(cx *core.Scope) string { return For(cx).LocalCredentialRequired() }
+
+// LocalCredentialRequired is the package's LocalCredentialRequired in the language of msgs.
+func (msgs Messages) LocalCredentialRequired() string { return msgs.text(textLocalCredentialRequired) }
+
+// IncorrectLocalCredential says "Incorrect app password."
+// in the language the app shows under cx.
+func IncorrectLocalCredential(cx *core.Scope) string { return For(cx).IncorrectLocalCredential() }
+
+// IncorrectLocalCredential is the package's IncorrectLocalCredential in the language of msgs.
+func (msgs Messages) IncorrectLocalCredential() string {
+	return msgs.text(textIncorrectLocalCredential)
+}
+
+// LocalUnlockRetry says "Too many attempts. Wait 30 seconds or use your master password."
+// in the language the app shows under cx.
+func LocalUnlockRetry(cx *core.Scope) string { return For(cx).LocalUnlockRetry() }
+
+// LocalUnlockRetry is the package's LocalUnlockRetry in the language of msgs.
+func (msgs Messages) LocalUnlockRetry() string { return msgs.text(textLocalUnlockRetry) }
+
+// LocalUnlockFailed says "App password unlock is unavailable. Try again or use your master password."
+// in the language the app shows under cx.
+func LocalUnlockFailed(cx *core.Scope) string { return For(cx).LocalUnlockFailed() }
+
+// LocalUnlockFailed is the package's LocalUnlockFailed in the language of msgs.
+func (msgs Messages) LocalUnlockFailed() string { return msgs.text(textLocalUnlockFailed) }
+
+// LocalUnlockCredentialStoreRequired says "Local unlock requires access to the system credential store."
+// in the language the app shows under cx.
+func LocalUnlockCredentialStoreRequired(cx *core.Scope) string {
+	return For(cx).LocalUnlockCredentialStoreRequired()
+}
+
+// LocalUnlockCredentialStoreRequired is the package's LocalUnlockCredentialStoreRequired in the language of msgs.
+func (msgs Messages) LocalUnlockCredentialStoreRequired() string {
+	return msgs.text(textLocalUnlockCredentialStoreRequired)
+}
+
+// OrUseLocalCredential says "or use your app password"
+// in the language the app shows under cx.
+func OrUseLocalCredential(cx *core.Scope) string { return For(cx).OrUseLocalCredential() }
+
+// OrUseLocalCredential is the package's OrUseLocalCredential in the language of msgs.
+func (msgs Messages) OrUseLocalCredential() string { return msgs.text(textOrUseLocalCredential) }
+
+// UseLocalUnlockPassword says "Use app password"
+// in the language the app shows under cx.
+func UseLocalUnlockPassword(cx *core.Scope) string { return For(cx).UseLocalUnlockPassword() }
+
+// UseLocalUnlockPassword is the package's UseLocalUnlockPassword in the language of msgs.
+func (msgs Messages) UseLocalUnlockPassword() string { return msgs.text(textUseLocalUnlockPassword) }
+
+// LocalUnlockRetryCleanup says "Retry Cleanup"
+// in the language the app shows under cx.
+func LocalUnlockRetryCleanup(cx *core.Scope) string { return For(cx).LocalUnlockRetryCleanup() }
+
+// LocalUnlockRetryCleanup is the package's LocalUnlockRetryCleanup in the language of msgs.
+func (msgs Messages) LocalUnlockRetryCleanup() string { return msgs.text(textLocalUnlockRetryCleanup) }
+
+// LocalUnlockCleanupPending says "Cleanup of your previous app password is still pending. Retry when the system credential store is available."
+// in the language the app shows under cx.
+func LocalUnlockCleanupPending(cx *core.Scope) string { return For(cx).LocalUnlockCleanupPending() }
+
+// LocalUnlockCleanupPending is the package's LocalUnlockCleanupPending in the language of msgs.
+func (msgs Messages) LocalUnlockCleanupPending() string {
+	return msgs.text(textLocalUnlockCleanupPending)
+}
 
 // LogOutOrSwitchAccount says "Log Out or Switch Account…"
 // in the language the app shows under cx.
@@ -26911,7 +27476,7 @@ func BiometricUnavailable(cx *core.Scope) string { return For(cx).BiometricUnava
 // BiometricUnavailable is the package's BiometricUnavailable in the language of msgs.
 func (msgs Messages) BiometricUnavailable() string { return msgs.text(textBiometricUnavailable) }
 
-// WindowsHelloDetail says "Use your PIN, face, or fingerprint until GoVault exits. Enter your master password once after each restart."
+// WindowsHelloDetail says "After unlocking GoVault once per launch, use your Windows PIN, face, or fingerprint."
 // in the language the app shows under cx.
 func WindowsHelloDetail(cx *core.Scope) string { return For(cx).WindowsHelloDetail() }
 

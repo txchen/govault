@@ -84,6 +84,9 @@ func SettingsView(cx *core.Scope, m *AppModel) core.Node {
 						if showBio {
 							rows = append(rows, biometricRows(cx, m, canBio.Get(), bioOn.Get())...)
 						}
+						if m.localUnlock != nil {
+							rows = append(rows, localUnlockSettingsRow(cx, m))
+						}
 						rows = append(rows, settingsRow(
 							locales.AutoLock(cx),
 							locales.AutoLockDetail(cx),

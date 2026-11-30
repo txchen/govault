@@ -5,7 +5,6 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"errors"
-	"fmt"
 	"net/http"
 	"slices"
 	"strings"
@@ -14,6 +13,7 @@ import (
 
 	"github.com/txchen/govault/internal/vaultcore/api"
 	"github.com/txchen/govault/internal/vaultcore/crypto"
+	"github.com/txchen/govault/internal/vaultcore/keyring"
 	"github.com/txchen/govault/internal/vaultcore/realtime"
 	"github.com/txchen/govault/internal/vaultcore/store"
 )
@@ -28,6 +28,7 @@ const (
 type ServiceConfig struct {
 	Store             store.Store
 	Secrets           store.SecretStore
+	LocalUnlockStore  func() (keyring.Store, error)
 	AccountID         string
 	DeviceID          string
 	DeviceName        string
@@ -90,9 +91,11 @@ type Service struct {
 	// snapshot to edit, through the disk write, to publishing the result
 	// in memory. snapSeq counts publications, so a sync that fetched before
 	// a change was committed can tell it is stale.
-	persistMu sync.Mutex
-	snapSeq   uint64
-	secretMu  sync.Mutex
+	persistMu     sync.Mutex
+	snapSeq       uint64
+	secretMu      sync.Mutex
+	localUnlockMu sync.Mutex
+	logoutCleanup chan struct{} // guarded by mu
 	// refreshMu makes one token refresh at a time, so concurrent callers
 	// never send the same rotating refresh token twice.
 	refreshMu sync.Mutex
@@ -209,11 +212,11 @@ func (s *Service) Login(ctx context.Context, req LoginRequest) error {
 		LastSyncAt:    time.Now().UTC(),
 		RawSyncJSON:   rawSync,
 	}
-	if s.attemptGen() != gen {
+	if err := s.waitForLogoutCleanup(ctx, gen); err != nil {
 		userKey.Zero()
-		return ErrLocked
+		return err
 	}
-	if err := s.cfg.Store.SaveSnapshot(snap); err != nil {
+	if err := s.saveLoginSnapshot(snap, gen); err != nil {
 		userKey.Zero()
 		return err
 	}
@@ -377,6 +380,9 @@ func (s *Service) LoginSSO(ctx context.Context, req SSOLoginRequest) error {
 
 	// Serialize durable writes with persistMu and secretMu so revocation or
 	// a failing secret store cannot leave a half-written account on disk.
+	if err := s.waitForLogoutCleanup(ctx, gen); err != nil {
+		return err
+	}
 	prevStatus, err := s.commitSSODurable(gen, client, accountID, serverURL, email, snap, tok)
 	if err != nil {
 		return err
@@ -454,6 +460,7 @@ func (s *Service) commitSSODurable(gen uint64, client *api.Client, accountID, se
 			return StatusLoggedOut, err
 		}
 	}
+	s.retainLocalUnlock(snap, gen)
 	if err := s.cfg.Store.SaveSnapshot(snap); err != nil {
 		return StatusLoggedOut, err
 	}
@@ -682,26 +689,20 @@ func (s *Service) UnlockWithPassword(ctx context.Context, masterPassword []byte)
 		return err
 	}
 
-	masterKey, err := crypto.DeriveKeyFromPassword(masterPassword, snap.EffectiveKDFSalt(), snap.KDF)
-	if err != nil {
-		return err
-	}
-	defer crypto.ZeroBytes(masterKey[:])
-
-	userKey, err := crypto.DecryptUserKey(snap.ProtectedKey, masterKey)
+	userKey, err := snapshotUserKey(snap, masterPassword)
 	if err != nil {
 		return err
 	}
 	defer userKey.Zero()
 
-	return s.unlock(ctx, userKey, gen)
+	return s.unlockSnapshot(userKey, gen, snap)
 }
 
 func (s *Service) UnlockWithUserKey(ctx context.Context, userKey *crypto.SymmetricKey) error {
 	return s.unlock(ctx, userKey, s.attemptFrom(ctx))
 }
 
-func (s *Service) unlock(ctx context.Context, userKey *crypto.SymmetricKey, gen uint64) error {
+func (s *Service) unlock(_ context.Context, userKey *crypto.SymmetricKey, gen uint64) error {
 	if userKey == nil {
 		return crypto.ErrInvalidKeyLength
 	}
@@ -709,7 +710,10 @@ func (s *Service) unlock(ctx context.Context, userKey *crypto.SymmetricKey, gen 
 	if err != nil {
 		return err
 	}
+	return s.unlockSnapshot(userKey, gen, snap)
+}
 
+func (s *Service) unlockSnapshot(userKey *crypto.SymmetricKey, gen uint64, snap *store.Snapshot) error {
 	var syncResp api.SyncResponse
 	if err := json.Unmarshal(snap.RawSyncJSON, &syncResp); err != nil {
 		return err
@@ -852,68 +856,6 @@ func (s *Service) Lock() {
 	s.mu.Unlock()
 
 	s.notifyStatus(nextStatus)
-}
-
-// Logout ends the session and clears memory first, so observers can revoke
-// derived secrets before the slower snapshot and keychain deletion.
-func (s *Service) Logout(ctx context.Context, secrets store.SecretStore) error {
-	return s.logout(secrets, nil)
-}
-
-// logoutIfSession logs out only while gen is still the active session, so a
-// delayed event from an earlier session cannot end a later one.
-func (s *Service) logoutIfSession(gen uint64, secrets store.SecretStore) error {
-	return s.logout(secrets, &gen)
-}
-
-func (s *Service) logout(secrets store.SecretStore, gen *uint64) error {
-	s.mu.Lock()
-	if gen != nil && (s.sessionGen != *gen || s.sessionCtx == nil) {
-		s.mu.Unlock()
-		return nil
-	}
-	s.endSessionLocked()
-	s.stopRealtimeLocked()
-	accountID := s.accountID
-	if s.userKey != nil {
-		s.userKey.Zero()
-		s.userKey = nil
-	}
-	s.clearDataLocked()
-	s.snapshot = nil
-	s.apiClient = nil
-	s.accountID = ""
-	s.status = StatusLoggedOut
-	s.mu.Unlock()
-
-	s.notifyStatus(StatusLoggedOut)
-	if accountID == "" {
-		return nil
-	}
-
-	var errs []error
-	s.persistMu.Lock()
-	if err := s.cfg.Store.DeleteSnapshot(accountID); err != nil && !errors.Is(err, store.ErrSnapshotNotFound) {
-		errs = append(errs, err)
-	}
-	s.persistMu.Unlock()
-	s.secretMu.Lock()
-	defer s.secretMu.Unlock()
-	stores := []store.SecretStore{secrets}
-	if s.cfg.Secrets != nil && s.cfg.Secrets != secrets {
-		stores = append(stores, s.cfg.Secrets)
-	}
-	for _, sec := range stores {
-		if sec == nil {
-			continue
-		}
-		for _, key := range []string{refreshTokenKeyPrefix + accountID, userKeyPrefix + accountID, signInRecordPrefix + accountID} {
-			if err := sec.Delete(key); err != nil {
-				errs = append(errs, fmt.Errorf("state: delete %s: %w", strings.TrimSuffix(key, accountID), err))
-			}
-		}
-	}
-	return errors.Join(errs...)
 }
 
 func (s *Service) SyncNow(ctx context.Context) error {

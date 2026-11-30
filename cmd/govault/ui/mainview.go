@@ -22,6 +22,7 @@ func MainWindowView(cx *core.Scope, m *AppModel) core.Node {
 	cx.Cleanup(func() {
 		if m.windowScope == cx {
 			m.finishSSHApproval(false)
+			m.closeLocalUnlockSetup()
 			m.windowScope = nil
 		}
 		if prompt := m.pendingBiometric; prompt != nil && prompt.window == window {
@@ -61,6 +62,7 @@ func mainWindowContent(m *AppModel) core.Node {
 			whenUnlocked(m, func(cx *core.Scope) core.Node { return backupDialog(cx, m) }),
 			whenUnlocked(m, func(cx *core.Scope) core.Node { return bulkDialog(cx, m) }),
 			whenUnlocked(m, func(*core.Scope) core.Node { return folderDialog(m) }),
+			whenUnlocked(m, func(*core.Scope) core.Node { return localUnlockDialog(m) }),
 			ui.Toasts{
 				Toaster:   m.Toaster,
 				Placement: ui.ToastBottomEnd,

@@ -1,11 +1,14 @@
 package ui
 
 import (
+	"context"
+
 	"github.com/nsgo-dev/nsgo/base"
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/icons/lucide"
 	"github.com/nsgo-dev/nsgo/ui"
 	"github.com/txchen/govault/cmd/govault/locales"
+	"github.com/txchen/govault/internal/vaultcore/state"
 )
 
 func LockView(cx *core.Scope, m *AppModel) core.Node {
@@ -19,22 +22,6 @@ func LockView(cx *core.Scope, m *AppModel) core.Node {
 			m.UnlockWithBiometric(cx)
 		}
 	})
-	biometric := m.biometricUnlockReady
-
-	passwordInput := func(trailing ...core.Node) core.Node {
-		return passwordField(cx, base.Input{
-			TestID:        "lock-password",
-			Ref:           &m.LockPasswordRef,
-			Placeholder:   locales.MasterPasswordPlaceholder(cx),
-			AutoFocus:     !biometric(),
-			NoAutoCorrect: true,
-			Value:         m.LockPassword.Get,
-			OnChange:      m.LockPassword.Set,
-			OnSubmit:      func(string) { m.UnlockWithPassword() },
-			Disabled:      m.LockBusy.Get,
-		}, authFieldHeight, m.LockShowPW, "lock-toggle-pw", trailing...)
-	}
-
 	return authScreen("lock-screen", []core.Node{
 		core.View{
 			Class: "items-center gap-1 pb-1",
@@ -75,62 +62,7 @@ func LockView(cx *core.Scope, m *AppModel) core.Node {
 			},
 		},
 		sshUnlockNotice(m),
-		core.Show{
-			When: biometric,
-			Then: func(cx *core.Scope) core.Node {
-				return core.View{
-					Class: "gap-4",
-					Children: []core.Node{
-						ui.Button{
-							TestID:  "lock-biometric",
-							Text:    locales.UnlockWith(cx, m.BiometricLabel()),
-							Icon:    lucide.FingerprintPattern,
-							Variant: ui.ButtonPrimary,
-							Size:    ui.SizeLarge,
-							Busy:    m.LockBusy.Get,
-							Style:   core.Style{Width: core.Pct(100)},
-							OnPress: func() { m.UnlockWithBiometric(cx) },
-						},
-						core.View{
-							Class: "flex-row items-center gap-2.5",
-							Children: []core.Node{
-								core.View{Class: "flex-1 h-px bg-gv-line"},
-								core.Text{Class: "text-[11px] text-gv-fg3", Content: locales.OrUseMasterPassword(cx)},
-								core.View{Class: "flex-1 h-px bg-gv-line"},
-							},
-						},
-						passwordInput(ui.Button{
-							TestID:   "lock-submit",
-							Icon:     lucide.ArrowRight,
-							Label:    locales.Unlock(cx),
-							Variant:  ui.ButtonPrimary,
-							Side:     authFieldHeight - 10,
-							IconSize: 13,
-							Busy:     m.LockBusy.Get,
-							Style:    core.Style{CornerRadius: (authFieldHeight - 10) / 2},
-							OnPress:  func() { m.UnlockWithPassword() },
-						}),
-					},
-				}
-			},
-			Else: func(cx *core.Scope) core.Node {
-				return core.View{
-					Class: "gap-4",
-					Children: []core.Node{
-						formField(locales.MasterPassword(cx), passwordInput()),
-						ui.Button{
-							TestID:  "lock-submit",
-							Text:    locales.Unlock(cx),
-							Variant: ui.ButtonPrimary,
-							Size:    ui.SizeLarge,
-							Busy:    m.LockBusy.Get,
-							Style:   core.Style{Width: core.Pct(100)},
-							OnPress: func() { m.UnlockWithPassword() },
-						},
-					},
-				}
-			},
-		},
+		core.Dynamic(func(cx *core.Scope) core.Node { return lockCredentialForm(cx, m) }),
 		core.Show{
 			When: func() bool { return m.LockError.Get() != "" },
 			Then: func(cx *core.Scope) core.Node { return errorBanner("lock-error", m.LockError.Get) },
@@ -151,4 +83,155 @@ func LockView(cx *core.Scope, m *AppModel) core.Node {
 			},
 		},
 	}, locales.LockFootnote(cx))
+}
+
+func lockCredentialForm(cx *core.Scope, m *AppModel) core.Node {
+	enabled := m.localUnlockEnabled()
+	useLocal := m.usingLocalUnlock()
+	biometric := m.biometricUnlockReady()
+	label := locales.MasterPassword(cx)
+	placeholder := locales.MasterPasswordPlaceholder(cx)
+	if useLocal {
+		label = locales.LocalUnlock(cx)
+		placeholder = label
+	}
+	submit := m.UnlockWithPassword
+	if useLocal {
+		submit = m.unlockWithLocalCredential
+	}
+	passwordInput := func(trailing ...core.Node) core.Node {
+		return passwordField(cx, base.Input{
+			TestID:        "lock-password",
+			Ref:           &m.LockPasswordRef,
+			Label:         label,
+			Placeholder:   placeholder,
+			AutoFocus:     !biometric || enabled,
+			NoAutoCorrect: true,
+			Value:         m.LockPassword.Get,
+			OnChange:      m.LockPassword.Set,
+			OnSubmit:      func(string) { submit() },
+			Disabled:      m.LockBusy.Get,
+		}, authFieldHeight, m.LockShowPW, "lock-toggle-pw", trailing...)
+	}
+
+	var fields []core.Node
+	if biometric {
+		separator := locales.OrUseMasterPassword(cx)
+		if useLocal {
+			separator = locales.OrUseLocalCredential(cx)
+		}
+		fields = append(fields,
+			ui.Button{
+				TestID:  "lock-biometric",
+				Text:    locales.UnlockWith(cx, m.BiometricLabel()),
+				Icon:    lucide.FingerprintPattern,
+				Variant: ui.ButtonPrimary,
+				Size:    ui.SizeLarge,
+				Busy:    m.LockBusy.Get,
+				Style:   core.Style{Width: core.Pct(100)},
+				OnPress: func() { m.UnlockWithBiometric(cx) },
+			},
+			core.View{
+				Class: "flex-row items-center gap-2.5",
+				Children: []core.Node{
+					core.View{Class: "flex-1 h-px bg-gv-line"},
+					core.Text{Class: "text-[11px] text-gv-fg3", Content: separator},
+					core.View{Class: "flex-1 h-px bg-gv-line"},
+				},
+			},
+			passwordInput(ui.Button{
+				TestID:   "lock-submit",
+				Icon:     lucide.ArrowRight,
+				Label:    locales.Unlock(cx),
+				Variant:  ui.ButtonPrimary,
+				Side:     authFieldHeight - 10,
+				IconSize: 13,
+				Busy:     m.LockBusy.Get,
+				Style:    core.Style{CornerRadius: (authFieldHeight - 10) / 2},
+				OnPress:  submit,
+			}),
+		)
+	} else {
+		fields = append(fields,
+			formField(label, passwordInput()),
+			ui.Button{
+				TestID:  "lock-submit",
+				Text:    locales.Unlock(cx),
+				Variant: ui.ButtonPrimary,
+				Size:    ui.SizeLarge,
+				Busy:    m.LockBusy.Get,
+				Style:   core.Style{Width: core.Pct(100)},
+				OnPress: submit,
+			},
+		)
+	}
+	if enabled {
+		switchTo := locales.UseLocalUnlockPassword(cx)
+		if useLocal {
+			switchTo = locales.UnlockWith(cx, locales.MasterPassword(cx))
+		}
+		fields = append(fields, ui.Button{
+			TestID:   "lock-switch-method",
+			Text:     switchTo,
+			Variant:  ui.ButtonGhost,
+			Size:     ui.SizeSmall,
+			Style:    core.Style{Height: core.Pt(28), MinHeight: core.Pt(28)},
+			Disabled: m.LockBusy.Get,
+			OnPress:  func() { m.switchLockCredential(useLocal) },
+		})
+	}
+	return core.View{Class: "gap-4", Children: fields}
+}
+
+func (m *AppModel) UnlockWithPassword() {
+	m.submitVaultUnlock(m.Core.UnlockWithPassword, locales.MasterPasswordRequired(m.Scope), m.errorText)
+}
+
+func (m *AppModel) finishLogout(err error) {
+	if m.Core.Status() != state.StatusLoggedOut {
+		return
+	}
+	if m.LockState.Get() != state.StatusLoggedOut {
+		m.ServiceLeftUnlocked(state.StatusLoggedOut)
+	}
+	if err != nil {
+		m.ShowToast(ui.ToastWarning, locales.LoggedOut(m.Scope), locales.LogOutSecretsLeft(m.Scope, m.errorText(err)))
+	}
+}
+
+func (m *AppModel) submitVaultUnlock(unlock func(context.Context, []byte) error, required string, errorText func(error) string) {
+	if m.LockBusy.Get() {
+		return
+	}
+	password := m.LockPassword.Get()
+	if password == "" {
+		m.LockError.Set(required)
+		return
+	}
+	m.ReleaseSecureInput()
+	m.LockBusy.Set(true)
+	m.LockError.Set("")
+	pwBytes := []byte(password)
+	gen := m.LockGeneration()
+	ctx := state.WithAuthAttempt(context.Background(), m.Core.AuthAttempt())
+
+	go func() {
+		err := unlock(ctx, pwBytes)
+		clear(pwBytes)
+		m.Scope.Post(func() {
+			if gen != m.LockGeneration() {
+				return
+			}
+			m.LockBusy.Set(false)
+			if err != nil {
+				m.LockError.Set(errorText(err))
+				m.LockPasswordRef.Focus()
+				return
+			}
+			if m.Hooks.SessionKeyAvailable != nil && !m.Prefs.Get().PersistentHello && m.Prefs.Get().BiometricEnabled {
+				_ = m.Core.EnableBiometricUnlock(m.Hooks.Secrets)
+			}
+			m.finishUnlock()
+		})
+	}()
 }

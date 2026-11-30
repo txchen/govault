@@ -676,7 +676,7 @@ commandLineToolPrompt: GoVault хочет изменить команду gv в 
 commandLineToolChanged: Команда gv тем временем изменилась. Проверьте её состояние и повторите попытку.
 commandLineToolFailed: Не удалось изменить команду gv
 biometricUnavailable: Touch ID недоступен на этом Mac — подключите клавиатуру с Touch ID или настройте его в Системных настройках.
-windowsHelloDetail: Используйте ПИН-код, лицо или отпечаток пальца до выхода из GoVault. После каждого запуска один раз введите мастер-пароль.
+windowsHelloDetail: После первой разблокировки GoVault при каждом запуске можно использовать ПИН-код Windows, лицо или отпечаток пальца.
 windowsHelloPersistent: Работает после перезапуска GoVault.
 windowsHelloRecovery: Разблокируйте хранилище мастер-паролем, чтобы снова настроить Windows Hello.
 windowsHelloUnavailable: Windows Hello недоступен. Проверьте параметры входа в Windows.

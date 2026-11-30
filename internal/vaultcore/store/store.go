@@ -21,22 +21,33 @@ var (
 )
 
 type Snapshot struct {
-	SchemaVersion int              `json:"schemaVersion"`
-	AccountID     string           `json:"accountId"`
-	ServerURL     string           `json:"serverUrl"`
-	Email         string           `json:"email"`
+	SchemaVersion int    `json:"schemaVersion"`
+	AccountID     string `json:"accountId"`
+	ServerURL     string `json:"serverUrl"`
+	Email         string `json:"email"`
 	// KDFSalt is the verbatim salt for master-password key derivation when
 	// the server supplied one (MasterPasswordUnlock.Salt), which may differ
 	// from Email or be case-sensitive. Empty falls back to normalized Email.
-	KDFSalt      string           `json:"kdfSalt,omitempty"`
-	KDF          crypto.KDFConfig `json:"kdf"`
-	ProtectedKey string           `json:"protectedKey"`
-	RevisionDate time.Time        `json:"revisionDate"`
-	LastSyncAt   time.Time        `json:"lastSyncAt"`
-	RawSyncJSON  json.RawMessage  `json:"rawSyncJson"`
+	KDFSalt      string                 `json:"kdfSalt,omitempty"`
+	KDF          crypto.KDFConfig       `json:"kdf"`
+	ProtectedKey string                 `json:"protectedKey"`
+	RevisionDate time.Time              `json:"revisionDate"`
+	LastSyncAt   time.Time              `json:"lastSyncAt"`
+	RawSyncJSON  json.RawMessage        `json:"rawSyncJson"`
+	LocalUnlock  *LocalUnlockEnrollment `json:"localUnlock,omitempty"`
 	// Sequence counts the snapshots a profile store saved, so a writer can
 	// tell whether another one committed since it loaded.
 	Sequence uint64 `json:"sequence,omitempty"`
+	// A previous enrollment awaiting removal from the system keyring.
+	LocalUnlockRevocation string `json:"localUnlockRevocation,omitempty"`
+}
+
+// LocalUnlockEnrollment identifies the credential authorized for this
+// snapshot. The wrapped key and the credential salt live in the OS keyring.
+type LocalUnlockEnrollment struct {
+	ID      string   `json:"id"`
+	Kind    string   `json:"kind"`
+	Binding [32]byte `json:"binding"`
 }
 
 // EffectiveKDFSalt returns the salt to pass verbatim to

@@ -149,6 +149,7 @@ On a free bitwarden.com account, GoVault shows the verification codes of your lo
 - Sign in through your browser with SSO/OIDC on Bitwarden or Vaultwarden 1.37.4+.
 - Windows Hello quick unlock on Windows 11 with a PIN, face, or fingerprint. Microsoft Passport KSP protects the unlock key so Windows Hello works across GoVault restarts. If persistent protection is unavailable, quick unlock lasts only for the current session.
 - Touch ID unlock on macOS, using a hardware-protected keychain item when the build is entitled to it.
+- Set a **app password** in **Settings → Security**. Use 6 to 128 characters, with at least 6 after trimming surrounding spaces. A password made entirely of digits works as a PIN. Confirm your master password to set it up, change it, or turn it off. The app password opens the cached vault offline and after restarts. You can switch back to your master password on the lock screen. Local unlock requires the system credential store (Keychain on macOS, Credential Manager on Windows, or Secret Service on Linux).
 - Locks after inactivity and, on macOS, when the Mac sleeps or the screen locks.
 - Master password reprompt for sensitive items: revealing, copying, editing and showing verification codes ask again.
 - Copied secrets clear themselves from the clipboard. On macOS they are marked concealed and transient so clipboard managers skip them.

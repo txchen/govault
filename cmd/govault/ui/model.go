@@ -154,6 +154,7 @@ type AccountSnapshotMeta struct {
 
 type PlatformHooks struct {
 	Secrets              store.SecretStore
+	LocalUnlock          state.LocalUnlockService
 	CopySecret           func(secret string, clearAfter time.Duration) (concealed bool, err error)
 	CopyPlain            func(text string)
 	IsClipboardConcealed func() bool
@@ -461,6 +462,7 @@ type AppModel struct {
 	helloChange      uint64
 	pendingBiometric *biometricPrompt
 	LockPasswordRef  core.Ref
+	localUnlock      *localUnlockUI
 
 	SidebarFilter *core.Signal[state.SearchFilter]
 	SearchQuery   *core.Signal[string]
@@ -750,6 +752,7 @@ func NewAppModel(app *core.Scope, coreSvc state.VaultService, hooks PlatformHook
 	m.clearHistory()
 	m.setupNavigation()
 	m.setupFavicons()
+	m.setupLocalUnlock()
 
 	m.RegenerateSecret()
 
@@ -1792,43 +1795,6 @@ func (m *AppModel) finishLogin(serverURL, email string) {
 	m.ReleaseSecureInput()
 }
 
-func (m *AppModel) UnlockWithPassword() {
-	if m.LockBusy.Get() {
-		return
-	}
-	password := m.LockPassword.Get()
-	if password == "" {
-		m.LockError.Set(locales.MasterPasswordRequired(m.Scope))
-		return
-	}
-	m.ReleaseSecureInput()
-	m.LockBusy.Set(true)
-	m.LockError.Set("")
-	pwBytes := []byte(password)
-	gen := m.LockGeneration()
-	ctx := state.WithAuthAttempt(context.Background(), m.Core.AuthAttempt())
-
-	go func() {
-		defer crypto.ZeroBytes(pwBytes)
-		err := m.Core.UnlockWithPassword(ctx, pwBytes)
-		m.Scope.Post(func() {
-			if gen != m.LockGeneration() {
-				return
-			}
-			m.LockBusy.Set(false)
-			if err != nil {
-				m.LockError.Set(m.errorText(err))
-				m.LockPasswordRef.Focus()
-				return
-			}
-			if m.Hooks.SessionKeyAvailable != nil && !m.Prefs.Get().PersistentHello && m.Prefs.Get().BiometricEnabled {
-				_ = m.Core.EnableBiometricUnlock(m.Hooks.Secrets)
-			}
-			m.finishUnlock()
-		})
-	}()
-}
-
 func (m *AppModel) finishUnlock() {
 	m.LockPassword.Set("")
 	m.LockAutoFired = false
@@ -2168,6 +2134,7 @@ func (m *AppModel) forgetAccount() {
 // clearUnlockedUI removes everything the unlocked vault put on screen or in
 // memory: drafts, dialogs, revealed secrets, backups and lists.
 func (m *AppModel) clearUnlockedUI() {
+	m.resetLocalUnlockUI()
 	m.LockBusy.Set(false)
 	m.FolderDialog.Set(FolderModal{})
 	m.FolderError.Set("")
@@ -2277,16 +2244,10 @@ func (m *AppModel) Logout(cx *core.Scope) {
 			m.Hooks.SSHAgent.Clear()
 		}
 		secrets := m.Hooks.Secrets
+		ctx := state.WithAuthAttempt(context.Background(), m.Core.AuthAttempt())
 		go func() {
-			err := m.Core.Logout(context.Background(), secrets)
-			m.Scope.Post(func() {
-				if err != nil {
-					m.ShowToast(ui.ToastWarning, locales.LoggedOut(m.Scope), locales.LogOutSecretsLeft(m.Scope, m.errorText(err)))
-				}
-				m.Lock()
-				m.LockState.Set(state.StatusLoggedOut)
-				m.forgetAccount()
-			})
+			err := m.Core.Logout(ctx, secrets)
+			m.Scope.Post(func() { m.finishLogout(err) })
 		}()
 	})
 }

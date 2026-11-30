@@ -105,6 +105,25 @@ lockedTitle: GoVault 已锁定
 unlock: 解锁
 unlockWith: "使用 {method} 解锁"
 orUseMasterPassword: 或使用主密码
+localUnlock: 应用专属密码
+localUnlockDetail: 锁屏或重启 GoVault 后，用此密码解锁当前设备。
+setUpLocalUnlock: 设置…
+changeLocalUnlock: 更改…
+turnOffLocalUnlock: 关闭
+localUnlockSetupDetail: 输入主密码以确认在此设备上设置应用专属密码。
+localUnlockDisableDetail: 输入主密码以确认关闭此设备上的应用专属密码解锁。
+localUnlockPasswordRequirements: 使用 6 至 128 个字符，去除首尾空白后至少 6 个字符。可以只用数字。
+confirmLocalCredential: 确认应用专属密码
+localCredentialMismatch: 两次输入必须一致。
+localCredentialRequired: 请输入应用专属密码。
+incorrectLocalCredential: 应用专属密码错误。
+localUnlockRetry: 尝试次数过多。请等待 30 秒，或使用主密码。
+localUnlockFailed: 应用专属密码解锁暂时不可用。请重试，或使用主密码。
+localUnlockCredentialStoreRequired: 本地解锁需要访问系统凭据库。
+orUseLocalCredential: 或使用应用专属密码
+useLocalUnlockPassword: 使用应用专属密码
+localUnlockRetryCleanup: 重试清理
+localUnlockCleanupPending: 旧应用专属密码仍待清理。请在系统凭据库可用后重试。
 logOutOrSwitchAccount: 退出登录或切换账户…
 logOutOrSwitchAccountLabel: 退出登录或切换账户
 lockFootnote: 锁定的密码库在此设备上保持静态加密。
@@ -676,7 +695,7 @@ commandLineToolPrompt: GoVault 想要更改 /usr/local/bin 中的 gv 命令。
 commandLineToolChanged: gv 命令在此期间已更改。请检查其状态后重试。
 commandLineToolFailed: 无法更改 gv 命令
 biometricUnavailable: 此 Mac 上 Touch ID 不可用——请配对带有 Touch ID 的键盘或在“系统设置”中注册指纹。
-windowsHelloDetail: 退出 GoVault 前可使用 PIN、人脸或指纹解锁。每次重新启动后需先输入一次主密码。
+windowsHelloDetail: 每次启动 GoVault 并解锁一次后，即可使用 Windows PIN、人脸或指纹解锁。
 windowsHelloPersistent: 退出并重新打开 GoVault 后仍可使用。
 windowsHelloRecovery: 使用主密码解锁以重新设置 Windows Hello。
 windowsHelloUnavailable: Windows Hello 不可用。请检查 Windows 登录选项。

@@ -192,6 +192,25 @@ unlockWith:
   message: "Unlock with {method}"
   description: method is Touch ID, Face ID, Windows Hello or the word for biometrics.
 orUseMasterPassword: or use your master password
+localUnlock: App password
+localUnlockDetail: Unlock GoVault on this device after locking it or restarting the app.
+setUpLocalUnlock: Set Up…
+changeLocalUnlock: Change…
+turnOffLocalUnlock: Turn Off
+localUnlockSetupDetail: Confirm with your master password to save an app password for this device.
+localUnlockDisableDetail: Confirm with your master password to turn off app password unlock on this device.
+localUnlockPasswordRequirements: Use 6 to 128 characters with at least 6 after trimming surrounding spaces. You can use just digits.
+confirmLocalCredential: Confirm app password
+localCredentialMismatch: The two entries must match.
+localCredentialRequired: Enter your app password.
+incorrectLocalCredential: Incorrect app password.
+localUnlockRetry: Too many attempts. Wait 30 seconds or use your master password.
+localUnlockFailed: App password unlock is unavailable. Try again or use your master password.
+localUnlockCredentialStoreRequired: Local unlock requires access to the system credential store.
+orUseLocalCredential: or use your app password
+useLocalUnlockPassword: Use app password
+localUnlockRetryCleanup: Retry Cleanup
+localUnlockCleanupPending: Cleanup of your previous app password is still pending. Retry when the system credential store is available.
 logOutOrSwitchAccount: Log Out or Switch Account…
 logOutOrSwitchAccountLabel:
   message: Log Out or Switch Account
@@ -1069,7 +1088,7 @@ commandLineToolPrompt:
 commandLineToolChanged: The gv command changed in the meantime. Review its status and try again.
 commandLineToolFailed: Could not change the gv command
 biometricUnavailable: Touch ID unavailable on this Mac — pair a Touch ID keyboard or enroll in System Settings.
-windowsHelloDetail: Use your PIN, face, or fingerprint until GoVault exits. Enter your master password once after each restart.
+windowsHelloDetail: After unlocking GoVault once per launch, use your Windows PIN, face, or fingerprint.
 windowsHelloPersistent: Works after you quit and reopen GoVault.
 windowsHelloRecovery: Unlock with your master password to set up Windows Hello again.
 windowsHelloUnavailable: Windows Hello is unavailable. Check your Windows sign-in options.
