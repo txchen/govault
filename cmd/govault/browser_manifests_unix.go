@@ -35,5 +35,5 @@ func manifestTargets(_ string) ([]manifestTarget, error) {
 	}
 	return out, nil
 }
-func installManifestKey(manifestTarget, map[string]string) error { return nil }
-func removeManifestKey(string, string) error                     { return nil }
+func installManifestKey(manifestTarget, *manifestReceipt) error { return nil }
+func removeManifestKey(string, string) error                    { return nil }

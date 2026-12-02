@@ -2,6 +2,9 @@ package main
 
 import (
 	"context"
+	"crypto/hmac"
+	"crypto/sha256"
+	"encoding/base64"
 	"encoding/json"
 	"net"
 	"os"
@@ -48,7 +51,10 @@ func TestPairAuthRevoke(t *testing.T) {
 	if err != nil || strings.Contains(string(data), credentials["token"]) {
 		t.Fatal("bearer persisted")
 	}
-	args, _ := json.Marshal(credentials)
+	enc := base64.RawURLEncoding
+	nonce := enc.EncodeToString(make([]byte, 32))
+	id := credentials["clientId"]
+	args, _ := json.Marshal(map[string]string{"clientId": id, "clientNonce": nonce})
 	local, remote := net.Pipe()
 	defer remote.Close()
 	ctx, cancel := context.WithCancel(t.Context())
@@ -59,8 +65,41 @@ func TestPairAuthRevoke(t *testing.T) {
 	if _, code = b.handle(ctx, p, "other", &grant, auth); code != "unauthorized" {
 		t.Fatal(code)
 	}
-	if _, code = b.handle(ctx, p, browserbridge.FirefoxID, &grant, auth); code != "" {
-		t.Fatal(code)
+	start := func() (string, string) {
+		t.Helper()
+		res, code := b.handle(ctx, p, browserbridge.FirefoxID, &grant, auth)
+		if code != "" || grant.ID != "" {
+			t.Fatal("premature auth", code)
+		}
+		fields := res.(map[string]string)
+		token, _ := enc.DecodeString(credentials["token"])
+		key := sha256.Sum256(token)
+		proof := func(role string) string {
+			mac := hmac.New(sha256.New, key[:])
+			mac.Write([]byte("govault-bridge-v1-" + role + "|" + id + "|" + nonce + "|" + fields["serverNonce"]))
+			return enc.EncodeToString(mac.Sum(nil))
+		}
+		if fields["serverProof"] != proof("server") {
+			t.Fatal("bad server proof")
+		}
+		return fields["serverProof"], proof("client")
+	}
+	finish := func(proof string) string {
+		args, _ := json.Marshal(map[string]string{"clientId": id, "clientProof": proof})
+		_, code := b.handle(ctx, p, browserbridge.FirefoxID, &grant, bridgeRequest{Op: "auth", Args: args})
+		return code
+	}
+	server, old := start()
+	if finish(server) != "unauthorized" || finish(old) != "unauthorized" {
+		t.Fatal("reflected or consumed proof accepted")
+	}
+	start()
+	if finish(old) != "unauthorized" {
+		t.Fatal("replayed proof accepted")
+	}
+	_, valid := start()
+	if finish(valid) != "" {
+		t.Fatal("valid client rejected")
 	}
 	v.account.ServerOrigin = "https://other"
 	status, code := b.handle(ctx, p, browserbridge.FirefoxID, &grant, bridgeRequest{Op: "status", Args: json.RawMessage(`{}`)})
@@ -139,6 +178,31 @@ func TestPairWindow(t *testing.T) {
 		})
 	}
 }
+func TestReceiptFailureRestoresRegistrations(t *testing.T) {
+	dir := t.TempDir()
+	updated, created := filepath.Join(dir, "existing.json"), filepath.Join(dir, "gv")
+	old := []byte("old")
+	if err := os.WriteFile(updated, old, 0600); err != nil {
+		t.Fatal(err)
+	}
+	r := manifestReceipt{Files: map[string]string{updated: digest(old)}}
+	if err := r.installOwned(updated, []byte("replacement"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err := r.installOwned(created, []byte("copy"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	if err := r.commit(dir); err == nil {
+		t.Fatal("replaced directory with receipt")
+	}
+	if _, err := os.Lstat(created); !os.IsNotExist(err) {
+		t.Fatal("copy not rolled back")
+	}
+	if got, err := os.ReadFile(updated); err != nil || string(got) != "old" {
+		t.Fatal("manifest not restored")
+	}
+}
+
 func TestManifestOwnership(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "host.json")

@@ -19,7 +19,8 @@ Send one request at a time. Every request has `v:1`, a nonempty string `id` chos
 | op | args example | result example |
 |---|---|---|
 | `pair` | `{"label":"Firefox on laptop","code":"023951"}` | `{"clientId":"…","token":"…"}` |
-| `auth` | `{"clientId":"…","token":"…"}` | `{}` |
+| `auth` (begin) | `{"clientId":"…","clientNonce":"…"}` | `{"serverNonce":"…","serverProof":"…"}` |
+| `auth` (finish, same port) | `{"clientId":"…","clientProof":"…"}` | `{}` |
 | `status` | `{}` | as above |
 | `unlock` | `{}` | `{}` (Desktop brought forward; check status after user unlocks) |
 | `list_matches` | `{"url":"https://example.org/sign-in"}` | `{"matches":[{"id":"abc","revision":"2026-01-02T03:04:05Z","name":"Example","username":"alice","hasTotp":true,"reprompt":false}]}` |
@@ -27,6 +28,12 @@ Send one request at a time. Every request has `v:1`, a nonempty string `id` chos
 | `get_totp` | same as `get_secret` | `{"code":"042385","expiresAt":1767323100}` (exclusive Unix seconds) |
 
 Pair only while unlocked: in Desktop Settings enable Browser Integration and open **Pair browser**. Generate a random six-digit comparison code and display it in extension UI before sending `pair`. Desktop shows the same code, extension identity and destination account. Compare both displays before approving. One request per window; denial, timeout, disconnect or session change invalidates approval. On approval Desktop generates a random 32-byte bearer (unpadded base64url). Store it only in extension-private storage; do not sync it, log it or expose it to content scripts. Authenticate before using any other operation. The grant binds the extension, server origin and account ID; disconnect and forget credentials on revoke.
+
+### Mutual authentication on reconnect
+
+Never send the bearer or its digest in `auth`. Generate a fresh random 32-byte client nonce for every attempt. Nonces, bearer and proofs use unpadded base64url. The Desktop returns a fresh random 32-byte server nonce. Set `key = SHA-256(base64url_decode(token))` (raw 32-byte key). For each role (`server` or `client`), compute HMAC-SHA256 with that key over the UTF-8 string `govault-bridge-v1-<role>|<clientId>|<clientNonce>|<serverNonce>`, using the encoded nonce strings exactly as transmitted. Compare the server proof in constant time **before** sending the client proof. On mismatch, disconnect without producing a client proof. The Desktop consumes the challenge on the next `auth` attempt, rechecks the grant, and authenticates only the connection receiving the correct client proof. Disconnect discards the challenge. Do not retry using a previous nonce or proof.
+
+This prevents captured proofs from being reused on a later connection. It does not encrypt subsequent frames or prevent an active intermediary forwarding a live session. Protect the Desktop digest as a credential: possession of it is sufficient to compute both proofs.
 
 `status` reports `locked`, `unlocked`, `signed_out`, or `account_changed` for the paired account only. Never switch accounts on a browser's behalf. `unlockMethods` names available Desktop methods (`master_password`, `app_password`, `touch_id`, `windows_hello`), and is empty when the paired account isn't active. Only request unlock following a user gesture. All credentials and verification prompts stay in Desktop. An app password cannot satisfy a protected item's reprompt.
 

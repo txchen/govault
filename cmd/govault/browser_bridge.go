@@ -2,9 +2,9 @@ package main
 
 import (
 	"context"
+	"crypto/hmac"
 	"crypto/rand"
 	"crypto/sha256"
-	"crypto/subtle"
 	"encoding/base64"
 	"encoding/json"
 	"errors"
@@ -27,8 +27,9 @@ type browserGrant struct {
 }
 type browserPeer struct {
 	io.ReadWriteCloser
-	cancel  context.CancelFunc
-	grantID string
+	cancel    context.CancelFunc
+	grantID   string
+	challenge *authChallenge
 }
 type browserVault interface {
 	BrowserStatus() (state.BrowserAccount, string, state.LockStatus, uint64)
@@ -156,8 +157,8 @@ func (b *browserBridge) revoke(id string) error {
 func (b *browserBridge) openWindow() bool {
 	b.mu.Lock()
 	defer b.mu.Unlock()
-	_, _, st, gen := b.svc.BrowserStatus()
-	if b.listener == nil || st != state.StatusUnlocked || b.pending != nil {
+	account, _, st, gen := b.svc.BrowserStatus()
+	if account.ServerOrigin == "" || b.listener == nil || st != state.StatusUnlocked || b.pending != nil {
 		return false
 	}
 	b.windowSession = gen
@@ -226,7 +227,7 @@ func (b *browserBridge) serve(ctx context.Context, p *browserPeer) {
 }
 
 func (b *browserBridge) handle(ctx context.Context, p *browserPeer, identity string, grant *browserGrant, r bridgeRequest) (any, string) {
-	var a struct{ ClientID, Token, Label, Code, URL, ID, Revision string }
+	var a struct{ ClientID, ClientNonce, ClientProof, Label, Code, URL, ID, Revision string }
 	if json.Unmarshal(r.Args, &a) != nil {
 		return nil, "bad_request"
 	}
@@ -238,24 +239,7 @@ func (b *browserBridge) handle(ctx context.Context, p *browserPeer, identity str
 		}
 		return b.pair(ctx, identity, a.Label, a.Code)
 	case "auth":
-		b.mu.Lock()
-		defer b.mu.Unlock()
-		if grant.ID != "" {
-			return nil, "bad_request"
-		}
-		raw, err := base64.RawURLEncoding.Strict().DecodeString(a.Token)
-		if err != nil || len(raw) != 32 {
-			return nil, "unauthorized"
-		}
-		digest := sha256.Sum256(raw)
-		for _, g := range b.grants {
-			if g.ID == a.ClientID && g.Identity == identity && subtle.ConstantTimeCompare(g.Digest[:], digest[:]) == 1 {
-				*grant = g
-				p.grantID = g.ID
-				return empty, ""
-			}
-		}
-		return nil, "unauthorized"
+		return b.auth(p, identity, grant, a.ClientID, a.ClientNonce, a.ClientProof)
 	}
 	if grant.ID == "" {
 		return nil, "unauthorized"
@@ -311,6 +295,53 @@ func (b *browserBridge) handle(ctx context.Context, p *browserPeer, identity str
 		return out, ""
 	}
 	return nil, "unknown_op"
+}
+
+type authChallenge struct{ id, client, server string }
+
+func (c authChallenge) proof(key [32]byte, role string) []byte {
+	mac := hmac.New(sha256.New, key[:])
+	io.WriteString(mac, "govault-bridge-v1-"+role+"|"+c.id+"|"+c.client+"|"+c.server)
+	return mac.Sum(nil)
+}
+
+// Each connection has one single-use challenge. Look up the grant again at
+// completion so revocation during the handshake cannot authorize the peer.
+func (b *browserBridge) auth(p *browserPeer, identity string, grant *browserGrant, id, nonce, proof string) (any, string) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	previous := p.challenge
+	p.challenge = nil
+	if grant.ID != "" {
+		return nil, "bad_request"
+	}
+	enc := base64.RawURLEncoding.Strict()
+	for _, g := range b.grants {
+		if g.ID != id || g.Identity != identity {
+			continue
+		}
+		if nonce != "" && proof == "" {
+			raw, err := enc.DecodeString(nonce)
+			if err != nil || len(raw) != 32 || nonce != enc.EncodeToString(raw) {
+				return nil, "bad_request"
+			}
+			var random [32]byte
+			rand.Read(random[:])
+			c := &authChallenge{id, nonce, enc.EncodeToString(random[:])}
+			p.challenge = c
+			return map[string]string{"serverNonce": c.server, "serverProof": enc.EncodeToString(c.proof(g.Digest, "server"))}, ""
+		}
+		if previous != nil && previous.id == id && nonce == "" {
+			raw, err := enc.DecodeString(proof)
+			if err == nil && hmac.Equal(previous.proof(g.Digest, "client"), raw) {
+				*grant = g
+				p.grantID = id
+				return struct{}{}, ""
+			}
+		}
+		break
+	}
+	return nil, "unauthorized"
 }
 
 func (b *browserBridge) pair(ctx context.Context, identity, label, code string) (any, string) {

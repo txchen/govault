@@ -1,13 +1,41 @@
 package ui
 
 import (
+	"context"
 	"encoding/json"
+	"github.com/nsgo-dev/nsgo/core"
+	"slices"
 	"sync/atomic"
 	"testing"
 	"time"
 
 	"github.com/txchen/govault/internal/vaultcore/state"
 )
+
+func TestBrowserBiometricCancelled(t *testing.T) {
+	app, m, _ := startSecurityApp(t, newMockVaultService(state.StatusUnlocked), PlatformHooks{SessionKeyAvailable: func(string) bool { return false }})
+	ctx, cancel := context.WithCancel(t.Context())
+	defer cancel()
+	app.Post(func() {
+		m.BiometricKind.Set(core.BiometricWindowsHello)
+		m.UpdatePrefs(func(p UserPrefs) UserPrefs { p.BiometricEnabled = true; return p })
+		methods := m.BrowserUnlockMethods()
+		if slices.Contains(methods, "windows_hello") || slices.Contains(methods, "touch_id") {
+			t.Error("advertised missing session key")
+		}
+		app.BiometricAnswer = core.BiometricSuccess
+		m.BrowserReprompt(ctx, func(ok bool) {
+			if ok {
+				t.Error("approved disconnected request")
+			}
+		})
+		if m.pendingBiometric == nil || m.pendingBiometric.window != m.windowScope.CurrentWindow() {
+			t.Error("prompt not owned by main window")
+		}
+		cancel()
+	})
+	app.WaitUntil(time.Second, func() bool { return ctx.Err() != nil && m.pendingBiometric == nil && m.browserGate == nil })
+}
 
 func TestBrowserSettings(t *testing.T) {
 	p := DefaultUserPrefs()

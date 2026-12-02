@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/txchen/govault/internal/vaultcore/totp"
+	"github.com/txchen/govault/internal/vaultcore/uri"
 )
 
 // BrowserAccount identifies the grant's account, never an account selected by a page.
@@ -18,10 +19,23 @@ type BrowserAccount struct{ ID, ServerOrigin string }
 func (s *Service) BrowserStatus() (BrowserAccount, string, LockStatus, uint64) {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
-	if s.snapshot == nil {
+	account := s.browserAccountLocked()
+	if account.ID == "" {
 		return BrowserAccount{}, "", s.status, s.sessionGen
 	}
-	return BrowserAccount{s.accountID, serverOrigin(s.snapshot.ServerURL)}, s.snapshot.Email, s.status, s.sessionGen
+	return account, s.snapshot.Email, s.status, s.sessionGen
+}
+
+// Editable snapshot metadata alone must never establish a browser grant.
+func (s *Service) browserAccountLocked() BrowserAccount {
+	if s.snapshot == nil || s.accountID == "" {
+		return BrowserAccount{}
+	}
+	trusted := serverOrigin(s.TrustedServerURL(s.accountID))
+	if trusted == "" || trusted != serverOrigin(s.snapshot.ServerURL) {
+		return BrowserAccount{}
+	}
+	return BrowserAccount{s.accountID, trusted}
 }
 
 type BrowserMatch struct {
@@ -46,7 +60,7 @@ var ErrBrowserUnavailable = errors.New("browser fill unavailable")
 
 func (s *Service) browserSession(ctx context.Context, account BrowserAccount, target string) bool {
 	gen, ok := ctx.Value(sessionGenKey{}).(uint64)
-	if !ok || gen != s.sessionGen || ctx.Err() != nil || s.status != StatusUnlocked || s.snapshot == nil || account.ID == "" || account.ServerOrigin == "" || s.accountID != account.ID || serverOrigin(s.snapshot.ServerURL) != account.ServerOrigin {
+	if !ok || gen != s.sessionGen || ctx.Err() != nil || s.status != StatusUnlocked || account.ID == "" || account != s.browserAccountLocked() {
 		return false
 	}
 	u, err := url.Parse(target)
@@ -54,7 +68,7 @@ func (s *Service) browserSession(ctx context.Context, account BrowserAccount, ta
 }
 
 func (s *Service) browserVisible(c *Cipher, target string, def int, limits map[int][]string) bool {
-	if c == nil || c.RevisionDate == nil || !MatchesActiveLogin(c, target, def, limits) {
+	if c == nil || c.RevisionDate == nil || !matchesActiveLogin(c, target, def, limits, uri.Hostname) {
 		return false
 	}
 	for _, id := range c.CollectionIDs {

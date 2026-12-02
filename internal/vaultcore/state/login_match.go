@@ -39,7 +39,7 @@ var domainMatchExclusions = map[string][]string{"google.com": {"script.google.co
 // matchesURL reports whether a login URI matches target under its match
 // rule, or defaultMatch when it has none. bw's CLI requests the vault
 // without equivalent domains, so none apply here either.
-func matchesURL(u LoginURI, target string, defaultMatch int) bool {
+func matchesURL(u LoginURI, target string, defaultMatch int, exclusionHost func(string) string) bool {
 	if u.URI == "" || target == "" {
 		return false
 	}
@@ -54,7 +54,7 @@ func matchesURL(u LoginURI, target string, defaultMatch int) bool {
 			return false
 		}
 		if excluded, ok := domainMatchExclusions[d]; ok {
-			return !slices.Contains(excluded, uri.Hostname(target))
+			return !slices.Contains(excluded, exclusionHost(target))
 		}
 		return true
 	case 1:
@@ -71,12 +71,15 @@ func matchesURL(u LoginURI, target string, defaultMatch int) bool {
 	return false
 }
 
-func matchesAnyURL(c *Cipher, target string, defaultMatch int) bool {
+func matchesActiveLogin(c *Cipher, target string, defaultMatch int, limits map[int][]string, exclusionHost func(string) string) bool {
+	if c.DeletedDate != nil || c.ArchivedDate != nil || Restricted(c, limits) {
+		return false
+	}
 	if c.Type != api.CipherTypeLogin || c.Login == nil {
 		return false
 	}
 	for _, u := range c.Login.URIs {
-		if matchesURL(u, target, defaultMatch) {
+		if matchesURL(u, target, defaultMatch, exclusionHost) {
 			return true
 		}
 	}
@@ -174,7 +177,7 @@ func (v *PolicySet) DefaultURIMatch() int {
 	return 0
 }
 
-// MatchesActiveLogin applies the same visibility and URI rules for CLI lookup and browser fill.
+// MatchesActiveLogin preserves bw CLI's port-sensitive domain exclusion.
 func MatchesActiveLogin(c *Cipher, target string, def int, limits map[int][]string) bool {
-	return c.DeletedDate == nil && c.ArchivedDate == nil && !Restricted(c, limits) && matchesAnyURL(c, target, def)
+	return matchesActiveLogin(c, target, def, limits, host)
 }

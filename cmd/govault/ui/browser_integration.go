@@ -32,7 +32,7 @@ func (m *AppModel) BrowserUnlockMethods() []string {
 	if m.localUnlockEnabled() {
 		out = append(out, "app_password")
 	}
-	if m.CanUseBiometric() && m.Prefs.Get().BiometricEnabled {
+	if m.biometricUnlockReady() {
 		switch runtime.GOOS {
 		case "windows":
 			out = append(out, "windows_hello")
@@ -44,7 +44,8 @@ func (m *AppModel) BrowserUnlockMethods() []string {
 }
 
 func (m *AppModel) BrowserReprompt(ctx context.Context, respond func(bool)) {
-	if ctx.Err() != nil || m.browserGate != nil || m.Reprompt.Get().Open || m.RepromptBusy.Get() {
+	window := m.windowScope
+	if window == nil || window.Disposed() || m.pendingBiometric != nil || ctx.Err() != nil || m.browserGate != nil || m.Reprompt.Get().Open || m.RepromptBusy.Get() {
 		respond(false)
 		return
 	}
@@ -57,17 +58,22 @@ func (m *AppModel) BrowserReprompt(ctx context.Context, respond func(bool)) {
 			respond(ok)
 		}
 	}
+	m.gateReprompt(window, &state.Cipher{Reprompt: 1}, RepromptContinue, func() { finish(true) }, func() { finish(false) }, active)
+	// Capture only the biometric attempt started above, never a later local action.
+	prompt := m.pendingBiometric
 	context.AfterFunc(ctx, func() {
 		m.Scope.Post(func() {
 			if m.browserGate == gate {
 				m.browserGate = nil
+				if prompt != nil && m.pendingBiometric == prompt {
+					prompt.cancel()
+				}
 				if m.Reprompt.Get().onCancel != nil {
 					m.CloseReprompt()
 				}
 			}
 		})
 	})
-	m.gateReprompt(m.Scope, &state.Cipher{Reprompt: 1}, RepromptContinue, func() { finish(true) }, func() { finish(false) }, active)
 }
 
 func browserDialog(m *AppModel) core.Node {

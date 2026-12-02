@@ -5,6 +5,7 @@ import (
 	"net"
 	"os"
 	"sync"
+	"time"
 	"unsafe"
 
 	"golang.org/x/sys/windows"
@@ -27,7 +28,16 @@ func Dial() (*os.File, error) {
 	}
 	const access = windows.GENERIC_READ | windows.GENERIC_WRITE | windows.READ_CONTROL
 	const flags = windows.FILE_FLAG_OVERLAPPED | windows.SECURITY_SQOS_PRESENT | windows.SECURITY_IDENTIFICATION
-	h, err := windows.CreateFile(name, access, 0, nil, windows.OPEN_EXISTING, flags, 0)
+	// Accept creates the next instance after handing off the previous one.
+	deadline := time.Now().Add(time.Second)
+	var h windows.Handle
+	for {
+		h, err = windows.CreateFile(name, access, 0, nil, windows.OPEN_EXISTING, flags, 0)
+		if err != windows.ERROR_PIPE_BUSY || time.Until(deadline) < 10*time.Millisecond {
+			break
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
 	if err != nil {
 		return nil, err
 	}

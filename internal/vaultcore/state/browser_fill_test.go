@@ -9,6 +9,7 @@ import (
 
 	"github.com/txchen/govault/internal/vaultcore/api"
 	"github.com/txchen/govault/internal/vaultcore/store"
+	"github.com/txchen/govault/internal/vaultcore/uri"
 )
 
 func TestLoginURIModes(t *testing.T) {
@@ -26,9 +27,16 @@ func TestLoginURIModes(t *testing.T) {
 		{4, `^https://example\.org/a[0-9]+$`, "https://example.org/a2", true},
 		{5, "https://example.org", "https://example.org", false},
 	} {
-		if got := matchesURL(LoginURI{URI: tc.uri, Match: &tc.mode}, tc.target, 0); got != tc.want {
+		if got := matchesURL(LoginURI{URI: tc.uri, Match: &tc.mode}, tc.target, 0, uri.Hostname); got != tc.want {
 			t.Errorf("mode %d: %v", tc.mode, got)
 		}
+	}
+}
+
+func TestPortSensitiveCLIExclusion(t *testing.T) {
+	c := &Cipher{Type: api.CipherTypeLogin, Login: &Login{URIs: []LoginURI{{URI: "https://google.com"}}}}
+	if !MatchesActiveLogin(c, "https://script.google.com:8080", 0, nil) || MatchesActiveLogin(c, "https://script.google.com", 0, nil) {
+		t.Fatal("CLI port handling changed")
 	}
 }
 
@@ -41,6 +49,13 @@ func TestBrowserReleaseRechecks(t *testing.T) {
 		t.Run(change, func(t *testing.T) {
 			c := &Cipher{ID: "a", Name: "login", Type: api.CipherTypeLogin, RevisionDate: &rev, Reprompt: 1, Login: &Login{Username: "user", Password: "sensitive", TOTP: seed, URIs: []LoginURI{{URI: target}}}}
 			s := &Service{status: StatusUnlocked, accountID: "one", snapshot: &store.Snapshot{ServerURL: account.ServerOrigin}, sessionCtx: context.Background(), ciphers: map[string]*Cipher{"a": c}}
+			s.cfg.Secrets = newMemSecretStore()
+			if got, _, _, _ := s.BrowserStatus(); got.ID != "" {
+				t.Fatal("trusted missing record")
+			}
+			if err := s.saveSignInRecord(account.ID, account.ServerOrigin); err != nil {
+				t.Fatal(err)
+			}
 			ctx, cancel, err := s.SessionContext(context.Background())
 			if err != nil {
 				t.Fatal(err)
@@ -72,6 +87,12 @@ func TestBrowserReleaseRechecks(t *testing.T) {
 					s.accountID = "two"
 				case "origin":
 					s.snapshot.ServerURL = "https://other"
+					if got, _, _, _ := s.BrowserStatus(); got.ID != "" {
+						t.Fatal("pairing trusted modified snapshot")
+					}
+					if got, _ := s.BrowserMatches(ctx, BrowserAccount{account.ID, "https://other"}, target); len(got) > 0 {
+						t.Fatal("fill trusted modified snapshot")
+					}
 				case "policy":
 					s.policySet = PolicySet{Organizations: []ViewOrganization{{ID: "org", Status: 2}}, Policies: []Policy{{OrganizationID: "org", Type: 15, Enabled: true, Data: json.RawMessage(`[1]`)}}}
 				case "trash":

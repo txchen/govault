@@ -21,6 +21,7 @@ type manifestTarget struct {
 type manifestReceipt struct {
 	Files map[string]string
 	Keys  map[string]string
+	undo  []func() error // transient, never serialized
 }
 type browserManifests struct{ dir string }
 
@@ -29,11 +30,14 @@ func digest(data []byte) string { sum := sha256.Sum256(data); return hex.EncodeT
 // installOwned never adopts an existing file. A changed file is left alone
 // on repair and on disable, even if it is at the expected manifest path.
 func (r *manifestReceipt) installOwned(path string, data []byte, mode os.FileMode) error {
+	var old []byte
+	var oldMode os.FileMode
 	if info, err := os.Lstat(path); err == nil {
 		if !info.Mode().IsRegular() || r.Files[path] == "" {
 			return os.ErrExist
 		}
-		old, err := os.ReadFile(path)
+		oldMode = info.Mode().Perm()
+		old, err = os.ReadFile(path)
 		if err != nil {
 			return err
 		}
@@ -56,19 +60,65 @@ func (r *manifestReceipt) installOwned(path string, data []byte, mode os.FileMod
 		}
 		_, err = f.Write(data)
 		closeErr := f.Close()
-		if err != nil {
-			return err
-		}
-		if closeErr != nil {
-			return closeErr
+		if err := errors.Join(err, closeErr); err != nil {
+			return errors.Join(err, os.Remove(path))
 		}
 	} else {
 		return err
 	}
-	if err := os.Chmod(path, mode); err != nil {
-		return err
+	hash := digest(data)
+	undo := func() error {
+		info, err := os.Lstat(path)
+		if errors.Is(err, os.ErrNotExist) {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+		if !info.Mode().IsRegular() {
+			return os.ErrExist
+		}
+		current, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		if digest(current) != hash {
+			return os.ErrExist
+		}
+		if old == nil {
+			return os.Remove(path)
+		}
+		if err := privatefile.WriteFile(path, old); err != nil {
+			return err
+		}
+		return os.Chmod(path, oldMode)
 	}
-	r.Files[path] = digest(data)
+	if err := os.Chmod(path, mode); err != nil {
+		return errors.Join(err, undo())
+	}
+	r.undo = append(r.undo, undo)
+	r.Files[path] = hash
+	return nil
+}
+
+func (r *manifestReceipt) rollback() error {
+	var err error
+	for i := len(r.undo) - 1; i >= 0; i-- {
+		err = errors.Join(err, r.undo[i]())
+	}
+	r.undo = nil
+	return err
+}
+
+func (r *manifestReceipt) commit(path string) error {
+	raw, err := json.Marshal(r)
+	if err == nil {
+		err = privatefile.WriteFile(path, raw)
+	}
+	if err != nil {
+		return errors.Join(err, r.rollback())
+	}
+	r.undo = nil
 	return nil
 }
 
@@ -91,11 +141,11 @@ func (m browserManifests) apply(enable bool) (map[string]string, error) {
 	}
 	status := map[string]string{}
 	if enable {
-		gv, err := m.companion(&r)
+		targets, err := manifestTargets(m.dir)
 		if err != nil {
 			return nil, err
 		}
-		targets, err := manifestTargets(m.dir)
+		gv, err := m.companion(&r)
 		if err != nil {
 			return nil, err
 		}
@@ -115,7 +165,7 @@ func (m browserManifests) apply(enable bool) (map[string]string, error) {
 				continue
 			}
 			if t.key != "" {
-				if err := installManifestKey(t, r.Keys); err != nil {
+				if err := installManifestKey(t, &r); err != nil {
 					status[t.browser] = "conflict"
 					continue
 				}
@@ -155,8 +205,7 @@ func (m browserManifests) apply(enable bool) (map[string]string, error) {
 		}
 		return status, err
 	}
-	data, _ = json.Marshal(r)
-	return status, privatefile.WriteFile(receipt, data)
+	return status, r.commit(receipt)
 }
 
 func (m browserManifests) companion(r *manifestReceipt) (string, error) {

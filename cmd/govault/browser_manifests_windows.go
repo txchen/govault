@@ -15,7 +15,7 @@ func manifestTargets(dir string) ([]manifestTarget, error) {
 	}
 	return out, nil
 }
-func installManifestKey(t manifestTarget, owned map[string]string) error {
+func installManifestKey(t manifestTarget, r *manifestReceipt) error {
 	k, existing, err := registry.CreateKey(registry.CURRENT_USER, t.key, registry.QUERY_VALUE|registry.SET_VALUE)
 	if err != nil {
 		return err
@@ -23,15 +23,16 @@ func installManifestKey(t manifestTarget, owned map[string]string) error {
 	defer k.Close()
 	if existing {
 		old, _, err := k.GetStringValue("")
-		if err != nil || owned[t.key] != t.path || old != t.path {
+		if err != nil || r.Keys[t.key] != t.path || old != t.path {
 			return os.ErrExist
 		}
 		return nil
 	}
 	if err := k.SetStringValue("", t.path); err != nil {
-		return err
+		return errors.Join(err, registry.DeleteKey(registry.CURRENT_USER, t.key))
 	}
-	owned[t.key] = t.path
+	r.undo = append(r.undo, func() error { return removeManifestKey(t.key, t.path) })
+	r.Keys[t.key] = t.path
 	return nil
 }
 func removeManifestKey(key, path string) error {
