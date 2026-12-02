@@ -131,7 +131,7 @@ func TestPairAuthRevoke(t *testing.T) {
 	if code != "" || status.(map[string]any)["state"] != "account_changed" {
 		t.Fatal(status, code)
 	}
-	if err := b.revoke(grant.ID); err != nil {
+	if err := b.beginRemoval(grant.ID)(); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := b.credentials.Get(browserGrantService, id); !errors.Is(err, keyring.ErrNotFound) {
@@ -157,9 +157,21 @@ func TestDisableDeletesBrowserKey(t *testing.T) {
 	}
 	g := b.grants[0]
 	b.listener = nil // desktop restart, before it can listen again
-	b.grants = nil
-	if err := b.disable(); err != nil {
+	// The disk-only grant and the live grant missing from disk must both go.
+	diskGrant := g
+	diskGrant.ID = "disk-only"
+	data, _ := json.Marshal([]browserGrant{diskGrant})
+	if err := os.WriteFile(b.path, data, 0600); err != nil {
 		t.Fatal(err)
+	}
+	if err := b.credentials.Set(browserGrantService, diskGrant.ID, []byte("key")); err != nil {
+		t.Fatal(err)
+	}
+	if err := b.beginRemoval("")(); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := b.credentials.Get(browserGrantService, diskGrant.ID); !errors.Is(err, keyring.ErrNotFound) {
+		t.Fatal("disk-only key remained")
 	}
 	if _, ok := b.loadKey(g); ok {
 		t.Fatal("disabled credential remained")
@@ -167,6 +179,66 @@ func TestDisableDeletesBrowserKey(t *testing.T) {
 	if grants, err := b.loadGrants(); err != nil || len(grants) != 0 {
 		t.Fatal("disabled metadata remained")
 	}
+}
+
+type pausedCredentialRead struct {
+	keyring.Store
+	read, resume chan struct{}
+}
+
+func (r pausedCredentialRead) Get(service, id string) ([]byte, error) {
+	data, err := r.Store.Get(service, id)
+	close(r.read)
+	<-r.resume
+	return data, err
+}
+
+func TestRevokeInvalidatesBeforeCleanup(t *testing.T) {
+	b, _ := testBridge(t)
+	b.approve = func(context.Context, browserGrant, string) bool { return true }
+	b.openWindow()
+	if _, code := b.pair(t.Context(), browserbridge.FirefoxID, "Browser", "000000"); code != "" {
+		t.Fatal(code)
+	}
+	g := b.grants[0]
+	c, r := net.Pipe()
+	defer r.Close()
+	ctx, cancel := context.WithCancel(t.Context())
+	defer cancel()
+	b.peers[&browserPeer{ReadWriteCloser: c, grantID: g.ID, cancel: cancel}] = true
+	memory := b.credentials.(*keyring.Memory)
+	ring := pausedCredentialRead{memory, make(chan struct{}), make(chan struct{})}
+	b.credentials = ring
+	nonce := base64.RawURLEncoding.EncodeToString(make([]byte, 32))
+	result := make(chan string, 1)
+	go func() {
+		_, code := b.auth(&browserPeer{}, g.Identity, &browserGrant{}, g.ID, nonce, "")
+		result <- code
+	}()
+	<-ring.read
+	cleanup := b.beginRemoval(g.ID)
+	if ctx.Err() == nil {
+		t.Fatal("peer still connected")
+	}
+	check := func() {
+		t.Helper()
+		nonce := base64.RawURLEncoding.EncodeToString(make([]byte, 32))
+		if _, code := b.auth(&browserPeer{}, g.Identity, &browserGrant{}, g.ID, nonce, ""); code != "unauthorized" {
+			t.Fatal("revoked grant accepted")
+		}
+	}
+	check()
+	memory.Fail = errors.New("credential store locked")
+	b.path = t.TempDir()
+	if err := cleanup(); err == nil {
+		t.Fatal("expected cleanup failure")
+	}
+	close(ring.resume)
+	if code := <-result; code != "unauthorized" {
+		t.Fatal("in-flight auth accepted after revoke")
+	}
+	memory.Fail = nil
+	check()
 }
 
 func TestPairWindow(t *testing.T) {

@@ -6,6 +6,9 @@ import (
 	"path/filepath"
 	"time"
 
+	"github.com/nsgo-dev/nsgo/ui"
+	"github.com/txchen/govault/cmd/govault/locales"
+
 	govaultui "github.com/txchen/govault/cmd/govault/ui"
 	"github.com/txchen/govault/internal/browserbridge"
 	"github.com/txchen/govault/internal/vaultcore/state"
@@ -86,31 +89,58 @@ func (s *DesktopShell) browserHooks() *govaultui.BrowserHooks {
 	}
 	s.scope.Cleanup(b.stop)
 	statuses := map[string]string{}
-	return &govaultui.BrowserHooks{Configure: func(on bool) error {
-		var cleanupErr error
-		if on {
-			if err := b.start(); err != nil {
-				return err
+	disabling := false // UI-thread only; registrations cannot be repaired before removal finishes.
+	remove := func(id string) error {
+		work := b.beginRemoval(id)
+		go func() {
+			err := work()
+			if id == "" {
+				_, e := m.apply(false)
+				err = errors.Join(err, e)
 			}
-		} else {
-			cleanupErr = b.disable()
+			s.scope.Post(func() {
+				if id == "" {
+					disabling = false
+				}
+				if err != nil {
+					s.model.ShowToast(ui.ToastError, locales.BrowserUnavailable(s.scope), "")
+				}
+				s.model.BrowserRevision.Set(s.model.BrowserRevision.Get() + 1)
+			})
+		}()
+		return nil
+	}
+	return &govaultui.BrowserHooks{Configure: func(on bool) error {
+		if disabling {
+			return errors.New("browser registrations being removed")
+		}
+		if !on {
+			disabling = true
+			statuses = nil
+			return remove("")
+		}
+		if err := b.start(); err != nil {
+			return err
 		}
 		var err error
-		statuses, err = m.apply(on)
-		if err != nil && on {
+		statuses, err = m.apply(true)
+		if err != nil {
 			b.stop()
 		}
-		return errors.Join(cleanupErr, err)
+		return err
 	}, Registrations: func() map[string]string { return statuses }, Clients: func() map[string]string {
-		account, _, _, _ := s.service.BrowserStatus()
+		// Settings only displays labels. Do not query the OS credential store
+		// while rendering; browser authorization independently verifies the origin.
+		p := s.model.Prefs.Get()
+		account := state.BrowserAccountForDisplay(p.AccountID, p.ServerURL)
 		b.mu.Lock()
 		defer b.mu.Unlock()
 		out := map[string]string{}
 		for _, g := range b.grants {
-			if g.Account == account {
+			if !g.PairedAt.IsZero() && g.Account == account {
 				out[g.ID] = g.Label
 			}
 		}
 		return out
-	}, Pair: b.openWindow, Revoke: b.revoke}
+	}, Pair: b.openWindow, Revoke: remove}
 }

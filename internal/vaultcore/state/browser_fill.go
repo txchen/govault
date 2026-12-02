@@ -15,6 +15,12 @@ import (
 // BrowserAccount identifies the grant's account, never an account selected by a page.
 type BrowserAccount struct{ ID, ServerOrigin string }
 
+// BrowserAccountForDisplay normalizes the Settings account for listing grant labels.
+// It does not authenticate an account; browser operations use lockBrowserAccount.
+func BrowserAccountForDisplay(id, serverURL string) BrowserAccount {
+	return BrowserAccount{id, serverOrigin(serverURL)}
+}
+
 // BrowserStatus snapshots the account binding and lock generation together.
 func (s *Service) BrowserStatus() (BrowserAccount, string, LockStatus, uint64) {
 	account := s.lockBrowserAccount()

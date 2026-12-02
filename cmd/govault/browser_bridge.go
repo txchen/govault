@@ -43,6 +43,8 @@ type browserVault interface {
 
 type browserBridge struct {
 	mu            sync.Mutex
+	cleanupMu     sync.Mutex // serialize workers, never held by the UI
+	cleaning      int
 	path          string
 	credentials   keyring.Store
 	svc           browserVault
@@ -62,6 +64,9 @@ type browserBridge struct {
 func (b *browserBridge) start() error {
 	b.mu.Lock()
 	defer b.mu.Unlock()
+	if b.cleaning != 0 {
+		return errors.New("browser credential cleanup in progress")
+	}
 	if b.listener != nil {
 		return nil
 	}
@@ -74,15 +79,19 @@ func (b *browserBridge) start() error {
 	}
 	// A zero pairing time marks unfinished deletion, or an unsafe pre-release
 	// grant with a digest in its JSON. Never reactivate either.
-	for _, g := range grants {
+	retry := map[string]bool{}
+	for _, g := range slices.Concat(grants, b.grants) {
 		if g.PairedAt.IsZero() {
-			if err := b.credentials.Delete(browserGrantService, g.ID); err != nil {
-				return err
-			}
+			retry[g.ID] = true
+		}
+	}
+	for id := range retry {
+		if err := b.credentials.Delete(browserGrantService, id); err != nil {
+			return err
 		}
 	}
 	count := len(grants)
-	grants = slices.DeleteFunc(grants, func(g browserGrant) bool { return g.PairedAt.IsZero() })
+	grants = slices.DeleteFunc(grants, func(g browserGrant) bool { return retry[g.ID] })
 	if len(grants) != count {
 		if err := b.save(grants); err != nil {
 			return err
@@ -179,32 +188,72 @@ func (b *browserBridge) loadKey(g browserGrant) ([32]byte, bool) {
 	}
 	return [32]byte(c.Key), true
 }
-func (b *browserBridge) disable() error {
+
+// beginRemoval invalidates authorization before returning to the UI. The
+// returned job can block on the credential store and must run off-thread.
+// An empty id disables the listener and removes every grant.
+func (b *browserBridge) beginRemoval(id string) func() error {
 	b.mu.Lock()
-	defer b.mu.Unlock()
-	b.stopLocked()
-	grants, err := b.loadGrants()
-	if err != nil {
-		return err
-	}
-	if len(grants) > 0 {
-		if err := b.openCredentials(); err != nil {
-			for i := range grants {
-				grants[i].PairedAt = time.Time{}
+	if id == "" {
+		b.stopLocked()
+	} else {
+		for p := range b.peers {
+			if p.grantID == id {
+				p.cancel()
+				p.Close()
 			}
-			return errors.Join(err, b.save(grants))
 		}
 	}
-	remaining := []browserGrant{}
-	for _, g := range grants {
-		if e := b.credentials.Delete(browserGrantService, g.ID); e != nil {
+	ids := map[string]bool{}
+	for i, g := range b.grants {
+		if id == "" || g.ID == id {
+			b.grants[i].PairedAt = time.Time{}
+			ids[g.ID] = true
+		}
+	}
+	b.cleaning++
+	ring := b.credentials
+	b.mu.Unlock()
+	return func() error {
+		b.cleanupMu.Lock()
+		defer b.cleanupMu.Unlock()
+		var err error
+		if id == "" {
+			disk, e := b.loadGrants()
+			err = e
+			for _, g := range disk {
+				ids[g.ID] = true
+			}
+		} else {
+			ids[id] = true
+		}
+		if ring == nil && len(ids) > 0 {
+			var e error
+			ring, e = keyring.System()
 			err = errors.Join(err, e)
-			g.PairedAt = time.Time{}
-			remaining = append(remaining, g)
 		}
+		for grantID := range ids {
+			if ring != nil {
+				e := ring.Delete(browserGrantService, grantID)
+				ids[grantID] = e != nil
+				err = errors.Join(err, e)
+			}
+		}
+		b.mu.Lock()
+		defer b.mu.Unlock()
+		b.cleaning--
+		// Keep failed deletions as non-authorizing tombstones for retry on start.
+		remaining := slices.DeleteFunc(b.grants, func(g browserGrant) bool { _, removed := ids[g.ID]; return removed })
+		for grantID, failed := range ids {
+			if failed {
+				remaining = append(remaining, browserGrant{ID: grantID})
+			}
+		}
+		b.grants = remaining
+		return errors.Join(err, b.save(remaining))
 	}
-	return errors.Join(err, b.save(remaining))
 }
+
 func (b *browserBridge) save(grants []browserGrant) error {
 	raw, err := json.Marshal(grants)
 	if err == nil {
@@ -214,31 +263,6 @@ func (b *browserBridge) save(grants []browserGrant) error {
 		b.grants = grants
 	}
 	return err
-}
-func (b *browserBridge) revoke(id string) error {
-	b.mu.Lock()
-	defer b.mu.Unlock()
-	out := make([]browserGrant, 0, len(b.grants))
-	for _, g := range b.grants {
-		if g.ID != id {
-			out = append(out, g)
-		}
-	}
-	for p := range b.peers {
-		if p.grantID == id {
-			p.cancel()
-			p.Close()
-		}
-	}
-	if err := b.credentials.Delete(browserGrantService, id); err != nil {
-		for i, g := range b.grants {
-			if g.ID == id {
-				b.grants[i].PairedAt = time.Time{}
-			}
-		}
-		return errors.Join(err, b.save(b.grants))
-	}
-	return b.save(out)
 }
 func (b *browserBridge) openWindow() bool {
 	b.mu.Lock()
