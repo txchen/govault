@@ -149,7 +149,7 @@ func (a *app) written(w *profile.Writer, c *state.Cipher, err error, permission 
 }
 
 func restrictedFor(w *profile.Writer, c *state.Cipher) bool {
-	return restricted(c, restrictions(w.View))
+	return state.Restricted(c, w.View.Restrictions())
 }
 
 func (a *app) create(p *parsed) response {

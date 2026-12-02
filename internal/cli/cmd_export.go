@@ -59,7 +59,7 @@ func (a *app) export(p *parsed) response {
 	}
 	return a.unlocked(func(v *profile.Vault) response {
 		for _, pol := range v.Policies {
-			if pol.Type == policyDisablePersonalVaultExport && policyApplies(pol, v.Organizations) {
+			if pol.Type == policyDisablePersonalVaultExport && state.PolicyApplies(pol, v.Organizations) {
 				return failure("One or more organization policies prevents you from exporting your personal vault.")
 			}
 		}
@@ -138,10 +138,10 @@ func exportComplete(v *profile.Vault) error {
 // exported are the items bw exports: personal, outside Trash, of a type
 // no policy restricts, in its sort order.
 func exported(v *profile.Vault) []*state.Cipher {
-	limits := restrictions(v.VaultView)
+	limits := v.VaultView.Restrictions()
 	var out []*state.Cipher
 	for _, c := range sortedItems(v) {
-		if c.DeletedDate == nil && (c.OrganizationID == nil || *c.OrganizationID == "") && !restricted(c, limits) {
+		if c.DeletedDate == nil && (c.OrganizationID == nil || *c.OrganizationID == "") && !state.Restricted(c, limits) {
 			out = append(out, c)
 		}
 	}
@@ -269,10 +269,10 @@ func (a *app) exportAccount(v *profile.Vault) ([]byte, error) {
 	for _, f := range encFolders {
 		folders = append(folders, obj{}.set("name", f.Name).set("id", f.ID))
 	}
-	limits := restrictions(v.VaultView)
+	limits := v.VaultView.Restrictions()
 	items := []any{}
 	for _, c := range ciphers {
-		if restricted(&state.Cipher{Type: c.Type}, limits) {
+		if state.Restricted(&state.Cipher{Type: c.Type}, limits) {
 			continue
 		}
 		raw, err := json.Marshal(c)
@@ -517,9 +517,9 @@ func openAccountExport(w *profile.Writer, data []byte) (*export.Vault, error) {
 // Vaultwarden's import does.
 func (a *app) importVault(w *profile.Writer, v *export.Vault, path string) response {
 	// Organization policy decides what may be created before anything is.
-	limits := restrictions(w.View)
+	limits := w.View.Restrictions()
 	for _, it := range v.Items {
-		if restricted(&state.Cipher{Type: it.Type}, limits) {
+		if state.Restricted(&state.Cipher{Type: it.Type}, limits) {
 			return failure(fmt.Sprintf("Import cancelled: %s is of a type an organization policy restricts; nothing was imported.", idOrUnknown(it.ID)))
 		}
 	}

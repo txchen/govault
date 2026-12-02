@@ -77,12 +77,12 @@ func listItems(v *profile.Vault, p *parsed) response {
 	matchesState := func(c *state.Cipher) bool {
 		return (c.DeletedDate != nil) == trash && (c.ArchivedDate != nil) == archived
 	}
-	limits := restrictions(v.VaultView)
+	limits := v.VaultView.Restrictions()
 	items := sortedItems(v)
 	if u := optValue(p, "url"); strings.TrimSpace(u) != "" {
-		def := defaultURIMatch(v.VaultView)
+		def := v.VaultView.DefaultURIMatch()
 		items = slices.DeleteFunc(items, func(c *state.Cipher) bool {
-			return c.DeletedDate != nil || c.ArchivedDate != nil || restricted(c, limits) || !matchesAnyURL(c, u, def)
+			return !state.MatchesActiveLogin(c, u, def, limits)
 		})
 	}
 	folderID, collectionID, orgID := optValue(p, "folderid"), optValue(p, "collectionid", "sharedfolderid"), optValue(p, "organizationid")
@@ -101,7 +101,7 @@ func listItems(v *profile.Vault, p *parsed) response {
 	}
 	out := listData{}
 	for _, c := range items {
-		if !restricted(c, limits) {
+		if !state.Restricted(c, limits) {
 			out = append(out, itemJSON(c, v.TypeData(c.ID)))
 		}
 	}
@@ -277,13 +277,13 @@ const restrictedMessage = "Access to this item type is restricted by organizatio
 // findItem is bw's getCipher: one item for id that passes filter.
 func findItem(v *profile.Vault, id string, filter func(*state.Cipher) bool) (*state.Cipher, *response) {
 	fail := func(r response) (*state.Cipher, *response) { return nil, &r }
-	limits := restrictions(v.VaultView)
+	limits := v.VaultView.Restrictions()
 	found := lookup(v, id)
 	if len(found) == 0 {
 		return fail(notFound())
 	}
 	if !isGUID(id) {
-		found = slices.DeleteFunc(found, func(c *state.Cipher) bool { return restricted(c, limits) })
+		found = slices.DeleteFunc(found, func(c *state.Cipher) bool { return state.Restricted(c, limits) })
 		if len(found) == 0 {
 			return fail(failure(restrictedMessage))
 		}
@@ -303,7 +303,7 @@ func findItem(v *profile.Vault, id string, filter func(*state.Cipher) bool) (*st
 		return fail(multipleResults(ids))
 	}
 	c := found[0]
-	if restricted(c, limits) {
+	if state.Restricted(c, limits) {
 		return fail(failure(restrictedMessage))
 	}
 	if filter != nil && !filter(c) {

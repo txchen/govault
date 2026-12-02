@@ -70,6 +70,7 @@ type Service struct {
 	orgKeys        map[string]*crypto.SymmetricKey
 	realtimeCancel context.CancelFunc
 
+	policySet     PolicySet
 	sessionGen    uint64
 	sessionCtx    context.Context
 	sessionCancel context.CancelFunc
@@ -1733,6 +1734,7 @@ func (s *Service) notifyUpdated() {
 }
 
 type vaultData struct {
+	policySet PolicySet
 	// unreadable lists personal items GoVault cannot read, such as ones in
 	// a newer format; a backup without them would be incomplete.
 	unreadable []string
@@ -1765,6 +1767,7 @@ func (s *Service) applyDataLocked(d *vaultData) {
 	s.folders = d.folders
 	s.orgs = d.orgs
 	s.collections = d.collections
+	s.policySet = d.policySet
 	s.orgKeys = d.orgKeys
 	s.unreadable = d.unreadable
 	s.premium = d.premium
@@ -1912,6 +1915,7 @@ func (s *Service) clearDataLocked() {
 	s.orgKeys = nil
 	s.orgs = nil
 	s.collections = nil
+	s.policySet = PolicySet{}
 	s.ciphers = nil
 	s.folders = nil
 	s.unreadable = nil
@@ -1996,7 +2000,9 @@ func decryptSyncResponse(resp *api.SyncResponse, userKey *crypto.SymmetricKey) (
 		premium:     profileFlag(resp.Profile.Extra, "premium") || profileFlag(resp.Profile.Extra, "premiumFromOrganization"),
 		userID:      resp.Profile.ID,
 	}
+	d.policySet.Policies = parsePolicies(resp.Policies)
 	for _, org := range resp.Profile.Organizations {
+		d.policySet.Organizations = append(d.policySet.Organizations, viewOrganization(org))
 		if _, ok := d.orgKeys[org.ID]; ok {
 			d.orgs[org.ID] = Organization{ID: org.ID, Name: org.Name, Type: org.Type, Enabled: org.Enabled}
 		}

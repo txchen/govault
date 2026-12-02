@@ -15,12 +15,11 @@ import (
 // that open the vault once per invocation, such as the gv command. It keeps
 // the keys it needs for attachments to itself; Close wipes them.
 type VaultView struct {
-	Profile       ViewProfile
-	Ciphers       []*Cipher
-	Folders       []Folder
-	Collections   []ViewCollection
-	Organizations []ViewOrganization
-	Policies      []Policy
+	Profile     ViewProfile
+	Ciphers     []*Cipher
+	Folders     []Folder
+	Collections []ViewCollection
+	PolicySet
 	// Unreadable lists the IDs of personal items GoVault cannot read, which
 	// a complete export cannot leave out.
 	Unreadable []string
@@ -55,6 +54,12 @@ type ViewOrganization struct {
 	// CanViewAllCollections: an owner or admin, or a custom role that may
 	// edit or delete any collection.
 	CanViewAllCollections bool
+}
+
+// PolicySet describes all organization memberships and policies from one sync.
+type PolicySet struct {
+	Organizations []ViewOrganization
+	Policies      []Policy
 }
 
 // Policy is an organization policy from the sync.
@@ -142,10 +147,7 @@ func OpenVault(rawSync []byte, userKey *crypto.SymmetricKey) (*VaultView, error)
 			return col, ok
 		})
 	}
-	for _, o := range resp.Profile.Organizations {
-		v.Organizations = append(v.Organizations, viewOrganization(o))
-	}
-	v.Policies = parsePolicies(resp.Policies)
+	v.PolicySet = data.policySet
 	return v, nil
 }
 
