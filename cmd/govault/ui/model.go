@@ -58,11 +58,12 @@ const (
 )
 
 type UserPrefs struct {
-	DeviceID  string            `json:"deviceId"`
-	AccountID string            `json:"accountId"`
-	ServerURL string            `json:"serverUrl"`
-	Email     string            `json:"email"`
-	KDF       *crypto.KDFConfig `json:"kdf,omitempty"`
+	BrowserIntegration bool              `json:"browserIntegration,omitempty"`
+	DeviceID           string            `json:"deviceId"`
+	AccountID          string            `json:"accountId"`
+	ServerURL          string            `json:"serverUrl"`
+	Email              string            `json:"email"`
+	KDF                *crypto.KDFConfig `json:"kdf,omitempty"`
 	// Language is the language chosen in Settings, "" the system's.
 	Language string `json:"language,omitempty"`
 	// Appearance is "light" or "dark" as chosen in Settings, "" the
@@ -152,6 +153,7 @@ const (
 type AccountSnapshotMeta = state.SnapshotMeta
 
 type PlatformHooks struct {
+	Browser              *BrowserHooks
 	Secrets              store.SecretStore
 	LocalUnlock          state.LocalUnlockService
 	CopySecret           func(secret string, clearAfter time.Duration) (concealed bool, err error)
@@ -292,9 +294,10 @@ func (d *EditDraft) PasskeyRemoved(i int) bool {
 }
 
 type RepromptModal struct {
-	Open    bool
-	Action  RepromptAction
-	OnAllow func()
+	Open     bool
+	Action   RepromptAction
+	OnAllow  func()
+	onCancel func()
 }
 
 type FolderModal struct {
@@ -405,10 +408,13 @@ func (it *IdleTimer) Stop() {
 }
 
 type AppModel struct {
-	Scope *core.Scope
-	Core  state.VaultService
-	Hooks PlatformHooks
-	Prefs *core.Persisted[UserPrefs]
+	BrowserPair     *core.Signal[*BrowserPairRequest]
+	BrowserRevision *core.Signal[int]
+	browserGate     *browserGate
+	Scope           *core.Scope
+	Core            state.VaultService
+	Hooks           PlatformHooks
+	Prefs           *core.Persisted[UserPrefs]
 
 	RecordingShortcut *core.Signal[bool]
 	shortcutHandle    *core.Signal[*desktop.HotKey]
@@ -713,6 +719,8 @@ func NewAppModel(app *core.Scope, coreSvc state.VaultService, hooks PlatformHook
 		SidebarW:            core.NewSignal(app, clampWidth(p.SidebarWidth, MinSidebarWidth, MaxSidebarWidth, DefaultSidebarWidth)),
 		ListW:               core.NewSignal(app, clampWidth(p.ListWidth, MinListWidth, MaxListWidth, DefaultListWidth)),
 		GenResult:           core.NewSignal(app, ""),
+		BrowserPair:         core.NewSignal[*BrowserPairRequest](app, nil),
+		BrowserRevision:     core.NewSignal(app, 0),
 		Reprompt:            core.NewSignalFunc(app, RepromptModal{}, nil),
 		RepromptPW:          core.NewSignal(app, ""),
 		RepromptError:       core.NewSignal(app, ""),
@@ -3246,40 +3254,52 @@ func (m *AppModel) DeleteFolder(cx *core.Scope, f state.Folder) {
 }
 
 func (m *AppModel) GateReprompt(cx *core.Scope, cipher *state.Cipher, action RepromptAction, allow func()) {
+	m.gateReprompt(cx, cipher, action, allow, nil, func() bool { return true })
+}
+func (m *AppModel) gateReprompt(cx *core.Scope, cipher *state.Cipher, action RepromptAction, allow, deny func(), active func() bool) {
 	if cipher == nil || cipher.Reprompt != 1 {
 		allow()
 		return
 	}
 	gen, id := m.LockGeneration(), m.Prefs.Get().AccountID
 	onAllow := sync.OnceFunc(func() {
-		if m.StillUnlocked(gen) && id == m.Prefs.Get().AccountID {
+		if active() && m.StillUnlocked(gen) && id == m.Prefs.Get().AccountID {
 			allow()
 		}
 	})
+	open := func() {
+		if active() {
+			m.showReprompt(RepromptModal{Open: true, Action: action, OnAllow: onAllow, onCancel: deny})
+		}
+	}
 	if m.CanUseBiometric() && m.Prefs.Get().BiometricEnabled {
 		m.authenticate(cx, locales.RepromptBiometricReason(m.Scope, string(action)), func(res core.BiometricResult) {
 			if res == core.BiometricSuccess {
 				onAllow()
 			} else if res != core.BiometricCancelled {
-				m.openRepromptDialog(action, onAllow)
+				open()
+			} else if deny != nil {
+				deny()
 			}
 		})
 		return
 	}
-	m.openRepromptDialog(action, onAllow)
+	open()
 }
 
 func (m *AppModel) openRepromptDialog(action RepromptAction, onAllow func()) {
+	m.showReprompt(RepromptModal{Open: true, Action: action, OnAllow: onAllow})
+}
+func (m *AppModel) showReprompt(modal RepromptModal) {
 	m.RepromptPW.Set("")
 	m.RepromptError.Set("")
-	m.Reprompt.Set(RepromptModal{
-		Open:    true,
-		Action:  action,
-		OnAllow: onAllow,
-	})
+	m.Reprompt.Set(modal)
 }
 
 func (m *AppModel) CloseReprompt() {
+	if deny := m.Reprompt.Get().onCancel; deny != nil {
+		deny()
+	}
 	m.RepromptPW.Set("")
 	m.RepromptError.Set("")
 	m.Reprompt.Set(RepromptModal{})

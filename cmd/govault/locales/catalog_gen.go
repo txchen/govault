@@ -1794,7 +1794,17 @@ var supplied = map[string]Translation{}
 
 // The indexes of the messages without arguments in the tables.
 const (
-	textGlobalShortcut = iota
+	textBrowserIntegration = iota
+	textBrowserPair
+	textBrowserCompare
+	textBrowserUnavailable
+	textBrowserPairReady
+	textBrowserRevoke
+	textBrowserRegistered
+	textBrowserNotConfigured
+	textBrowserConflict
+	textBrowserRepair
+	textGlobalShortcut
 	textRecordShortcut
 	textPressShortcut
 	textShortcutPending
@@ -2423,6 +2433,16 @@ const (
 // keyOfText is the key of the message without arguments at each
 // index, by which Supply reads a Translation's Texts.
 var keyOfText = [numTexts]string{
+	"browserIntegration",
+	"browserPair",
+	"browserCompare",
+	"browserUnavailable",
+	"browserPairReady",
+	"browserRevoke",
+	"browserRegistered",
+	"browserNotConfigured",
+	"browserConflict",
+	"browserRepair",
 	"globalShortcut",
 	"recordShortcut",
 	"pressShortcut",
@@ -3050,6 +3070,16 @@ var keyOfText = [numTexts]string{
 
 // textsEn are the messages without arguments in en.
 var textsEn = i18n.NewTexts(""+
+	"Browser integration"+
+	"Pair browser"+
+	"Compare this code with the one shown in your browser. Pair only if the codes, extension and account match."+
+	"Browser integration unavailable"+
+	"Request pairing from your browser within one minute."+
+	"Revoke"+
+	"Registered"+
+	"Extension ID not configured"+
+	"Registration needs attention"+
+	"Repair registrations"+
 	"Show/hide global shortcut"+
 	"Record shortcut"+
 	"Press a modified key (Esc to cancel)"+
@@ -3674,6 +3704,16 @@ var textsEn = i18n.NewTexts(""+
 	"Duplicates"+
 	"The move did not finish",
 	[]uint16{
+		19,
+		12,
+		106,
+		31,
+		52,
+		6,
+		10,
+		27,
+		28,
+		20,
 		25,
 		15,
 		36,
@@ -4301,6 +4341,16 @@ var textsEn = i18n.NewTexts(""+
 
 // textsDe are the messages without arguments in de.
 var textsDe = i18n.NewTexts(""+
+	"Browser-Integration"+
+	"Browser koppeln"+
+	"Vergleiche diesen Code mit dem im Browser. Kopple nur, wenn Codes, Erweiterung und Konto übereinstimmen."+
+	"Browser-Integration nicht verfügbar"+
+	"Fordere die Kopplung innerhalb einer Minute im Browser an."+
+	"Widerrufen"+
+	"Registriert"+
+	"Erweiterungs-ID nicht konfiguriert"+
+	"Registrierung prüfen"+
+	"Registrierungen reparieren"+
 	"Globales Tastenkürzel zum Ein-/Ausblenden"+
 	"Tastenkürzel aufnehmen"+
 	"Tastenkombination drücken (Esc zum Abbrechen)"+
@@ -4925,6 +4975,16 @@ var textsDe = i18n.NewTexts(""+
 	"Duplikate"+
 	"Verschieben nicht abgeschlossen",
 	[]uint16{
+		19,
+		15,
+		105,
+		36,
+		58,
+		10,
+		11,
+		34,
+		21,
+		26,
 		42,
 		23,
 		46,
@@ -5552,6 +5612,16 @@ var textsDe = i18n.NewTexts(""+
 
 // textsEs are the messages without arguments in es.
 var textsEs = i18n.NewTexts(""+
+	"Integración con navegadores"+
+	"Vincular navegador"+
+	"Compara este código con el del navegador. Vincula solo si coinciden los códigos, la extensión y la cuenta."+
+	"Integración no disponible"+
+	"Solicita la vinculación desde el navegador en el plazo de un minuto."+
+	"Revocar"+
+	"Registrado"+
+	"ID de extensión sin configurar"+
+	"Revisar el registro"+
+	"Reparar registros"+
 	"Atajo global para mostrar u ocultar"+
 	"Grabar atajo"+
 	"Pulsa una combinación (Esc para cancelar)"+
@@ -6176,6 +6246,16 @@ var textsEs = i18n.NewTexts(""+
 	"Duplicados"+
 	"El traslado no finalizó",
 	[]uint16{
+		28,
+		18,
+		109,
+		26,
+		69,
+		7,
+		10,
+		31,
+		19,
+		17,
 		35,
 		12,
 		42,
@@ -6803,6 +6883,16 @@ var textsEs = i18n.NewTexts(""+
 
 // textsFr are the messages without arguments in fr.
 var textsFr = i18n.NewTexts(""+
+	"Intégration au navigateur"+
+	"Associer le navigateur"+
+	"Comparez ce code à celui du navigateur. Vérifiez les codes, l’extension et le compte avant de confirmer."+
+	"Intégration indisponible"+
+	"Demandez l’association depuis le navigateur dans la minute qui suit."+
+	"Révoquer"+
+	"Enregistré"+
+	"Identifiant de l’extension non configuré"+
+	"Enregistrement à vérifier"+
+	"Réparer les enregistrements"+
 	"Raccourci global pour afficher ou masquer"+
 	"Enregistrer un raccourci"+
 	"Appuyez sur une combinaison (Échap pour annuler)"+
@@ -7427,6 +7517,16 @@ var textsFr = i18n.NewTexts(""+
 	"Doublons"+
 	"Le déplacement ne s’est pas terminé",
 	[]uint16{
+		26,
+		22,
+		108,
+		25,
+		70,
+		9,
+		11,
+		43,
+		27,
+		28,
 		41,
 		24,
 		49,
@@ -8054,6 +8154,16 @@ var textsFr = i18n.NewTexts(""+
 
 // textsJa are the messages without arguments in ja.
 var textsJa = i18n.NewTexts(""+
+	"ブラウザー連携"+
+	"ブラウザーをペアリング"+
+	"このコードをブラウザーのコードと比較してください。コード、拡張機能、アカウントが一致する場合のみペアリングしてください。"+
+	"ブラウザー連携を利用できません"+
+	"1 分以内にブラウザーからペアリングを要求してください。"+
+	"取り消す"+
+	"登録済み"+
+	"拡張機能 ID が未設定です"+
+	"登録を確認してください"+
+	"登録を修復"+
 	"表示・非表示のグローバルショートカット"+
 	"ショートカットを記録"+
 	"修飾キーと他のキーを押す（Escでキャンセル）"+
@@ -8678,6 +8788,16 @@ var textsJa = i18n.NewTexts(""+
 	"重複"+
 	"移動が完了しませんでした",
 	[]uint16{
+		21,
+		33,
+		180,
+		45,
+		80,
+		12,
+		12,
+		34,
+		33,
+		15,
 		57,
 		30,
 		63,
@@ -9305,6 +9425,16 @@ var textsJa = i18n.NewTexts(""+
 
 // textsKo are the messages without arguments in ko.
 var textsKo = i18n.NewTexts(""+
+	"브라우저 연동"+
+	"브라우저 페어링"+
+	"브라우저에 표시된 코드와 비교하세요. 코드, 확장 프로그램, 계정이 일치할 때만 페어링하세요."+
+	"브라우저 연동을 사용할 수 없습니다"+
+	"1분 이내에 브라우저에서 페어링을 요청하세요."+
+	"철회"+
+	"등록됨"+
+	"확장 프로그램 ID 미설정"+
+	"등록 확인 필요"+
+	"등록 복구"+
 	"표시 및 숨기기 전역 단축키"+
 	"단축키 기록"+
 	"조합 키를 누르세요 (Esc로 취소)"+
@@ -9929,6 +10059,16 @@ var textsKo = i18n.NewTexts(""+
 	"중복"+
 	"이동이 완료되지 않음",
 	[]uint16{
+		19,
+		22,
+		128,
+		49,
+		63,
+		6,
+		9,
+		32,
+		20,
+		13,
 		37,
 		16,
 		42,
@@ -10556,6 +10696,16 @@ var textsKo = i18n.NewTexts(""+
 
 // textsPtBR are the messages without arguments in pt-BR.
 var textsPtBR = i18n.NewTexts(""+
+	"Integração com navegadores"+
+	"Parear navegador"+
+	"Compare este código com o do navegador. Só confirme se os códigos, a extensão e a conta corresponderem."+
+	"Integração indisponível"+
+	"Solicite o pareamento pelo navegador em até um minuto."+
+	"Revogar"+
+	"Registrado"+
+	"ID da extensão não configurado"+
+	"Verifique o registro"+
+	"Reparar registros"+
 	"Atalho global para mostrar ou ocultar"+
 	"Gravar atalho"+
 	"Pressione uma combinação (Esc para cancelar)"+
@@ -11180,6 +11330,16 @@ var textsPtBR = i18n.NewTexts(""+
 	"Duplicados"+
 	"A movimentação não terminou",
 	[]uint16{
+		28,
+		16,
+		107,
+		26,
+		55,
+		7,
+		10,
+		32,
+		20,
+		17,
 		37,
 		13,
 		46,
@@ -11807,6 +11967,16 @@ var textsPtBR = i18n.NewTexts(""+
 
 // textsRu are the messages without arguments in ru.
 var textsRu = i18n.NewTexts(""+
+	"Интеграция с браузером"+
+	"Подключить браузер"+
+	"Сравните этот код с кодом в браузере. Подключайте только при совпадении кодов, расширения и учётной записи."+
+	"Интеграция с браузером недоступна"+
+	"Запросите подключение в браузере в течение минуты."+
+	"Отозвать доступ"+
+	"Зарегистрировано"+
+	"ID расширения не настроен"+
+	"Проверьте регистрацию"+
+	"Исправить регистрацию"+
 	"Глобальное сочетание для показа и скрытия окна"+
 	"Записать сочетание"+
 	"Нажмите сочетание клавиш (Esc для отмены)"+
@@ -12431,6 +12601,16 @@ var textsRu = i18n.NewTexts(""+
 	"Дубликаты"+
 	"Перемещение не завершено",
 	[]uint16{
+		42,
+		35,
+		196,
+		63,
+		93,
+		29,
+		32,
+		45,
+		41,
+		41,
 		86,
 		35,
 		72,
@@ -13058,6 +13238,16 @@ var textsRu = i18n.NewTexts(""+
 
 // textsZhHans are the messages without arguments in zh-Hans.
 var textsZhHans = i18n.NewTexts(""+
+	"浏览器集成"+
+	"配对浏览器"+
+	"请与浏览器中显示的代码进行比较。仅当代码、扩展和账户均匹配时才配对。"+
+	"浏览器集成不可用"+
+	"请在一分钟内从浏览器请求配对。"+
+	"撤销授权"+
+	"已注册"+
+	"未配置扩展 ID"+
+	"需要检查注册状态"+
+	"修复注册"+
 	"显示或隐藏窗口的全局快捷键"+
 	"录制快捷键"+
 	"按下组合键（Esc 取消）"+
@@ -13682,6 +13872,16 @@ var textsZhHans = i18n.NewTexts(""+
 	"重复项"+
 	"移动未完成",
 	[]uint16{
+		15,
+		15,
+		102,
+		24,
+		45,
+		12,
+		9,
+		18,
+		24,
+		12,
 		39,
 		15,
 		31,
@@ -14309,6 +14509,16 @@ var textsZhHans = i18n.NewTexts(""+
 
 // textsZhHant are the messages without arguments in zh-Hant.
 var textsZhHant = i18n.NewTexts(""+
+	"瀏覽器整合"+
+	"配對瀏覽器"+
+	"請與瀏覽器中顯示的代碼比對。僅在代碼、擴充功能和帳戶均相符時配對。"+
+	"瀏覽器整合無法使用"+
+	"請在一分鐘內從瀏覽器要求配對。"+
+	"撤銷授權"+
+	"已註冊"+
+	"尚未設定擴充功能 ID"+
+	"請檢查註冊狀態"+
+	"修復註冊"+
 	"顯示或隱藏視窗的全域快速鍵"+
 	"錄製快速鍵"+
 	"按下組合鍵（Esc 取消）"+
@@ -14933,6 +15143,16 @@ var textsZhHant = i18n.NewTexts(""+
 	"重複項目"+
 	"移動未完成",
 	[]uint16{
+		15,
+		15,
+		99,
+		27,
+		45,
+		12,
+		9,
+		27,
+		21,
+		12,
 		39,
 		15,
 		31,
@@ -15994,6 +16214,76 @@ func (msgs Messages) arg(s string) string {
 	}
 	return s
 }
+
+// BrowserIntegration says "Browser integration"
+// in the language the app shows under cx.
+func BrowserIntegration(cx *core.Scope) string { return For(cx).BrowserIntegration() }
+
+// BrowserIntegration is the package's BrowserIntegration in the language of msgs.
+func (msgs Messages) BrowserIntegration() string { return msgs.text(textBrowserIntegration) }
+
+// BrowserPair says "Pair browser"
+// in the language the app shows under cx.
+func BrowserPair(cx *core.Scope) string { return For(cx).BrowserPair() }
+
+// BrowserPair is the package's BrowserPair in the language of msgs.
+func (msgs Messages) BrowserPair() string { return msgs.text(textBrowserPair) }
+
+// BrowserCompare says "Compare this code with the one shown in your browser. Pair only if the codes, extension and account match."
+// in the language the app shows under cx.
+func BrowserCompare(cx *core.Scope) string { return For(cx).BrowserCompare() }
+
+// BrowserCompare is the package's BrowserCompare in the language of msgs.
+func (msgs Messages) BrowserCompare() string { return msgs.text(textBrowserCompare) }
+
+// BrowserUnavailable says "Browser integration unavailable"
+// in the language the app shows under cx.
+func BrowserUnavailable(cx *core.Scope) string { return For(cx).BrowserUnavailable() }
+
+// BrowserUnavailable is the package's BrowserUnavailable in the language of msgs.
+func (msgs Messages) BrowserUnavailable() string { return msgs.text(textBrowserUnavailable) }
+
+// BrowserPairReady says "Request pairing from your browser within one minute."
+// in the language the app shows under cx.
+func BrowserPairReady(cx *core.Scope) string { return For(cx).BrowserPairReady() }
+
+// BrowserPairReady is the package's BrowserPairReady in the language of msgs.
+func (msgs Messages) BrowserPairReady() string { return msgs.text(textBrowserPairReady) }
+
+// BrowserRevoke says "Revoke"
+// in the language the app shows under cx.
+func BrowserRevoke(cx *core.Scope) string { return For(cx).BrowserRevoke() }
+
+// BrowserRevoke is the package's BrowserRevoke in the language of msgs.
+func (msgs Messages) BrowserRevoke() string { return msgs.text(textBrowserRevoke) }
+
+// BrowserRegistered says "Registered"
+// in the language the app shows under cx.
+func BrowserRegistered(cx *core.Scope) string { return For(cx).BrowserRegistered() }
+
+// BrowserRegistered is the package's BrowserRegistered in the language of msgs.
+func (msgs Messages) BrowserRegistered() string { return msgs.text(textBrowserRegistered) }
+
+// BrowserNotConfigured says "Extension ID not configured"
+// in the language the app shows under cx.
+func BrowserNotConfigured(cx *core.Scope) string { return For(cx).BrowserNotConfigured() }
+
+// BrowserNotConfigured is the package's BrowserNotConfigured in the language of msgs.
+func (msgs Messages) BrowserNotConfigured() string { return msgs.text(textBrowserNotConfigured) }
+
+// BrowserConflict says "Registration needs attention"
+// in the language the app shows under cx.
+func BrowserConflict(cx *core.Scope) string { return For(cx).BrowserConflict() }
+
+// BrowserConflict is the package's BrowserConflict in the language of msgs.
+func (msgs Messages) BrowserConflict() string { return msgs.text(textBrowserConflict) }
+
+// BrowserRepair says "Repair registrations"
+// in the language the app shows under cx.
+func BrowserRepair(cx *core.Scope) string { return For(cx).BrowserRepair() }
+
+// BrowserRepair is the package's BrowserRepair in the language of msgs.
+func (msgs Messages) BrowserRepair() string { return msgs.text(textBrowserRepair) }
 
 // GlobalShortcut says "Show/hide global shortcut"
 // in the language the app shows under cx.

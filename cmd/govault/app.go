@@ -140,6 +140,7 @@ func NewDesktopShell(app *core.Scope, demoMode bool) *DesktopShell {
 	shell.service = svc
 
 	hooks := shell.platformHooks(secrets)
+	hooks.Browser = shell.browserHooks()
 	hooks.LocalUnlock = svc
 	hooks.BiometricHardwareBound = keychain.HardwareBound
 	if session != nil {
@@ -174,6 +175,9 @@ func NewDesktopShell(app *core.Scope, demoMode bool) *DesktopShell {
 			}
 			return p
 		})
+	}
+	if initialPrefs.BrowserIntegration {
+		_ = hooks.Browser.Configure(true)
 	}
 	shell.finishSetup()
 	return shell

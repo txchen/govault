@@ -22,6 +22,10 @@ func MainWindowView(cx *core.Scope, m *AppModel) core.Node {
 	cx.Cleanup(func() {
 		if m.windowScope == cx {
 			m.finishSSHApproval(false)
+			if req := m.BrowserPair.Get(); req != nil {
+				req.Respond(false)
+				m.BrowserPair.Set(nil)
+			}
 			m.closeLocalUnlockSetup()
 			m.windowScope = nil
 		}
@@ -58,6 +62,7 @@ func mainWindowContent(m *AppModel) core.Node {
 				}
 			}),
 			whenUnlocked(m, func(*core.Scope) core.Node { return repromptDialog(m) }),
+			whenUnlocked(m, func(*core.Scope) core.Node { return browserDialog(m) }),
 			whenUnlocked(m, func(cx *core.Scope) core.Node { return sshApprovalDialog(cx, m) }),
 			whenUnlocked(m, func(cx *core.Scope) core.Node { return backupDialog(cx, m) }),
 			whenUnlocked(m, func(cx *core.Scope) core.Node { return bulkDialog(cx, m) }),

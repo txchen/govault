@@ -305,6 +305,7 @@ func SettingsView(cx *core.Scope, m *AppModel) core.Node {
 						}
 						return card(rows...)
 					})),
+					browserSection(m),
 					section(locales.About(cx), card(
 						settingsRow(
 							locales.AppVersion(cx, appVersionLabel(cx)),
