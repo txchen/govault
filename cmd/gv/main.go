@@ -6,6 +6,7 @@ import (
 	"os"
 	"runtime/debug"
 
+	"github.com/txchen/govault/internal/browserbridge"
 	"github.com/txchen/govault/internal/cli"
 )
 
@@ -14,6 +15,9 @@ import (
 var version = ""
 
 func main() {
+	if browserbridge.RunHost(os.Args[1:]) {
+		return
+	}
 	os.Exit(cli.Run(cli.StdEnvironment(appVersion())))
 }
 
