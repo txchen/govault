@@ -17,22 +17,26 @@ type BrowserAccount struct{ ID, ServerOrigin string }
 
 // BrowserStatus snapshots the account binding and lock generation together.
 func (s *Service) BrowserStatus() (BrowserAccount, string, LockStatus, uint64) {
-	s.mu.RLock()
+	account := s.lockBrowserAccount()
 	defer s.mu.RUnlock()
-	account := s.browserAccountLocked()
 	if account.ID == "" {
 		return BrowserAccount{}, "", s.status, s.sessionGen
 	}
 	return account, s.snapshot.Email, s.status, s.sessionGen
 }
 
-// Editable snapshot metadata alone must never establish a browser grant.
-func (s *Service) browserAccountLocked() BrowserAccount {
-	if s.snapshot == nil || s.accountID == "" {
+// lockBrowserAccount returns with s.mu read-locked, including on failure.
+// A locked OS credential store must not prevent vault lock or account switch.
+func (s *Service) lockBrowserAccount() BrowserAccount {
+	s.mu.RLock()
+	id, gen := s.accountID, s.sessionGen
+	if s.snapshot == nil || id == "" {
 		return BrowserAccount{}
 	}
-	trusted := serverOrigin(s.TrustedServerURL(s.accountID))
-	if trusted == "" || trusted != serverOrigin(s.snapshot.ServerURL) {
+	s.mu.RUnlock()
+	trusted := serverOrigin(s.TrustedServerURL(id))
+	s.mu.RLock()
+	if s.accountID != id || s.sessionGen != gen || s.snapshot == nil || trusted == "" || trusted != serverOrigin(s.snapshot.ServerURL) {
 		return BrowserAccount{}
 	}
 	return BrowserAccount{s.accountID, trusted}
@@ -58,9 +62,9 @@ type BrowserCode struct {
 
 var ErrBrowserUnavailable = errors.New("browser fill unavailable")
 
-func (s *Service) browserSession(ctx context.Context, account BrowserAccount, target string) bool {
+func (s *Service) browserSession(ctx context.Context, account, current BrowserAccount, target string) bool {
 	gen, ok := ctx.Value(sessionGenKey{}).(uint64)
-	if !ok || gen != s.sessionGen || ctx.Err() != nil || s.status != StatusUnlocked || account.ID == "" || account != s.browserAccountLocked() {
+	if !ok || gen != s.sessionGen || ctx.Err() != nil || s.status != StatusUnlocked || account.ID == "" || account != current {
 		return false
 	}
 	u, err := url.Parse(target)
@@ -83,9 +87,9 @@ func (s *Service) browserVisible(c *Cipher, target string, def int, limits map[i
 // BrowserMatches needs a SessionContext tied to the connection's grant. No
 // decrypted item or URI leaves the service. Hidden-secret items are omitted.
 func (s *Service) BrowserMatches(ctx context.Context, account BrowserAccount, target string) ([]BrowserMatch, error) {
-	s.mu.RLock()
+	current := s.lockBrowserAccount()
 	defer s.mu.RUnlock()
-	if !s.browserSession(ctx, account, target) {
+	if !s.browserSession(ctx, account, current, target) {
 		return nil, ErrBrowserUnavailable
 	}
 	limits, def := s.policySet.Restrictions(), s.policySet.DefaultURIMatch()
@@ -107,8 +111,8 @@ type BrowserSelection struct {
 type BrowserReprompt func(context.Context, string) bool
 
 func (s *Service) browserFill(ctx context.Context, sel BrowserSelection, prompt BrowserReprompt, release func(*Login) error) error {
-	lookup := func() *Cipher {
-		if !s.browserSession(ctx, sel.Account, sel.URL) {
+	lookup := func(current BrowserAccount) *Cipher {
+		if !s.browserSession(ctx, sel.Account, current, sel.URL) {
 			return nil
 		}
 		c := s.ciphers[sel.ID]
@@ -117,8 +121,7 @@ func (s *Service) browserFill(ctx context.Context, sel BrowserSelection, prompt 
 		}
 		return c
 	}
-	s.mu.RLock()
-	c := lookup()
+	c := lookup(s.lockBrowserAccount())
 	if c == nil {
 		s.mu.RUnlock()
 		return ErrBrowserUnavailable
@@ -128,8 +131,7 @@ func (s *Service) browserFill(ctx context.Context, sel BrowserSelection, prompt 
 		if prompt == nil || !prompt(ctx, sel.ID) {
 			return ErrBrowserUnavailable
 		}
-		s.mu.RLock()
-		c = lookup()
+		c = lookup(s.lockBrowserAccount())
 	}
 	defer s.mu.RUnlock()
 	if c == nil {

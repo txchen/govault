@@ -40,6 +40,34 @@ func TestPortSensitiveCLIExclusion(t *testing.T) {
 	}
 }
 
+type blockingBrowserSecrets struct {
+	store.SecretStore
+	entered, release chan struct{}
+}
+
+func (b blockingBrowserSecrets) Get(id string) (string, bool, error) {
+	close(b.entered)
+	<-b.release
+	return b.SecretStore.Get(id)
+}
+
+func TestVaultLockDuringTrustedBrowserOriginLookup(t *testing.T) {
+	secrets := blockingBrowserSecrets{newMemSecretStore(), make(chan struct{}), make(chan struct{})}
+	s := &Service{cfg: ServiceConfig{Secrets: secrets}, status: StatusUnlocked, accountID: "one", snapshot: &store.Snapshot{ServerURL: "https://example.org"}}
+	if err := s.saveSignInRecord("one", s.snapshot.ServerURL); err != nil {
+		t.Fatal(err)
+	}
+	done := make(chan BrowserAccount, 1)
+	go func() { a, _, _, _ := s.BrowserStatus(); done <- a }()
+	<-secrets.entered
+	// The OS read is still blocked. Lock must complete before we unblock it.
+	s.Lock()
+	close(secrets.release)
+	if a := <-done; a != (BrowserAccount{}) {
+		t.Fatal("accepted a lookup from the previous session")
+	}
+}
+
 func TestBrowserReleaseRechecks(t *testing.T) {
 	rev := time.Unix(12345, 0)
 	const target = "https://example.org/path"

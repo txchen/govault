@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"path/filepath"
 	"time"
 
@@ -86,19 +87,20 @@ func (s *DesktopShell) browserHooks() *govaultui.BrowserHooks {
 	s.scope.Cleanup(b.stop)
 	statuses := map[string]string{}
 	return &govaultui.BrowserHooks{Configure: func(on bool) error {
+		var cleanupErr error
 		if on {
 			if err := b.start(); err != nil {
 				return err
 			}
 		} else {
-			b.stop()
+			cleanupErr = b.disable()
 		}
 		var err error
 		statuses, err = m.apply(on)
 		if err != nil && on {
 			b.stop()
 		}
-		return err
+		return errors.Join(cleanupErr, err)
 	}, Registrations: func() map[string]string { return statuses }, Clients: func() map[string]string {
 		account, _, _, _ := s.service.BrowserStatus()
 		b.mu.Lock()

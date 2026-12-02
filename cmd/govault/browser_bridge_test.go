@@ -13,7 +13,9 @@ import (
 	"testing"
 	"testing/synctest"
 
+	"errors"
 	"github.com/txchen/govault/internal/browserbridge"
+	"github.com/txchen/govault/internal/vaultcore/keyring"
 	"github.com/txchen/govault/internal/vaultcore/state"
 )
 
@@ -32,7 +34,7 @@ func (v *pairingVault) SessionContext(ctx context.Context) (context.Context, con
 }
 func testBridge(t *testing.T) (*browserBridge, *pairingVault) {
 	v := &pairingVault{account: state.BrowserAccount{ID: "one", ServerOrigin: "https://example.org"}}
-	return &browserBridge{svc: v, path: filepath.Join(t.TempDir(), "grants"), listener: &browserbridge.Listener{}, peers: map[*browserPeer]bool{}}, v
+	return &browserBridge{credentials: keyring.NewMemory(), svc: v, path: filepath.Join(t.TempDir(), "grants"), listener: &browserbridge.Listener{}, peers: map[*browserPeer]bool{}}, v
 }
 func TestPairAuthRevoke(t *testing.T) {
 	b, v := testBridge(t)
@@ -48,6 +50,17 @@ func TestPairAuthRevoke(t *testing.T) {
 	}
 	credentials := res.(map[string]string)
 	data, err := os.ReadFile(b.path)
+	var metadata []map[string]json.RawMessage
+	if err := json.Unmarshal(data, &metadata); err != nil || len(metadata) != 1 {
+		t.Fatal("invalid metadata")
+	}
+	for field := range metadata[0] {
+		switch field {
+		case "ID", "Identity", "Label", "AccountLabel", "Account", "PairedAt":
+		default:
+			t.Fatalf("unexpected metadata field %q", field)
+		}
+	}
 	if err != nil || strings.Contains(string(data), credentials["token"]) {
 		t.Fatal("bearer persisted")
 	}
@@ -89,6 +102,18 @@ func TestPairAuthRevoke(t *testing.T) {
 		_, code := b.handle(ctx, p, browserbridge.FirefoxID, &grant, bridgeRequest{Op: "auth", Args: args})
 		return code
 	}
+	// A copied metadata file alone cannot generate either proof.
+	ring := b.credentials
+	b.credentials = keyring.NewMemory()
+	if _, code = b.handle(ctx, p, browserbridge.FirefoxID, &grant, auth); code != "unauthorized" {
+		t.Fatal("authenticated without OS credential")
+	}
+	b.credentials = ring
+	b.grants[0].Account.ID = "other"
+	if _, code = b.handle(ctx, p, browserbridge.FirefoxID, &grant, auth); code != "unauthorized" {
+		t.Fatal("trusted rebound metadata")
+	}
+	b.grants[0].Account.ID = v.account.ID
 	server, old := start()
 	if finish(server) != "unauthorized" || finish(old) != "unauthorized" {
 		t.Fatal("reflected or consumed proof accepted")
@@ -109,6 +134,9 @@ func TestPairAuthRevoke(t *testing.T) {
 	if err := b.revoke(grant.ID); err != nil {
 		t.Fatal(err)
 	}
+	if _, err := b.credentials.Get(browserGrantService, id); !errors.Is(err, keyring.ErrNotFound) {
+		t.Fatal("revoked OS credential remained")
+	}
 	if ctx.Err() == nil {
 		t.Fatal("not cancelled")
 	}
@@ -120,6 +148,27 @@ func TestPairAuthRevoke(t *testing.T) {
 		t.Fatal(code)
 	}
 }
+func TestDisableDeletesBrowserKey(t *testing.T) {
+	b, _ := testBridge(t)
+	b.approve = func(context.Context, browserGrant, string) bool { return true }
+	b.openWindow()
+	if _, code := b.pair(t.Context(), browserbridge.FirefoxID, "Browser", "000000"); code != "" {
+		t.Fatal(code)
+	}
+	g := b.grants[0]
+	b.listener = nil // desktop restart, before it can listen again
+	b.grants = nil
+	if err := b.disable(); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := b.loadKey(g); ok {
+		t.Fatal("disabled credential remained")
+	}
+	if grants, err := b.loadGrants(); err != nil || len(grants) != 0 {
+		t.Fatal("disabled metadata remained")
+	}
+}
+
 func TestPairWindow(t *testing.T) {
 	for _, reason := range []string{"deny", "switch", "timeout", "disconnect"} {
 		t.Run(reason, func(t *testing.T) {

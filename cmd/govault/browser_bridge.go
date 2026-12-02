@@ -10,12 +10,14 @@ import (
 	"errors"
 	"io"
 	"os"
+	"slices"
 	"strings"
 	"sync"
 	"time"
 	"unicode"
 
 	"github.com/txchen/govault/internal/browserbridge"
+	"github.com/txchen/govault/internal/vaultcore/keyring"
 	"github.com/txchen/govault/internal/vaultcore/privatefile"
 	"github.com/txchen/govault/internal/vaultcore/state"
 )
@@ -23,7 +25,7 @@ import (
 type browserGrant struct {
 	ID, Identity, Label, AccountLabel string
 	Account                           state.BrowserAccount
-	Digest                            [32]byte
+	PairedAt                          time.Time
 }
 type browserPeer struct {
 	io.ReadWriteCloser
@@ -42,6 +44,7 @@ type browserVault interface {
 type browserBridge struct {
 	mu            sync.Mutex
 	path          string
+	credentials   keyring.Store
 	svc           browserVault
 	listener      *browserbridge.Listener
 	peers         map[*browserPeer]bool
@@ -62,14 +65,28 @@ func (b *browserBridge) start() error {
 	if b.listener != nil {
 		return nil
 	}
-	raw, err := os.ReadFile(b.path)
-	var grants []browserGrant
-	if err == nil {
-		if err = json.Unmarshal(raw, &grants); err != nil {
+	if err := b.openCredentials(); err != nil {
+		return err
+	}
+	grants, err := b.loadGrants()
+	if err != nil {
+		return err
+	}
+	// A zero pairing time marks unfinished deletion, or an unsafe pre-release
+	// grant with a digest in its JSON. Never reactivate either.
+	for _, g := range grants {
+		if g.PairedAt.IsZero() {
+			if err := b.credentials.Delete(browserGrantService, g.ID); err != nil {
+				return err
+			}
+		}
+	}
+	count := len(grants)
+	grants = slices.DeleteFunc(grants, func(g browserGrant) bool { return g.PairedAt.IsZero() })
+	if len(grants) != count {
+		if err := b.save(grants); err != nil {
 			return err
 		}
-	} else if !errors.Is(err, os.ErrNotExist) {
-		return err
 	}
 	ln, err := browserbridge.Listen()
 	if err != nil {
@@ -124,6 +141,70 @@ func (b *browserBridge) stopLocked() {
 		p.Close()
 	}
 }
+func (b *browserBridge) loadGrants() ([]browserGrant, error) {
+	raw, err := os.ReadFile(b.path)
+	if errors.Is(err, os.ErrNotExist) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	var grants []browserGrant
+	err = json.Unmarshal(raw, &grants)
+	return grants, err
+}
+
+// The protected entry binds its MAC key to the original grant. Editing a
+// metadata file must not let a paired client select a different account.
+type browserCredential struct {
+	Grant browserGrant
+	Key   []byte
+}
+
+const browserGrantService = browserbridge.HostName + ":browsergrants"
+
+func (b *browserBridge) openCredentials() error {
+	if b.credentials != nil {
+		return nil
+	}
+	var err error
+	b.credentials, err = keyring.System()
+	return err
+}
+func (b *browserBridge) loadKey(g browserGrant) ([32]byte, bool) {
+	raw, err := b.credentials.Get(browserGrantService, g.ID)
+	var c browserCredential
+	if err != nil || json.Unmarshal(raw, &c) != nil || c.Grant != g || len(c.Key) != 32 {
+		return [32]byte{}, false
+	}
+	return [32]byte(c.Key), true
+}
+func (b *browserBridge) disable() error {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	b.stopLocked()
+	grants, err := b.loadGrants()
+	if err != nil {
+		return err
+	}
+	if len(grants) > 0 {
+		if err := b.openCredentials(); err != nil {
+			for i := range grants {
+				grants[i].PairedAt = time.Time{}
+			}
+			return errors.Join(err, b.save(grants))
+		}
+	}
+	remaining := []browserGrant{}
+	for _, g := range grants {
+		if e := b.credentials.Delete(browserGrantService, g.ID); e != nil {
+			err = errors.Join(err, e)
+			g.PairedAt = time.Time{}
+			remaining = append(remaining, g)
+		}
+	}
+	return errors.Join(err, b.save(remaining))
+}
 func (b *browserBridge) save(grants []browserGrant) error {
 	raw, err := json.Marshal(grants)
 	if err == nil {
@@ -143,16 +224,21 @@ func (b *browserBridge) revoke(id string) error {
 			out = append(out, g)
 		}
 	}
-	if err := b.save(out); err != nil {
-		return err
-	}
 	for p := range b.peers {
 		if p.grantID == id {
 			p.cancel()
 			p.Close()
 		}
 	}
-	return nil
+	if err := b.credentials.Delete(browserGrantService, id); err != nil {
+		for i, g := range b.grants {
+			if g.ID == id {
+				b.grants[i].PairedAt = time.Time{}
+			}
+		}
+		return errors.Join(err, b.save(b.grants))
+	}
+	return b.save(out)
 }
 func (b *browserBridge) openWindow() bool {
 	b.mu.Lock()
@@ -317,8 +403,14 @@ func (b *browserBridge) auth(p *browserPeer, identity string, grant *browserGran
 	}
 	enc := base64.RawURLEncoding.Strict()
 	for _, g := range b.grants {
-		if g.ID != id || g.Identity != identity {
+		if g.PairedAt.IsZero() || g.ID != id || g.Identity != identity {
 			continue
+		}
+		b.mu.Unlock()
+		key, ok := b.loadKey(g)
+		b.mu.Lock()
+		if !ok || !slices.Contains(b.grants, g) {
+			return nil, "unauthorized"
 		}
 		if nonce != "" && proof == "" {
 			raw, err := enc.DecodeString(nonce)
@@ -329,11 +421,11 @@ func (b *browserBridge) auth(p *browserPeer, identity string, grant *browserGran
 			rand.Read(random[:])
 			c := &authChallenge{id, nonce, enc.EncodeToString(random[:])}
 			p.challenge = c
-			return map[string]string{"serverNonce": c.server, "serverProof": enc.EncodeToString(c.proof(g.Digest, "server"))}, ""
+			return map[string]string{"serverNonce": c.server, "serverProof": enc.EncodeToString(c.proof(key, "server"))}, ""
 		}
 		if previous != nil && previous.id == id && nonce == "" {
 			raw, err := enc.DecodeString(proof)
-			if err == nil && hmac.Equal(previous.proof(g.Digest, "client"), raw) {
+			if err == nil && hmac.Equal(previous.proof(key, "client"), raw) {
 				*grant = g
 				p.grantID = id
 				return struct{}{}, ""
@@ -386,8 +478,14 @@ func (b *browserBridge) pair(ctx context.Context, identity, label, code string) 
 	var token [32]byte
 	rand.Read(token[:])
 	g.ID = rand.Text()
-	g.Digest = sha256.Sum256(token[:])
-	if b.save(append(b.grants, g)) != nil {
+	g.PairedAt = time.Now().UTC()
+	key := sha256.Sum256(token[:])
+	credential, _ := json.Marshal(browserCredential{g, key[:]})
+	if err := b.credentials.Set(browserGrantService, g.ID, credential); err != nil {
+		return nil, "internal"
+	}
+	if wait.Err() != nil || ctx.Err() != nil || b.save(append(b.grants, g)) != nil {
+		_ = b.credentials.Delete(browserGrantService, g.ID)
 		return nil, "internal"
 	}
 	if b.changed != nil {
