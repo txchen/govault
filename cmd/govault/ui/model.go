@@ -496,6 +496,7 @@ type AppModel struct {
 	itemListRef                     core.Ref
 	itemListOffset, preSearchOffset core.Point
 	pendingListOffset               core.Point
+	pendingSearchFocus              bool
 	shownIDs                        []string
 	BulkBusy                        *core.Signal[bool]
 	BulkDialog                      *core.Signal[*BulkDialog]
@@ -2265,6 +2266,7 @@ func (m *AppModel) clearUnlockedUI() {
 	m.FolderBusy.Set(false)
 	m.CloseUsernameGenerator()
 	m.itemListOffset, m.preSearchOffset, m.pendingListOffset = core.Point{}, core.Point{}, core.Point{}
+	m.pendingSearchFocus = false
 	m.GenResult.Set("")
 	m.PasswordGenOpen.Set(false)
 	m.EditBusy.Set(false)
@@ -2708,6 +2710,18 @@ func (m *AppModel) SetSearchAll(on bool) {
 			m.itemListRef.ScrollTo(core.Point{}, false)
 		}
 	})
+}
+
+// FocusSearch focuses the vault search field. When the caller has
+// just switched to the vault route the list pane is not mounted yet,
+// so the focus is taken when the field first lays out (see
+// listSearchBar).
+func (m *AppModel) FocusSearch() {
+	if _, mounted := m.SearchRef.Frame(); mounted {
+		m.SearchRef.Focus()
+		return
+	}
+	m.pendingSearchFocus = true
 }
 
 func (m *AppModel) SetSearchQuery(q string) {

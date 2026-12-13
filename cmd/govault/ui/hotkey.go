@@ -50,7 +50,13 @@ func (m *AppModel) FocusShortcutTarget() {
 	case state.StatusLocked:
 		m.LockPasswordRef.Focus()
 	case state.StatusUnlocked:
-		m.SearchRef.Focus()
+		// The search field exists only on the vault route. Off it,
+		// activation only shows the window: switching routes here
+		// would move the user (and focus) out of Settings or an
+		// open dialog.
+		if m.Route.Get() == RouteVault {
+			m.FocusSearch()
+		}
 	}
 }
 

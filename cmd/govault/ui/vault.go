@@ -221,20 +221,6 @@ func topToolbar(cx *core.Scope, m *AppModel) core.Node {
 			},
 			core.View{Class: "flex-1"},
 			core.View{
-				Style: core.Style{FlexGrow: 1, MinWidth: core.Pt(260), MaxWidth: core.Pt(400)},
-				Children: []core.Node{
-					searchField(cx, base.Input{
-						TestID:        "vault-search",
-						Ref:           &m.SearchRef,
-						Placeholder:   locales.SearchVault(cx),
-						NoAutoCorrect: true,
-						Role:          core.RoleSearchField,
-						Value:         m.SearchQuery.Get,
-						OnChange:      m.SetSearchQuery,
-					}, cx.KeyLabel("mod+f"), func() { m.SetSearchQuery("") }),
-				},
-			},
-			core.View{
 				Class: "flex-row items-center gap-1",
 				Children: []core.Node{
 					core.Show{
@@ -942,7 +928,7 @@ func itemListPane(cx *core.Scope, m *AppModel) core.Node {
 			return core.Style{Width: core.Pt(core.Points(m.ListW.Get())), FlexShrink: core.NoShrink}
 		},
 		Children: []core.Node{
-			listSortBar(cx, m),
+			listSearchBar(cx, m),
 			searchScope(cx, m),
 			trashBar(cx, m),
 			core.View{Ref: &m.listRef, Class: "flex-1", Children: []core.Node{trackListScroll(base.List{
@@ -1091,26 +1077,79 @@ func itemListPane(cx *core.Scope, m *AppModel) core.Node {
 	}
 }
 
-// listSortBar chooses the order of the vault list, which every view and
-// search keeps.
-func listSortBar(cx *core.Scope, m *AppModel) core.Node {
+// listSearchBar holds the search that filters the list and the menu
+// that chooses its order, which every view and search keeps. The sort
+// is one icon button: its tooltip names the order in effect.
+func listSearchBar(cx *core.Scope, m *AppModel) core.Node {
 	return core.View{
-		Class: "flex-row items-center justify-end px-3 pt-2",
+		Class: "flex-row items-center gap-2 px-3 pt-2",
 		Children: []core.Node{
-			ui.Select[ListSort]{
-				TestID: "vault-sort",
-				Label:  locales.SortItems(cx),
-				Style:  core.Style{Width: core.Pt(168), Height: core.Pt(24), FontSize: 12},
-				Options: []ui.Option[ListSort]{
-					{Value: SortDefault, Label: locales.SortNameAscending(cx)},
-					{Value: SortNameDesc, Label: locales.SortNameDescending(cx)},
-					{Value: SortModifiedNewest, Label: locales.SortModifiedNewest(cx)},
-					{Value: SortModifiedOldest, Label: locales.SortModifiedOldest(cx)},
+			core.View{
+				Class: "flex-1",
+				OnLayout: func(core.Bounds) {
+					if m.pendingSearchFocus {
+						m.pendingSearchFocus = false
+						m.SearchRef.Focus()
+					}
 				},
-				Value:    func() ListSort { return m.Prefs.Get().ListSort },
-				OnChange: m.SetListSort,
+				Children: []core.Node{
+					searchField(cx, base.Input{
+						TestID:        "vault-search",
+						Ref:           &m.SearchRef,
+						Placeholder:   locales.SearchVault(cx),
+						NoAutoCorrect: true,
+						Role:          core.RoleSearchField,
+						Value:         m.SearchQuery.Get,
+						OnChange:      m.SetSearchQuery,
+					}, cx.KeyLabel("mod+f"), func() { m.SetSearchQuery("") }),
+				},
+			},
+			ui.Tooltip{
+				TextFunc:  func() string { return listSortLabel(cx, m.Prefs.Get().ListSort) },
+				Placement: core.PlaceBottom,
+				Trigger: core.View{
+					TestID: "vault-sort",
+					Label:  locales.SortItems(cx),
+					Role:   core.RoleButton,
+					Class:  "w-[30px] h-[30px] shrink-0 items-center justify-center rounded-[8px] active:bg-gv-fill-strong",
+					OnPress: func(ev core.PressEvent) {
+						sortMenu(cx, m, ev.PagePosition)
+					},
+					Children: []core.Node{
+						icon(lucide.ArrowUpDown(), 15, "text-gv-fg2"),
+					},
+				},
 			},
 		},
+	}
+}
+
+// sortMenu offers the four list orders, the one in effect checked.
+func sortMenu(cx *core.Scope, m *AppModel, at core.Point) {
+	current := m.Prefs.Get().ListSort
+	options := []ListSort{SortDefault, SortNameDesc, SortModifiedNewest, SortModifiedOldest}
+	items := make([]desktop.MenuItem, len(options))
+	for i, s := range options {
+		items[i] = desktop.MenuItem{
+			Label:    listSortLabel(cx, s),
+			Radio:    true,
+			Checked:  s == current,
+			OnSelect: func() { m.SetListSort(s) },
+		}
+	}
+	desktop.PopupMenu(cx, items, at, nil)
+}
+
+func listSortLabel(cx *core.Scope, s ListSort) string {
+	switch s {
+	case SortNameDesc:
+		return locales.SortNameDescending(cx)
+	case SortModifiedNewest:
+		return locales.SortModifiedNewest(cx)
+	case SortModifiedOldest:
+		return locales.SortModifiedOldest(cx)
+	default:
+		return locales.SortNameAscending(cx)
 	}
 }
 

@@ -80,7 +80,7 @@ func bindMainWindowShortcuts(cx *core.Scope, m *AppModel) {
 		}
 		m.ResetIdleTimer()
 		m.Route.Set(RouteVault)
-		m.SearchRef.Focus()
+		m.FocusSearch()
 	})
 	cx.OnKeyWith("mod+[", core.KeyOptions{When: core.KeyAlways}, func() { m.GoBack(cx) })
 	cx.OnKeyWith("mod+]", core.KeyOptions{When: core.KeyAlways}, func() { m.GoForward(cx) })
