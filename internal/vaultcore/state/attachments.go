@@ -18,6 +18,11 @@ func (s *Service) DownloadAttachment(ctx context.Context, cipherID, attachmentID
 	}
 	defer o.end()
 
+	return o.downloadAttachment(cipherID, attachmentID)
+}
+
+// downloadAttachment gets and decrypts one attachment within o's operation.
+func (o *op) downloadAttachment(cipherID, attachmentID string) ([]byte, string, error) {
 	c, att, err := o.lookupAttachment(cipherID, attachmentID, false)
 	if err != nil {
 		return nil, "", err
@@ -70,6 +75,12 @@ func (s *Service) UploadAttachment(ctx context.Context, cipherID, fileName strin
 	}
 	defer o.end()
 
+	return o.uploadAttachment(cipherID, fileName, plain)
+}
+
+// uploadAttachment encrypts and uploads one attachment within o's
+// operation, returning the item as the server then stores it.
+func (o *op) uploadAttachment(cipherID, fileName string, plain []byte) (*Cipher, error) {
 	c, err := o.editableCipher(cipherID)
 	if err != nil {
 		return nil, err
@@ -143,6 +154,11 @@ func (s *Service) DeleteAttachment(ctx context.Context, cipherID, attachmentID s
 	}
 	defer o.end()
 
+	return o.deleteAttachment(cipherID, attachmentID)
+}
+
+// deleteAttachment removes one attachment within o's operation.
+func (o *op) deleteAttachment(cipherID, attachmentID string) (*Cipher, error) {
 	c, _, err := o.lookupAttachment(cipherID, attachmentID, true)
 	if err != nil {
 		return nil, err
@@ -154,6 +170,16 @@ func (s *Service) DeleteAttachment(ctx context.Context, cipherID, attachmentID s
 		return nil, err
 	}
 	return o.refreshCipher(c, nil)
+}
+
+// removeAttachment deletes one attachment on the server without local
+// state checks, for callers whose local cipher no longer lists it (the
+// share's re-uploaded originals).
+func (o *op) removeAttachment(cipherID, attachmentID string) error {
+	_, err := withAuth(o, func(ctx context.Context, tok string) (struct{}, error) {
+		return struct{}{}, o.client.DeleteAttachment(ctx, tok, cipherID, attachmentID)
+	})
+	return err
 }
 
 // discardTimeout bounds the removal of an unfinished attachment.

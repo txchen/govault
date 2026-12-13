@@ -288,6 +288,9 @@ categories:
 folders: Folders
 newFolder: New Folder
 collections: Collections
+owner: Owner
+myVault: My Vault
+selectCollectionRequired: "Select at least one collection."
 tools:
   message: Tools
   description: The sidebar heading over Generator, Vault Health, Archive, Trash and Settings.
@@ -1253,6 +1256,7 @@ itemsSelected:
   message: "{count, plural, one {# item selected} other {# items selected}}"
   description: Shown in the detail pane, and announced, when several vault items are selected.
 moveToFolderMenu: Move to Folder…
+assignToCollectionMenu: Assign to Collection
 moveToTrashMenu: Move to Trash…
 bulkTrashTitle:
   message: "Move {count, plural, one {# item} other {# items}} to Trash?"

@@ -171,6 +171,9 @@ categories: 카테고리
 folders: 폴더
 newFolder: 새 폴더
 collections: 컬렉션
+owner: 소유자
+myVault: 내 볼트
+selectCollectionRequired: "컬렉션을 하나 이상 선택하세요."
 tools: 도구
 generator: 생성기
 vaultHealth: 보관함 상태
@@ -798,6 +801,7 @@ duplicateGroup: "{site} · {username} · {count, plural, other {#개 항목}}"
 duplicateGroupNoUsername: "{site} · 사용자 이름 없음 · {count, plural, other {#개 항목}}"
 itemsSelected: "{count, plural, other {#개 항목 선택됨}}"
 moveToFolderMenu: 폴더로 이동…
+assignToCollectionMenu: 컬렉션에 할당
 moveToTrashMenu: 휴지통으로 이동…
 bulkTrashTitle: "{count, plural, other {#개 항목을 휴지통으로 이동할까요?}}"
 bulkTrashMessage: 영구 삭제하기 전까지 휴지통에서 항목을 복원할 수 있습니다.

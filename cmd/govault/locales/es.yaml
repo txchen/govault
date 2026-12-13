@@ -171,6 +171,9 @@ categories: Categorías
 folders: Carpetas
 newFolder: Nueva carpeta
 collections: Colecciones
+owner: Propietario
+myVault: Mi bóveda
+selectCollectionRequired: "Selecciona al menos una colección."
 tools: Herramientas
 generator: Generador
 vaultHealth: Salud de la caja
@@ -798,6 +801,7 @@ duplicateGroup: "{site} · {username} · {count, plural, one {# elemento} other 
 duplicateGroupNoUsername: "{site} · Sin usuario · {count, plural, one {# elemento} other {# elementos}}"
 itemsSelected: "{count, plural, one {# elemento seleccionado} other {# elementos seleccionados}}"
 moveToFolderMenu: Mover a carpeta…
+assignToCollectionMenu: Asignar a colección
 moveToTrashMenu: Mover a la papelera…
 bulkTrashTitle: "{count, plural, one {¿Mover # elemento a la papelera?} other {¿Mover # elementos a la papelera?}}"
 bulkTrashMessage: Puedes restaurar los elementos de la papelera hasta que los elimines permanentemente.

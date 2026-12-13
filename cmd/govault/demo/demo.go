@@ -350,6 +350,83 @@ func (s *Service) MoveCiphers(_ context.Context, ids []string, folderID *string)
 	return nil
 }
 
+func (s *Service) SetCipherCollections(_ context.Context, id string, collectionIDs []string) (*state.Cipher, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.status != state.StatusUnlocked {
+		return nil, state.ErrLocked
+	}
+	c, ok := s.ciphers[id]
+	if !ok {
+		return nil, state.ErrCipherNotFound
+	}
+	if c.OrganizationID == nil || *c.OrganizationID == "" {
+		return nil, state.ErrNotOrganizationItem
+	}
+	c.CollectionIDs = append([]string(nil), collectionIDs...)
+	cp := *c
+	return &cp, nil
+}
+
+func (s *Service) ShareCipher(_ context.Context, c *state.Cipher, orgID string, collectionIDs []string) (*state.Cipher, error) {
+	if c == nil || c.ID == "" {
+		return nil, state.ErrCipherNotFound
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.status != state.StatusUnlocked {
+		return nil, state.ErrLocked
+	}
+	stored, ok := s.ciphers[c.ID]
+	if !ok {
+		return nil, state.ErrCipherNotFound
+	}
+	if stored.DeletedDate != nil {
+		return nil, state.ErrCipherInTrash
+	}
+	if stored.OrganizationID != nil && *stored.OrganizationID != "" {
+		return nil, state.ErrOrganizationMismatch
+	}
+	cp := *c
+	org := orgID
+	cp.OrganizationID = &org
+	cp.CollectionIDs = append([]string(nil), collectionIDs...)
+	now := time.Now()
+	cp.RevisionDate = &now
+	s.ciphers[cp.ID] = &cp
+	out := cp
+	return &out, nil
+}
+
+func (s *Service) AddCipherToCollection(ctx context.Context, id, collectionID string) (*state.Cipher, error) {
+	var orgID string
+	for _, col := range demoCollections {
+		if col.ID == collectionID {
+			orgID = col.OrganizationID
+		}
+	}
+	if orgID == "" {
+		return nil, state.ErrCollectionNotFound
+	}
+	c, err := s.GetCipher(id)
+	if err != nil {
+		return nil, err
+	}
+	if c.DeletedDate != nil {
+		return nil, state.ErrCipherInTrash
+	}
+	if c.OrganizationID != nil && *c.OrganizationID == orgID {
+		if slices.Contains(c.CollectionIDs, collectionID) {
+			return c, nil
+		}
+		return s.SetCipherCollections(ctx, id, append(c.CollectionIDs, collectionID))
+	}
+	if c.OrganizationID != nil && *c.OrganizationID != "" {
+		return nil, state.ErrOrganizationMismatch
+	}
+	return s.ShareCipher(ctx, c, orgID, []string{collectionID})
+}
+
 func (s *Service) HardDeleteCipher(_ context.Context, id string) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()

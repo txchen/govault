@@ -371,6 +371,29 @@ func (c *Client) UpdateCipher(ctx context.Context, accessToken, cipherID string,
 	return &cipher, nil
 }
 
+// ShareCipher moves a personal item into the organization named by the
+// payload, in the given collections (PUT /api/ciphers/{id}/share), and
+// returns the item as the server stored it. The payload must be encrypted
+// for the organization key, which the endpoint requires.
+func (c *Client) ShareCipher(ctx context.Context, accessToken string, cipherID string, payload *CipherPayload, collectionIDs []string) (*EncryptedCipher, error) {
+	body, err := json.Marshal(struct {
+		Cipher        *CipherPayload `json:"cipher"`
+		CollectionIDs []string       `json:"collectionIds"`
+	}{payload, collectionIDs})
+	if err != nil {
+		return nil, err
+	}
+	raw, err := c.do(ctx, http.MethodPut, "/api/ciphers/"+url.PathEscape(cipherID)+"/share", "application/json", accessToken, nil, body)
+	if err != nil {
+		return nil, err
+	}
+	var cipher EncryptedCipher
+	if err := json.Unmarshal(raw, &cipher); err != nil {
+		return nil, err
+	}
+	return &cipher, nil
+}
+
 func (c *Client) SoftDeleteCipher(ctx context.Context, accessToken, cipherID string) error {
 	_, err := c.do(ctx, http.MethodPut, "/api/ciphers/"+url.PathEscape(cipherID)+"/delete", "", accessToken, nil, nil)
 	return err

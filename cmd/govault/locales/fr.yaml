@@ -171,6 +171,9 @@ categories: Catégories
 folders: Dossiers
 newFolder: Nouveau dossier
 collections: Collections
+owner: Propriétaire
+myVault: Mon coffre-fort
+selectCollectionRequired: "Sélectionnez au moins une collection."
 tools: Outils
 generator: Générateur
 vaultHealth: Santé du coffre
@@ -798,6 +801,7 @@ duplicateGroup: "{site} · {username} · {count, plural, one {# élément} other
 duplicateGroupNoUsername: "{site} · Sans nom d’utilisateur · {count, plural, one {# élément} other {# éléments}}"
 itemsSelected: "{count, plural, one {# élément sélectionné} other {# éléments sélectionnés}}"
 moveToFolderMenu: Vers un dossier…
+assignToCollectionMenu: Attribuer à une collection
 moveToTrashMenu: Mettre à la corbeille…
 bulkTrashTitle: "{count, plural, one {Mettre # élément à la corbeille ?} other {Mettre # éléments à la corbeille ?}}"
 bulkTrashMessage: Vous pouvez restaurer les éléments de la corbeille tant qu’ils ne sont pas supprimés définitivement.

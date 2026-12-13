@@ -171,6 +171,9 @@ categories: Категории
 folders: Папки
 newFolder: Новая папка
 collections: Коллекции
+owner: Владелец
+myVault: Моё хранилище
+selectCollectionRequired: "Выберите хотя бы одну коллекцию."
 tools: Инструменты
 generator: Генератор
 vaultHealth: Отчёты
@@ -798,6 +801,7 @@ duplicateGroup: "{site} · {username} · {count, plural, one {# элемент} 
 duplicateGroupNoUsername: "{site} · Без имени пользователя · {count, plural, one {# элемент} few {# элемента} many {# элементов} other {# элемента}}"
 itemsSelected: "{count, plural, one {Выбран # элемент} few {Выбрано # элемента} many {Выбрано # элементов} other {Выбрано # элемента}}"
 moveToFolderMenu: В папку…
+assignToCollectionMenu: Назначить в коллекцию
 moveToTrashMenu: В корзину…
 bulkTrashTitle: "{count, plural, one {Переместить # элемент в корзину?} few {Переместить # элемента в корзину?} many {Переместить # элементов в корзину?} other {Переместить # элемента в корзину?}}"
 bulkTrashMessage: Элементы можно восстановить из корзины, пока они не удалены окончательно.

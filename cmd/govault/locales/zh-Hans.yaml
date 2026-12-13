@@ -171,6 +171,9 @@ categories: 类别
 folders: 文件夹
 newFolder: 新建文件夹
 collections: 集合
+owner: 所有者
+myVault: 我的保险库
+selectCollectionRequired: "请至少选择一个收藏集。"
 tools: 工具
 generator: 生成器
 vaultHealth: 密码库健康
@@ -798,6 +801,7 @@ duplicateGroup: "{site} · {username} · {count, plural, other {# 个项目}}"
 duplicateGroupNoUsername: "{site} · 无用户名 · {count, plural, other {# 个项目}}"
 itemsSelected: "{count, plural, other {已选择 # 个项目}}"
 moveToFolderMenu: 移到文件夹…
+assignToCollectionMenu: 分配到收藏集
 moveToTrashMenu: 移到回收站…
 bulkTrashTitle: "{count, plural, other {要将 # 个项目移到回收站吗？}}"
 bulkTrashMessage: 在永久删除前，你可以随时从回收站恢复项目。

@@ -304,6 +304,35 @@ func (s *Server) writeCipher(w http.ResponseWriter, r *http.Request, parts []str
 		s.items = slices.Delete(s.items, i, i+1)
 		s.bump()
 		w.WriteHeader(200)
+	case (m == http.MethodPut || m == http.MethodPost) && action == "share":
+		if !writable {
+			errMessage(w, 400, "Cipher is not write accessible")
+			return true
+		}
+		body := readBody(r)
+		p, _ := body["cipher"].(obj)
+		cols, _ := body["collectionIds"].([]any)
+		if p == nil || p["organizationId"] == nil {
+			errMessage(w, 400, "Cipher OrganizationId is required.")
+			return true
+		}
+		if len(cols) == 0 {
+			errMessage(w, 400, "You must select at least one collection.")
+			return true
+		}
+		if it["organizationId"] != nil {
+			errMessage(w, 400, "Organization mismatch. Please resync the client before updating the cipher")
+			return true
+		}
+		if !checkUser(w, p) {
+			return true
+		}
+		next := toItem(p, id, it)
+		next["organizationId"] = p["organizationId"]
+		next["collectionIds"] = cols
+		s.items[i] = next
+		s.bump()
+		writeJSON(w, 200, next)
 	case (m == http.MethodPut || m == http.MethodPost) && action == "collections_v2":
 		body := readBody(r)
 		cols, _ := body["collectionIds"].([]any)

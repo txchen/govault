@@ -171,6 +171,9 @@ categories: Kategorien
 folders: Ordner
 newFolder: Neuer Ordner
 collections: Sammlungen
+owner: Eigentümer
+myVault: Mein Tresor
+selectCollectionRequired: "Wähle mindestens eine Sammlung aus."
 tools: Werkzeuge
 generator: Generator
 vaultHealth: Tresor-Check
@@ -798,6 +801,7 @@ duplicateGroup: "{site} · {username} · {count, plural, one {# Eintrag} other {
 duplicateGroupNoUsername: "{site} · Kein Nutzername · {count, plural, one {# Eintrag} other {# Einträge}}"
 itemsSelected: "{count, plural, one {# Eintrag ausgewählt} other {# Einträge ausgewählt}}"
 moveToFolderMenu: In Ordner…
+assignToCollectionMenu: Sammlung zuweisen
 moveToTrashMenu: In Papierkorb…
 bulkTrashTitle: "{count, plural, one {# Eintrag in den Papierkorb verschieben?} other {# Einträge in den Papierkorb verschieben?}}"
 bulkTrashMessage: Du kannst Einträge aus dem Papierkorb wiederherstellen, bis sie dauerhaft gelöscht werden.

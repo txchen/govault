@@ -1930,6 +1930,9 @@ const (
 	textFolders
 	textNewFolder
 	textCollections
+	textOwner
+	textMyVault
+	textSelectCollectionRequired
 	textTools
 	textGenerator
 	textVaultHealth
@@ -2421,6 +2424,7 @@ const (
 	textHasPasskey
 	textDuplicateLogins
 	textMoveToFolderMenu
+	textAssignToCollectionMenu
 	textMoveToTrashMenu
 	textBulkTrashMessage
 	textBulkDeleteMessage
@@ -2571,6 +2575,9 @@ var keyOfText = [numTexts]string{
 	"folders",
 	"newFolder",
 	"collections",
+	"owner",
+	"myVault",
+	"selectCollectionRequired",
 	"tools",
 	"generator",
 	"vaultHealth",
@@ -3062,6 +3069,7 @@ var keyOfText = [numTexts]string{
 	"hasPasskey",
 	"duplicateLogins",
 	"moveToFolderMenu",
+	"assignToCollectionMenu",
 	"moveToTrashMenu",
 	"bulkTrashMessage",
 	"bulkDeleteMessage",
@@ -3210,6 +3218,9 @@ var textsEn = i18n.NewTexts(""+
 	"Folders"+
 	"New Folder"+
 	"Collections"+
+	"Owner"+
+	"My Vault"+
+	"Select at least one collection."+
 	"Tools"+
 	"Generator"+
 	"Vault Health"+
@@ -3701,6 +3712,7 @@ var textsEn = i18n.NewTexts(""+
 	"Has a passkey"+
 	"Duplicate Logins"+
 	"Move to Folder…"+
+	"Assign to Collection"+
 	"Move to Trash…"+
 	"You can restore items from Trash until you delete them permanently."+
 	"This cannot be undone. The items are removed from every device."+
@@ -3846,6 +3858,9 @@ var textsEn = i18n.NewTexts(""+
 		7,
 		10,
 		11,
+		5,
+		8,
+		31,
 		5,
 		9,
 		12,
@@ -4337,6 +4352,7 @@ var textsEn = i18n.NewTexts(""+
 		13,
 		16,
 		17,
+		20,
 		16,
 		67,
 		63,
@@ -4485,6 +4501,9 @@ var textsDe = i18n.NewTexts(""+
 	"Ordner"+
 	"Neuer Ordner"+
 	"Sammlungen"+
+	"Eigentümer"+
+	"Mein Tresor"+
+	"Wähle mindestens eine Sammlung aus."+
 	"Werkzeuge"+
 	"Generator"+
 	"Tresor-Check"+
@@ -4976,6 +4995,7 @@ var textsDe = i18n.NewTexts(""+
 	"Hat einen Passkey"+
 	"Doppelte Zugangsdaten"+
 	"In Ordner…"+
+	"Sammlung zuweisen"+
 	"In Papierkorb…"+
 	"Du kannst Einträge aus dem Papierkorb wiederherstellen, bis sie dauerhaft gelöscht werden."+
 	"Dies kann nicht rückgängig gemacht werden. Die Einträge werden von allen Geräten entfernt."+
@@ -5121,6 +5141,9 @@ var textsDe = i18n.NewTexts(""+
 		6,
 		12,
 		10,
+		11,
+		11,
+		36,
 		9,
 		9,
 		12,
@@ -5612,6 +5635,7 @@ var textsDe = i18n.NewTexts(""+
 		17,
 		21,
 		12,
+		17,
 		16,
 		92,
 		94,
@@ -5760,6 +5784,9 @@ var textsEs = i18n.NewTexts(""+
 	"Carpetas"+
 	"Nueva carpeta"+
 	"Colecciones"+
+	"Propietario"+
+	"Mi bóveda"+
+	"Selecciona al menos una colección."+
 	"Herramientas"+
 	"Generador"+
 	"Salud de la caja"+
@@ -6251,6 +6278,7 @@ var textsEs = i18n.NewTexts(""+
 	"Tiene clave de acceso"+
 	"Entradas duplicadas"+
 	"Mover a carpeta…"+
+	"Asignar a colección"+
 	"Mover a la papelera…"+
 	"Puedes restaurar los elementos de la papelera hasta que los elimines permanentemente."+
 	"Esto no se puede deshacer. Los elementos se eliminan de todos los dispositivos."+
@@ -6396,6 +6424,9 @@ var textsEs = i18n.NewTexts(""+
 		8,
 		13,
 		11,
+		11,
+		10,
+		35,
 		12,
 		9,
 		16,
@@ -6887,6 +6918,7 @@ var textsEs = i18n.NewTexts(""+
 		21,
 		19,
 		18,
+		20,
 		22,
 		85,
 		79,
@@ -7035,6 +7067,9 @@ var textsFr = i18n.NewTexts(""+
 	"Dossiers"+
 	"Nouveau dossier"+
 	"Collections"+
+	"Propriétaire"+
+	"Mon coffre-fort"+
+	"Sélectionnez au moins une collection."+
 	"Outils"+
 	"Générateur"+
 	"Santé du coffre"+
@@ -7526,6 +7561,7 @@ var textsFr = i18n.NewTexts(""+
 	"Contient une clé d’accès"+
 	"Identifiants en double"+
 	"Vers un dossier…"+
+	"Attribuer à une collection"+
 	"Mettre à la corbeille…"+
 	"Vous pouvez restaurer les éléments de la corbeille tant qu’ils ne sont pas supprimés définitivement."+
 	"Cette action est irréversible. Les éléments sont supprimés de tous vos appareils."+
@@ -7671,6 +7707,9 @@ var textsFr = i18n.NewTexts(""+
 		8,
 		15,
 		11,
+		13,
+		15,
+		38,
 		6,
 		12,
 		16,
@@ -8162,6 +8201,7 @@ var textsFr = i18n.NewTexts(""+
 		28,
 		22,
 		18,
+		27,
 		25,
 		106,
 		85,
@@ -8310,6 +8350,9 @@ var textsJa = i18n.NewTexts(""+
 	"フォルダー"+
 	"新規フォルダー"+
 	"コレクション"+
+	"所有者"+
+	"マイボールト"+
+	"コレクションを少なくとも1つ選択してください。"+
 	"ツール"+
 	"ジェネレーター"+
 	"保管庫の健全性"+
@@ -8801,6 +8844,7 @@ var textsJa = i18n.NewTexts(""+
 	"パスキーあり"+
 	"重複したログイン"+
 	"フォルダーに移動…"+
+	"コレクションに割り当て"+
 	"ごみ箱に移動…"+
 	"完全に削除するまで、ごみ箱からアイテムを復元できます。"+
 	"この操作は取り消せません。すべてのデバイスからアイテムが削除されます。"+
@@ -8946,6 +8990,9 @@ var textsJa = i18n.NewTexts(""+
 		15,
 		21,
 		18,
+		9,
+		18,
+		67,
 		9,
 		21,
 		21,
@@ -9437,6 +9484,7 @@ var textsJa = i18n.NewTexts(""+
 		18,
 		24,
 		27,
+		33,
 		21,
 		81,
 		105,
@@ -9585,6 +9633,9 @@ var textsKo = i18n.NewTexts(""+
 	"폴더"+
 	"새 폴더"+
 	"컬렉션"+
+	"소유자"+
+	"내 볼트"+
+	"컬렉션을 하나 이상 선택하세요."+
 	"도구"+
 	"생성기"+
 	"보관함 상태"+
@@ -10076,6 +10127,7 @@ var textsKo = i18n.NewTexts(""+
 	"패스키 있음"+
 	"중복 로그인"+
 	"폴더로 이동…"+
+	"컬렉션에 할당"+
 	"휴지통으로 이동…"+
 	"영구 삭제하기 전까지 휴지통에서 항목을 복원할 수 있습니다."+
 	"이 작업은 되돌릴 수 없으며 모든 기기에서 항목이 삭제됩니다."+
@@ -10221,6 +10273,9 @@ var textsKo = i18n.NewTexts(""+
 		6,
 		10,
 		9,
+		9,
+		10,
+		43,
 		6,
 		9,
 		16,
@@ -10712,6 +10767,7 @@ var textsKo = i18n.NewTexts(""+
 		16,
 		16,
 		19,
+		19,
 		25,
 		83,
 		84,
@@ -10860,6 +10916,9 @@ var textsPtBR = i18n.NewTexts(""+
 	"Pastas"+
 	"Nova pasta"+
 	"Conjuntos"+
+	"Proprietário"+
+	"Meu cofre"+
+	"Selecione pelo menos uma coleção."+
 	"Ferramentas"+
 	"Gerador"+
 	"Saúde do cofre"+
@@ -11351,6 +11410,7 @@ var textsPtBR = i18n.NewTexts(""+
 	"Tem chave de acesso"+
 	"Credenciais duplicadas"+
 	"Mover para pasta…"+
+	"Atribuir à coleção"+
 	"Mover para a lixeira…"+
 	"Você pode restaurar itens da lixeira até excluí-los permanentemente."+
 	"Isso não pode ser desfeito. Os itens serão removidos de todos os dispositivos."+
@@ -11496,6 +11556,9 @@ var textsPtBR = i18n.NewTexts(""+
 		6,
 		10,
 		9,
+		13,
+		9,
+		35,
 		11,
 		7,
 		15,
@@ -11987,6 +12050,7 @@ var textsPtBR = i18n.NewTexts(""+
 		19,
 		22,
 		19,
+		21,
 		23,
 		71,
 		80,
@@ -12135,6 +12199,9 @@ var textsRu = i18n.NewTexts(""+
 	"Папки"+
 	"Новая папка"+
 	"Коллекции"+
+	"Владелец"+
+	"Моё хранилище"+
+	"Выберите хотя бы одну коллекцию."+
 	"Инструменты"+
 	"Генератор"+
 	"Отчёты"+
@@ -12626,6 +12693,7 @@ var textsRu = i18n.NewTexts(""+
 	"Есть Passkey"+
 	"Дубликаты логинов"+
 	"В папку…"+
+	"Назначить в коллекцию"+
 	"В корзину…"+
 	"Элементы можно восстановить из корзины, пока они не удалены окончательно."+
 	"Это действие нельзя отменить. Элементы будут удалены со всех устройств."+
@@ -12771,6 +12839,9 @@ var textsRu = i18n.NewTexts(""+
 		10,
 		21,
 		18,
+		16,
+		25,
+		59,
 		22,
 		18,
 		12,
@@ -13262,6 +13333,7 @@ var textsRu = i18n.NewTexts(""+
 		16,
 		33,
 		16,
+		40,
 		20,
 		135,
 		131,
@@ -13410,6 +13482,9 @@ var textsZhHans = i18n.NewTexts(""+
 	"文件夹"+
 	"新建文件夹"+
 	"集合"+
+	"所有者"+
+	"我的保险库"+
+	"请至少选择一个收藏集。"+
 	"工具"+
 	"生成器"+
 	"密码库健康"+
@@ -13901,6 +13976,7 @@ var textsZhHans = i18n.NewTexts(""+
 	"包含通行密钥"+
 	"重复登录"+
 	"移到文件夹…"+
+	"分配到收藏集"+
 	"移到回收站…"+
 	"在永久删除前，你可以随时从回收站恢复项目。"+
 	"此操作无法撤销，这些项目将从所有设备上移除。"+
@@ -14046,6 +14122,9 @@ var textsZhHans = i18n.NewTexts(""+
 		9,
 		15,
 		6,
+		9,
+		15,
+		33,
 		6,
 		9,
 		15,
@@ -14538,6 +14617,7 @@ var textsZhHans = i18n.NewTexts(""+
 		12,
 		18,
 		18,
+		18,
 		63,
 		66,
 		6,
@@ -14685,6 +14765,9 @@ var textsZhHant = i18n.NewTexts(""+
 	"資料夾"+
 	"新增資料夾"+
 	"分類"+
+	"擁有者"+
+	"我的保險箱"+
+	"請至少選擇一個收藏集。"+
 	"工具"+
 	"產生器"+
 	"密碼庫健康"+
@@ -15176,6 +15259,7 @@ var textsZhHant = i18n.NewTexts(""+
 	"包含密碼金鑰"+
 	"重複登入"+
 	"移至資料夾…"+
+	"分配到收藏集"+
 	"移到垃圾桶…"+
 	"在永久刪除前，您可以隨時從垃圾桶還原項目。"+
 	"此動作無法復原，這些項目將從所有裝置上移除。"+
@@ -15321,6 +15405,9 @@ var textsZhHant = i18n.NewTexts(""+
 		9,
 		15,
 		6,
+		9,
+		15,
+		33,
 		6,
 		9,
 		15,
@@ -15811,6 +15898,7 @@ var textsZhHant = i18n.NewTexts(""+
 		6,
 		18,
 		12,
+		18,
 		18,
 		18,
 		63,
@@ -17838,6 +17926,29 @@ func Collections(cx *core.Scope) string { return For(cx).Collections() }
 
 // Collections is the package's Collections in the language of msgs.
 func (msgs Messages) Collections() string { return msgs.text(textCollections) }
+
+// Owner says "Owner"
+// in the language the app shows under cx.
+func Owner(cx *core.Scope) string { return For(cx).Owner() }
+
+// Owner is the package's Owner in the language of msgs.
+func (msgs Messages) Owner() string { return msgs.text(textOwner) }
+
+// MyVault says "My Vault"
+// in the language the app shows under cx.
+func MyVault(cx *core.Scope) string { return For(cx).MyVault() }
+
+// MyVault is the package's MyVault in the language of msgs.
+func (msgs Messages) MyVault() string { return msgs.text(textMyVault) }
+
+// SelectCollectionRequired says "Select at least one collection."
+// in the language the app shows under cx.
+func SelectCollectionRequired(cx *core.Scope) string { return For(cx).SelectCollectionRequired() }
+
+// SelectCollectionRequired is the package's SelectCollectionRequired in the language of msgs.
+func (msgs Messages) SelectCollectionRequired() string {
+	return msgs.text(textSelectCollectionRequired)
+}
 
 // Tools says "Tools"
 // in the language the app shows under cx.
@@ -29181,6 +29292,13 @@ func MoveToFolderMenu(cx *core.Scope) string { return For(cx).MoveToFolderMenu()
 
 // MoveToFolderMenu is the package's MoveToFolderMenu in the language of msgs.
 func (msgs Messages) MoveToFolderMenu() string { return msgs.text(textMoveToFolderMenu) }
+
+// AssignToCollectionMenu says "Assign to Collection"
+// in the language the app shows under cx.
+func AssignToCollectionMenu(cx *core.Scope) string { return For(cx).AssignToCollectionMenu() }
+
+// AssignToCollectionMenu is the package's AssignToCollectionMenu in the language of msgs.
+func (msgs Messages) AssignToCollectionMenu() string { return msgs.text(textAssignToCollectionMenu) }
 
 // MoveToTrashMenu says "Move to Trash…"
 // in the language the app shows under cx.

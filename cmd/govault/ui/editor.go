@@ -2,6 +2,7 @@ package ui
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/nsgo-dev/nsgo/base"
@@ -133,6 +134,9 @@ func EditorPaneView(cx *core.Scope, m *AppModel) core.Node {
 											OnChange: func(v string) { m.MutateDraft(func(d *EditDraft) { d.FolderID = v }) },
 										}
 									})),
+								)
+								rows = append(rows, ownerAndCollectionsRows(cx, m)...)
+								rows = append(rows,
 									favoriteRow(m),
 									switchRow(locales.MasterPasswordReprompt(cx), "editor-reprompt", func(d *EditDraft) bool { return d.Reprompt }, func(d *EditDraft, v bool) { d.Reprompt = v }, m),
 								)
@@ -188,6 +192,98 @@ func formRow(label string, control core.Node) core.Node {
 			core.View{Class: "flex-1 flex-row items-center gap-2", Children: []core.Node{control}},
 		},
 	}
+}
+
+// ownerAndCollectionsRows is the editor's Owner choice and, for an
+// organization owner, its collections. A new or personal item may be
+// handed to an organization (saving then shares it into the checked
+// collections); an organization item's owner is fixed, and only its
+// collections change. With no organizations, or a personal owner, there
+// is nothing to show.
+func ownerAndCollectionsRows(cx *core.Scope, m *AppModel) []core.Node {
+	return []core.Node{core.Dynamic(func(cx *core.Scope) core.Node {
+		d := m.EditDraft.Get()
+		if d == nil {
+			return nil
+		}
+		sourceOrg := ""
+		if d.Source != nil && d.Source.OrganizationID != nil {
+			sourceOrg = *d.Source.OrganizationID
+		}
+		orgs := m.Organizations.Get()
+		var rows []core.Node
+		if sourceOrg == "" && len(orgs) > 0 {
+			opts := []ui.Option[string]{{Value: "", Label: locales.MyVault(cx)}}
+			for _, org := range orgs {
+				opts = append(opts, ui.Option[string]{Value: org.ID, Label: org.Name})
+			}
+			rows = append(rows, formRow(locales.Owner(cx), ui.Select[string]{
+				TestID:   "editor-owner",
+				Disabled: m.EditBusy.Get,
+				Style:    core.Style{Width: core.Pt(180)},
+				Options:  opts,
+				Value: func() string {
+					if cur := m.EditDraft.Get(); cur != nil {
+						return cur.OrganizationID
+					}
+					return ""
+				},
+				OnChange: func(v string) {
+					m.MutateDraft(func(d *EditDraft) {
+						d.OrganizationID = v
+						d.CollectionIDs = nil
+					})
+				},
+			}))
+		} else if sourceOrg != "" {
+			rows = append(rows, formRow(locales.Owner(cx), core.Text{
+				TestID:  "editor-owner-name",
+				Class:   "text-[13px] text-gv-fg",
+				Content: m.OrganizationName(d.Source.OrganizationID),
+			}))
+		}
+		orgID := d.OrganizationID
+		if orgID == "" {
+			if len(rows) == 0 {
+				return nil
+			}
+			return core.View{Children: rows}
+		}
+		var checks []core.Node
+		for _, col := range m.Collections.Get() {
+			if col.OrganizationID != orgID {
+				continue
+			}
+			colID := col.ID
+			checks = append(checks, ui.Checkbox{
+				TestID:   "editor-collection",
+				Text:     col.Name,
+				Disabled: m.EditBusy.Get,
+				Checked: func() bool {
+					cur := m.EditDraft.Get()
+					return cur != nil && slices.Contains(cur.CollectionIDs, colID)
+				},
+				OnChange: func(on bool) {
+					m.MutateDraft(func(d *EditDraft) {
+						if on {
+							if !slices.Contains(d.CollectionIDs, colID) {
+								d.CollectionIDs = append(d.CollectionIDs, colID)
+							}
+						} else {
+							d.CollectionIDs = slices.DeleteFunc(d.CollectionIDs, func(x string) bool { return x == colID })
+						}
+					})
+				},
+			})
+		}
+		if len(checks) > 0 {
+			rows = append(rows, formRow(locales.Collections(cx), core.View{Class: "gap-1", Children: checks}))
+		}
+		if len(rows) == 0 {
+			return nil
+		}
+		return core.View{Children: rows}
+	})}
 }
 
 // favoriteRow is the editor's Favorite switch. An archived item keeps its

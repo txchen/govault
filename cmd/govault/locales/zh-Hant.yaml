@@ -171,6 +171,9 @@ categories: 類別
 folders: 資料夾
 newFolder: 新增資料夾
 collections: 分類
+owner: 擁有者
+myVault: 我的保險箱
+selectCollectionRequired: "請至少選擇一個收藏集。"
 tools: 工具
 generator: 產生器
 vaultHealth: 密碼庫健康
@@ -798,6 +801,7 @@ duplicateGroup: "{site} · {username} · {count, plural, other {# 個項目}}"
 duplicateGroupNoUsername: "{site} · 無使用者名稱 · {count, plural, other {# 個項目}}"
 itemsSelected: "{count, plural, other {已選取 # 個項目}}"
 moveToFolderMenu: 移至資料夾…
+assignToCollectionMenu: 分配到收藏集
 moveToTrashMenu: 移到垃圾桶…
 bulkTrashTitle: "{count, plural, other {要將 # 個項目移到垃圾桶嗎？}}"
 bulkTrashMessage: 在永久刪除前，您可以隨時從垃圾桶還原項目。

@@ -460,6 +460,89 @@ func (m *mockVaultService) MoveCiphers(_ context.Context, ids []string, folderID
 	return nil
 }
 
+func (m *mockVaultService) SetCipherCollections(_ context.Context, id string, collectionIDs []string) (*state.Cipher, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	c, ok := m.ciphers[id]
+	if !ok {
+		return nil, state.ErrCipherNotFound
+	}
+	if c.OrganizationID == nil || *c.OrganizationID == "" {
+		return nil, state.ErrNotOrganizationItem
+	}
+	c.CollectionIDs = append([]string(nil), collectionIDs...)
+	cp := *c
+	return &cp, nil
+}
+
+func (m *mockVaultService) ShareCipher(_ context.Context, c *state.Cipher, orgID string, collectionIDs []string) (*state.Cipher, error) {
+	if c == nil || c.ID == "" {
+		return nil, state.ErrCipherNotFound
+	}
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	stored, ok := m.ciphers[c.ID]
+	if !ok {
+		return nil, state.ErrCipherNotFound
+	}
+	if stored.DeletedDate != nil {
+		return nil, state.ErrCipherInTrash
+	}
+	if stored.OrganizationID != nil && *stored.OrganizationID != "" {
+		return nil, state.ErrOrganizationMismatch
+	}
+	cp := *c
+	org := orgID
+	cp.OrganizationID = &org
+	cp.CollectionIDs = append([]string(nil), collectionIDs...)
+	m.ciphers[cp.ID] = &cp
+	out := cp
+	return &out, nil
+}
+
+func (m *mockVaultService) AddCipherToCollection(ctx context.Context, id, collectionID string) (*state.Cipher, error) {
+	m.mu.RLock()
+	var orgID string
+	for _, col := range m.collections {
+		if col.ID == collectionID {
+			orgID = col.OrganizationID
+		}
+	}
+	c, ok := m.ciphers[id]
+	var cols []string
+	var curOrg *string
+	trashed := false
+	if ok {
+		curOrg = c.OrganizationID
+		cols = append([]string(nil), c.CollectionIDs...)
+		trashed = c.DeletedDate != nil
+	}
+	m.mu.RUnlock()
+	switch {
+	case !ok:
+		return nil, state.ErrCipherNotFound
+	case orgID == "":
+		return nil, state.ErrCollectionNotFound
+	case trashed:
+		return nil, state.ErrCipherInTrash
+	}
+	if curOrg != nil && *curOrg == orgID {
+		if slices.Contains(cols, collectionID) {
+			cp := *c
+			return &cp, nil
+		}
+		return m.SetCipherCollections(ctx, id, append(cols, collectionID))
+	}
+	if curOrg != nil && *curOrg != "" {
+		return nil, state.ErrOrganizationMismatch
+	}
+	got, err := m.GetCipher(id)
+	if err != nil {
+		return nil, err
+	}
+	return m.ShareCipher(ctx, got, orgID, []string{collectionID})
+}
+
 func (m *mockVaultService) HardDeleteCipher(_ context.Context, id string) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()

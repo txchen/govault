@@ -233,46 +233,51 @@ type EditFieldDraft struct {
 }
 
 type EditDraft struct {
-	ID         string
-	IsNew      bool
-	Type       api.CipherType
-	Name       string
-	FolderID   string
-	Favorite   bool
-	Reprompt   bool
-	Notes      string
-	Username   string
-	Password   string
-	TOTP       string
-	URIs       []EditURIDraft
-	Cardholder string
-	Brand      string
-	CardNumber string
-	ExpMonth   string
-	ExpYear    string
-	CardCode   string
-	IdentTitle string
-	FirstName  string
-	MiddleName string
-	LastName   string
-	Company    string
-	Email      string
-	Phone      string
-	Address1   string
-	City       string
-	State      string
-	PostalCode string
-	Country    string
-	IdentUser  string
-	SSN        string
-	Passport   string
-	License    string
-	SSHPrivate string
-	SSHPublic  string
-	SSHFinger  string
-	Fields     []EditFieldDraft
-	Revision   *time.Time
-	Source     *state.Cipher
+	ID       string
+	IsNew    bool
+	Type     api.CipherType
+	Name     string
+	FolderID string
+	// OrganizationID is the owner the editor chose, "" for the personal
+	// vault. CollectionIDs are its collections when an organization owns
+	// the item.
+	OrganizationID string
+	CollectionIDs  []string
+	Favorite       bool
+	Reprompt       bool
+	Notes          string
+	Username       string
+	Password       string
+	TOTP           string
+	URIs           []EditURIDraft
+	Cardholder     string
+	Brand          string
+	CardNumber     string
+	ExpMonth       string
+	ExpYear        string
+	CardCode       string
+	IdentTitle     string
+	FirstName      string
+	MiddleName     string
+	LastName       string
+	Company        string
+	Email          string
+	Phone          string
+	Address1       string
+	City           string
+	State          string
+	PostalCode     string
+	Country        string
+	IdentUser      string
+	SSN            string
+	Passport       string
+	License        string
+	SSHPrivate     string
+	SSHPublic      string
+	SSHFinger      string
+	Fields         []EditFieldDraft
+	Revision       *time.Time
+	Source         *state.Cipher
 	// session identifies one opening of the editor; edits keep it, so a
 	// save that finishes late knows whether its draft is still open.
 	session uint64
@@ -500,9 +505,19 @@ type AppModel struct {
 	BulkBusy                        *core.Signal[bool]
 	BulkDialog                      *core.Signal[*BulkDialog]
 	BulkFolder                      *core.Signal[string]
-	ActiveCipher                    *core.Signal[*state.Cipher]
-	RevealPW                        *core.Signal[bool]
-	RevealCard                      *core.Signal[bool]
+	// FolderDrop is the sidebar folder a drag of list items is over, if any.
+	FolderDrop *core.Signal[folderDropState]
+	// CollectionDrop is the sidebar collection a drag of list items is
+	// over, if any.
+	CollectionDrop *core.Signal[collectionDropState]
+	// DraggingItems is set while a drag of list items is in flight, so the
+	// list shortcuts stay out of it. CancelItemDrag cancels it: the row
+	// sources unmount, which ends the drag without dropping.
+	DraggingItems  *core.Signal[bool]
+	CancelItemDrag *core.Signal[bool]
+	ActiveCipher   *core.Signal[*state.Cipher]
+	RevealPW       *core.Signal[bool]
+	RevealCard     *core.Signal[bool]
 	// TOTPRevealedID is the item whose protected TOTP code was revealed.
 	TOTPRevealedID *core.Signal[string]
 
@@ -755,6 +770,10 @@ func NewAppModel(app *core.Scope, coreSvc state.VaultService, hooks PlatformHook
 	m.BulkBusy = core.NewSignal(app, false)
 	m.BulkDialog = core.NewSignal[*BulkDialog](app, nil)
 	m.BulkFolder = core.NewSignal(app, "")
+	m.FolderDrop = core.NewSignal(app, folderDropState{})
+	m.CollectionDrop = core.NewSignal(app, collectionDropState{})
+	m.DraggingItems = core.NewSignal(app, false)
+	m.CancelItemDrag = core.NewSignal(app, false)
 	// The list shows the item SelectedID opens, however it was opened; a
 	// selection of several leaves SelectedID empty and stays.
 	app.Effect(func() {
@@ -2906,6 +2925,10 @@ func (m *AppModel) SaveDraft(cx *core.Scope) {
 		m.EditError.Set(locales.NameRequired(m.Scope))
 		return
 	}
+	if draft.OrganizationID != "" && len(draft.CollectionIDs) == 0 {
+		m.EditError.Set(locales.SelectCollectionRequired(m.Scope))
+		return
+	}
 	if m.SyncState.Get() == SyncOffline {
 		m.EditError.Set(locales.CannotSaveOffline(m.Scope))
 		return
@@ -2918,8 +2941,31 @@ func (m *AppModel) SaveDraft(cx *core.Scope) {
 	m.EditBusy.Set(true)
 	m.EditError.Set("")
 
+	storedOrg := ""
+	if draft.Source != nil && draft.Source.OrganizationID != nil {
+		storedOrg = *draft.Source.OrganizationID
+	}
+	// A personal item the editor hands to an organization is shared, not
+	// saved: the server accepts an organization change only there. An
+	// organization item's collections change on their own endpoint after
+	// the item itself is saved.
+	moveToOrganization := !draft.IsNew && storedOrg == "" && draft.OrganizationID != ""
+	collectionsChanged := !draft.IsNew && storedOrg != "" && !slices.Equal(draft.CollectionIDs, draft.Source.CollectionIDs)
+
 	go func() {
-		saved, err := m.Core.SaveCipher(context.Background(), cipher)
+		var saved *state.Cipher
+		var err error
+		if moveToOrganization {
+			saved, err = m.Core.ShareCipher(context.Background(), cipher, draft.OrganizationID, draft.CollectionIDs)
+		} else {
+			saved, err = m.Core.SaveCipher(context.Background(), cipher)
+			var lc *state.LocalCopyError
+			if (err == nil || errors.As(err, &lc)) && collectionsChanged {
+				if _, cerr := m.Core.SetCipherCollections(context.Background(), cipher.ID, draft.CollectionIDs); cerr != nil {
+					err = cerr
+				}
+			}
+		}
 		// The server has the item even when its local copy failed: finish
 		// the edit with the server item, so Save cannot create it twice.
 		var lc *state.LocalCopyError
@@ -3438,6 +3484,10 @@ func draftFromCipher(c *state.Cipher) *EditDraft {
 	if c.FolderID != nil {
 		d.FolderID = *c.FolderID
 	}
+	if c.OrganizationID != nil {
+		d.OrganizationID = *c.OrganizationID
+	}
+	d.CollectionIDs = append([]string(nil), c.CollectionIDs...)
 	if c.Login != nil {
 		d.Username = c.Login.Username
 		d.Password = c.Login.Password
@@ -3488,6 +3538,7 @@ func draftFromCipher(c *state.Cipher) *EditDraft {
 func cloneDraft(d *EditDraft) *EditDraft {
 	cp := *d
 	cp.URIs = append([]EditURIDraft(nil), d.URIs...)
+	cp.CollectionIDs = append([]string(nil), d.CollectionIDs...)
 	cp.Fields = append([]EditFieldDraft(nil), d.Fields...)
 	cp.RemovedPasskeys = slices.Clone(d.RemovedPasskeys)
 	return &cp
@@ -3523,6 +3574,14 @@ func cipherFromDraft(d *EditDraft) *state.Cipher {
 		base.FolderID = &fid
 	} else {
 		base.FolderID = nil
+	}
+	if d.OrganizationID != "" {
+		org := d.OrganizationID
+		base.OrganizationID = &org
+		base.CollectionIDs = append([]string(nil), d.CollectionIDs...)
+	} else {
+		base.OrganizationID = nil
+		base.CollectionIDs = nil
 	}
 
 	base.Login = nil

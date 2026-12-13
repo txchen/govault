@@ -171,6 +171,9 @@ categories: カテゴリー
 folders: フォルダー
 newFolder: 新規フォルダー
 collections: コレクション
+owner: 所有者
+myVault: マイボールト
+selectCollectionRequired: "コレクションを少なくとも1つ選択してください。"
 tools: ツール
 generator: ジェネレーター
 vaultHealth: 保管庫の健全性
@@ -798,6 +801,7 @@ duplicateGroup: "{site} · {username} · {count, plural, other {# 件}}"
 duplicateGroupNoUsername: "{site} · ユーザー名なし · {count, plural, other {# 件}}"
 itemsSelected: "{count, plural, other {# 件を選択中}}"
 moveToFolderMenu: フォルダーに移動…
+assignToCollectionMenu: コレクションに割り当て
 moveToTrashMenu: ごみ箱に移動…
 bulkTrashTitle: "{count, plural, other {# 件のアイテムをごみ箱に移動しますか？}}"
 bulkTrashMessage: 完全に削除するまで、ごみ箱からアイテムを復元できます。

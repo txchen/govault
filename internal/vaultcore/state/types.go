@@ -381,6 +381,9 @@ type VaultService interface {
 	SoftDeleteCipher(ctx context.Context, id string) error
 	RestoreCipher(ctx context.Context, id string) error
 	MoveCiphers(ctx context.Context, ids []string, folderID *string) error
+	SetCipherCollections(ctx context.Context, id string, collectionIDs []string) (*Cipher, error)
+	ShareCipher(ctx context.Context, c *Cipher, orgID string, collectionIDs []string) (*Cipher, error)
+	AddCipherToCollection(ctx context.Context, id string, collectionID string) (*Cipher, error)
 	HardDeleteCipher(ctx context.Context, id string) error
 	TrashSelection() TrashSelection
 	ArchiveCipher(ctx context.Context, id string) error

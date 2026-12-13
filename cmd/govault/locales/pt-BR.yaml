@@ -171,6 +171,9 @@ categories: Categorias
 folders: Pastas
 newFolder: Nova pasta
 collections: Conjuntos
+owner: Proprietário
+myVault: Meu cofre
+selectCollectionRequired: "Selecione pelo menos uma coleção."
 tools: Ferramentas
 generator: Gerador
 vaultHealth: Saúde do cofre
@@ -798,6 +801,7 @@ duplicateGroup: "{site} · {username} · {count, plural, one {# item} other {# i
 duplicateGroupNoUsername: "{site} · Sem usuário · {count, plural, one {# item} other {# itens}}"
 itemsSelected: "{count, plural, one {# item selecionado} other {# itens selecionados}}"
 moveToFolderMenu: Mover para pasta…
+assignToCollectionMenu: Atribuir à coleção
 moveToTrashMenu: Mover para a lixeira…
 bulkTrashTitle: "{count, plural, one {Mover # item para a lixeira?} other {Mover # itens para a lixeira?}}"
 bulkTrashMessage: Você pode restaurar itens da lixeira até excluí-los permanentemente.

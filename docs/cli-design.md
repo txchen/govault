@@ -30,7 +30,7 @@ The reference is Bitwarden clients revision `ad5a8f316667`, using its collection
 | `encode` | Base64 of piped UTF-8 text including its final newline, if present. No sign-in. |
 | Global | `--session KEY`, `--raw`, `--response`, `--pretty`, `--quiet`, `--nointeraction`, `--cleanexit`, help and version. Report the GoVault version. |
 | V1.1 writes | `create item\|folder\|attachment`, `edit item\|item-collections\|folder`, `delete item\|attachment\|folder` (`-p`/`--permanent` for items), `restore item`, `archive item`, `get template`, `import`, `export`, `completion`, `config server` endpoint options. See [v1.1 write commands](#v11-write-commands). |
-| Deferred | `move`/`share` (needs re-encryption GoVault does not have), `get exposed` (third-party breach service), organization administration (`list org-members`, `confirm org-member`, `get\|create\|edit\|delete org-collection`), organization import and export, Send (`send`, `receive`), `serve`, `update`, `sdk-version`, shared-folder aliases. Each fails with an explicit message. |
+| Deferred | `move`/`share` (the core share path exists for the desktop; the CLI command is not wired up), `get exposed` (third-party breach service), organization administration (`list org-members`, `confirm org-member`, `get\|create\|edit\|delete org-collection`), organization import and export, Send (`send`, `receive`), `serve`, `update`, `sdk-version`, shared-folder aliases. Each fails with an explicit message. |
 
 Use upstream environment names only. Explicit `--session` takes precedence over `BW_SESSION`. Honor `BW_CLIENTID`, `BW_CLIENTSECRET` and the output/interaction variables set by the global flags in [program.ts][program]. `BW_PASSWORD` is an example name for `--passwordenv BW_PASSWORD`; setting it alone does not select it. Honor `BITWARDENCLI_APPDATA_DIR` as a profile root, with gv-owned filenames in a dedicated subdirectory. This lets both programs use the override safely.
 
@@ -74,7 +74,7 @@ V1.1 lets `gv` change the vault wherever GoVault already can, with bw's argument
 
 ### Not in v1.1, and why
 
-- `move` (and its alias `share`): moving a personal item to an organization re-encrypts the item, its per-item key, passkeys, sealed fields and attachment keys with the organization key, and attachments without their own key must be uploaded again. The desktop has no such path; it needs new crypto and protocol work and its own review.
+- `move` (and its alias `share`): the core now has the share path the desktop uses (re-encrypting for the organization key, attachments without their own key uploaded again), but the CLI command itself — and its bw-compatible output — is not wired up yet.
 - `get exposed`: it sends password hashes to a third-party breach service, while GoVault talks only to the user's own server.
 - Organization administration and organization import and export: they use admin endpoints and permissions GoVault does not model.
 - `send`, `receive`: GoVault has no Send. `serve`: a local HTTP API exposing an unlocked vault needs its own security review. `update`: gv updates with the app.

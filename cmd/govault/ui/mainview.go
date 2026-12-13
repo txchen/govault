@@ -100,6 +100,10 @@ func bindMainWindowShortcuts(cx *core.Scope, m *AppModel) {
 		}
 	})
 	cx.OnKeyWith("escape", core.KeyOptions{When: core.KeyAlways}, func() {
+		if m.LockState.Get() == state.StatusUnlocked && m.DraggingItems.Get() {
+			m.CancelItemDragNow()
+			return
+		}
 		if m.LockState.Get() == state.StatusUnlocked && m.EditMode.Get() {
 			m.CancelEdit(cx)
 		}
@@ -157,9 +161,15 @@ func bindMainWindowShortcuts(cx *core.Scope, m *AppModel) {
 	// The list moves its selection with the arrows, Shift and Cmd/Ctrl-A
 	// itself; Esc and Delete act on what it holds.
 	listKeys := func() bool {
-		return m.LockState.Get() == state.StatusUnlocked && m.Route.Get() == RouteVault && !m.EditMode.Get()
+		return m.LockState.Get() == state.StatusUnlocked && m.Route.Get() == RouteVault && !m.EditMode.Get() && !m.DraggingItems.Get()
 	}
 	cx.OnKeyWith("escape", core.KeyOptions{When: core.KeyNotEditing}, func() {
+		// This binding shadows the window-wide Escape above while not
+		// editing, so a drag in flight is cancelled here.
+		if m.DraggingItems.Get() {
+			m.CancelItemDragNow()
+			return
+		}
 		if listKeys() && m.MultiSelected() {
 			m.ClearSelection()
 		}
