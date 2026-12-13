@@ -308,6 +308,10 @@ copied: "已复制 {field}"
 passwordCopied: 已复制密码
 usernameCopied: 已复制用户名
 verificationCodeCopied: 已复制验证码
+showTotpQR: 显示 QR 码
+hideTotpQR: 隐藏 QR 码
+totpQRHint: 使用你的验证器应用扫描以添加此验证码。
+editorTotpQRHint: 输入有效的验证器密钥即可查看其二维码和当前验证码。
 publicKeyCopied: 已复制公钥
 websiteCopied: 已复制网站
 cardholderNameCopied: 已复制持卡人姓名
@@ -334,8 +338,8 @@ concealedFromHistory: 已从剪贴板历史中隐藏
 # Master password reprompt
 
 repromptTitle: 主密码验证
-repromptPrompt: "{action, select, copyPassword {请输入主密码以复制密码。} copyTOTP {请输入主密码以复制验证码。} revealTOTP {请输入主密码以显示验证码。} revealPassword {请输入主密码以显示密码。} revealCardNumber {请输入主密码以显示卡号。} copyCardNumber {请输入主密码以复制卡号。} revealSecurityCode {请输入主密码以显示安全码。} copySecurityCode {请输入主密码以复制安全码。} revealSSN {请输入主密码以显示社会保障号码。} copySSN {请输入主密码以复制社会保障号码。} revealField {请输入主密码以显示自定义字段。} copyField {请输入主密码以复制自定义字段。} revealPrivateKey {请输入主密码以显示私钥。} copyPrivateKey {请输入主密码以复制私钥。} revealOldPassword {请输入主密码以显示旧密码。} copyOldPassword {请输入主密码以复制旧密码。} editItem {请输入主密码以编辑项目。} cloneItem {请输入主密码以克隆项目。} archiveItem {请输入主密码以归档项目。} unarchiveItem {请输入主密码以取消归档项目。} downloadAttachment {请输入主密码以下载附件。} exportVault {请输入主密码以导出密码库。} updateProtectedItem {请输入主密码以更新受保护的项目。} other {请输入主密码以继续。}}"
-repromptBiometricReason: "{action, select, copyPassword {验证以复制密码} copyTOTP {验证以复制验证码} revealTOTP {验证以显示验证码} revealPassword {验证以显示密码} revealCardNumber {验证以显示卡号} copyCardNumber {验证以复制卡号} revealSecurityCode {验证以显示安全码} copySecurityCode {验证以复制安全码} revealSSN {验证以显示社会保障号码} copySSN {验证以复制社会保障号码} revealField {验证以显示自定义字段} copyField {验证以复制自定义字段} revealPrivateKey {验证以显示私钥} copyPrivateKey {验证以复制私钥} revealOldPassword {验证以显示旧密码} copyOldPassword {验证以复制旧密码} editItem {验证以编辑项目} cloneItem {验证以克隆项目} archiveItem {验证以归档项目} unarchiveItem {验证以取消归档项目} downloadAttachment {验证以下载附件} exportVault {验证以导出密码库} updateProtectedItem {验证以更新受保护的项目} other {验证以继续}}"
+repromptPrompt: "{action, select, copyPassword {请输入主密码以复制密码。} copyTOTP {请输入主密码以复制验证码。} revealTOTP {请输入主密码以显示验证码。} revealPassword {请输入主密码以显示密码。} revealCardNumber {请输入主密码以显示卡号。} copyCardNumber {请输入主密码以复制卡号。} revealSecurityCode {请输入主密码以显示安全码。} copySecurityCode {请输入主密码以复制安全码。} revealSSN {请输入主密码以显示社会保障号码。} copySSN {请输入主密码以复制社会保障号码。} revealField {请输入主密码以显示自定义字段。} copyField {请输入主密码以复制自定义字段。} revealPrivateKey {请输入主密码以显示私钥。} copyPrivateKey {请输入主密码以复制私钥。} revealOldPassword {请输入主密码以显示旧密码。} copyOldPassword {请输入主密码以复制旧密码。} editItem {请输入主密码以编辑项目。} cloneItem {请输入主密码以克隆项目。} archiveItem {请输入主密码以归档项目。} unarchiveItem {请输入主密码以取消归档项目。} downloadAttachment {请输入主密码以下载附件。} exportVault {请输入主密码以导出密码库。} updateProtectedItem {请输入主密码以更新受保护的项目。} revealAccountNumber {请输入主密码以显示账号。} copyAccountNumber {请输入主密码以复制账号。} revealBankPin {请输入主密码以显示 PIN。} copyBankPin {请输入主密码以复制 PIN。} revealTotpQR {请输入主密码以显示验证码二维码。} other {请输入主密码以继续。}}"
+repromptBiometricReason: "{action, select, copyPassword {验证以复制密码} copyTOTP {验证以复制验证码} revealTOTP {验证以显示验证码} revealPassword {验证以显示密码} revealCardNumber {验证以显示卡号} copyCardNumber {验证以复制卡号} revealSecurityCode {验证以显示安全码} copySecurityCode {验证以复制安全码} revealSSN {验证以显示社会保障号码} copySSN {验证以复制社会保障号码} revealField {验证以显示自定义字段} copyField {验证以复制自定义字段} revealPrivateKey {验证以显示私钥} copyPrivateKey {验证以复制私钥} revealOldPassword {验证以显示旧密码} copyOldPassword {验证以复制旧密码} editItem {验证以编辑项目} cloneItem {验证以克隆项目} archiveItem {验证以归档项目} unarchiveItem {验证以取消归档项目} downloadAttachment {验证以下载附件} exportVault {验证以导出密码库} updateProtectedItem {验证以更新受保护的项目} revealAccountNumber {验证以显示账号} copyAccountNumber {验证以复制账号} revealBankPin {验证以显示 PIN} copyBankPin {验证以复制 PIN} revealTotpQR {验证以显示验证码二维码} other {验证以继续}}"
 repromptUnavailable: 主密码验证不可用。
 incorrectMasterPassword: 主密码不正确。
 

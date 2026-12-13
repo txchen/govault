@@ -3,6 +3,7 @@ package ui
 import (
 	"fmt"
 	"strings"
+	"time"
 
 	"github.com/nsgo-dev/nsgo/base"
 	"github.com/nsgo-dev/nsgo/core"
@@ -11,12 +12,25 @@ import (
 	"github.com/txchen/govault/cmd/govault/locales"
 	"github.com/txchen/govault/internal/vaultcore/api"
 	"github.com/txchen/govault/internal/vaultcore/gen"
+	"github.com/txchen/govault/internal/vaultcore/totp"
 )
 
 const editorFieldHeight core.Points = 28
 
 func EditorPaneView(cx *core.Scope, m *AppModel) core.Node {
 	showPW := core.NewSignal(cx, false)
+	showTOTPQR := core.NewSignal(cx, false)
+	// The QR panel belongs to one editing session; closing the editor
+	// hides it for the next draft.
+	cx.Effect(func() {
+		if m.EditDraft.Get() == nil {
+			cx.Untrack(func() {
+				if showTOTPQR.Get() {
+					showTOTPQR.Set(false)
+				}
+			})
+		}
+	})
 	draftType := core.NewMemo(cx, func() api.CipherType {
 		if d := m.EditDraft.Get(); d != nil {
 			return d.Type
@@ -141,7 +155,7 @@ func EditorPaneView(cx *core.Scope, m *AppModel) core.Node {
 							core.Dynamic(func(cx *core.Scope) core.Node {
 								switch draftType.Get() {
 								case api.CipherTypeLogin:
-									return editorLoginFields(cx, m, showPW)
+									return editorLoginFields(cx, m, showPW, showTOTPQR)
 								case api.CipherTypeCard:
 									return editorCardFields(m)
 								case api.CipherTypeIdentity:
@@ -246,8 +260,46 @@ func draftCount(cx *core.Scope, m *AppModel, n func(*EditDraft) int) *core.Memo[
 	})
 }
 
-func editorLoginFields(cx *core.Scope, m *AppModel, showPW *core.Signal[bool]) core.Node {
+func editorLoginFields(cx *core.Scope, m *AppModel, showPW *core.Signal[bool], showQR *core.Signal[bool]) core.Node {
 	uriCount := draftCount(cx, m, func(d *EditDraft) int { return len(d.URIs) })
+	// The QR panel's live code follows a one-second tick while it is open.
+	tick := core.NewSignal(cx, time.Now().Unix())
+	cx.Effect(func() {
+		if !showQR.Get() {
+			return
+		}
+		var schedule func()
+		schedule = func() {
+			time.AfterFunc(time.Second, func() {
+				cx.Post(func() {
+					tick.Set(time.Now().Unix())
+					if showQR.GetUntracked() {
+						schedule()
+					}
+				})
+			})
+		}
+		schedule()
+	})
+	// The panel computes its QR code and live code from the draft on each
+	// render (a draft edit or the tick above), like the inputs' values.
+	qrAndCode := func() (string, string) {
+		d := m.EditDraft.Get()
+		at := tick.Get()
+		if d == nil {
+			return "", ""
+		}
+		var png, code string
+		if uri, err := totp.ProvisioningURI(d.TOTP, d.Name, d.Username); err == nil {
+			png = string(totpQRCodePNG(uri))
+		}
+		if cfg, err := totp.ParseTOTP(d.TOTP); err == nil {
+			if c, _, _, err := totp.Generate(cfg, time.Unix(at, 0)); err == nil {
+				code = FormatTOTPCode(c)
+			}
+		}
+		return png, code
+	}
 	return core.View{
 		Class: "gap-5",
 		Children: []core.Node{
@@ -277,21 +329,101 @@ func editorLoginFields(cx *core.Scope, m *AppModel, showPW *core.Signal[bool]) c
 					Tint:     func() core.Color { return themeColor(cx, "gv-accent") },
 					OnPress:  m.OpenPasswordGenerator,
 				}))),
-				formRow(locales.AuthenticatorKey(cx), flexed(sizedInput(base.Input{
-					Disabled:      m.EditBusy.Get,
-					TestID:        "editor-totp",
-					Class:         "font-mono",
-					Placeholder:   locales.AuthenticatorKeyPlaceholder(cx),
-					NoAutoCorrect: true,
-					Value: func() string {
-						if d := m.EditDraft.Get(); d != nil {
-							return d.TOTP
-						}
-						return ""
+				formRow(locales.AuthenticatorKey(cx), core.View{
+					Class: "flex-1 flex-row items-center gap-2",
+					Children: []core.Node{
+						flexed(sizedInput(base.Input{
+							Disabled:      m.EditBusy.Get,
+							TestID:        "editor-totp",
+							Class:         "font-mono",
+							Placeholder:   locales.AuthenticatorKeyPlaceholder(cx),
+							NoAutoCorrect: true,
+							Value: func() string {
+								if d := m.EditDraft.Get(); d != nil {
+									return d.TOTP
+								}
+								return ""
+							},
+							OnChange: func(v string) { m.MutateDraft(func(d *EditDraft) { d.TOTP = v }) },
+						}, editorFieldHeight)),
+						ui.Button{
+							Disabled: m.EditBusy.Get,
+							TestID:   "editor-totp-qr-toggle",
+							Icon:     lucide.QrCode,
+							LabelFunc: func() string {
+								if showQR.Get() {
+									return locales.HideTotpQR(cx)
+								}
+								return locales.ShowTotpQR(cx)
+							},
+							Variant:  ui.ButtonGhost,
+							Side:     editorFieldHeight - 8,
+							IconSize: 13,
+							Tint:     func() core.Color { return themeColor(cx, "gv-accent") },
+							OnPress:  func() { showQR.Set(!showQR.GetUntracked()) },
+						},
 					},
-					OnChange: func(v string) { m.MutateDraft(func(d *EditDraft) { d.TOTP = v }) },
-				}, editorFieldHeight))),
+				}),
 			)),
+			core.Show{
+				When: func() bool { return showQR.Get() },
+				Then: func(cx *core.Scope) core.Node {
+					return core.View{
+						TestID: "editor-totp-qr",
+						Class:  "items-center gap-2 px-4 pb-1",
+						Children: []core.Node{
+							core.Show{
+								When: func() bool { png, _ := qrAndCode(); return png != "" },
+								Then: func(cx *core.Scope) core.Node {
+									return core.View{
+										Class: "items-center gap-2",
+										Children: []core.Node{
+											core.View{
+												Class: "p-2 bg-white rounded-[8px] border border-gv-line",
+												Children: []core.Node{
+													core.Image{
+														SourceFunc: func() core.ImageSource {
+															png, _ := qrAndCode()
+															return core.ImageSource{Data: []byte(png)}
+														},
+														ResizeMode:   core.Contain,
+														FadeDuration: time.Millisecond,
+														LabelFunc:    func() string { return locales.TotpQRHint(cx) },
+														Style:        core.Style{Width: core.Pt(176), Height: core.Pt(176)},
+													},
+												},
+											},
+											core.Text{Class: "text-[11.5px] text-gv-fg2 text-center", Content: locales.TotpQRHint(cx)},
+										},
+									}
+								},
+							},
+							core.Show{
+								When: func() bool { _, code := qrAndCode(); return code != "" },
+								Then: func(cx *core.Scope) core.Node {
+									return core.View{
+										Class: "items-center gap-[2px] pt-1",
+										Children: []core.Node{
+											core.Text{Class: "text-[11.5px] font-medium text-gv-fg2", Content: locales.VerificationCode(cx)},
+											core.Text{
+												TestID:      "editor-totp-code",
+												Class:       "text-[22px] font-mono font-semibold tracking-[1px] text-gv-accent tabular-nums",
+												ContentFunc: func() string { _, code := qrAndCode(); return code },
+											},
+										},
+									}
+								},
+							},
+							core.Show{
+								When: func() bool { png, code := qrAndCode(); return png == "" && code == "" },
+								Then: func(cx *core.Scope) core.Node {
+									return core.Text{Class: "text-[12px] text-gv-fg2 text-center", Content: locales.EditorTotpQRHint(cx)}
+								},
+							},
+						},
+					}
+				},
+			},
 			core.Show{
 				When: func() bool { return hasDraftPasskeys(m) },
 				Then: func(cx *core.Scope) core.Node { return editorPasskeyRows(cx, m) },

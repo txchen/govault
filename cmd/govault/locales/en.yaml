@@ -505,6 +505,10 @@ copied:
 passwordCopied: Password copied
 usernameCopied: Username copied
 verificationCodeCopied: Verification code copied
+showTotpQR: Show QR Code
+hideTotpQR: Hide QR Code
+totpQRHint: Scan with your authenticator app to add this verification code.
+editorTotpQRHint: Enter a valid authenticator key to see its QR code and current code.
 publicKeyCopied: Public key copied
 websiteCopied: Website copied
 cardholderNameCopied: Cardholder name copied

@@ -88,6 +88,7 @@ const (
 	RepromptCopyField           RepromptAction = "copyField"
 	RepromptRevealPrivateKey    RepromptAction = "revealPrivateKey"
 	RepromptCopyPrivateKey      RepromptAction = "copyPrivateKey"
+	RepromptRevealTotpQR        RepromptAction = "revealTotpQR"
 	RepromptRevealOldPassword   RepromptAction = "revealOldPassword"
 	RepromptCopyOldPassword     RepromptAction = "copyOldPassword"
 	RepromptEditItem            RepromptAction = "editItem"

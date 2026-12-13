@@ -505,6 +505,8 @@ type AppModel struct {
 	RevealCard                      *core.Signal[bool]
 	// TOTPRevealedID is the item whose protected TOTP code was revealed.
 	TOTPRevealedID *core.Signal[string]
+	// TOTPQRID is the item whose TOTP QR code is shown.
+	TOTPQRID *core.Signal[string]
 
 	EditMode  *core.Signal[bool]
 	EditDraft *core.Signal[*EditDraft]
@@ -707,6 +709,7 @@ func NewAppModel(app *core.Scope, coreSvc state.VaultService, hooks PlatformHook
 		RevealPW:            core.NewSignal(app, false),
 		RevealCard:          core.NewSignal(app, false),
 		TOTPRevealedID:      core.NewSignal(app, ""),
+		TOTPQRID:            core.NewSignal(app, ""),
 		EditMode:            core.NewSignal(app, false),
 		EditDraft:           core.NewSignal[*EditDraft](app, nil),
 		EditDirty:           core.NewSignal(app, false),
@@ -793,6 +796,7 @@ func NewAppModel(app *core.Scope, coreSvc state.VaultService, hooks PlatformHook
 		if m.LockState.Get() != state.StatusUnlocked {
 			m.RevokePending()
 			m.TOTPRevealedID.Set("")
+			m.TOTPQRID.Set("")
 		}
 	})
 
@@ -2287,6 +2291,7 @@ func (m *AppModel) clearUnlockedUI() {
 		m.Route.Set(RouteVault)
 	}
 	m.TOTPRevealedID.Set("")
+	m.TOTPQRID.Set("")
 	m.stopTOTP()
 	m.idleTimer.Stop()
 	// Locking stays quiet: Touch ID is offered again only once the window is
@@ -2811,6 +2816,7 @@ func (m *AppModel) SelectCipher(cx *core.Scope, id string) {
 		m.RevealPW.Set(false)
 		m.RevealCard.Set(false)
 		m.TOTPRevealedID.Set("")
+		m.TOTPQRID.Set("")
 		if id == "" {
 			m.ActiveCipher.Set(nil)
 			return

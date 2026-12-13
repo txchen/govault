@@ -2035,6 +2035,10 @@ const (
 	textPasswordCopied
 	textUsernameCopied
 	textVerificationCodeCopied
+	textShowTotpQR
+	textHideTotpQR
+	textTotpQRHint
+	textEditorTotpQRHint
 	textPublicKeyCopied
 	textWebsiteCopied
 	textCardholderNameCopied
@@ -2676,6 +2680,10 @@ var keyOfText = [numTexts]string{
 	"passwordCopied",
 	"usernameCopied",
 	"verificationCodeCopied",
+	"showTotpQR",
+	"hideTotpQR",
+	"totpQRHint",
+	"editorTotpQRHint",
 	"publicKeyCopied",
 	"websiteCopied",
 	"cardholderNameCopied",
@@ -3315,6 +3323,10 @@ var textsEn = i18n.NewTexts(""+
 	"Password copied"+
 	"Username copied"+
 	"Verification code copied"+
+	"Show QR Code"+
+	"Hide QR Code"+
+	"Scan with your authenticator app to add this verification code."+
+	"Enter a valid authenticator key to see its QR code and current code."+
 	"Public key copied"+
 	"Website copied"+
 	"Cardholder name copied"+
@@ -3951,6 +3963,10 @@ var textsEn = i18n.NewTexts(""+
 		15,
 		15,
 		24,
+		12,
+		12,
+		63,
+		68,
 		17,
 		14,
 		22,
@@ -4590,6 +4606,10 @@ var textsDe = i18n.NewTexts(""+
 	"Passwort kopiert"+
 	"Nutzername kopiert"+
 	"Verifizierungscode kopiert"+
+	"QR-Code anzeigen"+
+	"QR-Code ausblenden"+
+	"Scanne den Code mit deiner Authenticator-App, um diesen Verifizierungscode hinzuzufügen."+
+	"Gib einen gültigen Authenticator-Schlüssel ein, um seinen QR-Code und den aktuellen Code zu sehen."+
 	"Öffentlicher Schlüssel kopiert"+
 	"Website kopiert"+
 	"Karteninhaber kopiert"+
@@ -5226,6 +5246,10 @@ var textsDe = i18n.NewTexts(""+
 		16,
 		18,
 		26,
+		16,
+		18,
+		89,
+		100,
 		32,
 		15,
 		21,
@@ -5865,6 +5889,10 @@ var textsEs = i18n.NewTexts(""+
 	"Contraseña copiada"+
 	"Usuario copiado"+
 	"Código de verificación copiado"+
+	"Mostrar código QR"+
+	"Ocultar código QR"+
+	"Escanea con tu aplicación de autenticación para agregar este código de verificación."+
+	"Introduce una clave de autenticación válida para ver su código QR y el código actual."+
 	"Clave pública copiada"+
 	"Sitio web copiado"+
 	"Titular copiado"+
@@ -6501,6 +6529,10 @@ var textsEs = i18n.NewTexts(""+
 		19,
 		15,
 		32,
+		18,
+		18,
+		88,
+		89,
 		22,
 		17,
 		15,
@@ -7140,6 +7172,10 @@ var textsFr = i18n.NewTexts(""+
 	"Mot de passe copié"+
 	"Nom d’utilisateur copié"+
 	"Code de vérification copié"+
+	"Afficher le QR code"+
+	"Masquer le QR code"+
+	"Scannez avec votre application d’authentification pour ajouter ce code de vérification."+
+	"Saisissez une clé d’authentification valide pour voir son QR code et le code actuel."+
 	"Clé publique copiée"+
 	"Site web copié"+
 	"Titulaire copié"+
@@ -7776,6 +7812,10 @@ var textsFr = i18n.NewTexts(""+
 		19,
 		26,
 		28,
+		19,
+		18,
+		90,
+		87,
 		21,
 		15,
 		16,
@@ -8415,6 +8455,10 @@ var textsJa = i18n.NewTexts(""+
 	"パスワードをコピーしました"+
 	"ユーザー名をコピーしました"+
 	"認証コードをコピーしました"+
+	"QRコードを表示"+
+	"QRコードを非表示"+
+	"認証アプリでスキャンして、この確認コードを追加します。"+
+	"有効な認証キーを入力すると、QRコードと現在のコードが表示されます。"+
 	"公開鍵をコピーしました"+
 	"ウェブサイトをコピーしました"+
 	"名義人名をコピーしました"+
@@ -9051,6 +9095,10 @@ var textsJa = i18n.NewTexts(""+
 		39,
 		39,
 		39,
+		20,
+		23,
+		81,
+		98,
 		33,
 		42,
 		36,
@@ -9690,6 +9738,10 @@ var textsKo = i18n.NewTexts(""+
 	"비밀번호 복사됨"+
 	"사용자 이름 복사됨"+
 	"인증 코드 복사됨"+
+	"QR 코드 표시"+
+	"QR 코드 숨기기"+
+	"인증 앱으로 스캔하여 이 인증 코드를 추가하세요."+
+	"유효한 인증 키를 입력하면 QR 코드와 현재 코드를 볼 수 있습니다."+
 	"공개 키 복사됨"+
 	"웹사이트 복사됨"+
 	"카드 소유자 이름 복사됨"+
@@ -10326,6 +10378,10 @@ var textsKo = i18n.NewTexts(""+
 		22,
 		26,
 		23,
+		16,
+		19,
+		67,
+		88,
 		20,
 		22,
 		33,
@@ -10965,6 +11021,10 @@ var textsPtBR = i18n.NewTexts(""+
 	"Senha copiada"+
 	"Nome de usuário copiado"+
 	"Código de verificação copiado"+
+	"Mostrar código QR"+
+	"Ocultar código QR"+
+	"Escaneie com seu aplicativo autenticador para adicionar este código de verificação."+
+	"Digite uma chave de autenticador válida para ver seu código QR e o código atual."+
 	"Chave pública copiada"+
 	"Site copiado"+
 	"Titular copiado"+
@@ -11601,6 +11661,10 @@ var textsPtBR = i18n.NewTexts(""+
 		13,
 		24,
 		32,
+		18,
+		18,
+		86,
+		83,
 		22,
 		12,
 		15,
@@ -12240,6 +12304,10 @@ var textsRu = i18n.NewTexts(""+
 	"Пароль скопирован"+
 	"Имя пользователя скопировано"+
 	"Код подтверждения скопирован"+
+	"Показать QR-код"+
+	"Скрыть QR-код"+
+	"Отсканируйте в приложении-аутентификаторе, чтобы добавить этот код подтверждения."+
+	"Введите действительный ключ аутентификатора, чтобы увидеть его QR-код и текущий код."+
 	"Публичный ключ скопирован"+
 	"Веб-сайт скопирован"+
 	"Владелец скопирован"+
@@ -12876,6 +12944,10 @@ var textsRu = i18n.NewTexts(""+
 		33,
 		54,
 		54,
+		26,
+		22,
+		152,
+		153,
 		48,
 		36,
 		37,
@@ -13515,6 +13587,10 @@ var textsZhHans = i18n.NewTexts(""+
 	"已复制密码"+
 	"已复制用户名"+
 	"已复制验证码"+
+	"显示 QR 码"+
+	"隐藏 QR 码"+
+	"使用你的验证器应用扫描以添加此验证码。"+
+	"输入有效的验证器密钥即可查看其二维码和当前验证码。"+
 	"已复制公钥"+
 	"已复制网站"+
 	"已复制持卡人姓名"+
@@ -14151,6 +14227,10 @@ var textsZhHans = i18n.NewTexts(""+
 		15,
 		18,
 		18,
+		13,
+		13,
+		57,
+		75,
 		15,
 		15,
 		24,
@@ -14790,6 +14870,10 @@ var textsZhHant = i18n.NewTexts(""+
 	"已複製密碼"+
 	"已複製使用者名稱"+
 	"已複製驗證碼"+
+	"顯示 QR 碼"+
+	"隱藏 QR 碼"+
+	"使用你的驗證器應用程式掃描以新增此驗證碼。"+
+	"輸入有效的驗證器金鑰即可查看其 QR 碼和目前驗證碼。"+
 	"已複製公開金鑰"+
 	"已複製網站"+
 	"已複製持卡人姓名"+
@@ -15426,6 +15510,10 @@ var textsZhHant = i18n.NewTexts(""+
 		15,
 		24,
 		18,
+		13,
+		13,
+		63,
+		73,
 		21,
 		15,
 		24,
@@ -19862,6 +19950,34 @@ func VerificationCodeCopied(cx *core.Scope) string { return For(cx).Verification
 // VerificationCodeCopied is the package's VerificationCodeCopied in the language of msgs.
 func (msgs Messages) VerificationCodeCopied() string { return msgs.text(textVerificationCodeCopied) }
 
+// ShowTotpQR says "Show QR Code"
+// in the language the app shows under cx.
+func ShowTotpQR(cx *core.Scope) string { return For(cx).ShowTotpQR() }
+
+// ShowTotpQR is the package's ShowTotpQR in the language of msgs.
+func (msgs Messages) ShowTotpQR() string { return msgs.text(textShowTotpQR) }
+
+// HideTotpQR says "Hide QR Code"
+// in the language the app shows under cx.
+func HideTotpQR(cx *core.Scope) string { return For(cx).HideTotpQR() }
+
+// HideTotpQR is the package's HideTotpQR in the language of msgs.
+func (msgs Messages) HideTotpQR() string { return msgs.text(textHideTotpQR) }
+
+// TotpQRHint says "Scan with your authenticator app to add this verification code."
+// in the language the app shows under cx.
+func TotpQRHint(cx *core.Scope) string { return For(cx).TotpQRHint() }
+
+// TotpQRHint is the package's TotpQRHint in the language of msgs.
+func (msgs Messages) TotpQRHint() string { return msgs.text(textTotpQRHint) }
+
+// EditorTotpQRHint says "Enter a valid authenticator key to see its QR code and current code."
+// in the language the app shows under cx.
+func EditorTotpQRHint(cx *core.Scope) string { return For(cx).EditorTotpQRHint() }
+
+// EditorTotpQRHint is the package's EditorTotpQRHint in the language of msgs.
+func (msgs Messages) EditorTotpQRHint() string { return msgs.text(textEditorTotpQRHint) }
+
 // PublicKeyCopied says "Public key copied"
 // in the language the app shows under cx.
 func PublicKeyCopied(cx *core.Scope) string { return For(cx).PublicKeyCopied() }
@@ -20391,6 +20507,16 @@ func (msgs Messages) RepromptPrompt(action string) string {
 				b.WriteString("Gib dein Master-Passwort ein, um deinen Tresor zu exportieren.")
 			case "updateProtectedItem":
 				b.WriteString("Gib dein Master-Passwort ein, um einen geschützten Eintrag zu aktualisieren.")
+			case "revealAccountNumber":
+				b.WriteString("Gib dein Master-Passwort ein, um die Kontonummer anzuzeigen.")
+			case "copyAccountNumber":
+				b.WriteString("Gib dein Master-Passwort ein, um die Kontonummer zu kopieren.")
+			case "revealBankPin":
+				b.WriteString("Gib dein Master-Passwort ein, um die PIN anzuzeigen.")
+			case "copyBankPin":
+				b.WriteString("Gib dein Master-Passwort ein, um die PIN zu kopieren.")
+			case "revealTotpQR":
+				b.WriteString("Gib dein Master-Passwort ein, um den QR-Code des Verifizierungscodes anzuzeigen.")
 			default:
 				b.WriteString("Gib dein Master-Passwort ein, um fortzufahren.")
 			}
@@ -20444,6 +20570,16 @@ func (msgs Messages) RepromptPrompt(action string) string {
 				b.WriteString("Introduce tu contraseña maestra para exportar tu caja fuerte.")
 			case "updateProtectedItem":
 				b.WriteString("Introduce tu contraseña maestra para actualizar un elemento protegido.")
+			case "revealAccountNumber":
+				b.WriteString("Introduce tu contraseña maestra para mostrar el número de cuenta.")
+			case "copyAccountNumber":
+				b.WriteString("Introduce tu contraseña maestra para copiar el número de cuenta.")
+			case "revealBankPin":
+				b.WriteString("Introduce tu contraseña maestra para mostrar el PIN.")
+			case "copyBankPin":
+				b.WriteString("Introduce tu contraseña maestra para copiar el PIN.")
+			case "revealTotpQR":
+				b.WriteString("Introduce tu contraseña maestra para mostrar el código QR del código de verificación.")
 			default:
 				b.WriteString("Introduce tu contraseña maestra para continuar.")
 			}
@@ -20497,6 +20633,16 @@ func (msgs Messages) RepromptPrompt(action string) string {
 				b.WriteString("Saisissez votre mot de passe principal pour exporter votre coffre.")
 			case "updateProtectedItem":
 				b.WriteString("Saisissez votre mot de passe principal pour mettre à jour un élément protégé.")
+			case "revealAccountNumber":
+				b.WriteString("Saisissez votre mot de passe principal pour afficher le numéro de compte.")
+			case "copyAccountNumber":
+				b.WriteString("Saisissez votre mot de passe principal pour copier le numéro de compte.")
+			case "revealBankPin":
+				b.WriteString("Saisissez votre mot de passe principal pour afficher le PIN.")
+			case "copyBankPin":
+				b.WriteString("Saisissez votre mot de passe principal pour copier le PIN.")
+			case "revealTotpQR":
+				b.WriteString("Saisissez votre mot de passe principal pour afficher le QR code du code de vérification.")
 			default:
 				b.WriteString("Saisissez votre mot de passe principal pour continuer.")
 			}
@@ -20550,6 +20696,16 @@ func (msgs Messages) RepromptPrompt(action string) string {
 				b.WriteString("保管庫をエクスポートするにはマスターパスワードを入力してください。")
 			case "updateProtectedItem":
 				b.WriteString("保護されたアイテムを更新するにはマスターパスワードを入力してください。")
+			case "revealAccountNumber":
+				b.WriteString("口座番号を表示するにはマスターパスワードを入力してください。")
+			case "copyAccountNumber":
+				b.WriteString("口座番号をコピーするにはマスターパスワードを入力してください。")
+			case "revealBankPin":
+				b.WriteString("PINを表示するにはマスターパスワードを入力してください。")
+			case "copyBankPin":
+				b.WriteString("PINをコピーするにはマスターパスワードを入力してください。")
+			case "revealTotpQR":
+				b.WriteString("認証コードのQRコードを表示するにはマスターパスワードを入力してください。")
 			default:
 				b.WriteString("続行するにはマスターパスワードを入力してください。")
 			}
@@ -20603,6 +20759,16 @@ func (msgs Messages) RepromptPrompt(action string) string {
 				b.WriteString("보관함을 내보내려면 마스터 비밀번호를 입력하세요.")
 			case "updateProtectedItem":
 				b.WriteString("보호된 항목을 업데이트하려면 마스터 비밀번호를 입력하세요.")
+			case "revealAccountNumber":
+				b.WriteString("계좌 번호를 표시하려면 마스터 비밀번호를 입력하세요.")
+			case "copyAccountNumber":
+				b.WriteString("계좌 번호를 복사하려면 마스터 비밀번호를 입력하세요.")
+			case "revealBankPin":
+				b.WriteString("PIN을 표시하려면 마스터 비밀번호를 입력하세요.")
+			case "copyBankPin":
+				b.WriteString("PIN을 복사하려면 마스터 비밀번호를 입력하세요.")
+			case "revealTotpQR":
+				b.WriteString("인증 코드 QR 코드를 표시하려면 마스터 비밀번호를 입력하세요.")
 			default:
 				b.WriteString("계속하려면 마스터 비밀번호를 입력하세요.")
 			}
@@ -20656,6 +20822,16 @@ func (msgs Messages) RepromptPrompt(action string) string {
 				b.WriteString("Digite sua senha principal para exportar seu cofre.")
 			case "updateProtectedItem":
 				b.WriteString("Digite sua senha principal para atualizar um item protegido.")
+			case "revealAccountNumber":
+				b.WriteString("Digite sua senha principal para mostrar o número da conta.")
+			case "copyAccountNumber":
+				b.WriteString("Digite sua senha principal para copiar o número da conta.")
+			case "revealBankPin":
+				b.WriteString("Digite sua senha principal para mostrar o PIN.")
+			case "copyBankPin":
+				b.WriteString("Digite sua senha principal para copiar o PIN.")
+			case "revealTotpQR":
+				b.WriteString("Digite sua senha principal para mostrar o código QR do código de verificação.")
 			default:
 				b.WriteString("Digite sua senha principal para continuar.")
 			}
@@ -20709,6 +20885,16 @@ func (msgs Messages) RepromptPrompt(action string) string {
 				b.WriteString("Введите мастер-пароль, чтобы экспортировать хранилище.")
 			case "updateProtectedItem":
 				b.WriteString("Введите мастер-пароль, чтобы обновить защищённый элемент.")
+			case "revealAccountNumber":
+				b.WriteString("Введите мастер-пароль, чтобы показать номер счёта.")
+			case "copyAccountNumber":
+				b.WriteString("Введите мастер-пароль, чтобы скопировать номер счёта.")
+			case "revealBankPin":
+				b.WriteString("Введите мастер-пароль, чтобы показать PIN.")
+			case "copyBankPin":
+				b.WriteString("Введите мастер-пароль, чтобы скопировать PIN.")
+			case "revealTotpQR":
+				b.WriteString("Введите мастер-пароль, чтобы показать QR-код кода подтверждения.")
 			default:
 				b.WriteString("Введите мастер-пароль, чтобы продолжить.")
 			}
@@ -20762,6 +20948,16 @@ func (msgs Messages) RepromptPrompt(action string) string {
 				b.WriteString("请输入主密码以导出密码库。")
 			case "updateProtectedItem":
 				b.WriteString("请输入主密码以更新受保护的项目。")
+			case "revealAccountNumber":
+				b.WriteString("请输入主密码以显示账号。")
+			case "copyAccountNumber":
+				b.WriteString("请输入主密码以复制账号。")
+			case "revealBankPin":
+				b.WriteString("请输入主密码以显示 PIN。")
+			case "copyBankPin":
+				b.WriteString("请输入主密码以复制 PIN。")
+			case "revealTotpQR":
+				b.WriteString("请输入主密码以显示验证码二维码。")
 			default:
 				b.WriteString("请输入主密码以继续。")
 			}
@@ -20815,6 +21011,16 @@ func (msgs Messages) RepromptPrompt(action string) string {
 				b.WriteString("請輸入主密碼以匯出密碼庫。")
 			case "updateProtectedItem":
 				b.WriteString("請輸入主密碼以更新受保護的項目。")
+			case "revealAccountNumber":
+				b.WriteString("請輸入主密碼以顯示帳號。")
+			case "copyAccountNumber":
+				b.WriteString("請輸入主密碼以複製帳號。")
+			case "revealBankPin":
+				b.WriteString("請輸入主密碼以顯示 PIN。")
+			case "copyBankPin":
+				b.WriteString("請輸入主密碼以複製 PIN。")
+			case "revealTotpQR":
+				b.WriteString("請輸入主密碼以顯示驗證碼 QR 碼。")
 			default:
 				b.WriteString("請輸入主密碼以繼續。")
 			}
@@ -20943,6 +21149,16 @@ func (msgs Messages) RepromptBiometricReason(action string) string {
 				b.WriteString("Zum Exportieren des Tresors bestätigen")
 			case "updateProtectedItem":
 				b.WriteString("Zum Aktualisieren eines geschützten Eintrags bestätigen")
+			case "revealAccountNumber":
+				b.WriteString("Zum Anzeigen der Kontonummer bestätigen")
+			case "copyAccountNumber":
+				b.WriteString("Zum Kopieren der Kontonummer bestätigen")
+			case "revealBankPin":
+				b.WriteString("Zum Anzeigen der PIN bestätigen")
+			case "copyBankPin":
+				b.WriteString("Zum Kopieren der PIN bestätigen")
+			case "revealTotpQR":
+				b.WriteString("Zum Anzeigen des QR-Codes des Verifizierungscodes bestätigen")
 			default:
 				b.WriteString("Zum Fortfahren bestätigen")
 			}
@@ -20996,6 +21212,16 @@ func (msgs Messages) RepromptBiometricReason(action string) string {
 				b.WriteString("Verificar para exportar tu caja fuerte")
 			case "updateProtectedItem":
 				b.WriteString("Verificar para actualizar un elemento protegido")
+			case "revealAccountNumber":
+				b.WriteString("Verificar para mostrar el número de cuenta")
+			case "copyAccountNumber":
+				b.WriteString("Verificar para copiar el número de cuenta")
+			case "revealBankPin":
+				b.WriteString("Verificar para mostrar el PIN")
+			case "copyBankPin":
+				b.WriteString("Verificar para copiar el PIN")
+			case "revealTotpQR":
+				b.WriteString("Verificar para mostrar el código QR del código de verificación")
 			default:
 				b.WriteString("Verificar para continuar")
 			}
@@ -21049,6 +21275,16 @@ func (msgs Messages) RepromptBiometricReason(action string) string {
 				b.WriteString("Vérifier pour exporter votre coffre")
 			case "updateProtectedItem":
 				b.WriteString("Vérifier pour mettre à jour un élément protégé")
+			case "revealAccountNumber":
+				b.WriteString("Vérifier pour afficher le numéro de compte")
+			case "copyAccountNumber":
+				b.WriteString("Vérifier pour copier le numéro de compte")
+			case "revealBankPin":
+				b.WriteString("Vérifier pour afficher le PIN")
+			case "copyBankPin":
+				b.WriteString("Vérifier pour copier le PIN")
+			case "revealTotpQR":
+				b.WriteString("Vérifier pour afficher le QR code du code de vérification")
 			default:
 				b.WriteString("Vérifier pour continuer")
 			}
@@ -21102,6 +21338,16 @@ func (msgs Messages) RepromptBiometricReason(action string) string {
 				b.WriteString("保管庫をエクスポートするために認証")
 			case "updateProtectedItem":
 				b.WriteString("保護されたアイテムを更新するために認証")
+			case "revealAccountNumber":
+				b.WriteString("口座番号を表示するために認証")
+			case "copyAccountNumber":
+				b.WriteString("口座番号をコピーするために認証")
+			case "revealBankPin":
+				b.WriteString("PINを表示するために認証")
+			case "copyBankPin":
+				b.WriteString("PINをコピーするために認証")
+			case "revealTotpQR":
+				b.WriteString("認証コードのQRコードを表示するために認証")
 			default:
 				b.WriteString("続行するために認証")
 			}
@@ -21155,6 +21401,16 @@ func (msgs Messages) RepromptBiometricReason(action string) string {
 				b.WriteString("보관함 내보내기를 위해 인증")
 			case "updateProtectedItem":
 				b.WriteString("보호된 항목 업데이트를 위해 인증")
+			case "revealAccountNumber":
+				b.WriteString("계좌 번호 표시를 위해 인증")
+			case "copyAccountNumber":
+				b.WriteString("계좌 번호 복사를 위해 인증")
+			case "revealBankPin":
+				b.WriteString("PIN 표시를 위해 인증")
+			case "copyBankPin":
+				b.WriteString("PIN 복사를 위해 인증")
+			case "revealTotpQR":
+				b.WriteString("인증 코드 QR 코드 표시를 위해 인증")
 			default:
 				b.WriteString("계속하려면 인증")
 			}
@@ -21208,6 +21464,16 @@ func (msgs Messages) RepromptBiometricReason(action string) string {
 				b.WriteString("Verificar para exportar seu cofre")
 			case "updateProtectedItem":
 				b.WriteString("Verificar para atualizar um item protegido")
+			case "revealAccountNumber":
+				b.WriteString("Verificar para mostrar o número da conta")
+			case "copyAccountNumber":
+				b.WriteString("Verificar para copiar o número da conta")
+			case "revealBankPin":
+				b.WriteString("Verificar para mostrar o PIN")
+			case "copyBankPin":
+				b.WriteString("Verificar para copiar o PIN")
+			case "revealTotpQR":
+				b.WriteString("Verificar para mostrar o código QR do código de verificação")
 			default:
 				b.WriteString("Verificar para continuar")
 			}
@@ -21261,6 +21527,16 @@ func (msgs Messages) RepromptBiometricReason(action string) string {
 				b.WriteString("Подтвердите для экспорта хранилища")
 			case "updateProtectedItem":
 				b.WriteString("Подтвердите для обновления защищённого элемента")
+			case "revealAccountNumber":
+				b.WriteString("Подтвердите для показа номера счёта")
+			case "copyAccountNumber":
+				b.WriteString("Подтвердите для копирования номера счёта")
+			case "revealBankPin":
+				b.WriteString("Подтвердите для показа PIN")
+			case "copyBankPin":
+				b.WriteString("Подтвердите для копирования PIN")
+			case "revealTotpQR":
+				b.WriteString("Подтвердите для показа QR-кода кода подтверждения")
 			default:
 				b.WriteString("Подтвердите, чтобы продолжить")
 			}
@@ -21314,6 +21590,16 @@ func (msgs Messages) RepromptBiometricReason(action string) string {
 				b.WriteString("验证以导出密码库")
 			case "updateProtectedItem":
 				b.WriteString("验证以更新受保护的项目")
+			case "revealAccountNumber":
+				b.WriteString("验证以显示账号")
+			case "copyAccountNumber":
+				b.WriteString("验证以复制账号")
+			case "revealBankPin":
+				b.WriteString("验证以显示 PIN")
+			case "copyBankPin":
+				b.WriteString("验证以复制 PIN")
+			case "revealTotpQR":
+				b.WriteString("验证以显示验证码二维码")
 			default:
 				b.WriteString("验证以继续")
 			}
@@ -21367,6 +21653,16 @@ func (msgs Messages) RepromptBiometricReason(action string) string {
 				b.WriteString("驗證以匯出密碼庫")
 			case "updateProtectedItem":
 				b.WriteString("驗證以更新受保護的項目")
+			case "revealAccountNumber":
+				b.WriteString("驗證以顯示帳號")
+			case "copyAccountNumber":
+				b.WriteString("驗證以複製帳號")
+			case "revealBankPin":
+				b.WriteString("驗證以顯示 PIN")
+			case "copyBankPin":
+				b.WriteString("驗證以複製 PIN")
+			case "revealTotpQR":
+				b.WriteString("驗證以顯示驗證碼 QR 碼")
 			default:
 				b.WriteString("驗證以繼續")
 			}

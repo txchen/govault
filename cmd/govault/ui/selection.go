@@ -73,6 +73,7 @@ func (m *AppModel) showSelection(cx *core.Scope, ids []string) {
 	m.RevealPW.Set(false)
 	m.RevealCard.Set(false)
 	m.TOTPRevealedID.Set("")
+	m.TOTPQRID.Set("")
 	if len(ids) > 1 && len(ids) != before {
 		cx.Announce(locales.ItemsSelected(cx, len(ids)))
 	}

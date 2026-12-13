@@ -308,6 +308,10 @@ copied: "已複製 {field}"
 passwordCopied: 已複製密碼
 usernameCopied: 已複製使用者名稱
 verificationCodeCopied: 已複製驗證碼
+showTotpQR: 顯示 QR 碼
+hideTotpQR: 隱藏 QR 碼
+totpQRHint: 使用你的驗證器應用程式掃描以新增此驗證碼。
+editorTotpQRHint: 輸入有效的驗證器金鑰即可查看其 QR 碼和目前驗證碼。
 publicKeyCopied: 已複製公開金鑰
 websiteCopied: 已複製網站
 cardholderNameCopied: 已複製持卡人姓名
@@ -334,8 +338,8 @@ concealedFromHistory: 已從剪貼簿記錄中隱藏
 # Master password reprompt
 
 repromptTitle: 主密碼驗證
-repromptPrompt: "{action, select, copyPassword {請輸入主密碼以複製密碼。} copyTOTP {請輸入主密碼以複製驗證碼。} revealTOTP {請輸入主密碼以顯示驗證碼。} revealPassword {請輸入主密碼以顯示密碼。} revealCardNumber {請輸入主密碼以顯示卡號。} copyCardNumber {請輸入主密碼以複製卡號。} revealSecurityCode {請輸入主密碼以顯示安全代碼。} copySecurityCode {請輸入主密碼以複製安全代碼。} revealSSN {請輸入主密碼以顯示社會保險號碼。} copySSN {請輸入主密碼以複製社會保險號碼。} revealField {請輸入主密碼以顯示自訂欄位。} copyField {請輸入主密碼以複製自訂欄位。} revealPrivateKey {請輸入主密碼以顯示私密金鑰。} copyPrivateKey {請輸入主密碼以複製私密金鑰。} revealOldPassword {請輸入主密碼以顯示舊密碼。} copyOldPassword {請輸入主密碼以複製舊密碼。} editItem {請輸入主密碼以編輯項目。} cloneItem {請輸入主密碼以複製項目副本。} archiveItem {請輸入主密碼以封存項目。} unarchiveItem {請輸入主密碼以取消封存項目。} downloadAttachment {請輸入主密碼以下載附件。} exportVault {請輸入主密碼以匯出密碼庫。} updateProtectedItem {請輸入主密碼以更新受保護的項目。} other {請輸入主密碼以繼續。}}"
-repromptBiometricReason: "{action, select, copyPassword {驗證以複製密碼} copyTOTP {驗證以複製驗證碼} revealTOTP {驗證以顯示驗證碼} revealPassword {驗證以顯示密碼} revealCardNumber {驗證以顯示卡號} copyCardNumber {驗證以複製卡號} revealSecurityCode {驗證以顯示安全代碼} copySecurityCode {驗證以複製安全代碼} revealSSN {驗證以顯示社會保險號碼} copySSN {驗證以複製社會保險號碼} revealField {驗證以顯示自訂欄位} copyField {驗證以複製自訂欄位} revealPrivateKey {驗證以顯示私密金鑰} copyPrivateKey {驗證以複製私密金鑰} revealOldPassword {驗證以顯示舊密碼} copyOldPassword {驗證以複製舊密碼} editItem {驗證以編輯項目} cloneItem {驗證以複製項目副本} archiveItem {驗證以封存項目} unarchiveItem {驗證以取消封存項目} downloadAttachment {驗證以下載附件} exportVault {驗證以匯出密碼庫} updateProtectedItem {驗證以更新受保護的項目} other {驗證以繼續}}"
+repromptPrompt: "{action, select, copyPassword {請輸入主密碼以複製密碼。} copyTOTP {請輸入主密碼以複製驗證碼。} revealTOTP {請輸入主密碼以顯示驗證碼。} revealPassword {請輸入主密碼以顯示密碼。} revealCardNumber {請輸入主密碼以顯示卡號。} copyCardNumber {請輸入主密碼以複製卡號。} revealSecurityCode {請輸入主密碼以顯示安全代碼。} copySecurityCode {請輸入主密碼以複製安全代碼。} revealSSN {請輸入主密碼以顯示社會保險號碼。} copySSN {請輸入主密碼以複製社會保險號碼。} revealField {請輸入主密碼以顯示自訂欄位。} copyField {請輸入主密碼以複製自訂欄位。} revealPrivateKey {請輸入主密碼以顯示私密金鑰。} copyPrivateKey {請輸入主密碼以複製私密金鑰。} revealOldPassword {請輸入主密碼以顯示舊密碼。} copyOldPassword {請輸入主密碼以複製舊密碼。} editItem {請輸入主密碼以編輯項目。} cloneItem {請輸入主密碼以複製項目副本。} archiveItem {請輸入主密碼以封存項目。} unarchiveItem {請輸入主密碼以取消封存項目。} downloadAttachment {請輸入主密碼以下載附件。} exportVault {請輸入主密碼以匯出密碼庫。} updateProtectedItem {請輸入主密碼以更新受保護的項目。} revealAccountNumber {請輸入主密碼以顯示帳號。} copyAccountNumber {請輸入主密碼以複製帳號。} revealBankPin {請輸入主密碼以顯示 PIN。} copyBankPin {請輸入主密碼以複製 PIN。} revealTotpQR {請輸入主密碼以顯示驗證碼 QR 碼。} other {請輸入主密碼以繼續。}}"
+repromptBiometricReason: "{action, select, copyPassword {驗證以複製密碼} copyTOTP {驗證以複製驗證碼} revealTOTP {驗證以顯示驗證碼} revealPassword {驗證以顯示密碼} revealCardNumber {驗證以顯示卡號} copyCardNumber {驗證以複製卡號} revealSecurityCode {驗證以顯示安全代碼} copySecurityCode {驗證以複製安全代碼} revealSSN {驗證以顯示社會保險號碼} copySSN {驗證以複製社會保險號碼} revealField {驗證以顯示自訂欄位} copyField {驗證以複製自訂欄位} revealPrivateKey {驗證以顯示私密金鑰} copyPrivateKey {驗證以複製私密金鑰} revealOldPassword {驗證以顯示舊密碼} copyOldPassword {驗證以複製舊密碼} editItem {驗證以編輯項目} cloneItem {驗證以複製項目副本} archiveItem {驗證以封存項目} unarchiveItem {驗證以取消封存項目} downloadAttachment {驗證以下載附件} exportVault {驗證以匯出密碼庫} updateProtectedItem {驗證以更新受保護的項目} revealAccountNumber {驗證以顯示帳號} copyAccountNumber {驗證以複製帳號} revealBankPin {驗證以顯示 PIN} copyBankPin {驗證以複製 PIN} revealTotpQR {驗證以顯示驗證碼 QR 碼} other {驗證以繼續}}"
 repromptUnavailable: 主密碼驗證無法使用。
 incorrectMasterPassword: 主密碼不正確。
 

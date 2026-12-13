@@ -3,6 +3,7 @@ package ui
 import (
 	"fmt"
 	"strings"
+	"time"
 
 	"github.com/nsgo-dev/nsgo/base"
 	"github.com/nsgo-dev/nsgo/core"
@@ -12,6 +13,8 @@ import (
 	"github.com/txchen/govault/cmd/govault/locales"
 	"github.com/txchen/govault/internal/vaultcore/api"
 	"github.com/txchen/govault/internal/vaultcore/state"
+	"github.com/txchen/govault/internal/vaultcore/totp"
+	qrcode "rsc.io/qr"
 )
 
 func UnlockedShellView(cx *core.Scope, m *AppModel) core.Node {
@@ -1929,11 +1932,19 @@ func typeGlyphOrGlobe(t api.CipherType) func() *core.SVG {
 }
 
 func totpRow(cx *core.Scope, m *AppModel, c *state.Cipher) core.Node {
+	uri, uriErr := totp.ProvisioningURI(c.Login.TOTP, c.Name, c.Login.Username)
+	showQR := uriErr == nil && !m.PasswordHidden(c)
+	qrPNG := core.NewMemo(cx, func() string {
+		if m.TOTPQRID.Get() != c.ID {
+			return ""
+		}
+		return string(totpQRCodePNG(uri))
+	})
 	urgent := func() bool {
 		rem := m.TOTPRemaining.Get()
 		return rem > 0 && rem <= 5
 	}
-	return core.View{
+	row := core.View{
 		TestID: "detail-totp-section",
 		Class:  "flex-row items-center gap-3 pl-4 pr-2.5 py-2.5 min-h-[60px]",
 		Children: []core.Node{
@@ -2025,6 +2036,27 @@ func totpRow(cx *core.Scope, m *AppModel, c *state.Cipher) core.Node {
 					}
 				},
 			},
+			core.Show{
+				When: func() bool { return showQR },
+				Then: func(cx *core.Scope) core.Node {
+					label := locales.ShowTotpQR(cx)
+					if m.TOTPQRID.Get() == c.ID {
+						label = locales.HideTotpQR(cx)
+					}
+					return actionIcon(cx, "detail-show-totp-qr", label, lucide.QrCode, func() {
+						if m.TOTPQRID.Get() == c.ID {
+							m.TOTPQRID.Set("")
+							return
+						}
+						id := c.ID
+						m.GateReprompt(cx, c, RepromptRevealTotpQR, func() {
+							if cur := m.ActiveCipher.Get(); cur != nil && cur.ID == id {
+								m.TOTPQRID.Set(id)
+							}
+						})
+					})
+				},
+			},
 			actionIcon(cx, "detail-copy-totp", locales.CopyVerificationCode(cx), lucide.Copy, func() {
 				m.GateReprompt(cx, c, RepromptCopyTOTP, func() {
 					if code := m.TOTPCode.Get(); code != "" {
@@ -2034,6 +2066,45 @@ func totpRow(cx *core.Scope, m *AppModel, c *state.Cipher) core.Node {
 			}),
 		},
 	}
+	return core.View{
+		Children: []core.Node{
+			row,
+			core.Show{
+				When: func() bool { return m.TOTPQRID.Get() == c.ID },
+				Then: func(cx *core.Scope) core.Node {
+					return core.View{
+						TestID: "detail-totp-qr",
+						Class:  "items-center gap-2 px-4 pt-1 pb-4",
+						Children: []core.Node{
+							core.View{
+								Class: "p-2 bg-white rounded-[8px]",
+								Children: []core.Node{
+									core.Image{
+										Source:       core.ImageSource{Data: []byte(qrPNG.Get())},
+										ResizeMode:   core.Contain,
+										FadeDuration: time.Millisecond,
+										LabelFunc:    func() string { return locales.TotpQRHint(cx) },
+										Style:        core.Style{Width: core.Pt(176), Height: core.Pt(176)},
+									},
+								},
+							},
+							core.Text{Class: "text-[11.5px] text-gv-fg2 text-center", Content: locales.TotpQRHint(cx)},
+						},
+					}
+				},
+			},
+		},
+	}
+}
+
+// totpQRCodePNG encodes a provisioning URI as a QR code PNG.
+func totpQRCodePNG(uri string) []byte {
+	code, err := qrcode.Encode(uri, qrcode.M)
+	if err != nil {
+		return nil
+	}
+	code.Scale = 16
+	return code.PNG()
 }
 
 func cardVisual(m *AppModel, c *state.Cipher) core.Node {
