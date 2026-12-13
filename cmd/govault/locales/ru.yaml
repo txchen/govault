@@ -821,6 +821,31 @@ vaultItems: Элементы хранилища
 healthDuplicates: Дубликаты
 bulkMoveStopped: Перемещение не завершено
 bulkMoveMaybePartial: "{reason} Часть элементов уже может находиться в папке."
+mergeDuplicates: Объединить…
+mergeDuplicatesConfirm: Объединить
+mergeDuplicatesTitle: Объединить дубликаты в одну запись?
+mergeDuplicatesMessage: «{name}» останется, со своим паролем. Сайты, заметки и пользовательские поля из {count, plural, one {другой записи} few {других записей} many {других записей} other {других записей}} будут добавлены к нему, их пароли попадут в его историю паролей, а сами записи переместятся в корзину, откуда их можно восстановить. Вложения и Passkey не копируются.
+mergeDuplicatesDone: "{count, plural, one {# запись объединена в одну} few {# записи объединены в одну} many {# записей объединено в одну} other {# записи объединены в одну}}"
+mergeDuplicatesFailed: Не удалось объединить
+mergeDuplicatesPartial: "{count, plural, one {# запись не удалось переместить в корзину} few {# записи не удалось переместить в корзину} many {# записей не удалось переместить в корзину} other {# записи не удалось переместить в корзину}}"
+mergedAuthenticatorKey: Объединённый ключ аутентификатора
+healthNoAuthenticator: Нет ключа аутентификатора
+healthIncomplete: Неполные логины
+healthStale: Устаревшие пароли
+weaknessPersonal: Содержит имя пользователя или сайт
+incompleteNoPassword: Нет пароля
+incompleteNoWebsite: Нет сайта
+incompleteNoPasswordOrWebsite: Нет ни пароля, ни сайта
+staleSince: "Не менялся с {year} года"
+healthNewPassword: Новый пароль
+switchToHTTPS: Переключить на HTTPS…
+switchToHTTPSConfirm: Переключить на HTTPS
+switchHTTPSTitle: Переключить на HTTPS?
+switchHTTPSMessage: «{name}» будет использовать {new} вместо {old}. Если сайт не поддерживает HTTPS, вход на него может перестать работать. В любой момент можно вернуть как было в редакторе.
+switchHTTPSDone: Переключено на HTTPS
+trashExpiringSoon: "{count, plural, one {# элемент в корзине скоро будет удалён окончательно} few {# элемента в корзине скоро будут удалены окончательно} many {# элементов в корзине скоро будут удалены окончательно} other {# элемента в корзине скоро будут удалены окончательно}}"
+weakPasswordDetail: "Слабый пароль: {reason}"
+expiredCard: Карта с истёкшим сроком
 
 # NSGo catalogs
 

@@ -821,6 +821,31 @@ vaultItems: Tresoreinträge
 healthDuplicates: Duplikate
 bulkMoveStopped: Verschieben nicht abgeschlossen
 bulkMoveMaybePartial: "{reason} Einige Einträge befinden sich möglicherweise bereits im Ordner."
+mergeDuplicates: Zusammenführen…
+mergeDuplicatesConfirm: Zusammenführen
+mergeDuplicatesTitle: Duplikate zu einem Eintrag zusammenführen?
+mergeDuplicatesMessage: „{name}“ wird mit seinem Passwort behalten. Websites, Notizen und benutzerdefinierte Felder {count, plural, one {des anderen Eintrags} other {der anderen Einträge}} werden zu ihm hinzugefügt, ihre Passwörter kommen in seinen Passwortverlauf, und sie wandern in den Papierkorb, aus dem sie wiederhergestellt werden können. Anhänge und Passkeys werden nicht kopiert.
+mergeDuplicatesDone: "{count, plural, one {# Eintrag in einen zusammengeführt} other {# Einträge in einen zusammengeführt}}"
+mergeDuplicatesFailed: Zusammenführen fehlgeschlagen
+mergeDuplicatesPartial: "{count, plural, one {# Eintrag konnte nicht in den Papierkorb verschoben werden} other {# Einträge konnten nicht in den Papierkorb verschoben werden}}"
+mergedAuthenticatorKey: Zusammengeführter Authenticator-Schlüssel
+healthNoAuthenticator: Kein Authenticator-Schlüssel
+healthIncomplete: Unvollständige Zugangsdaten
+healthStale: Veraltete Passwörter
+weaknessPersonal: Enthält den Nutzernamen oder die Website
+incompleteNoPassword: Kein Passwort
+incompleteNoWebsite: Keine Website
+incompleteNoPasswordOrWebsite: Kein Passwort und keine Website
+staleSince: "Seit {year} unverändert"
+healthNewPassword: Neues Passwort
+switchToHTTPS: Auf HTTPS umstellen…
+switchToHTTPSConfirm: Auf HTTPS umstellen
+switchHTTPSTitle: Auf HTTPS umstellen?
+switchHTTPSMessage: „{name}“ wird {new} anstelle von {old} verwenden. Wenn die Website kein HTTPS anbietet, funktioniert die Anmeldung dort möglicherweise nicht mehr. Du kannst dies jederzeit im Editor zurückändern.
+switchHTTPSDone: Auf HTTPS umgestellt
+trashExpiringSoon: "{count, plural, one {# Eintrag im Papierkorb wird bald endgültig gelöscht} other {# Einträge im Papierkorb werden bald endgültig gelöscht}}"
+weakPasswordDetail: "Schwaches Passwort: {reason}"
+expiredCard: Abgelaufene Karte
 
 # NSGo catalogs
 

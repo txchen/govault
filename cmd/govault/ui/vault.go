@@ -11,6 +11,7 @@ import (
 	"github.com/nsgo-dev/nsgo/ui"
 	"github.com/txchen/govault/cmd/govault/locales"
 	"github.com/txchen/govault/internal/vaultcore/api"
+	"github.com/txchen/govault/internal/vaultcore/health"
 	"github.com/txchen/govault/internal/vaultcore/state"
 )
 
@@ -945,6 +946,7 @@ func itemListPane(cx *core.Scope, m *AppModel) core.Node {
 			listSortBar(cx, m),
 			searchScope(cx, m),
 			trashBar(cx, m),
+			trashExpiringNotice(cx, m),
 			core.View{Ref: &m.listRef, Class: "flex-1", Children: []core.Node{trackListScroll(base.List{
 				TestID:            "vault-item-list",
 				Ref:               &m.itemListRef,
@@ -989,6 +991,22 @@ func itemListPane(cx *core.Scope, m *AppModel) core.Node {
 								})
 							},
 						}
+					}
+					expiredCard := core.Show{
+						When: flag(func(s state.CipherSummary) bool { return s.CardExpired }),
+						Then: func(cx *core.Scope) core.Node {
+							label := locales.ExpiredCard(cx)
+							return core.Dynamic(func(cx *core.Scope) core.Node {
+								class := "text-gv-danger"
+								if selected() {
+									class = "text-white/90"
+								}
+								return core.Icon{
+									TestID: "vault-row-card-expired", SVG: lucide.CalendarX(), Label: label, Class: class,
+									Style: core.Style{Width: core.Pt(12), Height: core.Pt(12)},
+								}
+							})
+						},
 					}
 					passkey := core.Show{
 						When: flag(func(s state.CipherSummary) bool { return s.HasPasskey }),
@@ -1075,6 +1093,7 @@ func itemListPane(cx *core.Scope, m *AppModel) core.Node {
 									core.View{
 										Class: "flex-row items-center gap-1.5",
 										Children: []core.Node{
+											expiredCard,
 											indicator(flag(func(s state.CipherSummary) bool { return s.Reprompt == 1 }), lucide.LockKeyhole, 12, "text-gv-fg3"),
 											indicator(flag(func(s state.CipherSummary) bool { return s.HasTOTP }), lucide.Timer, 12.5, "text-gv-fg3"),
 											passkey,
@@ -1135,6 +1154,27 @@ func trashBar(cx *core.Scope, m *AppModel) core.Node {
 						Disabled: func() bool { return m.SyncState.Get() == SyncOffline },
 						OnPress:  func() { m.EmptyTrash(cx) },
 					},
+				},
+			}
+		},
+	}
+}
+
+// trashExpiringNotice warns in Trash when items are about to be deleted
+// permanently by the server.
+func trashExpiringNotice(cx *core.Scope, m *AppModel) core.Node {
+	return core.Show{
+		When: func() bool {
+			m.AllCounts.Get()
+			return m.SidebarFilter.Get().Category == state.FilterTrash && m.ExpiringTrashCount() > 0
+		},
+		Then: func(cx *core.Scope) core.Node {
+			return core.View{
+				TestID: "trash-expiring-soon",
+				Class:  "flex-row items-center gap-2 mx-3 mt-1.5 pl-2.5 pr-2 py-1 min-h-[30px] rounded-[8px] bg-gv-fill",
+				Children: []core.Node{
+					icon(lucide.CircleAlert(), 12, "text-gv-fg2"),
+					core.Text{Class: "flex-1 text-[12px] text-gv-fg2", Content: locales.TrashExpiringSoon(cx, m.ExpiringTrashCount())},
 				},
 			}
 		},
@@ -1302,11 +1342,13 @@ func actionIcon(cx *core.Scope, testID, label string, glyph func() *core.SVG, on
 }
 
 type fieldOpts struct {
-	testID  string
-	mono    bool
-	accent  bool
-	value   func() string
-	spans   func() []core.Span
+	testID string
+	mono   bool
+	accent bool
+	value  func() string
+	spans  func() []core.Span
+	// hint is an optional line under the value, or nil for none.
+	hint    func() core.Node
 	actions []core.Node
 }
 
@@ -1325,15 +1367,21 @@ func fieldRow(label string, o fieldOpts) core.Node {
 		ContentFunc: o.value,
 		SpansFunc:   o.spans,
 	}
+	column := []core.Node{
+		core.Text{Class: "text-[11.5px] font-medium text-gv-fg2", Content: label},
+		value,
+	}
+	if o.hint != nil {
+		if h := o.hint(); h != nil {
+			column = append(column, h)
+		}
+	}
 	return core.View{
 		Class: "flex-row items-center gap-3 pl-4 pr-2.5 py-2.5 min-h-[52px]",
 		Children: []core.Node{
 			core.View{
-				Class: "flex-1 gap-[3px] overflow-hidden",
-				Children: []core.Node{
-					core.Text{Class: "text-[11.5px] font-medium text-gv-fg2", Content: label},
-					value,
-				},
+				Class:    "flex-1 gap-[3px] overflow-hidden",
+				Children: column,
 			},
 			core.View{Class: "flex-row items-center gap-0.5", Children: o.actions},
 		},
@@ -1341,6 +1389,24 @@ func fieldRow(label string, o fieldOpts) core.Node {
 }
 
 func staticValue(v string) func() string { return func() string { return v } }
+
+// weakPasswordHint is the warning under a login's password in the
+// detail pane when Vault Health would flag it weak, or nil when the
+// password is not weak. It names the reason, never the password.
+func weakPasswordHint(cx *core.Scope, c *state.Cipher) core.Node {
+	reason := weaknessReasonText(cx, health.WeaknessOfCipher(c))
+	if reason == "" {
+		return nil
+	}
+	return core.View{
+		TestID: "detail-weak-password",
+		Class:  "flex-row items-center gap-1.5 pt-[3px]",
+		Children: []core.Node{
+			icon(lucide.ShieldAlert(), 12, "text-gv-warn"),
+			core.Text{MaxLines: 1, Class: "text-[11.5px] text-gv-warn", Content: locales.WeakPasswordDetail(cx, reason)},
+		},
+	}
+}
 
 func secretRow(cx *core.Scope, m *AppModel, c *state.Cipher, label, value, testID string, revealAction RepromptAction, mono bool, reveal *core.Signal[bool], copySecret func()) core.Node {
 	return namedSecretRow(cx, m, c, label, label, value, testID, revealAction, mono, reveal, copySecret)
@@ -1427,6 +1493,7 @@ func detailContent(cx *core.Scope, m *AppModel, c *state.Cipher) core.Node {
 			rows = append(rows, fieldRow(locales.Password(cx), fieldOpts{
 				testID: "detail-password-value",
 				mono:   true,
+				hint:   func() core.Node { return weakPasswordHint(cx, c) },
 				spans: func() []core.Span {
 					if m.RevealPW.Get() {
 						return passwordSpans(c.Login.Password)

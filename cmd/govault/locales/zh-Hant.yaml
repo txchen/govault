@@ -821,6 +821,31 @@ vaultItems: 密碼庫項目
 healthDuplicates: 重複項目
 bulkMoveStopped: 移動未完成
 bulkMoveMaybePartial: "{reason} 部分項目可能已在資料夾中。"
+mergeDuplicates: 合併…
+mergeDuplicatesConfirm: 合併
+mergeDuplicatesTitle: 將重複項目合併為一項？
+mergeDuplicatesMessage: 「{name}」將被保留，連同其密碼。其他{count, plural, other {# 項}}的網站、備註和自訂欄位將新增至其中，它們的密碼將進入其密碼歷史記錄，而這些項目將移至垃圾桶，可隨時復原。附件和密碼金鑰不會被複製。
+mergeDuplicatesDone: "{count, plural, other {# 個登入項目已合併為一項}}"
+mergeDuplicatesFailed: 合併失敗
+mergeDuplicatesPartial: "{count, plural, other {# 項無法移至垃圾桶}}"
+mergedAuthenticatorKey: 合併的驗證器金鑰
+healthNoAuthenticator: 無驗證器金鑰
+healthIncomplete: 不完整的登入
+healthStale: 陳舊密碼
+weaknessPersonal: 包含使用者名稱或網站
+incompleteNoPassword: 無密碼
+incompleteNoWebsite: 無網站
+incompleteNoPasswordOrWebsite: 無密碼也無網站
+staleSince: "自 {year} 年以來未變更"
+healthNewPassword: 新密碼
+switchToHTTPS: 切換到 HTTPS…
+switchToHTTPSConfirm: 切換到 HTTPS
+switchHTTPSTitle: 切換到 HTTPS？
+switchHTTPSMessage: 「{name}」將使用 {new} 而非 {old}。如果該網站不支援 HTTPS，登入可能失效。您可以隨時在編輯器中改回。
+switchHTTPSDone: 已切換到 HTTPS
+trashExpiringSoon: "{count, plural, other {垃圾桶中的 # 項將很快被永久刪除}}"
+weakPasswordDetail: "弱密碼：{reason}"
+expiredCard: 已過期的卡片
 
 # NSGo catalogs
 

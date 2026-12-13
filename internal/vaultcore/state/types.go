@@ -20,25 +20,25 @@ const (
 )
 
 var (
-	ErrLocked                  = errors.New("state: vault is locked")
-	ErrLoggedOut               = errors.New("state: no active account")
-	ErrCipherNotFound          = errors.New("state: cipher not found")
-	ErrFolderNotFound          = errors.New("state: folder not found")
-	ErrUnsupportedCipherFormat = errors.New("state: unsupported v2 sealed blob cipher format")
-	ErrInvalidSecretStore      = errors.New("state: secret store is required")
-	ErrReadOnlyCipher          = errors.New("state: item is read-only")
-	ErrOrganizationKeyMissing  = errors.New("state: organization key unavailable")
-	ErrAttachmentNotFound      = errors.New("state: attachment not found")
-	ErrHiddenByOrganization    = errors.New("state: hidden by your organization")
-	ErrUnsupportedUpload       = errors.New("state: server requested an unsupported attachment upload method")
-	ErrSyncDeferred            = errors.New("state: changes kept landing during sync; nothing was synced yet")
-	ErrServerMismatch          = errors.New("state: the saved sign-in belongs to a different server than this vault copy; sign in again")
-	ErrSignInRequired          = errors.New("state: sign in again to sync; the vault is available offline until then")
-	ErrDifferentAccount        = errors.New("state: this signs in to a different account than the vault on this device; to use a different account, log out first")
-	ErrArchiveUnsupported      = errors.New("state: this server does not support Archive; it needs Vaultwarden 1.36 or later")
-	ErrArchiveNotConfirmed     = errors.New("state: the server did not confirm the change; GoVault synced to show where the item is now")
-	ErrPremiumRequired         = errors.New("state: archiving items needs a premium membership")
-	ErrCipherInTrash           = errors.New("state: the item is in Trash")
+	ErrLocked                      = errors.New("state: vault is locked")
+	ErrLoggedOut                   = errors.New("state: no active account")
+	ErrCipherNotFound              = errors.New("state: cipher not found")
+	ErrFolderNotFound              = errors.New("state: folder not found")
+	ErrUnsupportedCipherFormat     = errors.New("state: unsupported v2 sealed blob cipher format")
+	ErrInvalidSecretStore          = errors.New("state: secret store is required")
+	ErrReadOnlyCipher              = errors.New("state: item is read-only")
+	ErrOrganizationKeyMissing      = errors.New("state: organization key unavailable")
+	ErrAttachmentNotFound          = errors.New("state: attachment not found")
+	ErrHiddenByOrganization        = errors.New("state: hidden by your organization")
+	ErrUnsupportedUpload           = errors.New("state: server requested an unsupported attachment upload method")
+	ErrSyncDeferred                = errors.New("state: changes kept landing during sync; nothing was synced yet")
+	ErrServerMismatch              = errors.New("state: the saved sign-in belongs to a different server than this vault copy; sign in again")
+	ErrSignInRequired              = errors.New("state: sign in again to sync; the vault is available offline until then")
+	ErrDifferentAccount            = errors.New("state: this signs in to a different account than the vault on this device; to use a different account, log out first")
+	ErrArchiveUnsupported          = errors.New("state: this server does not support Archive; it needs Vaultwarden 1.36 or later")
+	ErrArchiveNotConfirmed         = errors.New("state: the server did not confirm the change; GoVault synced to show where the item is now")
+	ErrPremiumRequired             = errors.New("state: archiving items needs a premium membership")
+	ErrCipherInTrash               = errors.New("state: the item is in Trash")
 	ErrAccountIDUnknown            = errors.New("state: could not confirm your account ID with the server; sync and try again")
 	ErrAccountChanged              = errors.New("state: the account changed since this was confirmed")
 	ErrSnapshotNotUpdated          = errors.New("state: the server has the change, but the local copy could not be updated; sync to refresh it")
@@ -96,8 +96,10 @@ type CipherSummary struct {
 	RevisionDate *time.Time
 	HasTOTP      bool
 	HasPasskey   bool
-	Reprompt     int
-	URIs         []string
+	// CardExpired reports whether the item is a card past its expiry.
+	CardExpired bool
+	Reprompt    int
+	URIs        []string
 
 	OrganizationID *string
 	CollectionIDs  []string

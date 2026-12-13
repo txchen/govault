@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"maps"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -730,9 +731,32 @@ func cloneCipher(c *Cipher) *Cipher {
 	return &cp
 }
 
+// CardExpired reports whether c is a card whose expiry month has passed.
+func CardExpired(c *Cipher) bool {
+	if c == nil || c.Card == nil {
+		return false
+	}
+	year, err := strconv.Atoi(strings.TrimSpace(c.Card.ExpYear))
+	if err != nil || year <= 0 {
+		return false
+	}
+	if year < 100 {
+		year += 2000
+	}
+	month := 12
+	if m := strings.TrimSpace(c.Card.ExpMonth); m != "" {
+		if month, err = strconv.Atoi(m); err != nil || month < 1 || month > 12 {
+			return false
+		}
+	}
+	now := time.Now()
+	end := time.Date(year, time.Month(month)+1, 1, 0, 0, 0, 0, now.Location())
+	return !now.Before(end)
+}
+
 func summarizeCipher(c *Cipher) CipherSummary {
 	subtitle := ""
-	hasTOTP, hasPasskey := false, false
+	hasTOTP, hasPasskey, cardExpired := false, false, false
 	var uris []string
 	switch c.Type {
 	case api.CipherTypeLogin:
@@ -750,6 +774,7 @@ func summarizeCipher(c *Cipher) CipherSummary {
 			if subtitle == "" {
 				subtitle = c.Card.CardholderName
 			}
+			cardExpired = CardExpired(c)
 		}
 	case api.CipherTypeIdentity:
 		if c.Identity != nil {
@@ -774,7 +799,8 @@ func summarizeCipher(c *Cipher) CipherSummary {
 		Subtitle: subtitle,
 		HasTOTP:  hasTOTP,
 
-		HasPasskey: hasPasskey,
+		HasPasskey:  hasPasskey,
+		CardExpired: cardExpired,
 
 		RevisionDate: cloneTimePtr(c.RevisionDate),
 		Reprompt:     c.Reprompt,

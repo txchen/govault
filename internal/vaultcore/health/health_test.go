@@ -84,8 +84,30 @@ func TestAnalyze(t *testing.T) {
 			t.Fatalf("report leaks the password: %+v", it)
 		}
 	}
-	if got := ids(report.Weak); len(got) != 1 || got[0] != "e" {
-		t.Fatalf("Weak = %v", got)
+	if got := ids(report.Weak); len(got) != 2 || got[0] != "e" || got[1] != "local" {
+		t.Fatalf("Weak = %+v", report.Weak)
+	}
+	if report.Weak[1].Weakness != WeakPersonal {
+		t.Fatalf("local password contains its username, Weakness = %v", report.Weak[1].Weakness)
+	}
+	// c, d and e have passwords but no website.
+	var incomplete []string
+	for _, it := range report.Incomplete {
+		incomplete = append(incomplete, it.CipherID)
+		if it.NoPassword || !it.NoWebsite {
+			t.Fatalf("Incomplete = %+v", report.Incomplete)
+		}
+	}
+	if len(incomplete) != 3 || incomplete[0] != "c" || incomplete[1] != "d" || incomplete[2] != "e" {
+		t.Fatalf("Incomplete = %v", incomplete)
+	}
+	// No test login has an authenticator key or a passkey; the hidden and
+	// trashed ones are left out.
+	if got := ids(report.NoAuthenticator); len(got) != 6 {
+		t.Fatalf("NoAuthenticator = %v", got)
+	}
+	if len(report.Stale) != 0 {
+		t.Fatalf("Stale = %+v", report.Stale)
 	}
 	if got := ids(report.Unsecured); len(got) != 1 || got[0] != "b" || report.Unsecured[0].URI != "http://b.example.com/login" {
 		t.Fatalf("Unsecured = %+v", report.Unsecured)
@@ -94,7 +116,7 @@ func TestAnalyze(t *testing.T) {
 		report.Cards[1].CipherID != "soon" || report.Cards[1].Expired || report.Cards[1].ExpMonth != 6 || report.Cards[1].ExpYear != 2026 {
 		t.Fatalf("Cards = %+v", report.Cards)
 	}
-	if report.TotalIssues() != 3+1+1+2 {
+	if report.TotalIssues() != 3+2+1+2+3+6 {
 		t.Fatalf("TotalIssues = %d", report.TotalIssues())
 	}
 	if (Report{}).TotalIssues() != 0 {

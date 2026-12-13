@@ -147,9 +147,11 @@ func (s *Service) LoginSSO(_ context.Context, _ state.SSOLoginRequest) error {
 	return nil
 }
 
-func (s *Service) SendEmailTwoFactorCode(context.Context, state.LoginRequest) error     { return nil }
-func (s *Service) SendEmailTwoFactorCodeSSO(context.Context, string, string, string) error { return nil }
-func (s *Service) ResendNewDeviceOTP(context.Context, state.LoginRequest) error         { return nil }
+func (s *Service) SendEmailTwoFactorCode(context.Context, state.LoginRequest) error { return nil }
+func (s *Service) SendEmailTwoFactorCodeSSO(context.Context, string, string, string) error {
+	return nil
+}
+func (s *Service) ResendNewDeviceOTP(context.Context, state.LoginRequest) error { return nil }
 
 func (s *Service) UnlockWithPassword(_ context.Context, pw []byte) error {
 	if len(pw) == 0 {
@@ -238,6 +240,7 @@ func (s *Service) Search(query string, filter state.SearchFilter) []state.Cipher
 			Reprompt: c.Reprompt,
 
 			HasPasskey:   c.Login != nil && len(c.Login.Fido2Credentials) > 0,
+			CardExpired:  state.CardExpired(c),
 			RevisionDate: c.RevisionDate,
 			URIs:         loginURIs(c),
 
@@ -515,6 +518,26 @@ func seedCiphers() []*state.Cipher {
 			CreationDate: ago(412 * day), RevisionDate: ago(3 * day),
 		},
 		{
+			// A duplicate of c-github from an old browser import, so Vault
+			// Health's Duplicates group and its Merge button show in the demo.
+			// Merging keeps c-github (changed 3 days ago) and folds this one's
+			// websites, notes and fields into it; its password lands in
+			// c-github's password history and its authenticator key in a
+			// hidden custom field.
+			ID: "c-github-old", Type: api.CipherTypeLogin, Name: "GitHub (old)",
+			FolderID: folder("f-work"),
+			Login:    login("alex-morgan", "OctoCat-2019-Old!", "KRSXG5CTMVRXEZLUKN2XAZLSKRUGS3TH", "https://github.com", "https://gist.github.com"),
+			Fields: []state.CustomField{
+				{Name: "Import source", Value: "Chrome import", Type: 0},
+				{Name: "Legacy 2FA", Value: "SMS code to the old number", Type: 0},
+			},
+			Notes: "Imported from Chrome in 2019, before SSO was enforced. Kept just in case.",
+			PasswordHistory: []state.PasswordHistoryEntry{
+				{Password: "hub-october-2018", LastUsedDate: *ago(2400 * day)},
+			},
+			CreationDate: ago(2400 * day), RevisionDate: ago(400 * day),
+		},
+		{
 			ID: "c-aws", Type: api.CipherTypeLogin, Name: "AWS Production", Favorite: true, Reprompt: 1,
 			FolderID: folder("f-work"),
 			Login:    login("alex.morgan@northwind.dev", "Qm8$wE2^tY6!nB4zKd1#", "KRSXG5CTMVRXEZLUKN2XAZLSKRUGS3TH", "https://northwind-prod.signin.aws.amazon.com/console"),
@@ -540,7 +563,7 @@ func seedCiphers() []*state.Cipher {
 			ID: "c-apple", Type: api.CipherTypeLogin, Name: "Apple ID", Favorite: true,
 			FolderID:     folder("f-personal"),
 			Login:        login("alex.morgan@icloud.com", "Orchard-Velvet-Comet-42", "NB2W45DFOIZA4ZLUN5ZGK3TBMUZDGNBV", "https://appleid.apple.com"),
-			CreationDate: ago(900 * day), RevisionDate: ago(64 * day),
+			CreationDate: ago(2100 * day), RevisionDate: ago(800 * day),
 		},
 		{
 			ID: "c-google", Type: api.CipherTypeLogin, Name: "Google Workspace",
@@ -567,6 +590,20 @@ func seedCiphers() []*state.Cipher {
 			CreationDate: ago(700 * day), RevisionDate: ago(200 * day),
 		},
 		{
+			ID: "c-stackoverflow", Type: api.CipherTypeLogin, Name: "Stack Overflow",
+			FolderID:     folder("f-work"),
+			Login:        login("alex@northwind.dev", "", "", "https://stackoverflow.com"),
+			Notes:        "Signs in with Google; no password of its own.",
+			CreationDate: ago(700 * day), RevisionDate: ago(20 * day),
+		},
+		{
+			ID: "c-forum", Type: api.CipherTypeLogin, Name: "Retro Forum",
+			FolderID:     folder("f-personal"),
+			Login:        login("alexmorgan88", "Forum-Pass-2019!", ""),
+			Notes:        "The website is gone; kept for the account name.",
+			CreationDate: ago(2000 * day), RevisionDate: ago(900 * day),
+		},
+		{
 			ID: "c-router", Type: api.CipherTypeLogin, Name: "Home Router",
 			FolderID:     folder("f-personal"),
 			Login:        login("admin", "admin123", "", "http://192.168.1.1"),
@@ -589,6 +626,15 @@ func seedCiphers() []*state.Cipher {
 				ExpMonth: soonMonth, ExpYear: soonYear, Code: "4410",
 			},
 			CreationDate: ago(250 * day), RevisionDate: ago(70 * day),
+		},
+		{
+			ID: "c-debit", Type: api.CipherTypeCard, Name: "Old Northwind Debit",
+			FolderID: folder("f-finance"),
+			Card: &state.Card{
+				CardholderName: "Alex Morgan", Brand: "Visa", Number: "4021 8890 1234 5678",
+				ExpMonth: "03", ExpYear: "2023", Code: "317",
+			},
+			CreationDate: ago(1500 * day), RevisionDate: ago(400 * day),
 		},
 		{
 			ID: "c-identity", Type: api.CipherTypeIdentity, Name: "Personal Identity",

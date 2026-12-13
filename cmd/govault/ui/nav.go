@@ -9,12 +9,15 @@ import (
 type HealthCategory string
 
 const (
-	HealthAll        HealthCategory = ""
-	HealthReused     HealthCategory = "reused"
-	HealthWeak       HealthCategory = "weak"
-	HealthCards      HealthCategory = "cards"
-	HealthUnsecured  HealthCategory = "unsecured"
-	HealthDuplicates HealthCategory = "duplicates"
+	HealthAll             HealthCategory = ""
+	HealthReused          HealthCategory = "reused"
+	HealthWeak            HealthCategory = "weak"
+	HealthCards           HealthCategory = "cards"
+	HealthUnsecured       HealthCategory = "unsecured"
+	HealthDuplicates      HealthCategory = "duplicates"
+	HealthNoAuthenticator HealthCategory = "no-authenticator"
+	HealthIncomplete      HealthCategory = "incomplete"
+	HealthStale           HealthCategory = "stale"
 )
 
 // NavState is one place the user visited, as Back and Forward restore it.

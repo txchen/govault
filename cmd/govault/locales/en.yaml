@@ -1314,3 +1314,78 @@ bulkMoveStopped:
 bulkMoveMaybePartial:
   message: "{reason} Some items may already be in the folder."
   description: Detail of a move of selected items that failed partway; reason is the error.
+mergeDuplicates:
+  message: Merge…
+  description: Button in a Vault Health duplicate group that opens a confirmation to merge the group's logins into its newest one.
+mergeDuplicatesConfirm:
+  message: Merge
+  description: Button that confirms merging a Vault Health duplicate group into one login.
+mergeDuplicatesTitle:
+  message: Merge duplicates into one?
+  description: Title of the confirmation before merging a group of duplicate logins into one.
+mergeDuplicatesMessage:
+  message: "“{name}” is kept, with its password. Websites, notes and custom fields from the other {count, plural, one {item} other {items}} are added to it, their passwords go into its password history, and they move to Trash, where they can be restored. Attachments and passkeys are not copied."
+  description: Confirmation before merging duplicate logins. name is the kept item's name; count is how many other items merge into it and move to Trash.
+mergeDuplicatesDone:
+  message: "{count, plural, one {# login merged into one} other {# logins merged into one}}"
+  description: Result of merging a group of duplicate logins into one. count is how many logins the group had.
+mergeDuplicatesFailed:
+  message: Merge failed
+  description: Title of the result when merging duplicate logins could not save the kept item, so nothing changed.
+mergeDuplicatesPartial:
+  message: "{count, plural, one {# item} other {# items}} could not move to Trash"
+  description: Title of the result when merging duplicate logins saved the kept item but some other items could not move to Trash.
+mergedAuthenticatorKey:
+  message: Merged authenticator key
+  description: Name of the hidden custom field that holds the authenticator key of a duplicate login merged into another item that already had a different one. It becomes part of the item's text in the vault.
+healthNoAuthenticator:
+  message: No authenticator key
+  description: Vault Health tile and section listing logins with neither an authenticator key (TOTP) nor a passkey; keep it short like the other tiles.
+healthIncomplete:
+  message: Incomplete logins
+  description: Vault Health tile and section listing logins with no password, no website, or neither.
+healthStale:
+  message: Stale passwords
+  description: Vault Health tile and section listing logins whose password has not changed for five or more years.
+weaknessPersonal:
+  message: Contains the username or website
+  description: Why a password is weak in Vault Health — it contains the login's username, part of it, or the site's name.
+incompleteNoPassword:
+  message: No password
+  description: Detail of an incomplete login in Vault Health that has a website but no password.
+incompleteNoWebsite:
+  message: No website
+  description: Detail of an incomplete login in Vault Health that has a password but no website.
+incompleteNoPasswordOrWebsite:
+  message: No password or website
+  description: Detail of an incomplete login in Vault Health that has neither a password nor a website.
+staleSince:
+  message: "Unchanged since {year}"
+  description: Detail of a stale password in Vault Health. year is the year the password was last set.
+healthNewPassword:
+  message: New password
+  description: Button on a Vault Health row for a weak, reused or stale login. It opens the editor with a newly generated password filled in.
+switchToHTTPS:
+  message: Switch to HTTPS…
+  description: Button on an unsecured login in Vault Health. It opens a confirmation to change the login's websites from http to https.
+switchToHTTPSConfirm:
+  message: Switch to HTTPS
+  description: Button that confirms changing an unsecured login's websites from http to https.
+switchHTTPSTitle:
+  message: Switch to HTTPS?
+  description: Title of the confirmation before changing an unsecured login's websites to HTTPS.
+switchHTTPSMessage:
+  message: "“{name}” will use {new} instead of {old}. If the site does not offer HTTPS, signing in there may stop working. You can change it back in the editor at any time."
+  description: Confirmation before switching an unsecured login to HTTPS. name is the item's name; old and new are its insecure website and the HTTPS version.
+switchHTTPSDone:
+  message: Switched to HTTPS
+  description: Result of switching an unsecured login's websites to HTTPS.
+trashExpiringSoon:
+  message: "{count, plural, one {# item in Trash will be deleted permanently soon} other {# items in Trash will be deleted permanently soon}}"
+  description: Notice in the Trash list when items have sat in Trash long enough that the server will delete them permanently within days. count is how many items that covers.
+weakPasswordDetail:
+  message: "Weak password: {reason}"
+  description: Warning under a login's password in its detail pane when the password is weak. reason says why, such as a weakness reason from Vault Health; it never holds the password itself.
+expiredCard:
+  message: Expired card
+  description: Accessibility name of the small calendar icon on a vault list row whose card has expired.

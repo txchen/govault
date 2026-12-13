@@ -163,7 +163,7 @@ On a free bitwarden.com account, GoVault shows the verification codes of your lo
 - **Password history** for logins.
 - **Passkeys**: each login shows its passkey (website and creation date) read-only, and you can remove it. GoVault keeps passkeys and every other field it does not display intact when you edit an item.
 - **Organizations and shared collections**, honoring read-only and hidden-password permissions.
-- **Vault Health**: reused and weak passwords, expiring cards, unsecured websites and duplicate logins, checked entirely on your device.
+- **Vault Health**: reused, weak, stale and incomplete passwords and logins, logins without an authenticator key, expiring cards, unsecured websites and duplicate logins, checked entirely on your device. Duplicate logins can be merged into their newest item in one step, unsecured websites switched to HTTPS, expired cards archived, and weak, reused or stale logins opened with a freshly generated password.
 - **Encrypted backup**: export a password-protected, Bitwarden-compatible JSON file.
 - **Reviewed import**: import Bitwarden JSON exports and approve each change. Nothing in your vault is overwritten unless you choose to.
 - **Multi-select and bulk actions**: Move to Folder, Move to Trash, Archive and Unarchive, Restore, and Delete Permanently.

@@ -821,6 +821,31 @@ vaultItems: Itens do cofre
 healthDuplicates: Duplicados
 bulkMoveStopped: A movimentação não terminou
 bulkMoveMaybePartial: "{reason} Alguns itens podem já estar na pasta."
+mergeDuplicates: Mesclar…
+mergeDuplicatesConfirm: Mesclar
+mergeDuplicatesTitle: Mesclar duplicados em um só?
+mergeDuplicatesMessage: “{name}” é mantido, com sua senha. Os sites, notas e campos personalizados de {count, plural, one {o outro item} other {os outros itens}} são adicionados a ele, suas senhas vão para o histórico de senhas dele e eles vão para a lixeira, de onde podem ser restaurados. Anexos e chaves de acesso não são copiados.
+mergeDuplicatesDone: "{count, plural, one {# login mesclado em um só} other {# logins mesclados em um só}}"
+mergeDuplicatesFailed: A mesclagem falhou
+mergeDuplicatesPartial: "{count, plural, one {# item não pôde ir para a lixeira} other {# itens não puderam ir para a lixeira}}"
+mergedAuthenticatorKey: Chave de autenticação mesclada
+healthNoAuthenticator: Sem chave de autenticação
+healthIncomplete: Logins incompletos
+healthStale: Senhas antigas
+weaknessPersonal: Contém o nome de usuário ou o site
+incompleteNoPassword: Sem senha
+incompleteNoWebsite: Sem site
+incompleteNoPasswordOrWebsite: Sem senha nem site
+staleSince: "Sem alterações desde {year}"
+healthNewPassword: Nova senha
+switchToHTTPS: Mudar para HTTPS…
+switchToHTTPSConfirm: Mudar para HTTPS
+switchHTTPSTitle: Mudar para HTTPS?
+switchHTTPSMessage: “{name}” usará {new} em vez de {old}. Se o site não oferecer HTTPS, o login poderá parar de funcionar. Você pode reverter no editor quando quiser.
+switchHTTPSDone: Mudança para HTTPS concluída
+trashExpiringSoon: "{count, plural, one {# item na lixeira será excluído permanentemente em breve} other {# itens na lixeira serão excluídos permanentemente em breve}}"
+weakPasswordDetail: "Senha fraca: {reason}"
+expiredCard: Cartão expirado
 
 # NSGo catalogs
 

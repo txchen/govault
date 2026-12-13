@@ -821,6 +821,31 @@ vaultItems: 保管庫のアイテム
 healthDuplicates: 重複
 bulkMoveStopped: 移動が完了しませんでした
 bulkMoveMaybePartial: "{reason} 一部のアイテムはすでにフォルダーに移動されている可能性があります。"
+mergeDuplicates: 統合…
+mergeDuplicatesConfirm: 統合
+mergeDuplicatesTitle: 重複を1つに統合しますか？
+mergeDuplicatesMessage: 「{name}」がパスワードとともに保持されます。他の{count, plural, other {# 件}}のウェブサイト、メモ、カスタムフィールドが追加され、それらのパスワードはパスワード履歴に入り、アイテム自体はゴミ箱に移動します。ゴミ箱からは復元できます。添付ファイルとパスキーはコピーされません。
+mergeDuplicatesDone: "{count, plural, other {# 件のログインを1つに統合}}"
+mergeDuplicatesFailed: 統合に失敗しました
+mergeDuplicatesPartial: "{count, plural, other {# 件をゴミ箱に移動できませんでした}}"
+mergedAuthenticatorKey: 統合された認証キー
+healthNoAuthenticator: 認証キーなし
+healthIncomplete: 不完全なログイン
+healthStale: 古いパスワード
+weaknessPersonal: ユーザー名またはウェブサイトを含む
+incompleteNoPassword: パスワードなし
+incompleteNoWebsite: ウェブサイトなし
+incompleteNoPasswordOrWebsite: パスワードもウェブサイトもなし
+staleSince: "{year}年から変更なし"
+healthNewPassword: 新しいパスワード
+switchToHTTPS: HTTPSに切り替え…
+switchToHTTPSConfirm: HTTPSに切り替え
+switchHTTPSTitle: HTTPSに切り替えますか？
+switchHTTPSMessage: 「{name}」は{old}の代わりに{new}を使用します。ウェブサイトがHTTPSに対応していない場合、ログインできなくなることがあります。エディターでいつでも元に戻せます。
+switchHTTPSDone: HTTPSに切り替えました
+trashExpiringSoon: "{count, plural, other {ゴミ箱の#件はまもなく完全に削除されます}}"
+weakPasswordDetail: "弱いパスワード：{reason}"
+expiredCard: 期限切れのカード
 
 # NSGo catalogs
 

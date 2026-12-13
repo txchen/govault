@@ -821,6 +821,31 @@ vaultItems: Éléments du coffre
 healthDuplicates: Doublons
 bulkMoveStopped: Le déplacement ne s’est pas terminé
 bulkMoveMaybePartial: "{reason} Certains éléments se trouvent peut-être déjà dans le dossier."
+mergeDuplicates: Fusionner…
+mergeDuplicatesConfirm: Fusionner
+mergeDuplicatesTitle: Fusionner les doublons en un seul ?
+mergeDuplicatesMessage: « {name} » est conservé, avec son mot de passe. Les sites web, notes et champs personnalisés de {count, plural, one {l’autre élément} other {les autres éléments}} lui sont ajoutés, leurs mots de passe rejoignent son historique de mots de passe, et ils passent à la corbeille, d’où ils peuvent être restaurés. Les pièces jointes et les clés d’accès ne sont pas copiées.
+mergeDuplicatesDone: "{count, plural, one {# identifiant fusionné en un seul} other {# identifiants fusionnés en un seul}}"
+mergeDuplicatesFailed: Échec de la fusion
+mergeDuplicatesPartial: "{count, plural, one {# élément n’a pas pu passer à la corbeille} other {# éléments n’ont pas pu passer à la corbeille}}"
+mergedAuthenticatorKey: Clé d’authentification fusionnée
+healthNoAuthenticator: Aucune clé d’authentification
+healthIncomplete: Identifiants incomplets
+healthStale: Mots de passe anciens
+weaknessPersonal: Contient le nom d’utilisateur ou le site web
+incompleteNoPassword: Aucun mot de passe
+incompleteNoWebsite: Aucun site web
+incompleteNoPasswordOrWebsite: Ni mot de passe ni site web
+staleSince: "Inchangé depuis {year}"
+healthNewPassword: Nouveau mot de passe
+switchToHTTPS: Passer en HTTPS…
+switchToHTTPSConfirm: Passer en HTTPS
+switchHTTPSTitle: Passer en HTTPS ?
+switchHTTPSMessage: « {name} » utilisera {new} au lieu de {old}. Si le site ne propose pas HTTPS, la connexion risque de ne plus fonctionner. Vous pourrez revenir en arrière dans l’éditeur à tout moment.
+switchHTTPSDone: Passage en HTTPS effectué
+trashExpiringSoon: "{count, plural, one {# élément dans la corbeille sera bientôt supprimé définitivement} other {# éléments dans la corbeille seront bientôt supprimés définitivement}}"
+weakPasswordDetail: "Mot de passe faible : {reason}"
+expiredCard: Carte expirée
 
 # NSGo catalogs
 

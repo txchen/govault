@@ -821,3 +821,28 @@ vaultItems: 密码库项目
 healthDuplicates: 重复项
 bulkMoveStopped: 移动未完成
 bulkMoveMaybePartial: "{reason} 部分项目可能已在文件夹中。"
+mergeDuplicates: 合并…
+mergeDuplicatesConfirm: 合并
+mergeDuplicatesTitle: 将重复项合并为一项？
+mergeDuplicatesMessage: “{name}”将被保留，连同其密码。其他{count, plural, other {# 项}}的网站、备注和自定义字段将添加到其中，它们的密码将进入其密码历史，而这些项将被移到回收站，可随时恢复。附件和通行密钥不会被复制。
+mergeDuplicatesDone: "{count, plural, other {# 个登录项已合并为一项}}"
+mergeDuplicatesFailed: 合并失败
+mergeDuplicatesPartial: "{count, plural, other {# 项无法移到回收站}}"
+mergedAuthenticatorKey: 合并的验证器密钥
+healthNoAuthenticator: 无验证器密钥
+healthIncomplete: 不完整的登录
+healthStale: 陈旧密码
+weaknessPersonal: 包含用户名或网站
+incompleteNoPassword: 无密码
+incompleteNoWebsite: 无网站
+incompleteNoPasswordOrWebsite: 无密码也无网站
+staleSince: "自 {year} 年以来未更改"
+healthNewPassword: 新密码
+switchToHTTPS: 切换到 HTTPS…
+switchToHTTPSConfirm: 切换到 HTTPS
+switchHTTPSTitle: 切换到 HTTPS？
+switchHTTPSMessage: “{name}”将使用 {new} 而非 {old}。如果该网站不支持 HTTPS，登录可能失效。您可以随时在编辑器中改回。
+switchHTTPSDone: 已切换到 HTTPS
+trashExpiringSoon: "{count, plural, other {回收站中的 # 项将很快被永久删除}}"
+weakPasswordDetail: "弱密码：{reason}"
+expiredCard: 已过期的卡片

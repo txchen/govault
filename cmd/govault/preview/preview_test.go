@@ -153,12 +153,8 @@ func TestPreviewMainWindow(t *testing.T) {
 		m.NewDevice.Set(nil)
 		_ = m.Core.UnlockWithUserKey(context.Background(), nil)
 		m.LockState.Set(state.StatusUnlocked)
-		// A second GitHub login with the same username, as an import can
-		// leave.
-		_, _ = m.Core.SaveCipher(context.Background(), &state.Cipher{
-			Type: api.CipherTypeLogin, Name: "GitHub (old)",
-			Login: &state.Login{Username: "alex-morgan", Password: "x7#Kq9!vLm2@Pz4w&Rt8", URIs: []state.LoginURI{{URI: "https://github.com"}}},
-		})
+		// The demo seed's "GitHub (old)" duplicates c-github, as an import
+		// can leave.
 		m.RefreshVaultData()
 		m.HealthFilter.Set(HealthDuplicates)
 		m.Route.Set(RouteHealth)

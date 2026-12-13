@@ -33,7 +33,12 @@ const (
 	WeakPattern
 	WeakOneClass
 	WeakGuessable
+	WeakPersonal
 )
+
+// StalePasswordYears is how long a password may go unchanged before it
+// counts as stale.
+const StalePasswordYears = 5
 
 // Issue points at one flagged item. It never carries secret values. Which
 // of its details are set depends on the list it is in.
@@ -70,6 +75,21 @@ type CardIssue struct {
 	Expired bool
 }
 
+// IncompleteIssue is a login that cannot sign in by itself: it has no
+// password, no website, or neither.
+type IncompleteIssue struct {
+	Issue
+	NoPassword bool
+	NoWebsite  bool
+}
+
+// StaleIssue is a login whose password has not changed for years.
+// Since is the year it was last set.
+type StaleIssue struct {
+	Issue
+	Since int
+}
+
 type Report struct {
 	Reused    []ReusedGroup
 	Weak      []Issue
@@ -77,6 +97,11 @@ type Report struct {
 	Unsecured []Issue
 	// Duplicates counts in TotalIssues by group.
 	Duplicates []DuplicateGroup
+	// NoAuthenticator lists logins with neither an authenticator key
+	// nor a passkey.
+	NoAuthenticator []Issue
+	Incomplete      []IncompleteIssue
+	Stale           []StaleIssue
 }
 
 func (r Report) ReusedItems() int {
@@ -88,18 +113,21 @@ func (r Report) ReusedItems() int {
 }
 
 func (r Report) TotalIssues() int {
-	return r.ReusedItems() + len(r.Weak) + len(r.Cards) + len(r.Unsecured) + len(r.Duplicates)
+	return r.ReusedItems() + len(r.Weak) + len(r.Cards) + len(r.Unsecured) + len(r.Duplicates) +
+		len(r.NoAuthenticator) + len(r.Incomplete) + len(r.Stale)
 }
 
-// Analyze inspects active items. Items in Trash are skipped, and logins whose
-// password is hidden by an organization are left out of password checks.
+// Analyze inspects active items. Items in Trash or the Archive are
+// skipped, so archiving an item settles its findings, and logins whose
+// password is hidden by an organization are left out of the checks that
+// need to see one.
 func Analyze(ciphers []*state.Cipher, now time.Time) Report {
 	var r Report
 	byPassword := map[string][]*state.Cipher{}
 	type siteUser struct{ site, user string }
 	bySiteUser := map[siteUser][]*state.Cipher{}
 	for _, c := range ciphers {
-		if c == nil || c.DeletedDate != nil {
+		if c == nil || c.DeletedDate != nil || c.ArchivedDate != nil {
 			continue
 		}
 		switch {
@@ -118,14 +146,37 @@ func Analyze(ciphers []*state.Cipher, now time.Time) Report {
 				it.URI = insecure
 				r.Unsecured = append(r.Unsecured, it)
 			}
-			if c.HidePassword || c.Login.Password == "" {
+			if c.HidePassword {
+				continue
+			}
+			if strings.TrimSpace(c.Login.TOTP) == "" && len(c.Login.Fido2Credentials) == 0 {
+				r.NoAuthenticator = append(r.NoAuthenticator, issue(c))
+			}
+			hasURI := false
+			for _, u := range c.Login.URIs {
+				if strings.TrimSpace(u.URI) != "" {
+					hasURI = true
+					break
+				}
+			}
+			if c.Login.Password == "" || !hasURI {
+				r.Incomplete = append(r.Incomplete, IncompleteIssue{
+					Issue:      issue(c),
+					NoPassword: c.Login.Password == "",
+					NoWebsite:  !hasURI,
+				})
+			}
+			if c.Login.Password == "" {
 				continue
 			}
 			byPassword[c.Login.Password] = append(byPassword[c.Login.Password], c)
-			if w := WeaknessOf(c.Login.Password); w != NotWeak {
+			if w := WeaknessOfCipher(c); w != NotWeak {
 				it := issue(c)
 				it.Weakness = w
 				r.Weak = append(r.Weak, it)
+			}
+			if since, ok := passwordSince(c); ok && since.Before(now.AddDate(-StalePasswordYears, 0, 0)) {
+				r.Stale = append(r.Stale, StaleIssue{Issue: issue(c), Since: since.Year()})
 			}
 		case c.Card != nil && c.Type == api.CipherTypeCard:
 			if ci, ok := cardIssue(c, now); ok {
@@ -170,6 +221,9 @@ func Analyze(ciphers []*state.Cipher, now time.Time) Report {
 	})
 	sortIssues(r.Weak)
 	sortIssues(r.Unsecured)
+	sortIssues(r.NoAuthenticator)
+	slices.SortFunc(r.Incomplete, func(a, b IncompleteIssue) int { return compareIssue(a.Issue, b.Issue) })
+	slices.SortFunc(r.Stale, func(a, b StaleIssue) int { return compareIssue(a.Issue, b.Issue) })
 	slices.SortFunc(r.Cards, func(a, b CardIssue) int {
 		if a.Expired != b.Expired {
 			if a.Expired {
@@ -180,6 +234,75 @@ func Analyze(ciphers []*state.Cipher, now time.Time) Report {
 		return compareIssue(a.Issue, b.Issue)
 	})
 	return r
+}
+
+// WeaknessOfCipher is WeaknessOf for a login, with the personal reason
+// added: a strong-looking password that contains the username or the
+// site's name is still weak.
+func WeaknessOfCipher(c *state.Cipher) Weakness {
+	if c == nil || c.Login == nil || c.Login.Password == "" {
+		return NotWeak
+	}
+	if w := WeaknessOf(c.Login.Password); w != NotWeak {
+		return w
+	}
+	if passwordIsPersonal(c) {
+		return WeakPersonal
+	}
+	return NotWeak
+}
+
+// passwordIsPersonal reports whether the password contains the item's
+// username, a part of it such as an email's local part, or the name of
+// the site it belongs to. Very short pieces do not count: "lee" inside
+// "sleepy" is not personal.
+func passwordIsPersonal(c *state.Cipher) bool {
+	if c.Login == nil {
+		return false
+	}
+	pw := strings.ToLower(c.Login.Password)
+	var candidates []string
+	add := func(s string) {
+		s = strings.ToLower(strings.TrimSpace(s))
+		if len([]rune(s)) >= 4 {
+			candidates = append(candidates, s)
+		}
+	}
+	user := strings.ToLower(strings.TrimSpace(c.Login.Username))
+	add(user)
+	if local, _, ok := strings.Cut(user, "@"); ok {
+		add(local)
+		for _, part := range strings.FieldsFunc(local, func(r rune) bool {
+			return !unicode.IsLetter(r) && !unicode.IsDigit(r)
+		}) {
+			add(part)
+		}
+	}
+	for _, u := range c.Login.URIs {
+		domain := uri.Domain(u.URI)
+		add(domain)
+		if label, _, ok := strings.Cut(domain, "."); ok {
+			add(label)
+		}
+	}
+	for _, cand := range candidates {
+		if strings.Contains(pw, cand) {
+			return true
+		}
+	}
+	return false
+}
+
+// passwordSince is when the password was last set: its revision date
+// when the server sent one, else the item's creation.
+func passwordSince(c *state.Cipher) (time.Time, bool) {
+	if c.Login != nil && c.Login.PasswordRevisionDate != nil {
+		return *c.Login.PasswordRevisionDate, true
+	}
+	if c.CreationDate != nil {
+		return *c.CreationDate, true
+	}
+	return time.Time{}, false
 }
 
 func issue(c *state.Cipher) Issue {
