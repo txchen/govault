@@ -14,7 +14,18 @@ var templates = map[string]any{
 		set("postalCode", "10001").set("country", "US").set("company", "Acme Inc.").set("email", "john@company.com").
 		set("phone", "5555551234").set("ssn", "000-123-4567").set("username", "jdoe").
 		set("passportNumber", "US-123456789").set("licenseNumber", "D123-12-123-12333"),
-	"item.securenote":  obj{}.set("type", 0),
+	"item.securenote": obj{}.set("type", 0),
+	"item.bankaccount": obj{}.set("bankName", "Acme Bank").set("nameOnAccount", "John Doe").set("accountType", "checking").
+		set("accountNumber", "000123456789").set("routingNumber", "000000000").set("branchNumber", "000").
+		set("pin", "1234").set("swiftCode", "ACMEUS33").set("iban", "GB00ACME12345600000001").set("bankContactPhone", "1-800-123-4567"),
+	"item.driverslicense": obj{}.set("firstName", "Jane").set("middleName", "A.").set("lastName", "Smith").
+		set("dateOfBirth", "1990-01-15").set("licenseNumber", "D12345678").set("issuingCountry", "US").
+		set("issuingState", "CA").set("issueDate", "2020-06-01").set("expirationDate", "2028-06-01").
+		set("issuingAuthority", "California DMV").set("licenseClass", "C"),
+	"item.passport": obj{}.set("surname", "Smith").set("givenName", "Jane").set("dateOfBirth", "1990-01-15").
+		set("sex", "F").set("birthPlace", "Los Angeles, CA").set("nationality", "USA").set("issuingCountry", "US").
+		set("passportNumber", "A12345678").set("passportType", "P").set("nationalIdentificationNumber", "123-45-6789").
+		set("issuingAuthority", "U.S. Department of State").set("issueDate", "2020-06-01").set("expirationDate", "2030-06-01"),
 	"folder":           obj{}.set("name", "Folder name"),
 	"collection":       collectionTemplate(),
 	"item-collections": []any{"collection-id1", "collection-id2"},

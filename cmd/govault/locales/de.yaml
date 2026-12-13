@@ -27,12 +27,18 @@ typeSecureNote: Sichere Notiz
 typeCard: Karte
 typeIdentity: Identität
 typeSSHKey: SSH-Schlüssel
+typeBankAccount: Bankkonto
+typeDriversLicense: Führerschein
+typePassport: Reisepass
 typeItem: Eintrag
 typeLogins: Zugangsdaten
 typeCards: Karten
 typeIdentities: Identitäten
 typeSecureNotes: Sichere Notizen
 typeSSHKeys: SSH-Schlüssel
+typeBankAccounts: Bankkonten
+typeDriversLicenses: Führerscheine
+typePassports: Reisepässe
 
 # Sign in
 
@@ -271,6 +277,31 @@ socialSecurityNumber: Sozialversicherungsnummer
 passportNumber: Reisepassnummer
 copyPassportNumber: Reisepassnummer kopieren
 licenseNumber: Führerscheinnummer
+bankName: Name der Bank
+nameOnAccount: Name auf dem Konto
+accountType: Kontotyp
+accountNumber: Kontonummer
+routingNumber: Bankleitzahl
+branchNumber: Filialnummer
+pin: PIN
+swiftCode: SWIFT-Code
+iban: IBAN
+bankContactPhone: Telefonnummer der Bank
+middleName: Zweiter Vorname
+dateOfBirth: Geburtsdatum
+issuingCountry: Ausstellendes Land
+issuingState: Ausstellender Bundesstaat
+issueDate: Ausstellungsdatum
+expirationDate: Ablaufdatum
+issuingAuthority: Ausstellende Behörde
+licenseClass: Führerscheinklasse
+surname: Nachname
+givenName: Vorname
+sex: Geschlecht
+birthPlace: Geburtsort
+nationality: Staatsangehörigkeit
+passportType: Passart
+nationalIdentificationNumber: Nationale Identifikationsnummer
 copyLicenseNumber: Führerscheinnummer kopieren
 documents: Dokumente
 customFields: Benutzerdefinierte Felder
@@ -334,8 +365,8 @@ concealedFromHistory: Vor dem Zwischenablageverlauf verborgen
 # Master password reprompt
 
 repromptTitle: Master-Passwort-Prüfung
-repromptPrompt: "{action, select, copyPassword {Gib dein Master-Passwort ein, um das Passwort zu kopieren.} copyTOTP {Gib dein Master-Passwort ein, um den Verifizierungscode zu kopieren.} revealTOTP {Gib dein Master-Passwort ein, um den Verifizierungscode anzuzeigen.} revealPassword {Gib dein Master-Passwort ein, um das Passwort anzuzeigen.} revealCardNumber {Gib dein Master-Passwort ein, um die Kartennummer anzuzeigen.} copyCardNumber {Gib dein Master-Passwort ein, um die Kartennummer zu kopieren.} revealSecurityCode {Gib dein Master-Passwort ein, um den Sicherheitscode anzuzeigen.} copySecurityCode {Gib dein Master-Passwort ein, um den Sicherheitscode zu kopieren.} revealSSN {Gib dein Master-Passwort ein, um die Sozialversicherungsnummer anzuzeigen.} copySSN {Gib dein Master-Passwort ein, um die Sozialversicherungsnummer zu kopieren.} revealField {Gib dein Master-Passwort ein, um das benutzerdefinierte Feld anzuzeigen.} copyField {Gib dein Master-Passwort ein, um das benutzerdefinierte Feld zu kopieren.} revealPrivateKey {Gib dein Master-Passwort ein, um den privaten Schlüssel anzuzeigen.} copyPrivateKey {Gib dein Master-Passwort ein, um den privaten Schlüssel zu kopieren.} revealOldPassword {Gib dein Master-Passwort ein, um das alte Passwort anzuzeigen.} copyOldPassword {Gib dein Master-Passwort ein, um das alte Passwort zu kopieren.} editItem {Gib dein Master-Passwort ein, um den Eintrag zu bearbeiten.} cloneItem {Gib dein Master-Passwort ein, um den Eintrag zu duplizieren.} archiveItem {Gib dein Master-Passwort ein, um den Eintrag zu archivieren.} unarchiveItem {Gib dein Master-Passwort ein, um den Eintrag zu dearchivieren.} downloadAttachment {Gib dein Master-Passwort ein, um den Anhang herunterzuladen.} exportVault {Gib dein Master-Passwort ein, um deinen Tresor zu exportieren.} updateProtectedItem {Gib dein Master-Passwort ein, um einen geschützten Eintrag zu aktualisieren.} other {Gib dein Master-Passwort ein, um fortzufahren.}}"
-repromptBiometricReason: "{action, select, copyPassword {Zum Kopieren des Passworts bestätigen} copyTOTP {Zum Kopieren des Verifizierungscodes bestätigen} revealTOTP {Zum Anzeigen des Verifizierungscodes bestätigen} revealPassword {Zum Anzeigen des Passworts bestätigen} revealCardNumber {Zum Anzeigen der Kartennummer bestätigen} copyCardNumber {Zum Kopieren der Kartennummer bestätigen} revealSecurityCode {Zum Anzeigen des Sicherheitscodes bestätigen} copySecurityCode {Zum Kopieren des Sicherheitscodes bestätigen} revealSSN {Zum Anzeigen der Sozialversicherungsnummer bestätigen} copySSN {Zum Kopieren der Sozialversicherungsnummer bestätigen} revealField {Zum Anzeigen des benutzerdefinierten Felds bestätigen} copyField {Zum Kopieren des benutzerdefinierten Felds bestätigen} revealPrivateKey {Zum Anzeigen des privaten Schlüssels bestätigen} copyPrivateKey {Zum Kopieren des privaten Schlüssels bestätigen} revealOldPassword {Zum Anzeigen des alten Passworts bestätigen} copyOldPassword {Zum Kopieren des alten Passworts bestätigen} editItem {Zum Bearbeiten des Eintrags bestätigen} cloneItem {Zum Duplizieren des Eintrags bestätigen} archiveItem {Zum Archivieren des Eintrags bestätigen} unarchiveItem {Zum Dearchivieren des Eintrags bestätigen} downloadAttachment {Zum Herunterladen des Anhangs bestätigen} exportVault {Zum Exportieren des Tresors bestätigen} updateProtectedItem {Zum Aktualisieren eines geschützten Eintrags bestätigen} other {Zum Fortfahren bestätigen}}"
+repromptPrompt: "{action, select, copyPassword {Gib dein Master-Passwort ein, um das Passwort zu kopieren.} copyTOTP {Gib dein Master-Passwort ein, um den Verifizierungscode zu kopieren.} revealTOTP {Gib dein Master-Passwort ein, um den Verifizierungscode anzuzeigen.} revealPassword {Gib dein Master-Passwort ein, um das Passwort anzuzeigen.} revealCardNumber {Gib dein Master-Passwort ein, um die Kartennummer anzuzeigen.} copyCardNumber {Gib dein Master-Passwort ein, um die Kartennummer zu kopieren.} revealSecurityCode {Gib dein Master-Passwort ein, um den Sicherheitscode anzuzeigen.} copySecurityCode {Gib dein Master-Passwort ein, um den Sicherheitscode zu kopieren.} revealSSN {Gib dein Master-Passwort ein, um die Sozialversicherungsnummer anzuzeigen.} copySSN {Gib dein Master-Passwort ein, um die Sozialversicherungsnummer zu kopieren.} revealField {Gib dein Master-Passwort ein, um das benutzerdefinierte Feld anzuzeigen.} copyField {Gib dein Master-Passwort ein, um das benutzerdefinierte Feld zu kopieren.} revealPrivateKey {Gib dein Master-Passwort ein, um den privaten Schlüssel anzuzeigen.} copyPrivateKey {Gib dein Master-Passwort ein, um den privaten Schlüssel zu kopieren.} revealOldPassword {Gib dein Master-Passwort ein, um das alte Passwort anzuzeigen.} copyOldPassword {Gib dein Master-Passwort ein, um das alte Passwort zu kopieren.} editItem {Gib dein Master-Passwort ein, um den Eintrag zu bearbeiten.} cloneItem {Gib dein Master-Passwort ein, um den Eintrag zu duplizieren.} archiveItem {Gib dein Master-Passwort ein, um den Eintrag zu archivieren.} unarchiveItem {Gib dein Master-Passwort ein, um den Eintrag zu dearchivieren.} downloadAttachment {Gib dein Master-Passwort ein, um den Anhang herunterzuladen.} exportVault {Gib dein Master-Passwort ein, um deinen Tresor zu exportieren.} updateProtectedItem {Gib dein Master-Passwort ein, um einen geschützten Eintrag zu aktualisieren.} revealAccountNumber {Gib dein Master-Passwort ein, um die Kontonummer anzuzeigen.} copyAccountNumber {Gib dein Master-Passwort ein, um die Kontonummer zu kopieren.} revealBankPin {Gib dein Master-Passwort ein, um die PIN anzuzeigen.} copyBankPin {Gib dein Master-Passwort ein, um die PIN zu kopieren.} revealTotpQR {Gib dein Master-Passwort ein, um den QR-Code des Verifizierungscodes anzuzeigen.} other {Gib dein Master-Passwort ein, um fortzufahren.}}"
+repromptBiometricReason: "{action, select, copyPassword {Zum Kopieren des Passworts bestätigen} copyTOTP {Zum Kopieren des Verifizierungscodes bestätigen} revealTOTP {Zum Anzeigen des Verifizierungscodes bestätigen} revealPassword {Zum Anzeigen des Passworts bestätigen} revealCardNumber {Zum Anzeigen der Kartennummer bestätigen} copyCardNumber {Zum Kopieren der Kartennummer bestätigen} revealSecurityCode {Zum Anzeigen des Sicherheitscodes bestätigen} copySecurityCode {Zum Kopieren des Sicherheitscodes bestätigen} revealSSN {Zum Anzeigen der Sozialversicherungsnummer bestätigen} copySSN {Zum Kopieren der Sozialversicherungsnummer bestätigen} revealField {Zum Anzeigen des benutzerdefinierten Felds bestätigen} copyField {Zum Kopieren des benutzerdefinierten Felds bestätigen} revealPrivateKey {Zum Anzeigen des privaten Schlüssels bestätigen} copyPrivateKey {Zum Kopieren des privaten Schlüssels bestätigen} revealOldPassword {Zum Anzeigen des alten Passworts bestätigen} copyOldPassword {Zum Kopieren des alten Passworts bestätigen} editItem {Zum Bearbeiten des Eintrags bestätigen} cloneItem {Zum Duplizieren des Eintrags bestätigen} archiveItem {Zum Archivieren des Eintrags bestätigen} unarchiveItem {Zum Dearchivieren des Eintrags bestätigen} downloadAttachment {Zum Herunterladen des Anhangs bestätigen} exportVault {Zum Exportieren des Tresors bestätigen} updateProtectedItem {Zum Aktualisieren eines geschützten Eintrags bestätigen} revealAccountNumber {Zum Anzeigen der Kontonummer bestätigen} copyAccountNumber {Zum Kopieren der Kontonummer bestätigen} revealBankPin {Zum Anzeigen der PIN bestätigen} copyBankPin {Zum Kopieren der PIN bestätigen} revealTotpQR {Zum Anzeigen des QR-Codes des Verifizierungscodes bestätigen} other {Zum Fortfahren bestätigen}}"
 repromptUnavailable: Master-Passwort-Prüfung nicht verfügbar.
 incorrectMasterPassword: Falsches Master-Passwort.
 
@@ -399,8 +430,8 @@ vaultSynced: Tresor synchronisiert
 
 # Editor
 
-newItemOfType: "{kind, select, login {Neue Zugangsdaten} secureNote {Neue sichere Notiz} card {Neue Karte} identity {Neue Identität} sshKey {Neuer SSH-Schlüssel} other {Neuer Eintrag}}"
-editItemOfType: "{kind, select, login {Zugangsdaten bearbeiten} secureNote {Sichere Notiz bearbeiten} card {Karte bearbeiten} identity {Identität bearbeiten} sshKey {SSH-Schlüssel bearbeiten} other {Eintrag bearbeiten}}"
+newItemOfType: "{kind, select, login {Neue Zugangsdaten} secureNote {Neue sichere Notiz} card {Neue Karte} identity {Neue Identität} sshKey {Neuer SSH-Schlüssel} bankAccount {Neues Bankkonto} driversLicense {Neuer Führerschein} passport {Neuer Reisepass} other {Neuer Eintrag}}"
+editItemOfType: "{kind, select, login {Zugangsdaten bearbeiten} secureNote {Sichere Notiz bearbeiten} card {Karte bearbeiten} identity {Identität bearbeiten} sshKey {SSH-Schlüssel bearbeiten} bankAccount {Bankkonto bearbeiten} driversLicense {Führerschein bearbeiten} passport {Reisepass bearbeiten} other {Eintrag bearbeiten}}"
 unsavedChanges: Ungespeicherte Änderungen
 noChanges: Keine Änderungen
 itemSection: Eintrag
@@ -519,6 +550,7 @@ useUsername: Benutzernamen verwenden
 healthReused: Wiederverwendet
 healthWeak: Schwach
 healthExpiringCards: Ablaufende Karten
+healthExpiringDocuments: Ablaufende Dokumente
 healthUnsecured: Unsicheres HTTP
 healthFilterEmpty: Keine Probleme in dieser Kategorie.
 healthAllClear: Alles in Ordnung
@@ -536,6 +568,8 @@ weakOneClass: Verwendet nur einen Zeichentyp
 weakGuessable: Leicht zu erraten
 cardExpired: "Abgelaufen {expiry}"
 cardExpires: "Läuft ab {expiry}"
+documentExpired: "Abgelaufen {expiry}"
+documentExpires: "Läuft ab {expiry}"
 
 # Backup and import
 
@@ -821,6 +855,33 @@ vaultItems: Tresoreinträge
 healthDuplicates: Duplikate
 bulkMoveStopped: Verschieben nicht abgeschlossen
 bulkMoveMaybePartial: "{reason} Einige Einträge befinden sich möglicherweise bereits im Ordner."
+mergeDuplicates: Zusammenführen…
+mergeDuplicatesConfirm: Zusammenführen
+mergeDuplicatesTitle: Duplikate zu einem Eintrag zusammenführen?
+mergeDuplicatesMessage: „{name}“ wird mit seinem Passwort behalten. Websites, Notizen und benutzerdefinierte Felder {count, plural, one {des anderen Eintrags} other {der anderen Einträge}} werden zu ihm hinzugefügt, ihre Passwörter kommen in seinen Passwortverlauf, und sie wandern in den Papierkorb, aus dem sie wiederhergestellt werden können. Anhänge und Passkeys werden nicht kopiert.
+mergeDuplicatesDone: "{count, plural, one {# Eintrag in einen zusammengeführt} other {# Einträge in einen zusammengeführt}}"
+mergeDuplicatesFailed: Zusammenführen fehlgeschlagen
+mergeDuplicatesPartial: "{count, plural, one {# Eintrag konnte nicht in den Papierkorb verschoben werden} other {# Einträge konnten nicht in den Papierkorb verschoben werden}}"
+mergedAuthenticatorKey: Zusammengeführter Authenticator-Schlüssel
+healthNoAuthenticator: Kein Authenticator-Schlüssel
+healthIncomplete: Unvollständige Zugangsdaten
+healthStale: Veraltete Passwörter
+weaknessPersonal: Enthält den Nutzernamen oder die Website
+incompleteNoPassword: Kein Passwort
+incompleteNoWebsite: Keine Website
+incompleteNoPasswordOrWebsite: Kein Passwort und keine Website
+staleSince: "Seit {year} unverändert"
+healthNewPassword: Neues Passwort
+switchToHTTPS: Auf HTTPS umstellen…
+switchToHTTPSConfirm: Auf HTTPS umstellen
+switchHTTPSTitle: Auf HTTPS umstellen?
+switchHTTPSMessage: „{name}“ wird {new} anstelle von {old} verwenden. Wenn die Website kein HTTPS anbietet, funktioniert die Anmeldung dort möglicherweise nicht mehr. Du kannst dies jederzeit im Editor zurückändern.
+switchHTTPSDone: Auf HTTPS umgestellt
+trashExpiringSoon: "{count, plural, one {# Eintrag im Papierkorb wird bald endgültig gelöscht} other {# Einträge im Papierkorb werden bald endgültig gelöscht}}"
+weakPasswordDetail: "Schwaches Passwort: {reason}"
+expiredCard: Abgelaufene Karte
+expiredDocument: Abgelaufenes Dokument
+expired: Abgelaufen
 
 # NSGo catalogs
 

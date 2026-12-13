@@ -157,7 +157,7 @@ func exportPlain(v *profile.Vault) obj {
 	}
 	items := []any{}
 	for _, c := range exported(v) {
-		items = append(items, exportItemJSON(c, v.TypeData(c.ID)))
+		items = append(items, exportItemJSON(c))
 	}
 	return obj{}.set("encrypted", false).set("folders", fs).set("items", items)
 }
@@ -165,10 +165,10 @@ func exportPlain(v *profile.Vault) obj {
 // exportItemJSON is bw's CipherWithIdExport of an item: its CLI form
 // without object, attachments or hidden-password blanks, collectionIds
 // null and no password revision date.
-func exportItemJSON(c *state.Cipher, typeData map[string]any) obj {
+func exportItemJSON(c *state.Cipher) obj {
 	cp := *c
 	cp.HidePassword = false
-	src := itemJSON(&cp, typeData)
+	src := itemJSON(&cp)
 	out := obj{}
 	for _, e := range src {
 		switch e.k {

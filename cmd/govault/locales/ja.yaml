@@ -27,12 +27,18 @@ typeSecureNote: セキュアメモ
 typeCard: カード
 typeIdentity: ID
 typeSSHKey: SSH キー
+typeBankAccount: 銀行口座
+typeDriversLicense: 運転免許証
+typePassport: パスポート
 typeItem: アイテム
 typeLogins: ログイン
 typeCards: カード
 typeIdentities: ID
 typeSecureNotes: セキュアメモ
 typeSSHKeys: SSH キー
+typeBankAccounts: 銀行口座
+typeDriversLicenses: 運転免許証
+typePassports: パスポート
 
 # Sign in
 
@@ -271,6 +277,31 @@ socialSecurityNumber: 社会保障番号
 passportNumber: パスポート番号
 copyPassportNumber: パスポート番号をコピー
 licenseNumber: 免許証番号
+bankName: 銀行名
+nameOnAccount: 口座名義人
+accountType: 口座種別
+accountNumber: 口座番号
+routingNumber: ルーティング番号
+branchNumber: 支店番号
+pin: PIN
+swiftCode: SWIFTコード
+iban: IBAN
+bankContactPhone: 銀行の電話番号
+middleName: ミドルネーム
+dateOfBirth: 生年月日
+issuingCountry: 発行国
+issuingState: 発行州
+issueDate: 発行日
+expirationDate: 有効期限
+issuingAuthority: 発行機関
+licenseClass: 免許区分
+surname: 姓
+givenName: 名
+sex: 性別
+birthPlace: 出生地
+nationality: 国籍
+passportType: パスポートの種類
+nationalIdentificationNumber: 国民識別番号
 copyLicenseNumber: 免許証番号をコピー
 documents: 身分証明書
 customFields: カスタムフィールド
@@ -334,8 +365,8 @@ concealedFromHistory: クリップボード履歴から非表示
 # Master password reprompt
 
 repromptTitle: マスターパスワードの確認
-repromptPrompt: "{action, select, copyPassword {パスワードをコピーするにはマスターパスワードを入力してください。} copyTOTP {認証コードをコピーするにはマスターパスワードを入力してください。} revealTOTP {認証コードを表示するにはマスターパスワードを入力してください。} revealPassword {パスワードを表示するにはマスターパスワードを入力してください。} revealCardNumber {カード番号を表示するにはマスターパスワードを入力してください。} copyCardNumber {カード番号をコピーするにはマスターパスワードを入力してください。} revealSecurityCode {セキュリティコードを表示するにはマスターパスワードを入力してください。} copySecurityCode {セキュリティコードをコピーするにはマスターパスワードを入力してください。} revealSSN {社会保障番号を表示するにはマスターパスワードを入力してください。} copySSN {社会保障番号をコピーするにはマスターパスワードを入力してください。} revealField {カスタムフィールドを表示するにはマスターパスワードを入力してください。} copyField {カスタムフィールドをコピーするにはマスターパスワードを入力してください。} revealPrivateKey {秘密鍵を表示するにはマスターパスワードを入力してください。} copyPrivateKey {秘密鍵をコピーするにはマスターパスワードを入力してください。} revealOldPassword {旧パスワードを表示するにはマスターパスワードを入力してください。} copyOldPassword {旧パスワードをコピーするにはマスターパスワードを入力してください。} editItem {アイテムを編集するにはマスターパスワードを入力してください。} cloneItem {アイテムを複製するにはマスターパスワードを入力してください。} archiveItem {アイテムをアーカイブするにはマスターパスワードを入力してください。} unarchiveItem {アイテムのアーカイブを解除するにはマスターパスワードを入力してください。} downloadAttachment {添付ファイルをダウンロードするにはマスターパスワードを入力してください。} exportVault {保管庫をエクスポートするにはマスターパスワードを入力してください。} updateProtectedItem {保護されたアイテムを更新するにはマスターパスワードを入力してください。} other {続行するにはマスターパスワードを入力してください。}}"
-repromptBiometricReason: "{action, select, copyPassword {パスワードをコピーするために認証} copyTOTP {認証コードをコピーするために認証} revealTOTP {認証コードを表示するために認証} revealPassword {パスワードを表示するために認証} revealCardNumber {カード番号を表示するために認証} copyCardNumber {カード番号をコピーするために認証} revealSecurityCode {セキュリティコードを表示するために認証} copySecurityCode {セキュリティコードをコピーするために認証} revealSSN {社会保障番号を表示するために認証} copySSN {社会保障番号をコピーするために認証} revealField {カスタムフィールドを表示するために認証} copyField {カスタムフィールドをコピーするために認証} revealPrivateKey {秘密鍵を表示するために認証} copyPrivateKey {秘密鍵をコピーするために認証} revealOldPassword {旧パスワードを表示するために認証} copyOldPassword {旧パスワードをコピーするために認証} editItem {アイテムを編集するために認証} cloneItem {アイテムを複製するために認証} archiveItem {アイテムをアーカイブするために認証} unarchiveItem {アーカイブを解除するために認証} downloadAttachment {添付ファイルをダウンロードするために認証} exportVault {保管庫をエクスポートするために認証} updateProtectedItem {保護されたアイテムを更新するために認証} other {続行するために認証}}"
+repromptPrompt: "{action, select, copyPassword {パスワードをコピーするにはマスターパスワードを入力してください。} copyTOTP {認証コードをコピーするにはマスターパスワードを入力してください。} revealTOTP {認証コードを表示するにはマスターパスワードを入力してください。} revealPassword {パスワードを表示するにはマスターパスワードを入力してください。} revealCardNumber {カード番号を表示するにはマスターパスワードを入力してください。} copyCardNumber {カード番号をコピーするにはマスターパスワードを入力してください。} revealSecurityCode {セキュリティコードを表示するにはマスターパスワードを入力してください。} copySecurityCode {セキュリティコードをコピーするにはマスターパスワードを入力してください。} revealSSN {社会保障番号を表示するにはマスターパスワードを入力してください。} copySSN {社会保障番号をコピーするにはマスターパスワードを入力してください。} revealField {カスタムフィールドを表示するにはマスターパスワードを入力してください。} copyField {カスタムフィールドをコピーするにはマスターパスワードを入力してください。} revealPrivateKey {秘密鍵を表示するにはマスターパスワードを入力してください。} copyPrivateKey {秘密鍵をコピーするにはマスターパスワードを入力してください。} revealOldPassword {旧パスワードを表示するにはマスターパスワードを入力してください。} copyOldPassword {旧パスワードをコピーするにはマスターパスワードを入力してください。} editItem {アイテムを編集するにはマスターパスワードを入力してください。} cloneItem {アイテムを複製するにはマスターパスワードを入力してください。} archiveItem {アイテムをアーカイブするにはマスターパスワードを入力してください。} unarchiveItem {アイテムのアーカイブを解除するにはマスターパスワードを入力してください。} downloadAttachment {添付ファイルをダウンロードするにはマスターパスワードを入力してください。} exportVault {保管庫をエクスポートするにはマスターパスワードを入力してください。} updateProtectedItem {保護されたアイテムを更新するにはマスターパスワードを入力してください。} revealAccountNumber {口座番号を表示するにはマスターパスワードを入力してください。} copyAccountNumber {口座番号をコピーするにはマスターパスワードを入力してください。} revealBankPin {PINを表示するにはマスターパスワードを入力してください。} copyBankPin {PINをコピーするにはマスターパスワードを入力してください。} revealTotpQR {認証コードのQRコードを表示するにはマスターパスワードを入力してください。} other {続行するにはマスターパスワードを入力してください。}}"
+repromptBiometricReason: "{action, select, copyPassword {パスワードをコピーするために認証} copyTOTP {認証コードをコピーするために認証} revealTOTP {認証コードを表示するために認証} revealPassword {パスワードを表示するために認証} revealCardNumber {カード番号を表示するために認証} copyCardNumber {カード番号をコピーするために認証} revealSecurityCode {セキュリティコードを表示するために認証} copySecurityCode {セキュリティコードをコピーするために認証} revealSSN {社会保障番号を表示するために認証} copySSN {社会保障番号をコピーするために認証} revealField {カスタムフィールドを表示するために認証} copyField {カスタムフィールドをコピーするために認証} revealPrivateKey {秘密鍵を表示するために認証} copyPrivateKey {秘密鍵をコピーするために認証} revealOldPassword {旧パスワードを表示するために認証} copyOldPassword {旧パスワードをコピーするために認証} editItem {アイテムを編集するために認証} cloneItem {アイテムを複製するために認証} archiveItem {アイテムをアーカイブするために認証} unarchiveItem {アーカイブを解除するために認証} downloadAttachment {添付ファイルをダウンロードするために認証} exportVault {保管庫をエクスポートするために認証} updateProtectedItem {保護されたアイテムを更新するために認証} revealAccountNumber {口座番号を表示するために認証} copyAccountNumber {口座番号をコピーするために認証} revealBankPin {PINを表示するために認証} copyBankPin {PINをコピーするために認証} revealTotpQR {認証コードのQRコードを表示するために認証} other {続行するために認証}}"
 repromptUnavailable: マスターパスワードの確認を利用できません。
 incorrectMasterPassword: マスターパスワードが正しくありません。
 
@@ -399,8 +430,8 @@ vaultSynced: 保管庫を同期しました
 
 # Editor
 
-newItemOfType: "{kind, select, login {新規ログイン} secureNote {新規セキュアメモ} card {新規カード} identity {新規 ID} sshKey {新規 SSH キー} other {新規アイテム}}"
-editItemOfType: "{kind, select, login {ログインを編集} secureNote {セキュアメモを編集} card {カードを編集} identity {ID を編集} sshKey {SSH キーを編集} other {アイテムを編集}}"
+newItemOfType: "{kind, select, login {新規ログイン} secureNote {新規セキュアメモ} card {新規カード} identity {新規 ID} sshKey {新規 SSH キー} bankAccount {新しい銀行口座} driversLicense {新しい運転免許証} passport {新しいパスポート} other {新規アイテム}}"
+editItemOfType: "{kind, select, login {ログインを編集} secureNote {セキュアメモを編集} card {カードを編集} identity {ID を編集} sshKey {SSH キーを編集} bankAccount {銀行口座を編集} driversLicense {運転免許証を編集} passport {パスポートを編集} other {アイテムを編集}}"
 unsavedChanges: 未保存の変更あり
 noChanges: 変更なし
 itemSection: アイテム
@@ -519,6 +550,7 @@ useUsername: このユーザー名を使用
 healthReused: 使い回し
 healthWeak: 弱いパスワード
 healthExpiringCards: 期限切れ間近のカード
+healthExpiringDocuments: 期限切れ間近の文書
 healthUnsecured: 安全でない HTTP
 healthFilterEmpty: このカテゴリーに問題はありません。
 healthAllClear: 問題ありません
@@ -536,6 +568,8 @@ weakOneClass: 1 種類の文字のみ使用
 weakGuessable: 推測されやすい
 cardExpired: "{expiry} に期限切れ"
 cardExpires: "{expiry} に期限切れ予定"
+documentExpired: "{expiry} に期限切れ"
+documentExpires: "{expiry} に期限切れ予定"
 
 # Backup and import
 
@@ -821,6 +855,33 @@ vaultItems: 保管庫のアイテム
 healthDuplicates: 重複
 bulkMoveStopped: 移動が完了しませんでした
 bulkMoveMaybePartial: "{reason} 一部のアイテムはすでにフォルダーに移動されている可能性があります。"
+mergeDuplicates: 統合…
+mergeDuplicatesConfirm: 統合
+mergeDuplicatesTitle: 重複を1つに統合しますか？
+mergeDuplicatesMessage: 「{name}」がパスワードとともに保持されます。他の{count, plural, other {# 件}}のウェブサイト、メモ、カスタムフィールドが追加され、それらのパスワードはパスワード履歴に入り、アイテム自体はゴミ箱に移動します。ゴミ箱からは復元できます。添付ファイルとパスキーはコピーされません。
+mergeDuplicatesDone: "{count, plural, other {# 件のログインを1つに統合}}"
+mergeDuplicatesFailed: 統合に失敗しました
+mergeDuplicatesPartial: "{count, plural, other {# 件をゴミ箱に移動できませんでした}}"
+mergedAuthenticatorKey: 統合された認証キー
+healthNoAuthenticator: 認証キーなし
+healthIncomplete: 不完全なログイン
+healthStale: 古いパスワード
+weaknessPersonal: ユーザー名またはウェブサイトを含む
+incompleteNoPassword: パスワードなし
+incompleteNoWebsite: ウェブサイトなし
+incompleteNoPasswordOrWebsite: パスワードもウェブサイトもなし
+staleSince: "{year}年から変更なし"
+healthNewPassword: 新しいパスワード
+switchToHTTPS: HTTPSに切り替え…
+switchToHTTPSConfirm: HTTPSに切り替え
+switchHTTPSTitle: HTTPSに切り替えますか？
+switchHTTPSMessage: 「{name}」は{old}の代わりに{new}を使用します。ウェブサイトがHTTPSに対応していない場合、ログインできなくなることがあります。エディターでいつでも元に戻せます。
+switchHTTPSDone: HTTPSに切り替えました
+trashExpiringSoon: "{count, plural, other {ゴミ箱の#件はまもなく完全に削除されます}}"
+weakPasswordDetail: "弱いパスワード：{reason}"
+expiredCard: 期限切れのカード
+expiredDocument: 期限切れの文書
+expired: 期限切れ
 
 # NSGo catalogs
 

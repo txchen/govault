@@ -145,7 +145,7 @@ func (a *app) written(w *profile.Writer, c *state.Cipher, err error, permission 
 	} else if c.OrganizationID != nil && *c.OrganizationID != "" {
 		shown.HidePassword = true
 	}
-	return success(itemJSON(&shown, nil))
+	return success(itemJSON(&shown))
 }
 
 func restrictedFor(w *profile.Writer, c *state.Cipher) bool {

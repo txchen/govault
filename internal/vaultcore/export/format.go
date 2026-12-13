@@ -50,6 +50,9 @@ type Item struct {
 	Card            *Card             `json:"card,omitempty"`
 	Identity        *Identity         `json:"identity,omitempty"`
 	SSHKey          *SSHKey           `json:"sshKey,omitempty"`
+	BankAccount     *BankAccount      `json:"bankAccount,omitempty"`
+	DriversLicense  *DriversLicense   `json:"driversLicense,omitempty"`
+	Passport        *Passport         `json:"passport,omitempty"`
 	CollectionIDs   []string          `json:"collectionIds,omitempty"`
 }
 
@@ -154,6 +157,49 @@ type SSHKey struct {
 	KeyFingerprint string `json:"keyFingerprint"`
 }
 
+type BankAccount struct {
+	BankName         *string `json:"bankName"`
+	NameOnAccount    *string `json:"nameOnAccount"`
+	AccountType      *string `json:"accountType"`
+	AccountNumber    *string `json:"accountNumber"`
+	RoutingNumber    *string `json:"routingNumber"`
+	BranchNumber     *string `json:"branchNumber"`
+	Pin              *string `json:"pin"`
+	SwiftCode        *string `json:"swiftCode"`
+	IBAN             *string `json:"iban"`
+	BankContactPhone *string `json:"bankContactPhone"`
+}
+
+type DriversLicense struct {
+	FirstName        *string `json:"firstName"`
+	MiddleName       *string `json:"middleName"`
+	LastName         *string `json:"lastName"`
+	DateOfBirth      *string `json:"dateOfBirth"`
+	LicenseNumber    *string `json:"licenseNumber"`
+	IssuingCountry   *string `json:"issuingCountry"`
+	IssuingState     *string `json:"issuingState"`
+	IssueDate        *string `json:"issueDate"`
+	ExpirationDate   *string `json:"expirationDate"`
+	IssuingAuthority *string `json:"issuingAuthority"`
+	LicenseClass     *string `json:"licenseClass"`
+}
+
+type Passport struct {
+	Surname                      *string `json:"surname"`
+	GivenName                    *string `json:"givenName"`
+	DateOfBirth                  *string `json:"dateOfBirth"`
+	Sex                          *string `json:"sex"`
+	BirthPlace                   *string `json:"birthPlace"`
+	Nationality                  *string `json:"nationality"`
+	IssuingCountry               *string `json:"issuingCountry"`
+	PassportNumber               *string `json:"passportNumber"`
+	PassportType                 *string `json:"passportType"`
+	NationalIdentificationNumber *string `json:"nationalIdentificationNumber"`
+	IssuingAuthority             *string `json:"issuingAuthority"`
+	IssueDate                    *string `json:"issueDate"`
+	ExpirationDate               *string `json:"expirationDate"`
+}
+
 func opt(s string) *string {
 	if s == "" {
 		return nil
@@ -241,6 +287,30 @@ func FromCipher(c *state.Cipher) Item {
 	}
 	if k := c.SSHKey; k != nil {
 		it.SSHKey = &SSHKey{PrivateKey: k.PrivateKey, PublicKey: k.PublicKey, KeyFingerprint: k.KeyFingerprint}
+	}
+	if b := c.BankAccount; b != nil {
+		it.BankAccount = &BankAccount{
+			BankName: opt(b.BankName), NameOnAccount: opt(b.NameOnAccount), AccountType: opt(b.AccountType),
+			AccountNumber: opt(b.AccountNumber), RoutingNumber: opt(b.RoutingNumber), BranchNumber: opt(b.BranchNumber),
+			Pin: opt(b.Pin), SwiftCode: opt(b.SwiftCode), IBAN: opt(b.IBAN), BankContactPhone: opt(b.BankContactPhone),
+		}
+	}
+	if l := c.DriversLicense; l != nil {
+		it.DriversLicense = &DriversLicense{
+			FirstName: opt(l.FirstName), MiddleName: opt(l.MiddleName), LastName: opt(l.LastName),
+			DateOfBirth: opt(l.DateOfBirth), LicenseNumber: opt(l.LicenseNumber), IssuingCountry: opt(l.IssuingCountry),
+			IssuingState: opt(l.IssuingState), IssueDate: opt(l.IssueDate), ExpirationDate: opt(l.ExpirationDate),
+			IssuingAuthority: opt(l.IssuingAuthority), LicenseClass: opt(l.LicenseClass),
+		}
+	}
+	if p := c.Passport; p != nil {
+		it.Passport = &Passport{
+			Surname: opt(p.Surname), GivenName: opt(p.GivenName), DateOfBirth: opt(p.DateOfBirth),
+			Sex: opt(p.Sex), BirthPlace: opt(p.BirthPlace), Nationality: opt(p.Nationality),
+			IssuingCountry: opt(p.IssuingCountry), PassportNumber: opt(p.PassportNumber), PassportType: opt(p.PassportType),
+			NationalIdentificationNumber: opt(p.NationalIdentificationNumber), IssuingAuthority: opt(p.IssuingAuthority),
+			IssueDate: opt(p.IssueDate), ExpirationDate: opt(p.ExpirationDate),
+		}
 	}
 	return it
 }
@@ -391,6 +461,45 @@ func mergeContent(c *state.Cipher, it Item) error {
 		}
 		c.SSHKey = out
 	}
+
+	if b := it.BankAccount; b != nil {
+		out := &state.BankAccount{
+			BankName: val(b.BankName), NameOnAccount: val(b.NameOnAccount), AccountType: val(b.AccountType),
+			AccountNumber: val(b.AccountNumber), RoutingNumber: val(b.RoutingNumber), BranchNumber: val(b.BranchNumber),
+			Pin: val(b.Pin), SwiftCode: val(b.SwiftCode), IBAN: val(b.IBAN), BankContactPhone: val(b.BankContactPhone),
+		}
+		if c.BankAccount != nil {
+			out.Extra, out.Shape = c.BankAccount.Extra, c.BankAccount.Shape
+		}
+		c.BankAccount = out
+	}
+
+	if l := it.DriversLicense; l != nil {
+		out := &state.DriversLicense{
+			FirstName: val(l.FirstName), MiddleName: val(l.MiddleName), LastName: val(l.LastName),
+			DateOfBirth: val(l.DateOfBirth), LicenseNumber: val(l.LicenseNumber), IssuingCountry: val(l.IssuingCountry),
+			IssuingState: val(l.IssuingState), IssueDate: val(l.IssueDate), ExpirationDate: val(l.ExpirationDate),
+			IssuingAuthority: val(l.IssuingAuthority), LicenseClass: val(l.LicenseClass),
+		}
+		if c.DriversLicense != nil {
+			out.Extra, out.Shape = c.DriversLicense.Extra, c.DriversLicense.Shape
+		}
+		c.DriversLicense = out
+	}
+
+	if p := it.Passport; p != nil {
+		out := &state.Passport{
+			Surname: val(p.Surname), GivenName: val(p.GivenName), DateOfBirth: val(p.DateOfBirth),
+			Sex: val(p.Sex), BirthPlace: val(p.BirthPlace), Nationality: val(p.Nationality),
+			IssuingCountry: val(p.IssuingCountry), PassportNumber: val(p.PassportNumber), PassportType: val(p.PassportType),
+			NationalIdentificationNumber: val(p.NationalIdentificationNumber), IssuingAuthority: val(p.IssuingAuthority),
+			IssueDate: val(p.IssueDate), ExpirationDate: val(p.ExpirationDate),
+		}
+		if c.Passport != nil {
+			out.Extra, out.Shape = c.Passport.Extra, c.Passport.Shape
+		}
+		c.Passport = out
+	}
 	return nil
 }
 
@@ -519,12 +628,12 @@ func sameMatch(a, b *int) bool {
 }
 
 // savable reports whether GoVault can create or update an item of this
-// type: login, secure note, card, identity and SSH key. Newer types, such
-// as a bank account, driver's license or passport, carry data it cannot
-// encode yet.
+// type: login, secure note, card, identity, SSH key, bank account,
+// driver's license and passport.
 func (it Item) savable() bool {
 	switch it.Type {
-	case api.CipherTypeLogin, api.CipherTypeSecureNote, api.CipherTypeCard, api.CipherTypeIdentity, api.CipherTypeSSHKey:
+	case api.CipherTypeLogin, api.CipherTypeSecureNote, api.CipherTypeCard, api.CipherTypeIdentity, api.CipherTypeSSHKey,
+		api.CipherTypeBankAccount, api.CipherTypeDriversLicense, api.CipherTypePassport:
 		return true
 	}
 	return false
@@ -543,6 +652,12 @@ func (it Item) complete() bool {
 		return it.Identity != nil
 	case api.CipherTypeSSHKey:
 		return it.SSHKey != nil
+	case api.CipherTypeBankAccount:
+		return it.BankAccount != nil
+	case api.CipherTypeDriversLicense:
+		return it.DriversLicense != nil
+	case api.CipherTypePassport:
+		return it.Passport != nil
 	}
 	return true
 }

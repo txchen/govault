@@ -640,7 +640,7 @@ func TestExportKeepsArchivedDate(t *testing.T) {
 }
 
 func TestImportSkipsTypesGoVaultCannotSave(t *testing.T) {
-	for _, typ := range []api.CipherType{api.CipherTypeBankAccount, api.CipherTypeDriversLicense, api.CipherTypePassport, 42} {
+	for _, typ := range []api.CipherType{42} {
 		var it Item
 		raw := fmt.Sprintf(`{"id":"x-%d","type":%d,"name":"Unsupported","bankAccount":{"accountNumber":"1"}}`, typ, typ)
 		if err := json.Unmarshal([]byte(raw), &it); err != nil {

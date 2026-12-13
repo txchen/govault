@@ -25,10 +25,9 @@ type VaultView struct {
 	// a complete export cannot leave out.
 	Unreadable []string
 
-	typeData map[string]map[string]any
-	enc      *api.SyncResponse
-	userKey  *crypto.SymmetricKey
-	orgKeys  map[string]*crypto.SymmetricKey
+	enc     *api.SyncResponse
+	userKey *crypto.SymmetricKey
+	orgKeys map[string]*crypto.SymmetricKey
 }
 
 // ViewProfile is the signed-in user.
@@ -102,7 +101,6 @@ func OpenVault(rawSync []byte, userKey *crypto.SymmetricKey) (*VaultView, error)
 			Premium: data.premium,
 		},
 		Unreadable: data.unreadable,
-		typeData:   map[string]map[string]any{},
 		enc:        &resp,
 		userKey:    ownKey,
 		orgKeys:    data.orgKeys,
@@ -112,17 +110,6 @@ func OpenVault(rawSync []byte, userKey *crypto.SymmetricKey) (*VaultView, error)
 		c := data.ciphers[enc.ID]
 		if c == nil {
 			continue
-		}
-		if field := typeDataField(enc.Type); field != "" {
-			obj, err := v.decryptTypeData(c, enc.Extra[field])
-			switch {
-			case err != nil && (c.OrganizationID == nil || *c.OrganizationID == ""):
-				// The item reads, but its body does not: an export
-				// would lose it.
-				v.Unreadable = append(v.Unreadable, c.ID)
-			case err == nil && obj != nil:
-				v.typeData[c.ID] = obj
-			}
 		}
 		v.Ciphers = append(v.Ciphers, c)
 	}
@@ -225,50 +212,6 @@ func (v *VaultView) DecryptCollections(enc []api.EncryptedCollection) []ViewColl
 		})
 	}
 	return out
-}
-
-// TypeData is the decrypted body of an item of a type GoVault has no
-// model for (bank account, driver's license, passport), or nil.
-func (v *VaultView) TypeData(cipherID string) map[string]any { return v.typeData[cipherID] }
-
-func typeDataField(t api.CipherType) string {
-	switch t {
-	case api.CipherTypeBankAccount:
-		return "bankAccount"
-	case api.CipherTypeDriversLicense:
-		return "driversLicense"
-	case api.CipherTypePassport:
-		return "passport"
-	}
-	return ""
-}
-
-// decryptTypeData decrypts every encrypted string of a flat type object.
-func (v *VaultView) decryptTypeData(c *Cipher, raw json.RawMessage) (map[string]any, error) {
-	if len(raw) == 0 || string(raw) == "null" {
-		return nil, nil
-	}
-	var fields map[string]any
-	if err := json.Unmarshal(raw, &fields); err != nil {
-		return nil, err
-	}
-	key, err := v.cipherKey(c)
-	if err != nil {
-		return nil, err
-	}
-	defer key.Zero()
-	for name, val := range fields {
-		s, ok := val.(string)
-		if !ok || crypto.ClassifyEncString(s) != crypto.IsEncString {
-			continue
-		}
-		plain, err := crypto.DecryptString(s, key)
-		if err != nil {
-			return nil, err
-		}
-		fields[name] = plain
-	}
-	return fields, nil
 }
 
 // cipherKey returns a copy of the key that encrypts c's fields.

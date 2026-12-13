@@ -107,6 +107,9 @@ func EditorPaneView(cx *core.Scope, m *AppModel) core.Node {
 											{Value: api.CipherTypeCard, Label: locales.TypeCard(cx)},
 											{Value: api.CipherTypeIdentity, Label: locales.TypeIdentity(cx)},
 											{Value: api.CipherTypeSSHKey, Label: locales.TypeSSHKey(cx)},
+											{Value: api.CipherTypeBankAccount, Label: locales.TypeBankAccount(cx)},
+											{Value: api.CipherTypeDriversLicense, Label: locales.TypeDriversLicense(cx)},
+											{Value: api.CipherTypePassport, Label: locales.TypePassport(cx)},
 										},
 										Value:    draftType.Get,
 										OnChange: func(t api.CipherType) { m.MutateDraft(func(d *EditDraft) { d.Type = t }) },
@@ -148,6 +151,12 @@ func EditorPaneView(cx *core.Scope, m *AppModel) core.Node {
 									return editorIdentityFields(m)
 								case api.CipherTypeSSHKey:
 									return editorSSHKeyFields(m)
+								case api.CipherTypeBankAccount:
+									return editorBankAccountFields(m)
+								case api.CipherTypeDriversLicense:
+									return editorDriversLicenseFields(m)
+								case api.CipherTypePassport:
+									return editorPassportFields(m)
 								default:
 									return nil
 								}
@@ -471,6 +480,63 @@ func editorSSHKeyFields(m *AppModel) core.Node {
 				},
 			},
 		},
+	))
+}
+
+func editorBankAccountFields(m *AppModel) core.Node {
+	cx := m.Scope
+	return section(locales.TypeBankAccount(cx), card(
+		formRow(locales.BankName(cx), draftInput(m, "editor-bank-name", locales.BankName(cx), func(d *EditDraft) string { return d.BankName }, func(d *EditDraft, v string) { d.BankName = v })),
+		formRow(locales.NameOnAccount(cx), draftInput(m, "editor-bank-name-on-account", locales.NameOnAccount(cx), func(d *EditDraft) string { return d.NameOnAccount }, func(d *EditDraft, v string) { d.NameOnAccount = v })),
+		formRow(locales.AccountType(cx), draftInput(m, "editor-bank-account-type", locales.AccountType(cx), func(d *EditDraft) string { return d.AccountType }, func(d *EditDraft, v string) { d.AccountType = v })),
+		formRow(locales.AccountNumber(cx), draftInputMono(m, "editor-bank-account-number", locales.AccountNumber(cx), func(d *EditDraft) string { return d.AccountNumber }, func(d *EditDraft, v string) { d.AccountNumber = v })),
+		formRow(locales.RoutingNumber(cx), draftInputMono(m, "editor-bank-routing-number", locales.RoutingNumber(cx), func(d *EditDraft) string { return d.RoutingNumber }, func(d *EditDraft, v string) { d.RoutingNumber = v })),
+		formRow(locales.BranchNumber(cx), draftInputMono(m, "editor-bank-branch-number", locales.BranchNumber(cx), func(d *EditDraft) string { return d.BranchNumber }, func(d *EditDraft, v string) { d.BranchNumber = v })),
+		formRow(locales.Pin(cx), draftInputMono(m, "editor-bank-pin", locales.Pin(cx), func(d *EditDraft) string { return d.BankPin }, func(d *EditDraft, v string) { d.BankPin = v })),
+		formRow(locales.SwiftCode(cx), draftInputMono(m, "editor-bank-swift", locales.SwiftCode(cx), func(d *EditDraft) string { return d.SwiftCode }, func(d *EditDraft, v string) { d.SwiftCode = v })),
+		formRow(locales.Iban(cx), draftInputMono(m, "editor-bank-iban", locales.Iban(cx), func(d *EditDraft) string { return d.IBAN }, func(d *EditDraft, v string) { d.IBAN = v })),
+		formRow(locales.BankContactPhone(cx), draftInput(m, "editor-bank-phone", locales.BankContactPhone(cx), func(d *EditDraft) string { return d.BankPhone }, func(d *EditDraft, v string) { d.BankPhone = v })),
+	))
+}
+
+func editorDriversLicenseFields(m *AppModel) core.Node {
+	cx := m.Scope
+	pair := func(a, b core.Node) core.Node {
+		return core.View{Class: "flex-1 flex-row items-center gap-2", Children: []core.Node{flexed(a), flexed(b)}}
+	}
+	return section(locales.TypeDriversLicense(cx), card(
+		formRow(locales.Name(cx), pair(
+			draftInput(m, "editor-lic-first-name", locales.FirstName(cx), func(d *EditDraft) string { return d.FirstName }, func(d *EditDraft, v string) { d.FirstName = v }),
+			draftInput(m, "editor-lic-last-name", locales.LastName(cx), func(d *EditDraft) string { return d.LastName }, func(d *EditDraft, v string) { d.LastName = v }),
+		)),
+		formRow(locales.MiddleName(cx), draftInput(m, "editor-lic-middle-name", locales.MiddleName(cx), func(d *EditDraft) string { return d.MiddleName }, func(d *EditDraft, v string) { d.MiddleName = v })),
+		formRow(locales.DateOfBirth(cx), draftInputMono(m, "editor-lic-dob", "1990-01-15", func(d *EditDraft) string { return d.LicDateOfBirth }, func(d *EditDraft, v string) { d.LicDateOfBirth = v })),
+		formRow(locales.LicenseNumber(cx), draftInputMono(m, "editor-lic-number", locales.LicenseNumber(cx), func(d *EditDraft) string { return d.License }, func(d *EditDraft, v string) { d.License = v })),
+		formRow(locales.IssuingCountry(cx), draftInput(m, "editor-lic-country", locales.IssuingCountry(cx), func(d *EditDraft) string { return d.LicIssuingCountry }, func(d *EditDraft, v string) { d.LicIssuingCountry = v })),
+		formRow(locales.IssuingState(cx), draftInput(m, "editor-lic-state", locales.IssuingState(cx), func(d *EditDraft) string { return d.LicIssuingState }, func(d *EditDraft, v string) { d.LicIssuingState = v })),
+		formRow(locales.IssueDate(cx), draftInputMono(m, "editor-lic-issue-date", "2020-06-01", func(d *EditDraft) string { return d.LicIssueDate }, func(d *EditDraft, v string) { d.LicIssueDate = v })),
+		formRow(locales.ExpirationDate(cx), draftInputMono(m, "editor-lic-expiration", "2028-06-01", func(d *EditDraft) string { return d.LicExpirationDate }, func(d *EditDraft, v string) { d.LicExpirationDate = v })),
+		formRow(locales.IssuingAuthority(cx), draftInput(m, "editor-lic-authority", locales.IssuingAuthority(cx), func(d *EditDraft) string { return d.LicIssuingAuthority }, func(d *EditDraft, v string) { d.LicIssuingAuthority = v })),
+		formRow(locales.LicenseClass(cx), draftInput(m, "editor-lic-class", locales.LicenseClass(cx), func(d *EditDraft) string { return d.LicLicenseClass }, func(d *EditDraft, v string) { d.LicLicenseClass = v })),
+	))
+}
+
+func editorPassportFields(m *AppModel) core.Node {
+	cx := m.Scope
+	return section(locales.TypePassport(cx), card(
+		formRow(locales.Surname(cx), draftInput(m, "editor-pass-surname", locales.Surname(cx), func(d *EditDraft) string { return d.PassSurname }, func(d *EditDraft, v string) { d.PassSurname = v })),
+		formRow(locales.GivenName(cx), draftInput(m, "editor-pass-given-name", locales.GivenName(cx), func(d *EditDraft) string { return d.PassGivenName }, func(d *EditDraft, v string) { d.PassGivenName = v })),
+		formRow(locales.DateOfBirth(cx), draftInputMono(m, "editor-pass-dob", "1990-01-15", func(d *EditDraft) string { return d.PassDateOfBirth }, func(d *EditDraft, v string) { d.PassDateOfBirth = v })),
+		formRow(locales.Sex(cx), draftInput(m, "editor-pass-sex", locales.Sex(cx), func(d *EditDraft) string { return d.PassSex }, func(d *EditDraft, v string) { d.PassSex = v })),
+		formRow(locales.PassportType(cx), draftInput(m, "editor-pass-type", locales.PassportType(cx), func(d *EditDraft) string { return d.PassType }, func(d *EditDraft, v string) { d.PassType = v })),
+		formRow(locales.BirthPlace(cx), draftInput(m, "editor-pass-birth-place", locales.BirthPlace(cx), func(d *EditDraft) string { return d.PassBirthPlace }, func(d *EditDraft, v string) { d.PassBirthPlace = v })),
+		formRow(locales.Nationality(cx), draftInput(m, "editor-pass-nationality", locales.Nationality(cx), func(d *EditDraft) string { return d.PassNationality }, func(d *EditDraft, v string) { d.PassNationality = v })),
+		formRow(locales.IssuingCountry(cx), draftInput(m, "editor-pass-country", locales.IssuingCountry(cx), func(d *EditDraft) string { return d.PassIssuingCountry }, func(d *EditDraft, v string) { d.PassIssuingCountry = v })),
+		formRow(locales.PassportNumber(cx), draftInputMono(m, "editor-pass-number", locales.PassportNumber(cx), func(d *EditDraft) string { return d.Passport }, func(d *EditDraft, v string) { d.Passport = v })),
+		formRow(locales.NationalIdentificationNumber(cx), draftInputMono(m, "editor-pass-national-id", locales.NationalIdentificationNumber(cx), func(d *EditDraft) string { return d.PassNationalID }, func(d *EditDraft, v string) { d.PassNationalID = v })),
+		formRow(locales.IssuingAuthority(cx), draftInput(m, "editor-pass-authority", locales.IssuingAuthority(cx), func(d *EditDraft) string { return d.PassIssuingAuthority }, func(d *EditDraft, v string) { d.PassIssuingAuthority = v })),
+		formRow(locales.IssueDate(cx), draftInputMono(m, "editor-pass-issue-date", "2020-06-01", func(d *EditDraft) string { return d.PassIssueDate }, func(d *EditDraft, v string) { d.PassIssueDate = v })),
+		formRow(locales.ExpirationDate(cx), draftInputMono(m, "editor-pass-expiration", "2030-06-01", func(d *EditDraft) string { return d.PassExpirationDate }, func(d *EditDraft, v string) { d.PassExpirationDate = v })),
 	))
 }
 
