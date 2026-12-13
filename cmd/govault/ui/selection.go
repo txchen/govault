@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/nsgo-dev/nsgo/base"
+	"github.com/nsgo-dev/nsgo/base/dragdrop"
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/desktop"
 	"github.com/nsgo-dev/nsgo/icons/lucide"
@@ -376,6 +377,157 @@ func inFolder(c *state.Cipher, folderID string) bool {
 		return folderID == ""
 	}
 	return *c.FolderID == folderID
+}
+
+// A drag from the list carries a folderDrag: the movable items it moves,
+// which are the selection when the dragged row is in it and that row alone
+// otherwise, and the dragged row's summary for the preview. Dropping it on
+// a sidebar folder runs the same move as the folder picker, without the
+// picker; the picker stays the route for those who cannot drag.
+type folderDrag struct {
+	ids   []string
+	first state.CipherSummary
+}
+
+// folderDropState is the sidebar folder a drag is over, "" for No Folder
+// while active.
+type folderDropState struct {
+	active   bool
+	folderID string
+}
+
+// itemDragData samples what dragging the row id carries, or nil when the
+// drag moves nothing: while editing, offline or otherwise unwritable, and
+// for items in Trash, which folder placement does not apply to.
+func (m *AppModel) itemDragData(id string, first state.CipherSummary) any {
+	if m.EditMode.Get() || !m.writesAllowed() {
+		return nil
+	}
+	ids := []string{id}
+	if m.ListSelection.Has(id) {
+		ids = m.SelectedIDs()
+	}
+	d := folderDrag{first: first}
+	for _, cid := range ids {
+		c, err := m.Core.GetCipher(cid)
+		if err == nil && c.DeletedDate == nil {
+			d.ids = append(d.ids, cid)
+		}
+	}
+	if len(d.ids) == 0 {
+		return nil
+	}
+	return d
+}
+
+// acceptsFolderDrop reports whether dropping data on folderID, "" for No
+// Folder, would move at least one carried item: writes are allowed, the
+// folder still exists, and not everything carried is already there.
+func (m *AppModel) acceptsFolderDrop(data any, folderID string) bool {
+	d, ok := data.(folderDrag)
+	if !ok || len(d.ids) == 0 || !m.writesAllowed() {
+		return false
+	}
+	if folderID != "" && !m.hasFolder(folderID) {
+		return false
+	}
+	for _, id := range d.ids {
+		if c, err := m.Core.GetCipher(id); err == nil && !inFolder(c, folderID) {
+			return true
+		}
+	}
+	return false
+}
+
+func (m *AppModel) hasFolder(id string) bool {
+	for _, f := range m.Folders.Get() {
+		if f.ID == id {
+			return true
+		}
+	}
+	return false
+}
+
+// dropOnFolder moves the carried items to folderID, rechecked at the drop.
+func (m *AppModel) dropOnFolder(data any, folderID string) {
+	d, ok := data.(folderDrag)
+	if !ok || !m.acceptsFolderDrop(d, folderID) {
+		return
+	}
+	var items []*state.Cipher
+	for _, id := range d.ids {
+		if c, err := m.Core.GetCipher(id); err == nil && c.DeletedDate == nil {
+			items = append(items, c)
+		}
+	}
+	m.moveSelection(items, folderID)
+}
+
+// CancelItemDragNow cancels a drag of list items in flight, for Escape:
+// the listbox holds focus, so Escape does not reach the drag's own cancel,
+// and unmounting the sources ends the drag without dropping. The sources
+// restore themselves when the drag ends.
+func (m *AppModel) CancelItemDragNow() {
+	if m.DraggingItems.Get() {
+		m.CancelItemDrag.Set(true)
+	}
+}
+
+// folderDropTarget makes view a drop target for list-item drags on
+// folderID, "" for No Folder, lighting the row while a drag is over it.
+func folderDropTarget(m *AppModel, folderID string, view core.View) core.Node {
+	return dragdrop.Target{
+		View:   view,
+		Accept: func(data any) bool { return m.acceptsFolderDrop(data, folderID) },
+		OnEnter: func(dragdrop.Event) {
+			m.FolderDrop.Set(folderDropState{active: true, folderID: folderID})
+		},
+		OnLeave: func(dragdrop.Event) {
+			if m.FolderDrop.Get() == (folderDropState{active: true, folderID: folderID}) {
+				m.FolderDrop.Set(folderDropState{})
+			}
+		},
+		OnDrop: func(e dragdrop.Event) { m.dropOnFolder(e.Data, folderID) },
+	}
+}
+
+// folderDropHighlighted reports whether a drag is over folderID.
+func (m *AppModel) folderDropHighlighted(folderID string) bool {
+	d := m.FolderDrop.Get()
+	return d.active && d.folderID == folderID
+}
+
+// folderDropStyle rings a folder row a drag is over.
+func (m *AppModel) folderDropStyle(folderID string) core.Style {
+	if m.folderDropHighlighted(folderID) {
+		return core.Style{Shadows: []core.BoxShadow{core.Ring(2, m.Scope.Palette().Selection)}}
+	}
+	return core.Style{}
+}
+
+// dragPreview is the pill that follows the pointer: the dragged item's
+// emblem and name, or the count when the selection travels together.
+func (m *AppModel) dragPreview(data any) core.Node {
+	d, ok := data.(folderDrag)
+	if !ok || len(d.ids) == 0 {
+		return core.View{}
+	}
+	label := d.first.Name
+	if len(d.ids) > 1 {
+		label = locales.ItemsSelected(m.Scope, len(d.ids))
+	}
+	return core.View{
+		TestID: "vault-drag-preview",
+		Class:  "flex-row items-center gap-2 pl-1.5 pr-3 py-1.5 rounded-[10px] bg-gv-card border border-gv-line",
+		Style: core.Style{Shadows: []core.BoxShadow{
+			ui.Shadow(0, 8, 20, 0, core.RGBA(0x000000, 0.20)),
+			core.Ring(0.5, core.RGBA(0x000000, 0.10)),
+		}},
+		Children: []core.Node{
+			siteEmblem(m, d.first.URIs, d.first.Name, d.first.Type, d.first.Subtitle, 22),
+			core.Text{MaxLines: 1, Class: "text-[12.5px] font-medium text-gv-fg", Content: label},
+		},
+	}
 }
 
 // bulkResult names what an action did, for its result message.

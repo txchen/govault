@@ -166,7 +166,7 @@ On a free bitwarden.com account, GoVault shows the verification codes of your lo
 - **Vault Health**: reused and weak passwords, expiring cards, unsecured websites and duplicate logins, checked entirely on your device.
 - **Encrypted backup**: export a password-protected, Bitwarden-compatible JSON file.
 - **Reviewed import**: import Bitwarden JSON exports and approve each change. Nothing in your vault is overwritten unless you choose to.
-- **Multi-select and bulk actions**: Move to Folder, Move to Trash, Archive and Unarchive, Restore, and Delete Permanently.
+- **Multi-select and bulk actions**: Move to Folder, Move to Trash, Archive and Unarchive, Restore, and Delete Permanently. Drag items onto a sidebar folder (or No Folder) to move them there as well.
 - Clone items, empty Trash, folders, favorites, password and passphrase generator.
 - Website icons from your own server, with a switch to turn them off.
 

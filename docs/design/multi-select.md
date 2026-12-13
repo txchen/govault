@@ -12,6 +12,7 @@ Select items directly in the middle pane. One selected item opens its detail. Tw
 | Esc | Dismiss the current menu or dialog first. In the list, clear the selection. Preserve the editor’s existing cancel and unsaved-draft behavior. |
 | Delete, including the Mac backward Delete key | With list focus, confirm Move to Trash for the selection. In Trash this key does nothing. Permanent deletion requires its named action. |
 | Secondary click | On a selected row, open the menu for the entire selection. On another row, select it alone and open its single-item menu. |
+| Drag a row onto a sidebar folder or No Folder | Move the selection to that folder, or the row alone when it is not selected, without opening the picker. The folder lights while the drag is over it and takes the drop only when something would move; Escape cancels. In Trash, offline or while editing, a drag moves nothing. |
 
 For example, search for “conference”, select all matches and choose **Move to Folder…**. The picker lists personal folders and **No Folder**. Its **Move** button commits the choice. In Trash, select a range and choose **Restore** to bring it back, or **Delete Permanently…** to review the count and confirm. **Empty Trash** continues to target the whole Trash.
 

@@ -500,9 +500,16 @@ type AppModel struct {
 	BulkBusy                        *core.Signal[bool]
 	BulkDialog                      *core.Signal[*BulkDialog]
 	BulkFolder                      *core.Signal[string]
-	ActiveCipher                    *core.Signal[*state.Cipher]
-	RevealPW                        *core.Signal[bool]
-	RevealCard                      *core.Signal[bool]
+	// FolderDrop is the sidebar folder a drag of list items is over, if any.
+	FolderDrop *core.Signal[folderDropState]
+	// DraggingItems is set while a drag of list items is in flight, so the
+	// list shortcuts stay out of it. CancelItemDrag cancels it: the row
+	// sources unmount, which ends the drag without dropping.
+	DraggingItems  *core.Signal[bool]
+	CancelItemDrag *core.Signal[bool]
+	ActiveCipher   *core.Signal[*state.Cipher]
+	RevealPW       *core.Signal[bool]
+	RevealCard     *core.Signal[bool]
 	// TOTPRevealedID is the item whose protected TOTP code was revealed.
 	TOTPRevealedID *core.Signal[string]
 
@@ -755,6 +762,9 @@ func NewAppModel(app *core.Scope, coreSvc state.VaultService, hooks PlatformHook
 	m.BulkBusy = core.NewSignal(app, false)
 	m.BulkDialog = core.NewSignal[*BulkDialog](app, nil)
 	m.BulkFolder = core.NewSignal(app, "")
+	m.FolderDrop = core.NewSignal(app, folderDropState{})
+	m.DraggingItems = core.NewSignal(app, false)
+	m.CancelItemDrag = core.NewSignal(app, false)
 	// The list shows the item SelectedID opens, however it was opened; a
 	// selection of several leaves SelectedID empty and stays.
 	app.Effect(func() {

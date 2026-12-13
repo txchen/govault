@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"github.com/nsgo-dev/nsgo/base"
+	"github.com/nsgo-dev/nsgo/base/dragdrop"
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/desktop"
 	"github.com/nsgo-dev/nsgo/icons/lucide"
@@ -21,7 +22,9 @@ func UnlockedShellView(cx *core.Scope, m *AppModel) core.Node {
 		m.SidebarW.Set(sw)
 		m.ListW.Set(lw)
 	}
-	return core.View{
+	// One drag area for the shell: list rows are drag sources and sidebar
+	// folders are their targets.
+	return dragdrop.Area{Children: []core.Node{core.View{
 		TestID: "vault-shell",
 		Class:  "flex-1 flex-row bg-gv-list",
 		OnLayout: func(b core.Bounds) {
@@ -87,7 +90,7 @@ func UnlockedShellView(cx *core.Scope, m *AppModel) core.Node {
 				},
 			},
 		},
-	}
+	}}}
 }
 
 func (m *AppModel) filterTitle() string {
@@ -277,6 +280,9 @@ type sidebarEntry struct {
 	badge  bool
 	active func() bool
 	press  func()
+	// dropFolder, when set, makes the row a drop target for a drag of list
+	// items: the folder items move to, "" for No Folder.
+	dropFolder *string
 }
 
 func sidebarView(cx *core.Scope, m *AppModel) core.Node {
@@ -312,13 +318,13 @@ func sidebarView(cx *core.Scope, m *AppModel) core.Node {
 			core.View{
 				Class: "px-2.5 pb-1.5 gap-px",
 				Children: []core.Node{
-					sidebarRow(sidebarEntry{
+					sidebarRow(m, sidebarEntry{
 						testID: "sidebar-all", label: locales.AllItems(cx), glyph: lucide.LayoutGrid, tint: 0x2f6fe4,
 						count:  func() int { return m.AllCounts.Get().All },
 						active: vaultActive(IsAllItemsFilter),
 						press:  func() { m.SetSidebarFilter(state.SearchFilter{Category: state.FilterAll}) },
 					}),
-					sidebarRow(sidebarEntry{
+					sidebarRow(m, sidebarEntry{
 						testID: "sidebar-favorites", label: locales.Favorites(cx), glyph: lucide.Star, tint: 0xf0a20b,
 						count:  func() int { return m.AllCounts.Get().Favorites },
 						active: vaultActive(func(f state.SearchFilter) bool { return f.Category == state.FilterFavorites }),
@@ -330,11 +336,11 @@ func sidebarView(cx *core.Scope, m *AppModel) core.Node {
 				Class: "flex-1 px-2.5 pb-3",
 				Children: []core.Node{
 					sidebarHeader(locales.Categories(cx), nil),
-					sidebarRow(typeEntry("sidebar-type-login", typePluralLabel(cx, api.CipherTypeLogin), api.CipherTypeLogin, lucide.Globe, 0x0a84ff, func(c VaultCounts) int { return c.Login })),
-					sidebarRow(typeEntry("sidebar-type-card", typePluralLabel(cx, api.CipherTypeCard), api.CipherTypeCard, lucide.CreditCard, 0x2fb35a, func(c VaultCounts) int { return c.Card })),
-					sidebarRow(typeEntry("sidebar-type-identity", typePluralLabel(cx, api.CipherTypeIdentity), api.CipherTypeIdentity, lucide.IdCard, 0xa25ddc, func(c VaultCounts) int { return c.Identity })),
-					sidebarRow(typeEntry("sidebar-type-note", typePluralLabel(cx, api.CipherTypeSecureNote), api.CipherTypeSecureNote, lucide.StickyNote, 0xf08a0a, func(c VaultCounts) int { return c.SecureNote })),
-					sidebarRow(typeEntry("sidebar-type-ssh", typePluralLabel(cx, api.CipherTypeSSHKey), api.CipherTypeSSHKey, lucide.KeyRound, 0x6b7a90, func(c VaultCounts) int { return c.SSHKey })),
+					sidebarRow(m, typeEntry("sidebar-type-login", typePluralLabel(cx, api.CipherTypeLogin), api.CipherTypeLogin, lucide.Globe, 0x0a84ff, func(c VaultCounts) int { return c.Login })),
+					sidebarRow(m, typeEntry("sidebar-type-card", typePluralLabel(cx, api.CipherTypeCard), api.CipherTypeCard, lucide.CreditCard, 0x2fb35a, func(c VaultCounts) int { return c.Card })),
+					sidebarRow(m, typeEntry("sidebar-type-identity", typePluralLabel(cx, api.CipherTypeIdentity), api.CipherTypeIdentity, lucide.IdCard, 0xa25ddc, func(c VaultCounts) int { return c.Identity })),
+					sidebarRow(m, typeEntry("sidebar-type-note", typePluralLabel(cx, api.CipherTypeSecureNote), api.CipherTypeSecureNote, lucide.StickyNote, 0xf08a0a, func(c VaultCounts) int { return c.SecureNote })),
+					sidebarRow(m, typeEntry("sidebar-type-ssh", typePluralLabel(cx, api.CipherTypeSSHKey), api.CipherTypeSSHKey, lucide.KeyRound, 0x6b7a90, func(c VaultCounts) int { return c.SSHKey })),
 					foldersHeader(m, ui.Button{
 						TestID:   "sidebar-add-folder",
 						Icon:     lucide.Plus,
@@ -373,31 +379,31 @@ func sidebarView(cx *core.Scope, m *AppModel) core.Node {
 						},
 					},
 					sidebarHeader(locales.Tools(cx), nil),
-					sidebarRow(sidebarEntry{
+					sidebarRow(m, sidebarEntry{
 						testID: "sidebar-generator", label: locales.Generator(cx), glyph: lucide.WandSparkles, tint: 0x14a3b8,
 						active: func() bool { return m.Route.Get() == RouteGenerator },
 						press:  route(RouteGenerator),
 					}),
-					sidebarRow(sidebarEntry{
+					sidebarRow(m, sidebarEntry{
 						testID: "sidebar-health", label: locales.VaultHealth(cx), glyph: lucide.HeartPulse, tint: 0xe5484d,
 						count:  func() int { return m.Health.Get().TotalIssues() },
 						badge:  true,
 						active: func() bool { return m.Route.Get() == RouteHealth },
 						press:  route(RouteHealth),
 					}),
-					sidebarRow(sidebarEntry{
+					sidebarRow(m, sidebarEntry{
 						testID: "sidebar-archive", label: locales.Archive(cx), glyph: lucide.Archive, tint: 0x8e8e93,
 						count:  func() int { return m.AllCounts.Get().Archive },
 						active: vaultActive(func(f state.SearchFilter) bool { return f.Category == state.FilterArchive }),
 						press:  func() { m.SetSidebarFilter(state.SearchFilter{Category: state.FilterArchive}) },
 					}),
-					sidebarRow(sidebarEntry{
+					sidebarRow(m, sidebarEntry{
 						testID: "sidebar-trash", label: locales.Trash(cx), glyph: lucide.Trash, tint: 0x8e8e93,
 						count:  func() int { return m.AllCounts.Get().Trash },
 						active: vaultActive(func(f state.SearchFilter) bool { return f.Category == state.FilterTrash }),
 						press:  func() { m.SetSidebarFilter(state.SearchFilter{Category: state.FilterTrash}) },
 					}),
-					sidebarRow(sidebarEntry{
+					sidebarRow(m, sidebarEntry{
 						testID: "sidebar-settings", label: locales.Settings(cx), glyph: lucide.Settings, tint: 0x7c7c84,
 						active: func() bool { return m.Route.Get() == RouteSettings },
 						press:  route(RouteSettings),
@@ -416,11 +422,14 @@ func foldersList(cx *core.Scope, m *AppModel, vaultActive func(func(state.Search
 		for _, f := range folders {
 			rows = append(rows, folderRow(cx, m, f))
 		}
-		rows = append(rows, sidebarRow(sidebarEntry{
+		noFolder := ""
+		rows = append(rows, sidebarRow(m, sidebarEntry{
 			testID: "sidebar-no-folder", label: locales.NoFolder(cx), glyph: lucide.Folder,
 			count:  func() int { return m.AllCounts.Get().NoFolder },
 			active: vaultActive(func(f state.SearchFilter) bool { return f.Category == state.FilterNoFolder }),
 			press:  func() { m.SetSidebarFilter(state.SearchFilter{Category: state.FilterNoFolder}) },
+			// Dropping here moves items out of every folder.
+			dropFolder: &noFolder,
 		}))
 		return core.View{Class: "gap-px", Children: rows}
 	})
@@ -487,7 +496,7 @@ func collectionsList(m *AppModel, vaultActive func(func(state.SearchFilter) bool
 					continue
 				}
 				id := col.ID
-				rows = append(rows, sidebarRow(sidebarEntry{
+				rows = append(rows, sidebarRow(m, sidebarEntry{
 					testID: "sidebar-collection", label: col.Name, glyph: lucide.Library,
 					count:  func() int { return m.AllCounts.Get().ByCollection[id] },
 					active: vaultActive(func(f state.SearchFilter) bool { return f.CollectionID == id }),
@@ -522,7 +531,7 @@ func sidebarHeader(title string, trailing core.Node) core.Node {
 	}
 }
 
-func sidebarRow(e sidebarEntry) core.Node {
+func sidebarRow(m *AppModel, e sidebarEntry) core.Node {
 	var lead core.Node
 	if e.tint != 0 {
 		lead = iconTile(e.glyph, e.tint)
@@ -565,7 +574,7 @@ func sidebarRow(e sidebarEntry) core.Node {
 			ContentFunc: func() string { return fmt.Sprintf("%d", e.count()) },
 		})
 	}
-	return sidebarTooltip(e.label, core.View{
+	row := core.View{
 		TestID:     e.testID,
 		Accessible: true,
 		Label:      e.label,
@@ -576,14 +585,28 @@ func sidebarRow(e sidebarEntry) core.Node {
 			return fmt.Sprintf("%d", e.count())
 		},
 		ClassFunc: func() string {
+			if e.dropFolder != nil && m.folderDropHighlighted(*e.dropFolder) {
+				return "flex-row items-center gap-2 h-[28px] px-2 rounded-[6px] bg-gv-accent-soft"
+			}
 			if e.active() {
 				return "flex-row items-center gap-2 h-[28px] px-2 rounded-[6px] bg-gv-sel"
 			}
 			return "flex-row items-center gap-2 h-[28px] px-2 rounded-[6px]"
 		},
+		StyleFunc: func() core.Style {
+			if e.dropFolder != nil {
+				return m.folderDropStyle(*e.dropFolder)
+			}
+			return core.Style{}
+		},
 		OnPress:  func(core.PressEvent) { e.press() },
 		Children: children,
-	})
+	}
+	var node core.Node = row
+	if e.dropFolder != nil {
+		node = folderDropTarget(m, *e.dropFolder, row)
+	}
+	return sidebarTooltip(e.label, node)
 }
 
 // sidebarTooltip shows a sidebar row's whole label as the pointer rests on
@@ -608,7 +631,7 @@ func folderRow(cx *core.Scope, m *AppModel, folder state.Folder) core.Node {
 	active := func() bool {
 		return m.Route.Get() == RouteVault && m.SidebarFilter.Get().FolderID == folder.ID
 	}
-	return sidebarTooltip(folder.Name, core.View{
+	view := core.View{
 		TestID: "sidebar-folder",
 		// One element for screen readers, whose actions are the folder menu's.
 		Accessible: true,
@@ -632,11 +655,15 @@ func folderRow(cx *core.Scope, m *AppModel, folder state.Folder) core.Node {
 			}
 		},
 		ClassFunc: func() string {
+			if m.folderDropHighlighted(folder.ID) {
+				return "flex-row items-center gap-2 h-[28px] pl-2 pr-1 rounded-[6px] bg-gv-accent-soft"
+			}
 			if active() {
 				return "flex-row items-center gap-2 h-[28px] pl-2 pr-1 rounded-[6px] bg-gv-sel"
 			}
 			return "flex-row items-center gap-2 h-[28px] pl-2 pr-1 rounded-[6px]"
 		},
+		StyleFunc: func() core.Style { return m.folderDropStyle(folder.ID) },
 		OnPress: func(core.PressEvent) {
 			m.SetSidebarFilter(state.SearchFilter{Category: state.FilterAll, FolderID: folder.ID})
 		},
@@ -679,7 +706,8 @@ func folderRow(cx *core.Scope, m *AppModel, folder state.Folder) core.Node {
 				},
 			},
 		},
-	})
+	}
+	return sidebarTooltip(folder.Name, folderDropTarget(m, folder.ID, view))
 }
 
 func syncFooter(m *AppModel) core.Node {
@@ -1006,84 +1034,105 @@ func itemListPane(cx *core.Scope, m *AppModel) core.Node {
 							})
 						},
 					}
-					return core.View{
-						Class: "px-2",
+					rowView := core.View{
+						TestID: "vault-row",
+						ClassFunc: func() string {
+							if selected() {
+								return "flex-row items-center gap-2.5 h-[52px] px-2.5 rounded-[8px] bg-gv-accent"
+							}
+							return "flex-row items-center gap-2.5 h-[52px] px-2.5 rounded-[8px]"
+						},
+						OnContextMenu: func(ev core.ContextMenuEvent) {
+							it, ok := itemAt()
+							switch {
+							case !ok:
+							case m.MultiSelected() && m.ListSelection.Has(it.ID):
+								selectionMenu(cx, m, ev.PagePosition)
+							default:
+								rowMenu(cx, m, it.ID, ev.PagePosition)
+							}
+						},
 						Children: []core.Node{
+							core.Dynamic(func(cx *core.Scope) core.Node {
+								it, ok := itemAt()
+								if !ok {
+									return core.View{Style: core.Style{Width: core.Pt(32), Height: core.Pt(32)}}
+								}
+								return siteEmblem(m, it.URIs, it.Name, it.Type, it.Subtitle, 32)
+							}),
 							core.View{
-								TestID: "vault-row",
-								ClassFunc: func() string {
-									if selected() {
-										return "flex-row items-center gap-2.5 h-[52px] px-2.5 rounded-[8px] bg-gv-accent"
-									}
-									return "flex-row items-center gap-2.5 h-[52px] px-2.5 rounded-[8px]"
-								},
-								OnContextMenu: func(ev core.ContextMenuEvent) {
-									it, ok := itemAt()
-									switch {
-									case !ok:
-									case m.MultiSelected() && m.ListSelection.Has(it.ID):
-										selectionMenu(cx, m, ev.PagePosition)
-									default:
-										rowMenu(cx, m, it.ID, ev.PagePosition)
-									}
-								},
+								Class: "flex-1 overflow-hidden gap-[2px]",
 								Children: []core.Node{
-									core.Dynamic(func(cx *core.Scope) core.Node {
-										it, ok := itemAt()
-										if !ok {
-											return core.View{Style: core.Style{Width: core.Pt(32), Height: core.Pt(32)}}
-										}
-										return siteEmblem(m, it.URIs, it.Name, it.Type, it.Subtitle, 32)
-									}),
-									core.View{
-										Class: "flex-1 overflow-hidden gap-[2px]",
-										Children: []core.Node{
-											core.Text{
-												MaxLines: 1,
-												ClassFunc: func() string {
-													if selected() {
-														return "text-[13px] font-semibold text-white"
-													}
-													return "text-[13px] font-semibold text-gv-fg"
-												},
-												ContentFunc: func() string {
-													it, _ := itemAt()
-													return it.Name
-												},
-											},
-											core.Text{
-												MaxLines: 1,
-												ClassFunc: func() string {
-													if selected() {
-														return "text-[12px] text-white/80"
-													}
-													return "text-[12px] text-gv-fg2"
-												},
-												ContentFunc: func() string {
-													it, ok := itemAt()
-													if !ok {
-														return ""
-													}
-													if it.Subtitle != "" {
-														return it.Subtitle
-													}
-													return CipherTypeLabel(cx, it.Type)
-												},
-											},
+									core.Text{
+										MaxLines: 1,
+										ClassFunc: func() string {
+											if selected() {
+												return "text-[13px] font-semibold text-white"
+											}
+											return "text-[13px] font-semibold text-gv-fg"
+										},
+										ContentFunc: func() string {
+											it, _ := itemAt()
+											return it.Name
 										},
 									},
-									core.View{
-										Class: "flex-row items-center gap-1.5",
-										Children: []core.Node{
-											indicator(flag(func(s state.CipherSummary) bool { return s.Reprompt == 1 }), lucide.LockKeyhole, 12, "text-gv-fg3"),
-											indicator(flag(func(s state.CipherSummary) bool { return s.HasTOTP }), lucide.Timer, 12.5, "text-gv-fg3"),
-											passkey,
-											indicator(flag(func(s state.CipherSummary) bool { return s.Favorite }), FilledStar, 11.5, "text-gv-star"),
+									core.Text{
+										MaxLines: 1,
+										ClassFunc: func() string {
+											if selected() {
+												return "text-[12px] text-white/80"
+											}
+											return "text-[12px] text-gv-fg2"
+										},
+										ContentFunc: func() string {
+											it, ok := itemAt()
+											if !ok {
+												return ""
+											}
+											if it.Subtitle != "" {
+												return it.Subtitle
+											}
+											return CipherTypeLabel(cx, it.Type)
 										},
 									},
 								},
 							},
+							core.View{
+								Class: "flex-row items-center gap-1.5",
+								Children: []core.Node{
+									indicator(flag(func(s state.CipherSummary) bool { return s.Reprompt == 1 }), lucide.LockKeyhole, 12, "text-gv-fg3"),
+									indicator(flag(func(s state.CipherSummary) bool { return s.HasTOTP }), lucide.Timer, 12.5, "text-gv-fg3"),
+									passkey,
+									indicator(flag(func(s state.CipherSummary) bool { return s.Favorite }), FilledStar, 11.5, "text-gv-star"),
+								},
+							},
 						},
+					}
+					source := dragdrop.Source{
+						View: rowView,
+						Data: func() any {
+							it, ok := itemAt()
+							if !ok {
+								return nil
+							}
+							return m.itemDragData(it.ID, it)
+						},
+						Preview: func(data any) core.Node { return m.dragPreview(data) },
+						OnStart: func(any) { m.DraggingItems.Set(true) },
+						OnEnd: func(dragdrop.Result) {
+							m.DraggingItems.Set(false)
+							m.CancelItemDrag.Set(false)
+						},
+					}
+					// CancelItemDrag unmounts the sources, which ends a drag
+					// without dropping; the plain row stands in meanwhile.
+					return core.View{
+						Class: "px-2",
+						Children: []core.Node{core.Show{
+							When: func() bool { return !m.CancelItemDrag.Get() },
+							Then: func(*core.Scope) core.Node { return source },
+							Else: func(*core.Scope) core.Node { return rowView },
+						}},
 					}
 				},
 			}, m)}},
