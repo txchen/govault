@@ -3,6 +3,7 @@ package ui
 import (
 	"context"
 	"strings"
+	"time"
 
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/ui"
@@ -13,6 +14,26 @@ import (
 // TrashDeletable counts the items in Trash the user may delete permanently.
 func (m *AppModel) TrashDeletable() int {
 	return len(m.Core.TrashSelection().Items)
+}
+
+// trashExpiryAge is how long an item may sit in Trash before the server
+// deletes it permanently; the Trash view warns in the last days.
+const trashExpiryAge = 25 * 24 * time.Hour
+
+// ExpiringTrashCount counts items in Trash deleted at least
+// trashExpiryAge ago, whose permanent deletion is near.
+func (m *AppModel) ExpiringTrashCount() int {
+	return expiringTrashCount(m.Core.AllCiphers(), time.Now())
+}
+
+func expiringTrashCount(ciphers []*state.Cipher, now time.Time) int {
+	n := 0
+	for _, c := range ciphers {
+		if c != nil && c.DeletedDate != nil && c.DeletedDate.Before(now.Add(-trashExpiryAge)) {
+			n++
+		}
+	}
+	return n
 }
 
 func (m *AppModel) EmptyTrash(cx *core.Scope) {

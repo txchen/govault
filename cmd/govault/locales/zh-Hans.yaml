@@ -17,6 +17,7 @@ restore: 恢复
 verify: 验证
 copy: 复制
 undo: 撤销
+retry: 重试
 never: 从不
 notAvailable: "—"
 
@@ -27,12 +28,18 @@ typeSecureNote: 安全笔记
 typeCard: 支付卡
 typeIdentity: 身份
 typeSSHKey: SSH 密钥
+typeBankAccount: 银行账户
+typeDriversLicense: 驾驶执照
+typePassport: 护照
 typeItem: 项目
 typeLogins: 登录
 typeCards: 支付卡
 typeIdentities: 身份
 typeSecureNotes: 安全笔记
 typeSSHKeys: SSH 密钥
+typeBankAccounts: 银行账户
+typeDriversLicenses: 驾驶执照
+typePassports: 护照
 
 # Sign in
 
@@ -271,6 +278,31 @@ socialSecurityNumber: 社会保障号码
 passportNumber: 护照号码
 copyPassportNumber: 复制护照号码
 licenseNumber: 驾驶证号码
+bankName: 银行名称
+nameOnAccount: 账户持有人姓名
+accountType: 账户类型
+accountNumber: 账号
+routingNumber: 路由号码
+branchNumber: 支行号
+pin: PIN
+swiftCode: SWIFT 代码
+iban: IBAN
+bankContactPhone: 银行联系电话
+middleName: 中间名
+dateOfBirth: 出生日期
+issuingCountry: 签发国家
+issuingState: 签发州
+issueDate: 签发日期
+expirationDate: 到期日期
+issuingAuthority: 签发机构
+licenseClass: 执照类别
+surname: 姓
+givenName: 名
+sex: 性别
+birthPlace: 出生地
+nationality: 国籍
+passportType: 护照类型
+nationalIdentificationNumber: 国家身份证号
 copyLicenseNumber: 复制驾驶证号码
 documents: 证件
 customFields: 自定义字段
@@ -334,8 +366,8 @@ concealedFromHistory: 已从剪贴板历史中隐藏
 # Master password reprompt
 
 repromptTitle: 主密码验证
-repromptPrompt: "{action, select, copyPassword {请输入主密码以复制密码。} copyTOTP {请输入主密码以复制验证码。} revealTOTP {请输入主密码以显示验证码。} revealPassword {请输入主密码以显示密码。} revealCardNumber {请输入主密码以显示卡号。} copyCardNumber {请输入主密码以复制卡号。} revealSecurityCode {请输入主密码以显示安全码。} copySecurityCode {请输入主密码以复制安全码。} revealSSN {请输入主密码以显示社会保障号码。} copySSN {请输入主密码以复制社会保障号码。} revealField {请输入主密码以显示自定义字段。} copyField {请输入主密码以复制自定义字段。} revealPrivateKey {请输入主密码以显示私钥。} copyPrivateKey {请输入主密码以复制私钥。} revealOldPassword {请输入主密码以显示旧密码。} copyOldPassword {请输入主密码以复制旧密码。} editItem {请输入主密码以编辑项目。} cloneItem {请输入主密码以克隆项目。} archiveItem {请输入主密码以归档项目。} unarchiveItem {请输入主密码以取消归档项目。} downloadAttachment {请输入主密码以下载附件。} exportVault {请输入主密码以导出密码库。} updateProtectedItem {请输入主密码以更新受保护的项目。} other {请输入主密码以继续。}}"
-repromptBiometricReason: "{action, select, copyPassword {验证以复制密码} copyTOTP {验证以复制验证码} revealTOTP {验证以显示验证码} revealPassword {验证以显示密码} revealCardNumber {验证以显示卡号} copyCardNumber {验证以复制卡号} revealSecurityCode {验证以显示安全码} copySecurityCode {验证以复制安全码} revealSSN {验证以显示社会保障号码} copySSN {验证以复制社会保障号码} revealField {验证以显示自定义字段} copyField {验证以复制自定义字段} revealPrivateKey {验证以显示私钥} copyPrivateKey {验证以复制私钥} revealOldPassword {验证以显示旧密码} copyOldPassword {验证以复制旧密码} editItem {验证以编辑项目} cloneItem {验证以克隆项目} archiveItem {验证以归档项目} unarchiveItem {验证以取消归档项目} downloadAttachment {验证以下载附件} exportVault {验证以导出密码库} updateProtectedItem {验证以更新受保护的项目} other {验证以继续}}"
+repromptPrompt: "{action, select, copyPassword {请输入主密码以复制密码。} copyTOTP {请输入主密码以复制验证码。} revealTOTP {请输入主密码以显示验证码。} revealPassword {请输入主密码以显示密码。} revealCardNumber {请输入主密码以显示卡号。} copyCardNumber {请输入主密码以复制卡号。} revealSecurityCode {请输入主密码以显示安全码。} copySecurityCode {请输入主密码以复制安全码。} revealSSN {请输入主密码以显示社会保障号码。} copySSN {请输入主密码以复制社会保障号码。} revealField {请输入主密码以显示自定义字段。} copyField {请输入主密码以复制自定义字段。} revealPrivateKey {请输入主密码以显示私钥。} copyPrivateKey {请输入主密码以复制私钥。} revealOldPassword {请输入主密码以显示旧密码。} copyOldPassword {请输入主密码以复制旧密码。} editItem {请输入主密码以编辑项目。} cloneItem {请输入主密码以克隆项目。} archiveItem {请输入主密码以归档项目。} unarchiveItem {请输入主密码以取消归档项目。} downloadAttachment {请输入主密码以下载附件。} exportVault {请输入主密码以导出密码库。} updateProtectedItem {请输入主密码以更新受保护的项目。} revealAccountNumber {请输入主密码以显示账号。} copyAccountNumber {请输入主密码以复制账号。} revealBankPin {请输入主密码以显示 PIN。} copyBankPin {请输入主密码以复制 PIN。} revealTotpQR {请输入主密码以显示验证码二维码。} other {请输入主密码以继续。}}"
+repromptBiometricReason: "{action, select, copyPassword {验证以复制密码} copyTOTP {验证以复制验证码} revealTOTP {验证以显示验证码} revealPassword {验证以显示密码} revealCardNumber {验证以显示卡号} copyCardNumber {验证以复制卡号} revealSecurityCode {验证以显示安全码} copySecurityCode {验证以复制安全码} revealSSN {验证以显示社会保障号码} copySSN {验证以复制社会保障号码} revealField {验证以显示自定义字段} copyField {验证以复制自定义字段} revealPrivateKey {验证以显示私钥} copyPrivateKey {验证以复制私钥} revealOldPassword {验证以显示旧密码} copyOldPassword {验证以复制旧密码} editItem {验证以编辑项目} cloneItem {验证以克隆项目} archiveItem {验证以归档项目} unarchiveItem {验证以取消归档项目} downloadAttachment {验证以下载附件} exportVault {验证以导出密码库} updateProtectedItem {验证以更新受保护的项目} revealAccountNumber {验证以显示账号} copyAccountNumber {验证以复制账号} revealBankPin {验证以显示 PIN} copyBankPin {验证以复制 PIN} revealTotpQR {验证以显示验证码二维码} other {验证以继续}}"
 repromptUnavailable: 主密码验证不可用。
 incorrectMasterPassword: 主密码不正确。
 
@@ -399,8 +431,8 @@ vaultSynced: 密码库已同步
 
 # Editor
 
-newItemOfType: "{kind, select, login {新建登录} secureNote {新建安全笔记} card {新建支付卡} identity {新建身份} sshKey {新建 SSH 密钥} other {新建项目}}"
-editItemOfType: "{kind, select, login {编辑登录} secureNote {编辑安全笔记} card {编辑支付卡} identity {编辑身份} sshKey {编辑 SSH 密钥} other {编辑项目}}"
+newItemOfType: "{kind, select, login {新建登录} secureNote {新建安全笔记} card {新建支付卡} identity {新建身份} sshKey {新建 SSH 密钥} bankAccount {新建银行账户} driversLicense {新建驾驶执照} passport {新建护照} other {新建项目}}"
+editItemOfType: "{kind, select, login {编辑登录} secureNote {编辑安全笔记} card {编辑支付卡} identity {编辑身份} sshKey {编辑 SSH 密钥} bankAccount {编辑银行账户} driversLicense {编辑驾驶执照} passport {编辑护照} other {编辑项目}}"
 unsavedChanges: 有未保存的更改
 noChanges: 无更改
 itemSection: 项目
@@ -519,6 +551,7 @@ useUsername: 使用此用户名
 healthReused: 重复使用
 healthWeak: 弱密码
 healthExpiringCards: 即将过期的支付卡
+healthExpiringDocuments: 即将过期的文档
 healthUnsecured: 不安全的 HTTP
 healthFilterEmpty: 此类别中没有问题。
 healthAllClear: 一切正常
@@ -536,6 +569,8 @@ weakOneClass: 仅使用一种字符类型
 weakGuessable: 容易被猜到
 cardExpired: "已于 {expiry} 过期"
 cardExpires: "将于 {expiry} 过期"
+documentExpired: "已于 {expiry} 过期"
+documentExpires: "将于 {expiry} 过期"
 
 # Backup and import
 
@@ -821,3 +856,50 @@ vaultItems: 密码库项目
 healthDuplicates: 重复项
 bulkMoveStopped: 移动未完成
 bulkMoveMaybePartial: "{reason} 部分项目可能已在文件夹中。"
+mergeDuplicates: 合并…
+mergeDuplicatesConfirm: 合并
+mergeDuplicatesTitle: 将重复项合并为一项？
+mergeDuplicatesMessage: “{name}”将被保留，连同其密码。其他{count, plural, other {# 项}}的网站、备注和自定义字段将添加到其中，它们的密码将进入其密码历史，而这些项将被移到回收站，可随时恢复。附件和通行密钥不会被复制。
+mergeDuplicatesDone: "{count, plural, other {# 个登录项已合并为一项}}"
+mergeDuplicatesFailed: 合并失败
+mergeDuplicatesPartial: "{count, plural, other {# 项无法移到回收站}}"
+mergeDuplicatesKeptNewest: 保留 · 最新
+mergeDuplicatesDifferentPassword: 密码不同 → 历史记录
+mergeDuplicatesAddsPassword: 添加其密码
+mergeDuplicatesPasskeyNotCopied: 通行密钥不复制
+mergeDuplicatesAttachmentsNotCopied: "{count, plural, other {# 个附件不复制}}"
+mergeDuplicatesKeepHeading: 保留一项
+mergeDuplicatesPasswordHeading: 要保留的密码
+mergeDuplicatesKeeperKeeps: 保留的项目将保留其名称、用户名、通行密钥和附件。其他所有内容都将合并到其中。
+mergeDuplicatesAddsWebsites: "{count, plural, other {添加 # 个网站}}"
+mergeDuplicatesAddsNotes: 添加其备注
+mergeDuplicatesAddsFields: "{count, plural, other {添加 # 个自定义字段}}"
+mergeDuplicatesPasswordStaysActive: 其密码仍为活动密码
+mergeDuplicatesPasswordToHistory: 其密码将进入历史记录
+mergeDuplicatesAddsAuthenticator: 添加其验证器密钥
+mergeDuplicatesAuthenticatorToField: 其验证器密钥将进入隐藏字段
+mergeDuplicatesNothingAdded: 没有可添加的新内容
+mergeDuplicatesNotCopiedHeading: 不复制
+mergeDuplicatesReasonHidden: 组织隐藏的密码无法合并。
+mergeDuplicatesReasonUnavailable: 目前无法合并。
+mergeDuplicatesReasonBusy: 正在合并…
+mergedAuthenticatorKey: 合并的验证器密钥
+healthNoAuthenticator: 无验证器密钥
+healthIncomplete: 不完整的登录
+healthStale: 陈旧密码
+weaknessPersonal: 包含用户名或网站
+incompleteNoPassword: 无密码
+incompleteNoWebsite: 无网站
+incompleteNoPasswordOrWebsite: 无密码也无网站
+staleSince: "自 {year} 年以来未更改"
+healthNewPassword: 新密码
+switchToHTTPS: 切换到 HTTPS…
+switchToHTTPSConfirm: 切换到 HTTPS
+switchHTTPSTitle: 切换到 HTTPS？
+switchHTTPSMessage: “{name}”将使用 {new} 而非 {old}。如果该网站不支持 HTTPS，登录可能失效。您可以随时在编辑器中改回。
+switchHTTPSDone: 已切换到 HTTPS
+trashExpiringSoon: "{count, plural, other {回收站中的 # 项将很快被永久删除}}"
+weakPasswordDetail: "弱密码：{reason}"
+expiredCard: 已过期的卡片
+expiredDocument: 已过期的文档
+expired: 已过期

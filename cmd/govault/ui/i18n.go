@@ -88,6 +88,11 @@ const (
 	RepromptCopyField           RepromptAction = "copyField"
 	RepromptRevealPrivateKey    RepromptAction = "revealPrivateKey"
 	RepromptCopyPrivateKey      RepromptAction = "copyPrivateKey"
+	RepromptRevealAccountNumber RepromptAction = "revealAccountNumber"
+	RepromptCopyAccountNumber   RepromptAction = "copyAccountNumber"
+	RepromptRevealBankPin       RepromptAction = "revealBankPin"
+	RepromptCopyBankPin         RepromptAction = "copyBankPin"
+	RepromptRevealTotpQR        RepromptAction = "revealTotpQR"
 	RepromptRevealOldPassword   RepromptAction = "revealOldPassword"
 	RepromptCopyOldPassword     RepromptAction = "copyOldPassword"
 	RepromptEditItem            RepromptAction = "editItem"
@@ -112,6 +117,12 @@ func CipherTypeLabel(cx *core.Scope, t api.CipherType) string {
 		return locales.TypeIdentity(cx)
 	case api.CipherTypeSSHKey:
 		return locales.TypeSSHKey(cx)
+	case api.CipherTypeBankAccount:
+		return locales.TypeBankAccount(cx)
+	case api.CipherTypeDriversLicense:
+		return locales.TypeDriversLicense(cx)
+	case api.CipherTypePassport:
+		return locales.TypePassport(cx)
 	default:
 		return locales.TypeItem(cx)
 	}
@@ -130,6 +141,12 @@ func cipherTypeKey(t api.CipherType) string {
 		return "identity"
 	case api.CipherTypeSSHKey:
 		return "sshKey"
+	case api.CipherTypeBankAccount:
+		return "bankAccount"
+	case api.CipherTypeDriversLicense:
+		return "driversLicense"
+	case api.CipherTypePassport:
+		return "passport"
 	}
 	return "item"
 }

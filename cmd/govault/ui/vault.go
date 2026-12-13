@@ -11,6 +11,7 @@ import (
 	"github.com/nsgo-dev/nsgo/ui"
 	"github.com/txchen/govault/cmd/govault/locales"
 	"github.com/txchen/govault/internal/vaultcore/api"
+	"github.com/txchen/govault/internal/vaultcore/health"
 	"github.com/txchen/govault/internal/vaultcore/state"
 )
 
@@ -121,6 +122,12 @@ func typePluralLabel(cx *core.Scope, t api.CipherType) string {
 		return locales.TypeSecureNotes(cx)
 	case api.CipherTypeSSHKey:
 		return locales.TypeSSHKeys(cx)
+	case api.CipherTypeBankAccount:
+		return locales.TypeBankAccounts(cx)
+	case api.CipherTypeDriversLicense:
+		return locales.TypeDriversLicenses(cx)
+	case api.CipherTypePassport:
+		return locales.TypePassports(cx)
 	}
 	return locales.AllItems(cx)
 }
@@ -335,6 +342,9 @@ func sidebarView(cx *core.Scope, m *AppModel) core.Node {
 					sidebarRow(typeEntry("sidebar-type-identity", typePluralLabel(cx, api.CipherTypeIdentity), api.CipherTypeIdentity, lucide.IdCard, 0xa25ddc, func(c VaultCounts) int { return c.Identity })),
 					sidebarRow(typeEntry("sidebar-type-note", typePluralLabel(cx, api.CipherTypeSecureNote), api.CipherTypeSecureNote, lucide.StickyNote, 0xf08a0a, func(c VaultCounts) int { return c.SecureNote })),
 					sidebarRow(typeEntry("sidebar-type-ssh", typePluralLabel(cx, api.CipherTypeSSHKey), api.CipherTypeSSHKey, lucide.KeyRound, 0x6b7a90, func(c VaultCounts) int { return c.SSHKey })),
+					sidebarRow(typeEntry("sidebar-type-bank", typePluralLabel(cx, api.CipherTypeBankAccount), api.CipherTypeBankAccount, lucide.Landmark, 0x12a594, func(c VaultCounts) int { return c.BankAccount })),
+					sidebarRow(typeEntry("sidebar-type-license", typePluralLabel(cx, api.CipherTypeDriversLicense), api.CipherTypeDriversLicense, lucide.Car, 0xe8912d, func(c VaultCounts) int { return c.DriversLicense })),
+					sidebarRow(typeEntry("sidebar-type-passport", typePluralLabel(cx, api.CipherTypePassport), api.CipherTypePassport, lucide.BookUser, 0x5b8def, func(c VaultCounts) int { return c.Passport })),
 					foldersHeader(m, ui.Button{
 						TestID:   "sidebar-add-folder",
 						Icon:     lucide.Plus,
@@ -945,6 +955,7 @@ func itemListPane(cx *core.Scope, m *AppModel) core.Node {
 			listSortBar(cx, m),
 			searchScope(cx, m),
 			trashBar(cx, m),
+			trashExpiringNotice(cx, m),
 			core.View{Ref: &m.listRef, Class: "flex-1", Children: []core.Node{trackListScroll(base.List{
 				TestID:            "vault-item-list",
 				Ref:               &m.itemListRef,
@@ -989,6 +1000,38 @@ func itemListPane(cx *core.Scope, m *AppModel) core.Node {
 								})
 							},
 						}
+					}
+					expiredCard := core.Show{
+						When: flag(func(s state.CipherSummary) bool { return s.CardExpired }),
+						Then: func(cx *core.Scope) core.Node {
+							label := locales.ExpiredCard(cx)
+							return core.Dynamic(func(cx *core.Scope) core.Node {
+								class := "text-gv-danger"
+								if selected() {
+									class = "text-white/90"
+								}
+								return core.Icon{
+									TestID: "vault-row-card-expired", SVG: lucide.CalendarX(), Label: label, Class: class,
+									Style: core.Style{Width: core.Pt(12), Height: core.Pt(12)},
+								}
+							})
+						},
+					}
+					expiredDoc := core.Show{
+						When: flag(func(s state.CipherSummary) bool { return s.DocExpired }),
+						Then: func(cx *core.Scope) core.Node {
+							label := locales.ExpiredDocument(cx)
+							return core.Dynamic(func(cx *core.Scope) core.Node {
+								class := "text-gv-danger"
+								if selected() {
+									class = "text-white/90"
+								}
+								return core.Icon{
+									TestID: "vault-row-document-expired", SVG: lucide.CalendarX(), Label: label, Class: class,
+									Style: core.Style{Width: core.Pt(12), Height: core.Pt(12)},
+								}
+							})
+						},
 					}
 					passkey := core.Show{
 						When: flag(func(s state.CipherSummary) bool { return s.HasPasskey }),
@@ -1075,6 +1118,8 @@ func itemListPane(cx *core.Scope, m *AppModel) core.Node {
 									core.View{
 										Class: "flex-row items-center gap-1.5",
 										Children: []core.Node{
+											expiredCard,
+											expiredDoc,
 											indicator(flag(func(s state.CipherSummary) bool { return s.Reprompt == 1 }), lucide.LockKeyhole, 12, "text-gv-fg3"),
 											indicator(flag(func(s state.CipherSummary) bool { return s.HasTOTP }), lucide.Timer, 12.5, "text-gv-fg3"),
 											passkey,
@@ -1135,6 +1180,27 @@ func trashBar(cx *core.Scope, m *AppModel) core.Node {
 						Disabled: func() bool { return m.SyncState.Get() == SyncOffline },
 						OnPress:  func() { m.EmptyTrash(cx) },
 					},
+				},
+			}
+		},
+	}
+}
+
+// trashExpiringNotice warns in Trash when items are about to be deleted
+// permanently by the server.
+func trashExpiringNotice(cx *core.Scope, m *AppModel) core.Node {
+	return core.Show{
+		When: func() bool {
+			m.AllCounts.Get()
+			return m.SidebarFilter.Get().Category == state.FilterTrash && m.ExpiringTrashCount() > 0
+		},
+		Then: func(cx *core.Scope) core.Node {
+			return core.View{
+				TestID: "trash-expiring-soon",
+				Class:  "flex-row items-center gap-2 mx-3 mt-1.5 pl-2.5 pr-2 py-1 min-h-[30px] rounded-[8px] bg-gv-fill",
+				Children: []core.Node{
+					icon(lucide.CircleAlert(), 12, "text-gv-fg2"),
+					core.Text{Class: "flex-1 text-[12px] text-gv-fg2", Content: locales.TrashExpiringSoon(cx, m.ExpiringTrashCount())},
 				},
 			}
 		},
@@ -1302,11 +1368,13 @@ func actionIcon(cx *core.Scope, testID, label string, glyph func() *core.SVG, on
 }
 
 type fieldOpts struct {
-	testID  string
-	mono    bool
-	accent  bool
-	value   func() string
-	spans   func() []core.Span
+	testID string
+	mono   bool
+	accent bool
+	value  func() string
+	spans  func() []core.Span
+	// hint is an optional line under the value, or nil for none.
+	hint    func() core.Node
 	actions []core.Node
 }
 
@@ -1325,15 +1393,21 @@ func fieldRow(label string, o fieldOpts) core.Node {
 		ContentFunc: o.value,
 		SpansFunc:   o.spans,
 	}
+	column := []core.Node{
+		core.Text{Class: "text-[11.5px] font-medium text-gv-fg2", Content: label},
+		value,
+	}
+	if o.hint != nil {
+		if h := o.hint(); h != nil {
+			column = append(column, h)
+		}
+	}
 	return core.View{
 		Class: "flex-row items-center gap-3 pl-4 pr-2.5 py-2.5 min-h-[52px]",
 		Children: []core.Node{
 			core.View{
-				Class: "flex-1 gap-[3px] overflow-hidden",
-				Children: []core.Node{
-					core.Text{Class: "text-[11.5px] font-medium text-gv-fg2", Content: label},
-					value,
-				},
+				Class:    "flex-1 gap-[3px] overflow-hidden",
+				Children: column,
 			},
 			core.View{Class: "flex-row items-center gap-0.5", Children: o.actions},
 		},
@@ -1341,6 +1415,24 @@ func fieldRow(label string, o fieldOpts) core.Node {
 }
 
 func staticValue(v string) func() string { return func() string { return v } }
+
+// weakPasswordHint is the warning under a login's password in the
+// detail pane when Vault Health would flag it weak, or nil when the
+// password is not weak. It names the reason, never the password.
+func weakPasswordHint(cx *core.Scope, c *state.Cipher) core.Node {
+	reason := weaknessReasonText(cx, health.WeaknessOfCipher(c))
+	if reason == "" {
+		return nil
+	}
+	return core.View{
+		TestID: "detail-weak-password",
+		Class:  "flex-row items-center gap-1.5 pt-[3px]",
+		Children: []core.Node{
+			icon(lucide.ShieldAlert(), 12, "text-gv-warn"),
+			core.Text{MaxLines: 1, Class: "text-[11.5px] text-gv-warn", Content: locales.WeakPasswordDetail(cx, reason)},
+		},
+	}
+}
 
 func secretRow(cx *core.Scope, m *AppModel, c *state.Cipher, label, value, testID string, revealAction RepromptAction, mono bool, reveal *core.Signal[bool], copySecret func()) core.Node {
 	return namedSecretRow(cx, m, c, label, label, value, testID, revealAction, mono, reveal, copySecret)
@@ -1427,6 +1519,7 @@ func detailContent(cx *core.Scope, m *AppModel, c *state.Cipher) core.Node {
 			rows = append(rows, fieldRow(locales.Password(cx), fieldOpts{
 				testID: "detail-password-value",
 				mono:   true,
+				hint:   func() core.Node { return weakPasswordHint(cx, c) },
 				spans: func() []core.Span {
 					if m.RevealPW.Get() {
 						return passwordSpans(c.Login.Password)
@@ -1606,6 +1699,24 @@ func detailContent(cx *core.Scope, m *AppModel, c *state.Cipher) core.Node {
 		}
 	}
 
+	if b := c.BankAccount; b != nil {
+		if s := bankAccountSection(cx, m, c, b); s != nil {
+			blocks = append(blocks, s)
+		}
+	}
+
+	if l := c.DriversLicense; l != nil {
+		if s := driversLicenseSection(cx, m, c, l); s != nil {
+			blocks = append(blocks, s)
+		}
+	}
+
+	if p := c.Passport; p != nil {
+		if s := passportSection(cx, m, c, p); s != nil {
+			blocks = append(blocks, s)
+		}
+	}
+
 	if len(c.Fields) > 0 {
 		var rows []core.Node
 		for i, f := range c.Fields {
@@ -1669,6 +1780,99 @@ func detailContent(cx *core.Scope, m *AppModel, c *state.Cipher) core.Node {
 			},
 		},
 	}
+}
+
+// plainFieldRow is a visible value with a copy button, or nil when the
+// value is empty. A concealed copy keeps the value out of clipboard
+// history, for document numbers.
+func plainFieldRow(cx *core.Scope, m *AppModel, label, v string, mono, concealed bool) core.Node {
+	if strings.TrimSpace(v) == "" {
+		return nil
+	}
+	copy := func() { m.CopyPlainValue(locales.Copied(cx, label), v) }
+	if concealed {
+		copy = func() { m.CopySecretValue(locales.Copied(cx, label), v) }
+	}
+	return fieldRow(label, fieldOpts{
+		mono:    mono,
+		value:   staticValue(v),
+		actions: []core.Node{actionIcon(cx, "", locales.CopyField(cx, label), lucide.Copy, copy)},
+	})
+}
+
+func bankAccountSection(cx *core.Scope, m *AppModel, c *state.Cipher, b *state.BankAccount) core.Node {
+	rows := []core.Node{
+		plainFieldRow(cx, m, locales.BankName(cx), b.BankName, false, false),
+		plainFieldRow(cx, m, locales.NameOnAccount(cx), b.NameOnAccount, false, false),
+		plainFieldRow(cx, m, locales.AccountType(cx), b.AccountType, false, false),
+	}
+	if b.AccountNumber != "" {
+		rows = append(rows, secretRow(cx, m, c, locales.AccountNumber(cx), b.AccountNumber, "detail-bank-account-number", RepromptRevealAccountNumber, true, nil, func() {
+			m.GateReprompt(cx, c, RepromptCopyAccountNumber, func() { m.CopySecretValue(locales.Copied(cx, locales.AccountNumber(cx)), b.AccountNumber) })
+		}))
+	}
+	rows = append(rows,
+		plainFieldRow(cx, m, locales.RoutingNumber(cx), b.RoutingNumber, true, false),
+		plainFieldRow(cx, m, locales.BranchNumber(cx), b.BranchNumber, true, false),
+	)
+	if b.Pin != "" {
+		rows = append(rows, secretRow(cx, m, c, locales.Pin(cx), b.Pin, "detail-bank-pin", RepromptRevealBankPin, true, nil, func() {
+			m.GateReprompt(cx, c, RepromptCopyBankPin, func() { m.CopySecretValue(locales.Copied(cx, locales.Pin(cx)), b.Pin) })
+		}))
+	}
+	rows = append(rows,
+		plainFieldRow(cx, m, locales.SwiftCode(cx), b.SwiftCode, true, false),
+		plainFieldRow(cx, m, locales.Iban(cx), b.IBAN, true, false),
+		plainFieldRow(cx, m, locales.BankContactPhone(cx), b.BankContactPhone, false, false),
+	)
+	rows = nonNil(rows...)
+	if len(rows) == 0 {
+		return nil
+	}
+	return section(locales.TypeBankAccount(cx), card(rows...))
+}
+
+func driversLicenseSection(cx *core.Scope, m *AppModel, c *state.Cipher, l *state.DriversLicense) core.Node {
+	fullName := strings.Join(strings.Fields(strings.Join([]string{l.FirstName, l.MiddleName, l.LastName}, " ")), " ")
+	rows := []core.Node{
+		plainFieldRow(cx, m, locales.FullName(cx), fullName, false, false),
+		plainFieldRow(cx, m, locales.DateOfBirth(cx), l.DateOfBirth, false, false),
+		plainFieldRow(cx, m, locales.LicenseNumber(cx), l.LicenseNumber, true, true),
+		plainFieldRow(cx, m, locales.IssuingCountry(cx), l.IssuingCountry, false, false),
+		plainFieldRow(cx, m, locales.IssuingState(cx), l.IssuingState, false, false),
+		plainFieldRow(cx, m, locales.IssueDate(cx), l.IssueDate, false, false),
+		plainFieldRow(cx, m, locales.ExpirationDate(cx), l.ExpirationDate, false, false),
+		plainFieldRow(cx, m, locales.IssuingAuthority(cx), l.IssuingAuthority, false, false),
+		plainFieldRow(cx, m, locales.LicenseClass(cx), l.LicenseClass, false, false),
+	}
+	rows = nonNil(rows...)
+	if len(rows) == 0 {
+		return nil
+	}
+	return section(locales.TypeDriversLicense(cx), card(rows...))
+}
+
+func passportSection(cx *core.Scope, m *AppModel, c *state.Cipher, p *state.Passport) core.Node {
+	fullName := strings.Join(strings.Fields(strings.Join([]string{p.GivenName, p.Surname}, " ")), " ")
+	rows := []core.Node{
+		plainFieldRow(cx, m, locales.FullName(cx), fullName, false, false),
+		plainFieldRow(cx, m, locales.DateOfBirth(cx), p.DateOfBirth, false, false),
+		plainFieldRow(cx, m, locales.Sex(cx), p.Sex, false, false),
+		plainFieldRow(cx, m, locales.BirthPlace(cx), p.BirthPlace, false, false),
+		plainFieldRow(cx, m, locales.Nationality(cx), p.Nationality, false, false),
+		plainFieldRow(cx, m, locales.IssuingCountry(cx), p.IssuingCountry, false, false),
+		plainFieldRow(cx, m, locales.PassportNumber(cx), p.PassportNumber, true, true),
+		plainFieldRow(cx, m, locales.PassportType(cx), p.PassportType, false, false),
+		plainFieldRow(cx, m, locales.NationalIdentificationNumber(cx), p.NationalIdentificationNumber, true, true),
+		plainFieldRow(cx, m, locales.IssuingAuthority(cx), p.IssuingAuthority, false, false),
+		plainFieldRow(cx, m, locales.IssueDate(cx), p.IssueDate, false, false),
+		plainFieldRow(cx, m, locales.ExpirationDate(cx), p.ExpirationDate, false, false),
+	}
+	rows = nonNil(rows...)
+	if len(rows) == 0 {
+		return nil
+	}
+	return section(locales.TypePassport(cx), card(rows...))
 }
 
 func sshKeySection(cx *core.Scope, m *AppModel, c *state.Cipher, k *state.SSHKey) core.Node {
@@ -1780,6 +1984,17 @@ func detailHeader(cx *core.Scope, m *AppModel, c *state.Cipher, isTrash bool, of
 				break
 			}
 		}
+	}
+	if state.CardExpired(c) || state.DocumentExpired(c) {
+		pills = append(pills, core.View{
+			TestID: "detail-expired",
+			Label:  locales.Expired(cx),
+			Class:  "flex-row items-center gap-1 h-[20px] px-2 rounded-full bg-gv-danger/10 border border-gv-danger/25",
+			Children: []core.Node{
+				icon(lucide.CalendarX(), 11, "text-gv-danger"),
+				core.Text{Class: "text-[11.5px] font-medium text-gv-danger", Content: locales.Expired(cx)},
+			},
+		})
 	}
 	if org := m.OrganizationName(c.OrganizationID); org != "" {
 		pills = append(pills, pill(lucide.Building, org))

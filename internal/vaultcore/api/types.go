@@ -278,6 +278,9 @@ type EncryptedCipher struct {
 	Card             *EncryptedCard             `json:"card,omitempty"`
 	Identity         *EncryptedIdentity         `json:"identity,omitempty"`
 	SSHKey           *EncryptedSSHKey           `json:"sshKey,omitempty"`
+	BankAccount      *EncryptedBankAccount      `json:"bankAccount,omitempty"`
+	DriversLicense   *EncryptedDriversLicense   `json:"driversLicense,omitempty"`
+	Passport         *EncryptedPassport         `json:"passport,omitempty"`
 	Fields           []EncryptedField           `json:"fields,omitempty"`
 	PasswordHistory  []EncryptedPasswordHistory `json:"passwordHistory,omitempty"`
 	Attachments      []EncryptedAttachment      `json:"attachments,omitempty"`
@@ -344,6 +347,9 @@ type CipherPayload struct {
 	Card            *EncryptedCard             `json:"card,omitempty"`
 	Identity        *EncryptedIdentity         `json:"identity,omitempty"`
 	SSHKey          *EncryptedSSHKey           `json:"sshKey,omitempty"`
+	BankAccount     *EncryptedBankAccount      `json:"bankAccount,omitempty"`
+	DriversLicense  *EncryptedDriversLicense   `json:"driversLicense,omitempty"`
+	Passport        *EncryptedPassport         `json:"passport,omitempty"`
 	Fields          []EncryptedField           `json:"fields,omitempty"`
 	PasswordHistory []EncryptedPasswordHistory `json:"passwordHistory,omitempty"`
 	CollectionIDs   []string                   `json:"collectionIds,omitempty"`

@@ -140,6 +140,23 @@ func scoreCipher(c *Cipher, summary CipherSummary, q string, hidesPasswords bool
 			check(v, 4)
 		}
 	}
+	if b := c.BankAccount; b != nil {
+		for _, v := range []string{b.BankName, b.NameOnAccount, b.AccountType, b.AccountNumber, b.RoutingNumber, b.BranchNumber, b.Pin, b.SwiftCode, b.IBAN, b.BankContactPhone} {
+			check(v, 4)
+		}
+	}
+	if l := c.DriversLicense; l != nil {
+		check(strings.Join(strings.Fields(l.FirstName+" "+l.MiddleName+" "+l.LastName), " "), 5)
+		for _, v := range []string{l.DateOfBirth, l.LicenseNumber, l.IssuingCountry, l.IssuingState, l.IssueDate, l.ExpirationDate, l.IssuingAuthority, l.LicenseClass} {
+			check(v, 4)
+		}
+	}
+	if p := c.Passport; p != nil {
+		check(strings.Join(strings.Fields(p.GivenName+" "+p.Surname), " "), 5)
+		for _, v := range []string{p.DateOfBirth, p.Sex, p.BirthPlace, p.Nationality, p.IssuingCountry, p.PassportNumber, p.PassportType, p.NationalIdentificationNumber, p.IssuingAuthority, p.IssueDate, p.ExpirationDate} {
+			check(v, 4)
+		}
+	}
 
 	return best, matched
 }

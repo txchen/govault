@@ -17,6 +17,7 @@ restore: Restaurar
 verify: Verificar
 copy: Copiar
 undo: Desfazer
+retry: Tentar novamente
 never: Nunca
 notAvailable: "—"
 
@@ -27,12 +28,18 @@ typeSecureNote: Anotação segura
 typeCard: Cartão
 typeIdentity: Identidade
 typeSSHKey: Chave SSH
+typeBankAccount: Conta bancária
+typeDriversLicense: Carteira de motorista
+typePassport: Passaporte
 typeItem: Item
 typeLogins: Credenciais
 typeCards: Cartões
 typeIdentities: Identidades
 typeSecureNotes: Anotações seguras
 typeSSHKeys: Chaves SSH
+typeBankAccounts: Contas bancárias
+typeDriversLicenses: Carteiras de motorista
+typePassports: Passaportes
 
 # Sign in
 
@@ -271,6 +278,31 @@ socialSecurityNumber: Número de CPF
 passportNumber: Número do passaporte
 copyPassportNumber: Copiar número do passaporte
 licenseNumber: Número da CNH
+bankName: Nome do banco
+nameOnAccount: Nome na conta
+accountType: Tipo de conta
+accountNumber: Número da conta
+routingNumber: Número de roteamento
+branchNumber: Número da agência
+pin: PIN
+swiftCode: Código SWIFT
+iban: IBAN
+bankContactPhone: Telefone do banco
+middleName: Nome do meio
+dateOfBirth: Data de nascimento
+issuingCountry: País emissor
+issuingState: Estado emissor
+issueDate: Data de emissão
+expirationDate: Data de validade
+issuingAuthority: Autoridade emissora
+licenseClass: Categoria da carteira
+surname: Sobrenome
+givenName: Nome
+sex: Sexo
+birthPlace: Local de nascimento
+nationality: Nacionalidade
+passportType: Tipo de passaporte
+nationalIdentificationNumber: Número de identificação nacional
 copyLicenseNumber: Copiar número da CNH
 documents: Documentos
 customFields: Campos personalizados
@@ -334,8 +366,8 @@ concealedFromHistory: Oculto do histórico da área de transferência
 # Master password reprompt
 
 repromptTitle: Verificação de senha principal
-repromptPrompt: "{action, select, copyPassword {Digite sua senha principal para copiar a senha.} copyTOTP {Digite sua senha principal para copiar o código de verificação.} revealTOTP {Digite sua senha principal para mostrar o código de verificação.} revealPassword {Digite sua senha principal para mostrar a senha.} revealCardNumber {Digite sua senha principal para mostrar o número do cartão.} copyCardNumber {Digite sua senha principal para copiar o número do cartão.} revealSecurityCode {Digite sua senha principal para mostrar o código de segurança.} copySecurityCode {Digite sua senha principal para copiar o código de segurança.} revealSSN {Digite sua senha principal para mostrar o número de CPF.} copySSN {Digite sua senha principal para copiar o número de CPF.} revealField {Digite sua senha principal para mostrar o campo personalizado.} copyField {Digite sua senha principal para copiar o campo personalizado.} revealPrivateKey {Digite sua senha principal para mostrar a chave privada.} copyPrivateKey {Digite sua senha principal para copiar a chave privada.} revealOldPassword {Digite sua senha principal para mostrar a senha antiga.} copyOldPassword {Digite sua senha principal para copiar a senha antiga.} editItem {Digite sua senha principal para editar o item.} cloneItem {Digite sua senha principal para clonar o item.} archiveItem {Digite sua senha principal para arquivar o item.} unarchiveItem {Digite sua senha principal para desarquivar o item.} downloadAttachment {Digite sua senha principal para baixar o anexo.} exportVault {Digite sua senha principal para exportar seu cofre.} updateProtectedItem {Digite sua senha principal para atualizar um item protegido.} other {Digite sua senha principal para continuar.}}"
-repromptBiometricReason: "{action, select, copyPassword {Verificar para copiar a senha} copyTOTP {Verificar para copiar o código de verificação} revealTOTP {Verificar para mostrar o código de verificação} revealPassword {Verificar para mostrar a senha} revealCardNumber {Verificar para mostrar o número do cartão} copyCardNumber {Verificar para copiar o número do cartão} revealSecurityCode {Verificar para mostrar o código de segurança} copySecurityCode {Verificar para copiar o código de segurança} revealSSN {Verificar para mostrar o número de CPF} copySSN {Verificar para copiar o número de CPF} revealField {Verificar para mostrar o campo personalizado} copyField {Verificar para copiar o campo personalizado} revealPrivateKey {Verificar para mostrar a chave privada} copyPrivateKey {Verificar para copiar a chave privada} revealOldPassword {Verificar para mostrar a senha antiga} copyOldPassword {Verificar para copiar a senha antiga} editItem {Verificar para editar o item} cloneItem {Verificar para clonar o item} archiveItem {Verificar para arquivar o item} unarchiveItem {Verificar para desarquivar o item} downloadAttachment {Verificar para baixar o anexo} exportVault {Verificar para exportar seu cofre} updateProtectedItem {Verificar para atualizar um item protegido} other {Verificar para continuar}}"
+repromptPrompt: "{action, select, copyPassword {Digite sua senha principal para copiar a senha.} copyTOTP {Digite sua senha principal para copiar o código de verificação.} revealTOTP {Digite sua senha principal para mostrar o código de verificação.} revealPassword {Digite sua senha principal para mostrar a senha.} revealCardNumber {Digite sua senha principal para mostrar o número do cartão.} copyCardNumber {Digite sua senha principal para copiar o número do cartão.} revealSecurityCode {Digite sua senha principal para mostrar o código de segurança.} copySecurityCode {Digite sua senha principal para copiar o código de segurança.} revealSSN {Digite sua senha principal para mostrar o número de CPF.} copySSN {Digite sua senha principal para copiar o número de CPF.} revealField {Digite sua senha principal para mostrar o campo personalizado.} copyField {Digite sua senha principal para copiar o campo personalizado.} revealPrivateKey {Digite sua senha principal para mostrar a chave privada.} copyPrivateKey {Digite sua senha principal para copiar a chave privada.} revealOldPassword {Digite sua senha principal para mostrar a senha antiga.} copyOldPassword {Digite sua senha principal para copiar a senha antiga.} editItem {Digite sua senha principal para editar o item.} cloneItem {Digite sua senha principal para clonar o item.} archiveItem {Digite sua senha principal para arquivar o item.} unarchiveItem {Digite sua senha principal para desarquivar o item.} downloadAttachment {Digite sua senha principal para baixar o anexo.} exportVault {Digite sua senha principal para exportar seu cofre.} updateProtectedItem {Digite sua senha principal para atualizar um item protegido.} revealAccountNumber {Digite sua senha principal para mostrar o número da conta.} copyAccountNumber {Digite sua senha principal para copiar o número da conta.} revealBankPin {Digite sua senha principal para mostrar o PIN.} copyBankPin {Digite sua senha principal para copiar o PIN.} revealTotpQR {Digite sua senha principal para mostrar o código QR do código de verificação.} other {Digite sua senha principal para continuar.}}"
+repromptBiometricReason: "{action, select, copyPassword {Verificar para copiar a senha} copyTOTP {Verificar para copiar o código de verificação} revealTOTP {Verificar para mostrar o código de verificação} revealPassword {Verificar para mostrar a senha} revealCardNumber {Verificar para mostrar o número do cartão} copyCardNumber {Verificar para copiar o número do cartão} revealSecurityCode {Verificar para mostrar o código de segurança} copySecurityCode {Verificar para copiar o código de segurança} revealSSN {Verificar para mostrar o número de CPF} copySSN {Verificar para copiar o número de CPF} revealField {Verificar para mostrar o campo personalizado} copyField {Verificar para copiar o campo personalizado} revealPrivateKey {Verificar para mostrar a chave privada} copyPrivateKey {Verificar para copiar a chave privada} revealOldPassword {Verificar para mostrar a senha antiga} copyOldPassword {Verificar para copiar a senha antiga} editItem {Verificar para editar o item} cloneItem {Verificar para clonar o item} archiveItem {Verificar para arquivar o item} unarchiveItem {Verificar para desarquivar o item} downloadAttachment {Verificar para baixar o anexo} exportVault {Verificar para exportar seu cofre} updateProtectedItem {Verificar para atualizar um item protegido} revealAccountNumber {Verificar para mostrar o número da conta} copyAccountNumber {Verificar para copiar o número da conta} revealBankPin {Verificar para mostrar o PIN} copyBankPin {Verificar para copiar o PIN} revealTotpQR {Verificar para mostrar o código QR do código de verificação} other {Verificar para continuar}}"
 repromptUnavailable: A verificação de senha principal não está disponível.
 incorrectMasterPassword: Senha principal incorreta.
 
@@ -399,8 +431,8 @@ vaultSynced: Cofre sincronizado
 
 # Editor
 
-newItemOfType: "{kind, select, login {Nova credencial} secureNote {Nova anotação segura} card {Novo cartão} identity {Nova identidade} sshKey {Nova chave SSH} other {Novo item}}"
-editItemOfType: "{kind, select, login {Editar credencial} secureNote {Editar anotação segura} card {Editar cartão} identity {Editar identidade} sshKey {Editar chave SSH} other {Editar item}}"
+newItemOfType: "{kind, select, login {Nova credencial} secureNote {Nova anotação segura} card {Novo cartão} identity {Nova identidade} sshKey {Nova chave SSH} bankAccount {Nova conta bancária} driversLicense {Nova carteira de motorista} passport {Novo passaporte} other {Novo item}}"
+editItemOfType: "{kind, select, login {Editar credencial} secureNote {Editar anotação segura} card {Editar cartão} identity {Editar identidade} sshKey {Editar chave SSH} bankAccount {Editar conta bancária} driversLicense {Editar carteira de motorista} passport {Editar passaporte} other {Editar item}}"
 unsavedChanges: Alterações não salvas
 noChanges: Sem alterações
 itemSection: Item
@@ -519,6 +551,7 @@ useUsername: Usar nome de usuário
 healthReused: Reutilizadas
 healthWeak: Fracas
 healthExpiringCards: Cartões vencendo
+healthExpiringDocuments: Documentos vencendo
 healthUnsecured: HTTP inseguro
 healthFilterEmpty: Nenhum problema nesta categoria.
 healthAllClear: Tudo certo
@@ -536,6 +569,8 @@ weakOneClass: Usa apenas um tipo de caractere
 weakGuessable: Fácil de adivinhar
 cardExpired: "Vencido {expiry}"
 cardExpires: "Vence {expiry}"
+documentExpired: "Vencido {expiry}"
+documentExpires: "Vence {expiry}"
 
 # Backup and import
 
@@ -821,6 +856,53 @@ vaultItems: Itens do cofre
 healthDuplicates: Duplicados
 bulkMoveStopped: A movimentação não terminou
 bulkMoveMaybePartial: "{reason} Alguns itens podem já estar na pasta."
+mergeDuplicates: Mesclar…
+mergeDuplicatesConfirm: Mesclar
+mergeDuplicatesTitle: Mesclar duplicados em um só?
+mergeDuplicatesMessage: “{name}” é mantido, com sua senha. Os sites, notas e campos personalizados de {count, plural, one {o outro item} other {os outros itens}} são adicionados a ele, suas senhas vão para o histórico de senhas dele e eles vão para a lixeira, de onde podem ser restaurados. Anexos e chaves de acesso não são copiados.
+mergeDuplicatesDone: "{count, plural, one {# login mesclado em um só} other {# logins mesclados em um só}}"
+mergeDuplicatesFailed: A mesclagem falhou
+mergeDuplicatesPartial: "{count, plural, one {# item não pôde ir para a lixeira} other {# itens não puderam ir para a lixeira}}"
+mergeDuplicatesKeptNewest: Mantido · o mais recente
+mergeDuplicatesDifferentPassword: Senha diferente → histórico
+mergeDuplicatesAddsPassword: Adiciona sua senha
+mergeDuplicatesPasskeyNotCopied: Chave de acesso não copiada
+mergeDuplicatesAttachmentsNotCopied: "{count, plural, one {# anexo não copiado} other {# anexos não copiados}}"
+mergeDuplicatesKeepHeading: Manter um item
+mergeDuplicatesPasswordHeading: Senha a manter
+mergeDuplicatesKeeperKeeps: O item mantido mantém nome, usuário, chaves de acesso e anexos. Todo o resto é mesclado nele.
+mergeDuplicatesAddsWebsites: "{count, plural, one {Adiciona 1 site} other {Adiciona # sites}}"
+mergeDuplicatesAddsNotes: Adiciona suas anotações
+mergeDuplicatesAddsFields: "{count, plural, one {Adiciona 1 campo personalizado} other {Adiciona # campos personalizados}}"
+mergeDuplicatesPasswordStaysActive: Sua senha continua ativa
+mergeDuplicatesPasswordToHistory: Sua senha vai para o histórico
+mergeDuplicatesAddsAuthenticator: Adiciona sua chave de autenticação
+mergeDuplicatesAuthenticatorToField: Sua chave de autenticação vai para um campo oculto
+mergeDuplicatesNothingAdded: Nada de novo a adicionar
+mergeDuplicatesNotCopiedHeading: Não copiado
+mergeDuplicatesReasonHidden: Uma senha oculta por uma organização não pode ser mesclada.
+mergeDuplicatesReasonUnavailable: A mesclagem está indisponível no momento.
+mergeDuplicatesReasonBusy: Mesclando…
+mergedAuthenticatorKey: Chave de autenticação mesclada
+healthNoAuthenticator: Sem chave de autenticação
+healthIncomplete: Logins incompletos
+healthStale: Senhas antigas
+weaknessPersonal: Contém o nome de usuário ou o site
+incompleteNoPassword: Sem senha
+incompleteNoWebsite: Sem site
+incompleteNoPasswordOrWebsite: Sem senha nem site
+staleSince: "Sem alterações desde {year}"
+healthNewPassword: Nova senha
+switchToHTTPS: Mudar para HTTPS…
+switchToHTTPSConfirm: Mudar para HTTPS
+switchHTTPSTitle: Mudar para HTTPS?
+switchHTTPSMessage: “{name}” usará {new} em vez de {old}. Se o site não oferecer HTTPS, o login poderá parar de funcionar. Você pode reverter no editor quando quiser.
+switchHTTPSDone: Mudança para HTTPS concluída
+trashExpiringSoon: "{count, plural, one {# item na lixeira será excluído permanentemente em breve} other {# itens na lixeira serão excluídos permanentemente em breve}}"
+weakPasswordDetail: "Senha fraca: {reason}"
+expiredCard: Cartão expirado
+expiredDocument: Documento expirado
+expired: Vencido
 
 # NSGo catalogs
 

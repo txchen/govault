@@ -358,6 +358,100 @@ func (k EncryptedSSHKey) MarshalJSON() ([]byte, error) {
 	return marshalNested(alias(k), k.Extra, k.Shape)
 }
 
+type EncryptedBankAccount struct {
+	BankName         *string                    `json:"bankName"`
+	NameOnAccount    *string                    `json:"nameOnAccount"`
+	AccountType      *string                    `json:"accountType"`
+	AccountNumber    *string                    `json:"accountNumber"`
+	RoutingNumber    *string                    `json:"routingNumber"`
+	BranchNumber     *string                    `json:"branchNumber"`
+	Pin              *string                    `json:"pin"`
+	SwiftCode        *string                    `json:"swiftCode"`
+	IBAN             *string                    `json:"iban"`
+	BankContactPhone *string                    `json:"bankContactPhone"`
+	Extra            map[string]json.RawMessage `json:"-"`
+	Shape            Shape                      `json:"-"`
+}
+
+func (b *EncryptedBankAccount) UnmarshalJSON(data []byte) error {
+	type alias EncryptedBankAccount
+	var v alias
+	if err := unmarshalNested(data, &v, &v.Extra, &v.Shape); err != nil {
+		return err
+	}
+	*b = EncryptedBankAccount(v)
+	return nil
+}
+
+func (b EncryptedBankAccount) MarshalJSON() ([]byte, error) {
+	type alias EncryptedBankAccount
+	return marshalNested(alias(b), b.Extra, b.Shape)
+}
+
+type EncryptedDriversLicense struct {
+	FirstName        *string                    `json:"firstName"`
+	MiddleName       *string                    `json:"middleName"`
+	LastName         *string                    `json:"lastName"`
+	DateOfBirth      *string                    `json:"dateOfBirth"`
+	LicenseNumber    *string                    `json:"licenseNumber"`
+	IssuingCountry   *string                    `json:"issuingCountry"`
+	IssuingState     *string                    `json:"issuingState"`
+	IssueDate        *string                    `json:"issueDate"`
+	ExpirationDate   *string                    `json:"expirationDate"`
+	IssuingAuthority *string                    `json:"issuingAuthority"`
+	LicenseClass     *string                    `json:"licenseClass"`
+	Extra            map[string]json.RawMessage `json:"-"`
+	Shape            Shape                      `json:"-"`
+}
+
+func (l *EncryptedDriversLicense) UnmarshalJSON(data []byte) error {
+	type alias EncryptedDriversLicense
+	var v alias
+	if err := unmarshalNested(data, &v, &v.Extra, &v.Shape); err != nil {
+		return err
+	}
+	*l = EncryptedDriversLicense(v)
+	return nil
+}
+
+func (l EncryptedDriversLicense) MarshalJSON() ([]byte, error) {
+	type alias EncryptedDriversLicense
+	return marshalNested(alias(l), l.Extra, l.Shape)
+}
+
+type EncryptedPassport struct {
+	Surname                      *string                    `json:"surname"`
+	GivenName                    *string                    `json:"givenName"`
+	DateOfBirth                  *string                    `json:"dateOfBirth"`
+	Sex                          *string                    `json:"sex"`
+	BirthPlace                   *string                    `json:"birthPlace"`
+	Nationality                  *string                    `json:"nationality"`
+	IssuingCountry               *string                    `json:"issuingCountry"`
+	PassportNumber               *string                    `json:"passportNumber"`
+	PassportType                 *string                    `json:"passportType"`
+	NationalIdentificationNumber *string                    `json:"nationalIdentificationNumber"`
+	IssuingAuthority             *string                    `json:"issuingAuthority"`
+	IssueDate                    *string                    `json:"issueDate"`
+	ExpirationDate               *string                    `json:"expirationDate"`
+	Extra                        map[string]json.RawMessage `json:"-"`
+	Shape                        Shape                      `json:"-"`
+}
+
+func (p *EncryptedPassport) UnmarshalJSON(data []byte) error {
+	type alias EncryptedPassport
+	var v alias
+	if err := unmarshalNested(data, &v, &v.Extra, &v.Shape); err != nil {
+		return err
+	}
+	*p = EncryptedPassport(v)
+	return nil
+}
+
+func (p EncryptedPassport) MarshalJSON() ([]byte, error) {
+	type alias EncryptedPassport
+	return marshalNested(alias(p), p.Extra, p.Shape)
+}
+
 type EncryptedField struct {
 	Name     *string                    `json:"name"`
 	Value    *string                    `json:"value"`

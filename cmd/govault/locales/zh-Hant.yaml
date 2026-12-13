@@ -17,6 +17,7 @@ restore: 還原
 verify: 驗證
 copy: 複製
 undo: 復原
+retry: 重試
 never: 永不
 notAvailable: "—"
 
@@ -27,12 +28,18 @@ typeSecureNote: 安全筆記
 typeCard: 付款卡
 typeIdentity: 身分
 typeSSHKey: SSH 金鑰
+typeBankAccount: 銀行帳戶
+typeDriversLicense: 駕駛執照
+typePassport: 護照
 typeItem: 項目
 typeLogins: 登入
 typeCards: 付款卡
 typeIdentities: 身分
 typeSecureNotes: 安全筆記
 typeSSHKeys: SSH 金鑰
+typeBankAccounts: 銀行帳戶
+typeDriversLicenses: 駕駛執照
+typePassports: 護照
 
 # Sign in
 
@@ -271,6 +278,31 @@ socialSecurityNumber: 社會保險號碼
 passportNumber: 護照號碼
 copyPassportNumber: 複製護照號碼
 licenseNumber: 駕照號碼
+bankName: 銀行名稱
+nameOnAccount: 帳戶持有人姓名
+accountType: 帳戶類型
+accountNumber: 帳號
+routingNumber: 路由號碼
+branchNumber: 分行號
+pin: PIN
+swiftCode: SWIFT 代碼
+iban: IBAN
+bankContactPhone: 銀行聯絡電話
+middleName: 中間名
+dateOfBirth: 出生日期
+issuingCountry: 簽發國家
+issuingState: 簽發州
+issueDate: 簽發日期
+expirationDate: 到期日期
+issuingAuthority: 簽發機構
+licenseClass: 執照類別
+surname: 姓
+givenName: 名
+sex: 性別
+birthPlace: 出生地
+nationality: 國籍
+passportType: 護照類型
+nationalIdentificationNumber: 國家身分證號
 copyLicenseNumber: 複製駕照號碼
 documents: 證件
 customFields: 自訂欄位
@@ -334,8 +366,8 @@ concealedFromHistory: 已從剪貼簿記錄中隱藏
 # Master password reprompt
 
 repromptTitle: 主密碼驗證
-repromptPrompt: "{action, select, copyPassword {請輸入主密碼以複製密碼。} copyTOTP {請輸入主密碼以複製驗證碼。} revealTOTP {請輸入主密碼以顯示驗證碼。} revealPassword {請輸入主密碼以顯示密碼。} revealCardNumber {請輸入主密碼以顯示卡號。} copyCardNumber {請輸入主密碼以複製卡號。} revealSecurityCode {請輸入主密碼以顯示安全代碼。} copySecurityCode {請輸入主密碼以複製安全代碼。} revealSSN {請輸入主密碼以顯示社會保險號碼。} copySSN {請輸入主密碼以複製社會保險號碼。} revealField {請輸入主密碼以顯示自訂欄位。} copyField {請輸入主密碼以複製自訂欄位。} revealPrivateKey {請輸入主密碼以顯示私密金鑰。} copyPrivateKey {請輸入主密碼以複製私密金鑰。} revealOldPassword {請輸入主密碼以顯示舊密碼。} copyOldPassword {請輸入主密碼以複製舊密碼。} editItem {請輸入主密碼以編輯項目。} cloneItem {請輸入主密碼以複製項目副本。} archiveItem {請輸入主密碼以封存項目。} unarchiveItem {請輸入主密碼以取消封存項目。} downloadAttachment {請輸入主密碼以下載附件。} exportVault {請輸入主密碼以匯出密碼庫。} updateProtectedItem {請輸入主密碼以更新受保護的項目。} other {請輸入主密碼以繼續。}}"
-repromptBiometricReason: "{action, select, copyPassword {驗證以複製密碼} copyTOTP {驗證以複製驗證碼} revealTOTP {驗證以顯示驗證碼} revealPassword {驗證以顯示密碼} revealCardNumber {驗證以顯示卡號} copyCardNumber {驗證以複製卡號} revealSecurityCode {驗證以顯示安全代碼} copySecurityCode {驗證以複製安全代碼} revealSSN {驗證以顯示社會保險號碼} copySSN {驗證以複製社會保險號碼} revealField {驗證以顯示自訂欄位} copyField {驗證以複製自訂欄位} revealPrivateKey {驗證以顯示私密金鑰} copyPrivateKey {驗證以複製私密金鑰} revealOldPassword {驗證以顯示舊密碼} copyOldPassword {驗證以複製舊密碼} editItem {驗證以編輯項目} cloneItem {驗證以複製項目副本} archiveItem {驗證以封存項目} unarchiveItem {驗證以取消封存項目} downloadAttachment {驗證以下載附件} exportVault {驗證以匯出密碼庫} updateProtectedItem {驗證以更新受保護的項目} other {驗證以繼續}}"
+repromptPrompt: "{action, select, copyPassword {請輸入主密碼以複製密碼。} copyTOTP {請輸入主密碼以複製驗證碼。} revealTOTP {請輸入主密碼以顯示驗證碼。} revealPassword {請輸入主密碼以顯示密碼。} revealCardNumber {請輸入主密碼以顯示卡號。} copyCardNumber {請輸入主密碼以複製卡號。} revealSecurityCode {請輸入主密碼以顯示安全代碼。} copySecurityCode {請輸入主密碼以複製安全代碼。} revealSSN {請輸入主密碼以顯示社會保險號碼。} copySSN {請輸入主密碼以複製社會保險號碼。} revealField {請輸入主密碼以顯示自訂欄位。} copyField {請輸入主密碼以複製自訂欄位。} revealPrivateKey {請輸入主密碼以顯示私密金鑰。} copyPrivateKey {請輸入主密碼以複製私密金鑰。} revealOldPassword {請輸入主密碼以顯示舊密碼。} copyOldPassword {請輸入主密碼以複製舊密碼。} editItem {請輸入主密碼以編輯項目。} cloneItem {請輸入主密碼以複製項目副本。} archiveItem {請輸入主密碼以封存項目。} unarchiveItem {請輸入主密碼以取消封存項目。} downloadAttachment {請輸入主密碼以下載附件。} exportVault {請輸入主密碼以匯出密碼庫。} updateProtectedItem {請輸入主密碼以更新受保護的項目。} revealAccountNumber {請輸入主密碼以顯示帳號。} copyAccountNumber {請輸入主密碼以複製帳號。} revealBankPin {請輸入主密碼以顯示 PIN。} copyBankPin {請輸入主密碼以複製 PIN。} revealTotpQR {請輸入主密碼以顯示驗證碼 QR 碼。} other {請輸入主密碼以繼續。}}"
+repromptBiometricReason: "{action, select, copyPassword {驗證以複製密碼} copyTOTP {驗證以複製驗證碼} revealTOTP {驗證以顯示驗證碼} revealPassword {驗證以顯示密碼} revealCardNumber {驗證以顯示卡號} copyCardNumber {驗證以複製卡號} revealSecurityCode {驗證以顯示安全代碼} copySecurityCode {驗證以複製安全代碼} revealSSN {驗證以顯示社會保險號碼} copySSN {驗證以複製社會保險號碼} revealField {驗證以顯示自訂欄位} copyField {驗證以複製自訂欄位} revealPrivateKey {驗證以顯示私密金鑰} copyPrivateKey {驗證以複製私密金鑰} revealOldPassword {驗證以顯示舊密碼} copyOldPassword {驗證以複製舊密碼} editItem {驗證以編輯項目} cloneItem {驗證以複製項目副本} archiveItem {驗證以封存項目} unarchiveItem {驗證以取消封存項目} downloadAttachment {驗證以下載附件} exportVault {驗證以匯出密碼庫} updateProtectedItem {驗證以更新受保護的項目} revealAccountNumber {驗證以顯示帳號} copyAccountNumber {驗證以複製帳號} revealBankPin {驗證以顯示 PIN} copyBankPin {驗證以複製 PIN} revealTotpQR {驗證以顯示驗證碼 QR 碼} other {驗證以繼續}}"
 repromptUnavailable: 主密碼驗證無法使用。
 incorrectMasterPassword: 主密碼不正確。
 
@@ -399,8 +431,8 @@ vaultSynced: 密碼庫已同步
 
 # Editor
 
-newItemOfType: "{kind, select, login {新增登入} secureNote {新增安全筆記} card {新增付款卡} identity {新增身分} sshKey {新增 SSH 金鑰} other {新增項目}}"
-editItemOfType: "{kind, select, login {編輯登入} secureNote {編輯安全筆記} card {編輯付款卡} identity {編輯身分} sshKey {編輯 SSH 金鑰} other {編輯項目}}"
+newItemOfType: "{kind, select, login {新增登入} secureNote {新增安全筆記} card {新增付款卡} identity {新增身分} sshKey {新增 SSH 金鑰} bankAccount {新增銀行帳戶} driversLicense {新增駕駛執照} passport {新增護照} other {新增項目}}"
+editItemOfType: "{kind, select, login {編輯登入} secureNote {編輯安全筆記} card {編輯付款卡} identity {編輯身分} sshKey {編輯 SSH 金鑰} bankAccount {編輯銀行帳戶} driversLicense {編輯駕駛執照} passport {編輯護照} other {編輯項目}}"
 unsavedChanges: 有未儲存的變更
 noChanges: 無變更
 itemSection: 項目
@@ -519,6 +551,7 @@ useUsername: 使用此使用者名稱
 healthReused: 重複使用
 healthWeak: 弱密碼
 healthExpiringCards: 即將到期的付款卡
+healthExpiringDocuments: 即將到期的文件
 healthUnsecured: 不安全的 HTTP
 healthFilterEmpty: 此類別中沒有問題。
 healthAllClear: 一切正常
@@ -536,6 +569,8 @@ weakOneClass: 僅使用一種字元類型
 weakGuessable: 容易被猜到
 cardExpired: "已於 {expiry} 過期"
 cardExpires: "將於 {expiry} 到期"
+documentExpired: "已於 {expiry} 過期"
+documentExpires: "將於 {expiry} 到期"
 
 # Backup and import
 
@@ -821,6 +856,53 @@ vaultItems: 密碼庫項目
 healthDuplicates: 重複項目
 bulkMoveStopped: 移動未完成
 bulkMoveMaybePartial: "{reason} 部分項目可能已在資料夾中。"
+mergeDuplicates: 合併…
+mergeDuplicatesConfirm: 合併
+mergeDuplicatesTitle: 將重複項目合併為一項？
+mergeDuplicatesMessage: 「{name}」將被保留，連同其密碼。其他{count, plural, other {# 項}}的網站、備註和自訂欄位將新增至其中，它們的密碼將進入其密碼歷史記錄，而這些項目將移至垃圾桶，可隨時復原。附件和密碼金鑰不會被複製。
+mergeDuplicatesDone: "{count, plural, other {# 個登入項目已合併為一項}}"
+mergeDuplicatesFailed: 合併失敗
+mergeDuplicatesPartial: "{count, plural, other {# 項無法移至垃圾桶}}"
+mergeDuplicatesKeptNewest: 保留 · 最新
+mergeDuplicatesDifferentPassword: 密碼不同 → 歷史記錄
+mergeDuplicatesAddsPassword: 新增其密碼
+mergeDuplicatesPasskeyNotCopied: 密碼金鑰不會複製
+mergeDuplicatesAttachmentsNotCopied: "{count, plural, other {# 個附件不會複製}}"
+mergeDuplicatesKeepHeading: 保留一項
+mergeDuplicatesPasswordHeading: 要保留的密碼
+mergeDuplicatesKeeperKeeps: 保留的項目將保留其名稱、使用者名稱、密碼金鑰和附件。其他所有內容都將合併至其中。
+mergeDuplicatesAddsWebsites: "{count, plural, other {新增 # 個網站}}"
+mergeDuplicatesAddsNotes: 新增其備註
+mergeDuplicatesAddsFields: "{count, plural, other {新增 # 個自訂欄位}}"
+mergeDuplicatesPasswordStaysActive: 其密碼仍為有效密碼
+mergeDuplicatesPasswordToHistory: 其密碼將進入歷史記錄
+mergeDuplicatesAddsAuthenticator: 新增其驗證器金鑰
+mergeDuplicatesAuthenticatorToField: 其驗證器金鑰將進入隱藏欄位
+mergeDuplicatesNothingAdded: 沒有可新增的新內容
+mergeDuplicatesNotCopiedHeading: 不會複製
+mergeDuplicatesReasonHidden: 組織隱藏的密碼無法合併。
+mergeDuplicatesReasonUnavailable: 目前無法合併。
+mergeDuplicatesReasonBusy: 正在合併…
+mergedAuthenticatorKey: 合併的驗證器金鑰
+healthNoAuthenticator: 無驗證器金鑰
+healthIncomplete: 不完整的登入
+healthStale: 陳舊密碼
+weaknessPersonal: 包含使用者名稱或網站
+incompleteNoPassword: 無密碼
+incompleteNoWebsite: 無網站
+incompleteNoPasswordOrWebsite: 無密碼也無網站
+staleSince: "自 {year} 年以來未變更"
+healthNewPassword: 新密碼
+switchToHTTPS: 切換到 HTTPS…
+switchToHTTPSConfirm: 切換到 HTTPS
+switchHTTPSTitle: 切換到 HTTPS？
+switchHTTPSMessage: 「{name}」將使用 {new} 而非 {old}。如果該網站不支援 HTTPS，登入可能失效。您可以隨時在編輯器中改回。
+switchHTTPSDone: 已切換到 HTTPS
+trashExpiringSoon: "{count, plural, other {垃圾桶中的 # 項將很快被永久刪除}}"
+weakPasswordDetail: "弱密碼：{reason}"
+expiredCard: 已過期的卡片
+expiredDocument: 已過期的文件
+expired: 已過期
 
 # NSGo catalogs
 

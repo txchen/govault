@@ -27,7 +27,7 @@ copy:
   description: A button that copies a value to the clipboard (verb).
 undo:
   message: Undo
-  description: A button that takes back removing a passkey before the item is saved.
+  description: A button that takes back a change just made, such as removing a passkey before the item is saved or merging duplicate logins.
 never:
   message: Never
   description: A choice for a timeout that never runs, such as auto-lock or clearing the clipboard.
@@ -42,6 +42,9 @@ typeSecureNote: Secure Note
 typeCard: Card
 typeIdentity: Identity
 typeSSHKey: SSH Key
+typeBankAccount: Bank Account
+typeDriversLicense: Driver’s License
+typePassport: Passport
 typeItem:
   message: Item
   description: A vault item of a type GoVault does not know.
@@ -60,6 +63,15 @@ typeSecureNotes:
 typeSSHKeys:
   message: SSH Keys
   description: The sidebar category listing every SSH key.
+typeBankAccounts:
+  message: Bank Accounts
+  description: The sidebar category listing every bank account.
+typeDriversLicenses:
+  message: Driver’s Licenses
+  description: The sidebar category listing every driver's license.
+typePassports:
+  message: Passports
+  description: The sidebar category listing every passport.
 
 # Sign in
 
@@ -438,6 +450,33 @@ socialSecurityNumber: Social Security Number
 passportNumber: Passport Number
 copyPassportNumber: Copy passport number
 licenseNumber: License Number
+bankName: Bank Name
+nameOnAccount: Name on Account
+accountType: Account Type
+accountNumber: Account Number
+routingNumber: Routing Number
+branchNumber: Branch Number
+pin:
+  message: PIN
+  description: A bank account's PIN.
+swiftCode: SWIFT Code
+iban: IBAN
+bankContactPhone: Bank Contact Phone
+middleName: Middle
+dateOfBirth: Date of Birth
+issuingCountry: Issuing Country
+issuingState: Issuing State
+issueDate: Issue Date
+expirationDate: Expiration Date
+issuingAuthority: Issuing Authority
+licenseClass: License Class
+surname: Surname
+givenName: Given Name
+sex: Sex
+birthPlace: Birth Place
+nationality: Nationality
+passportType: Passport Type
+nationalIdentificationNumber: National Identification Number
 copyLicenseNumber: Copy license number
 documents:
   message: Documents
@@ -534,10 +573,10 @@ concealedFromHistory: Concealed from clipboard history
 
 repromptTitle: Master Password Verification
 repromptPrompt:
-  message: "{action, select, copyPassword {Enter your master password to copy the password.} copyTOTP {Enter your master password to copy the verification code.} revealTOTP {Enter your master password to reveal the verification code.} revealPassword {Enter your master password to reveal the password.} revealCardNumber {Enter your master password to reveal the card number.} copyCardNumber {Enter your master password to copy the card number.} revealSecurityCode {Enter your master password to reveal the security code.} copySecurityCode {Enter your master password to copy the security code.} revealSSN {Enter your master password to reveal the Social Security Number.} copySSN {Enter your master password to copy the Social Security Number.} revealField {Enter your master password to reveal the custom field.} copyField {Enter your master password to copy the custom field.} revealPrivateKey {Enter your master password to reveal the private key.} copyPrivateKey {Enter your master password to copy the private key.} revealOldPassword {Enter your master password to reveal the old password.} copyOldPassword {Enter your master password to copy the old password.} editItem {Enter your master password to edit the item.} cloneItem {Enter your master password to clone the item.} archiveItem {Enter your master password to archive the item.} unarchiveItem {Enter your master password to unarchive the item.} downloadAttachment {Enter your master password to download the attachment.} exportVault {Enter your master password to export your vault.} updateProtectedItem {Enter your master password to update a protected item.} other {Enter your master password to continue.}}"
+  message: "{action, select, copyPassword {Enter your master password to copy the password.} copyTOTP {Enter your master password to copy the verification code.} revealTOTP {Enter your master password to reveal the verification code.} revealPassword {Enter your master password to reveal the password.} revealCardNumber {Enter your master password to reveal the card number.} copyCardNumber {Enter your master password to copy the card number.} revealSecurityCode {Enter your master password to reveal the security code.} copySecurityCode {Enter your master password to copy the security code.} revealSSN {Enter your master password to reveal the Social Security Number.} copySSN {Enter your master password to copy the Social Security Number.} revealField {Enter your master password to reveal the custom field.} copyField {Enter your master password to copy the custom field.} revealPrivateKey {Enter your master password to reveal the private key.} copyPrivateKey {Enter your master password to copy the private key.} revealOldPassword {Enter your master password to reveal the old password.} copyOldPassword {Enter your master password to copy the old password.} editItem {Enter your master password to edit the item.} cloneItem {Enter your master password to clone the item.} archiveItem {Enter your master password to archive the item.} unarchiveItem {Enter your master password to unarchive the item.} downloadAttachment {Enter your master password to download the attachment.} exportVault {Enter your master password to export your vault.} updateProtectedItem {Enter your master password to update a protected item.} revealAccountNumber {Enter your master password to reveal the account number.} copyAccountNumber {Enter your master password to copy the account number.} revealBankPin {Enter your master password to reveal the PIN.} copyBankPin {Enter your master password to copy the PIN.} revealTotpQR {Enter your master password to show the verification code QR code.} other {Enter your master password to continue.}}"
   description: The master password dialog's text, by what the user is about to do. Translate each sentence; keep the words before the braces (copyPassword, other) as they are.
 repromptBiometricReason:
-  message: "{action, select, copyPassword {Verify to copy the password} copyTOTP {Verify to copy the verification code} revealTOTP {Verify to reveal the verification code} revealPassword {Verify to reveal the password} revealCardNumber {Verify to reveal the card number} copyCardNumber {Verify to copy the card number} revealSecurityCode {Verify to reveal the security code} copySecurityCode {Verify to copy the security code} revealSSN {Verify to reveal the Social Security Number} copySSN {Verify to copy the Social Security Number} revealField {Verify to reveal the custom field} copyField {Verify to copy the custom field} revealPrivateKey {Verify to reveal the private key} copyPrivateKey {Verify to copy the private key} revealOldPassword {Verify to reveal the old password} copyOldPassword {Verify to copy the old password} editItem {Verify to edit the item} cloneItem {Verify to clone the item} archiveItem {Verify to archive the item} unarchiveItem {Verify to unarchive the item} downloadAttachment {Verify to download the attachment} exportVault {Verify to export your vault} updateProtectedItem {Verify to update a protected item} other {Verify to continue}}"
+  message: "{action, select, copyPassword {Verify to copy the password} copyTOTP {Verify to copy the verification code} revealTOTP {Verify to reveal the verification code} revealPassword {Verify to reveal the password} revealCardNumber {Verify to reveal the card number} copyCardNumber {Verify to copy the card number} revealSecurityCode {Verify to reveal the security code} copySecurityCode {Verify to copy the security code} revealSSN {Verify to reveal the Social Security Number} copySSN {Verify to copy the Social Security Number} revealField {Verify to reveal the custom field} copyField {Verify to copy the custom field} revealPrivateKey {Verify to reveal the private key} copyPrivateKey {Verify to copy the private key} revealOldPassword {Verify to reveal the old password} copyOldPassword {Verify to copy the old password} editItem {Verify to edit the item} cloneItem {Verify to clone the item} archiveItem {Verify to archive the item} unarchiveItem {Verify to unarchive the item} downloadAttachment {Verify to download the attachment} exportVault {Verify to export your vault} updateProtectedItem {Verify to update a protected item} revealAccountNumber {Verify to reveal the account number} copyAccountNumber {Verify to copy the account number} revealBankPin {Verify to reveal the PIN} copyBankPin {Verify to copy the PIN} revealTotpQR {Verify to show the verification code QR code} other {Verify to continue}}"
   description: Why the system's Touch ID or Windows Hello prompt asks, by what the user is about to do. Translate each phrase; keep the words before the braces as they are.
 repromptUnavailable: Master password verification is unavailable.
 incorrectMasterPassword: Incorrect master password.
@@ -611,10 +650,10 @@ vaultSynced: Vault synced
 # Editor
 
 newItemOfType:
-  message: "{kind, select, login {New Login} secureNote {New Secure Note} card {New Card} identity {New Identity} sshKey {New SSH Key} other {New Item}}"
+  message: "{kind, select, login {New Login} secureNote {New Secure Note} card {New Card} identity {New Identity} sshKey {New SSH Key} bankAccount {New Bank Account} driversLicense {New Driver’s License} passport {New Passport} other {New Item}}"
   description: The editor's title for a new item, by its type.
 editItemOfType:
-  message: "{kind, select, login {Edit Login} secureNote {Edit Secure Note} card {Edit Card} identity {Edit Identity} sshKey {Edit SSH Key} other {Edit Item}}"
+  message: "{kind, select, login {Edit Login} secureNote {Edit Secure Note} card {Edit Card} identity {Edit Identity} sshKey {Edit SSH Key} bankAccount {Edit Bank Account} driversLicense {Edit Driver’s License} passport {Edit Passport} other {Edit Item}}"
   description: The editor's title for an existing item, by its type.
 unsavedChanges: Unsaved changes
 noChanges: No changes
@@ -824,6 +863,7 @@ healthWeak:
   message: Weak
   description: The Vault Health count of weak passwords.
 healthExpiringCards: Expiring Cards
+healthExpiringDocuments: Expiring Documents
 healthUnsecured:
   message: Unsecured HTTP
   description: The Vault Health count of logins whose website uses http:// rather than https://.
@@ -849,6 +889,12 @@ cardExpired:
 cardExpires:
   message: "Expires {expiry}"
   description: A card that expires soon; expiry is its month and year, such as 04/2026.
+documentExpired:
+  message: "Expired {expiry}"
+  description: A passport or driver's license that expired; expiry is its expiration date as written on the item.
+documentExpires:
+  message: "Expires {expiry}"
+  description: A passport or driver's license that expires soon; expiry is its expiration date as written on the item.
 
 # Backup and import
 
@@ -1314,3 +1360,147 @@ bulkMoveStopped:
 bulkMoveMaybePartial:
   message: "{reason} Some items may already be in the folder."
   description: Detail of a move of selected items that failed partway; reason is the error.
+retry:
+  message: Retry
+  description: A button that tries a failed step again, such as moving merged items to Trash.
+mergeDuplicatesKeptNewest:
+  message: Kept · newest
+  description: Badge on the Vault Health duplicate row that merging would keep, because it changed most recently.
+mergeDuplicatesDifferentPassword:
+  message: Different password → history
+  description: Hint on a duplicate login whose password differs from the kept item's; merging puts it in the kept item's password history.
+mergeDuplicatesAddsPassword:
+  message: Adds its password
+  description: Hint on a duplicate login whose password the kept item lacks; merging adopts it as the kept item's password.
+mergeDuplicatesPasskeyNotCopied:
+  message: Passkey not copied
+  description: Hint on a duplicate login with a passkey; merging does not copy the passkey to the kept item.
+mergeDuplicatesAttachmentsNotCopied:
+  message: "{count, plural, one {# attachment not copied} other {# attachments not copied}}"
+  description: Hint on a duplicate login with attachments; merging does not copy them to the kept item. count is how many attachments it has.
+mergeDuplicatesKeepHeading:
+  message: Keep one item
+  description: Heading of the choice of which duplicate login merging keeps in the merge dialog.
+mergeDuplicatesPasswordHeading:
+  message: Password to keep
+  description: Heading of the choice of which password merging keeps active in the merge dialog, when the duplicates have different passwords.
+mergeDuplicatesKeeperKeeps:
+  message: The kept item keeps its name, username, passkeys and attachments. Everything else is combined into it.
+  description: Note in the merge dialog explaining what stays with the kept item instead of being combined.
+mergeDuplicatesAddsWebsites:
+  message: "{count, plural, one {Adds 1 website} other {Adds # websites}}"
+  description: One change merging makes for a duplicate login, listed in the merge dialog. count is how many websites it adds to the kept item.
+mergeDuplicatesAddsNotes:
+  message: Adds its notes
+  description: One change merging makes for a duplicate login, listed in the merge dialog.
+mergeDuplicatesAddsFields:
+  message: "{count, plural, one {Adds 1 custom field} other {Adds # custom fields}}"
+  description: One change merging makes for a duplicate login, listed in the merge dialog. count is how many custom fields it adds to the kept item.
+mergeDuplicatesPasswordStaysActive:
+  message: Its password stays active
+  description: What merging does with a duplicate login's password, listed in the merge dialog, when the user chose it as the password to keep.
+mergeDuplicatesPasswordToHistory:
+  message: Its password goes to history
+  description: What merging does with a duplicate login's password, listed in the merge dialog, when another password stays active.
+mergeDuplicatesAddsAuthenticator:
+  message: Adds its authenticator key
+  description: One change merging makes for a duplicate login, listed in the merge dialog, when the kept item has no authenticator key.
+mergeDuplicatesAuthenticatorToField:
+  message: Its authenticator key goes to a hidden field
+  description: What merging does with a duplicate login's authenticator key, listed in the merge dialog, when it differs from the kept item's.
+mergeDuplicatesNothingAdded:
+  message: Nothing new to add
+  description: What merging does with a duplicate login that adds nothing the kept item lacks, listed in the merge dialog.
+mergeDuplicatesNotCopiedHeading:
+  message: Not copied
+  description: Heading of the merge dialog section listing attachments and passkeys that merging leaves behind.
+mergeDuplicatesReasonHidden:
+  message: A password hidden by an organization cannot merge.
+  description: Caption under a Vault Health duplicate group that cannot merge because an organization hides a password.
+mergeDuplicatesReasonUnavailable:
+  message: Merging is unavailable right now.
+  description: Caption under a Vault Health duplicate group that cannot merge for a temporary reason, such as only the local copy being available.
+mergeDuplicatesReasonBusy:
+  message: Merging in progress…
+  description: Caption under a Vault Health duplicate group while a merge is running.
+mergeDuplicates:
+  message: Merge…
+  description: Button in a Vault Health duplicate group that opens a dialog to merge the group's logins into one, picking which item is kept.
+mergeDuplicatesConfirm:
+  message: Merge
+  description: Button that confirms merging a Vault Health duplicate group into one login.
+mergeDuplicatesTitle:
+  message: Merge duplicates into one?
+  description: Title of the dialog before merging a group of duplicate logins into one.
+mergeDuplicatesMessage:
+  message: "“{name}” is kept, with its password. Websites, notes and custom fields from the other {count, plural, one {item} other {items}} are added to it, their passwords go into its password history, and they move to Trash, where they can be restored. Attachments and passkeys are not copied."
+  description: Summary at the top of the merge dialog. name is the kept item's name; count is how many other items merge into it and move to Trash.
+mergeDuplicatesDone:
+  message: "{count, plural, one {# login merged into one} other {# logins merged into one}}"
+  description: Result of merging a group of duplicate logins into one. count is how many logins the group had.
+mergeDuplicatesFailed:
+  message: Merge failed
+  description: Title of the result when merging duplicate logins could not save the kept item, so nothing changed.
+mergeDuplicatesPartial:
+  message: "{count, plural, one {# item} other {# items}} could not move to Trash"
+  description: Title of the result when merging duplicate logins saved the kept item but some other items could not move to Trash.
+mergedAuthenticatorKey:
+  message: Merged authenticator key
+  description: Name of the hidden custom field that holds the authenticator key of a duplicate login merged into another item that already had a different one. It becomes part of the item's text in the vault.
+healthNoAuthenticator:
+  message: No authenticator key
+  description: Vault Health tile and section listing logins with neither an authenticator key (TOTP) nor a passkey; keep it short like the other tiles.
+healthIncomplete:
+  message: Incomplete logins
+  description: Vault Health tile and section listing logins with no password, no website, or neither.
+healthStale:
+  message: Stale passwords
+  description: Vault Health tile and section listing logins whose password has not changed for five or more years.
+weaknessPersonal:
+  message: Contains the username or website
+  description: Why a password is weak in Vault Health — it contains the login's username, part of it, or the site's name.
+incompleteNoPassword:
+  message: No password
+  description: Detail of an incomplete login in Vault Health that has a website but no password.
+incompleteNoWebsite:
+  message: No website
+  description: Detail of an incomplete login in Vault Health that has a password but no website.
+incompleteNoPasswordOrWebsite:
+  message: No password or website
+  description: Detail of an incomplete login in Vault Health that has neither a password nor a website.
+staleSince:
+  message: "Unchanged since {year}"
+  description: Detail of a stale password in Vault Health. year is the year the password was last set.
+healthNewPassword:
+  message: New password
+  description: Button on a Vault Health row for a weak, reused or stale login. It opens the editor with a newly generated password filled in.
+switchToHTTPS:
+  message: Switch to HTTPS…
+  description: Button on an unsecured login in Vault Health. It opens a confirmation to change the login's websites from http to https.
+switchToHTTPSConfirm:
+  message: Switch to HTTPS
+  description: Button that confirms changing an unsecured login's websites from http to https.
+switchHTTPSTitle:
+  message: Switch to HTTPS?
+  description: Title of the confirmation before changing an unsecured login's websites to HTTPS.
+switchHTTPSMessage:
+  message: "“{name}” will use {new} instead of {old}. If the site does not offer HTTPS, signing in there may stop working. You can change it back in the editor at any time."
+  description: Confirmation before switching an unsecured login to HTTPS. name is the item's name; old and new are its insecure website and the HTTPS version.
+switchHTTPSDone:
+  message: Switched to HTTPS
+  description: Result of switching an unsecured login's websites to HTTPS.
+trashExpiringSoon:
+  message: "{count, plural, one {# item in Trash will be deleted permanently soon} other {# items in Trash will be deleted permanently soon}}"
+  description: Notice in the Trash list when items have sat in Trash long enough that the server will delete them permanently within days. count is how many items that covers.
+weakPasswordDetail:
+  message: "Weak password: {reason}"
+  description: Warning under a login's password in its detail pane when the password is weak. reason says why, such as a weakness reason from Vault Health; it never holds the password itself.
+expiredCard:
+  message: Expired card
+  description: Accessibility name of the small calendar icon on a vault list row whose card has expired.
+expiredDocument:
+  message: Expired document
+  description: Accessibility name of the small calendar icon on a vault list row whose passport or driver's license has expired.
+expired:
+  message: Expired
+  description: Badge in an item's detail header when its card, passport or driver's license has expired.

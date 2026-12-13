@@ -102,7 +102,7 @@ func listItems(v *profile.Vault, p *parsed) response {
 	out := listData{}
 	for _, c := range items {
 		if !restricted(c, limits) {
-			out = append(out, itemJSON(c, v.TypeData(c.ID)))
+			out = append(out, itemJSON(c))
 		}
 	}
 	return success(out)
@@ -317,7 +317,7 @@ func getItem(v *profile.Vault, id string, filter func(*state.Cipher) bool) respo
 	if fail != nil {
 		return *fail
 	}
-	return success(itemJSON(c, v.TypeData(c.ID)))
+	return success(itemJSON(c))
 }
 
 func isLogin(c *state.Cipher) bool { return c.Type == api.CipherTypeLogin && c.Login != nil }

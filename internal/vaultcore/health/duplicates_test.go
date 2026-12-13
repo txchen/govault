@@ -16,7 +16,7 @@ func userLogin(id, user string, uris ...string) *state.Cipher {
 }
 
 // Logins group by registrable domain and username, compared without case;
-// an empty username is a value too, and Trash is left out.
+// an empty username is a value too, and Trash and the Archive are left out.
 func TestDuplicateLogins(t *testing.T) {
 	deleted := time.Now()
 	archived := time.Now()
@@ -46,7 +46,7 @@ func TestDuplicateLogins(t *testing.T) {
 	}
 	want := []group{
 		{"bbc.co.uk", "", []string{"bbc1", "bbc2"}},
-		{"github.com", "alex", []string{"archived", "gh", "gist"}},
+		{"github.com", "alex", []string{"gh", "gist"}},
 	}
 	if !slices.EqualFunc(got, want, func(a, b group) bool {
 		return a.site == b.site && a.user == b.user && slices.Equal(a.ids, b.ids)

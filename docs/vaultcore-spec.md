@@ -194,6 +194,10 @@ func (c *Client) DeleteFolder(ctx context.Context, accessToken, folderID string)
 | `SecureNote.Type` | `secureNote.type` | No | `0`=Generic |
 | `Card.*` | `card.cardholderName`, `brand`, `number`, `expMonth`, `expYear`, `code` | **Yes** | All 6 string fields encrypted |
 | `Identity.*` | `identity.title`, `firstName`, `middleName`, `lastName`, `address1..3`, `city`, `state`, `postalCode`, `country`, `company`, `email`, `phone`, `ssn`, `username`, `passportNumber`, `licenseNumber` | **Yes** | All string fields encrypted |
+| `SSHKey.*` | `sshKey.privateKey`, `publicKey`, `keyFingerprint` | **Yes** | All 3 string fields encrypted |
+| `BankAccount.*` | `bankAccount.bankName`, `nameOnAccount`, `accountType`, `accountNumber`, `routingNumber`, `branchNumber`, `pin`, `swiftCode`, `iban`, `bankContactPhone` | **Yes** | All 10 string fields encrypted |
+| `DriversLicense.*` | `driversLicense.firstName`, `middleName`, `lastName`, `dateOfBirth`, `licenseNumber`, `issuingCountry`, `issuingState`, `issueDate`, `expirationDate`, `issuingAuthority`, `licenseClass` | **Yes** | All 11 string fields encrypted |
+| `Passport.*` | `passport.surname`, `givenName`, `dateOfBirth`, `sex`, `birthPlace`, `nationality`, `issuingCountry`, `passportNumber`, `passportType`, `nationalIdentificationNumber`, `issuingAuthority`, `issueDate`, `expirationDate` | **Yes** | All 13 string fields encrypted |
 | `Fields[].Name` / `Value` | `fields[].name`, `value` | **Yes** | Custom fields |
 | `Fields[].Type` / `LinkedID` | `fields[].type`, `linkedId` | No | `0`=Text, `1`=Hidden, `2`=Boolean, `3`=Linked |
 | `PasswordHistory[].Password` | `passwordHistory[].password` | **Yes** | Historical passwords |

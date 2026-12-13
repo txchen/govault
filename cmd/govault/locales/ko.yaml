@@ -17,6 +17,7 @@ restore: 복원
 verify: 확인
 copy: 복사
 undo: 실행 취소
+retry: 다시 시도
 never: 안 함
 notAvailable: "—"
 
@@ -27,12 +28,18 @@ typeSecureNote: 보안 메모
 typeCard: 카드
 typeIdentity: 신원
 typeSSHKey: SSH 키
+typeBankAccount: 은행 계좌
+typeDriversLicense: 운전면허증
+typePassport: 여권
 typeItem: 항목
 typeLogins: 로그인
 typeCards: 카드
 typeIdentities: 신원
 typeSecureNotes: 보안 메모
 typeSSHKeys: SSH 키
+typeBankAccounts: 은행 계좌
+typeDriversLicenses: 운전면허증
+typePassports: 여권
 
 # Sign in
 
@@ -271,6 +278,31 @@ socialSecurityNumber: 주민등록번호
 passportNumber: 여권 번호
 copyPassportNumber: 여권 번호 복사
 licenseNumber: 면허 번호
+bankName: 은행명
+nameOnAccount: 계좌 명의자
+accountType: 계좌 유형
+accountNumber: 계좌 번호
+routingNumber: 라우팅 번호
+branchNumber: 지점 번호
+pin: PIN
+swiftCode: SWIFT 코드
+iban: IBAN
+bankContactPhone: 은행 전화번호
+middleName: 중간 이름
+dateOfBirth: 생년월일
+issuingCountry: 발급 국가
+issuingState: 발급 주
+issueDate: 발급일
+expirationDate: 만료일
+issuingAuthority: 발급 기관
+licenseClass: 면허 종류
+surname: 성
+givenName: 이름
+sex: 성별
+birthPlace: 출생지
+nationality: 국적
+passportType: 여권 유형
+nationalIdentificationNumber: 국가 식별 번호
 copyLicenseNumber: 면허 번호 복사
 documents: 신분증
 customFields: 사용자 지정 필드
@@ -334,8 +366,8 @@ concealedFromHistory: 클립보드 기록에서 숨겨짐
 # Master password reprompt
 
 repromptTitle: 마스터 비밀번호 확인
-repromptPrompt: "{action, select, copyPassword {비밀번호를 복사하려면 마스터 비밀번호를 입력하세요.} copyTOTP {인증 코드를 복사하려면 마스터 비밀번호를 입력하세요.} revealTOTP {인증 코드를 표시하려면 마스터 비밀번호를 입력하세요.} revealPassword {비밀번호를 표시하려면 마스터 비밀번호를 입력하세요.} revealCardNumber {카드 번호를 표시하려면 마스터 비밀번호를 입력하세요.} copyCardNumber {카드 번호를 복사하려면 마스터 비밀번호를 입력하세요.} revealSecurityCode {보안 코드를 표시하려면 마스터 비밀번호를 입력하세요.} copySecurityCode {보안 코드를 복사하려면 마스터 비밀번호를 입력하세요.} revealSSN {주민등록번호를 표시하려면 마스터 비밀번호를 입력하세요.} copySSN {주민등록번호를 복사하려면 마스터 비밀번호를 입력하세요.} revealField {사용자 지정 필드를 표시하려면 마스터 비밀번호를 입력하세요.} copyField {사용자 지정 필드를 복사하려면 마스터 비밀번호를 입력하세요.} revealPrivateKey {비공개 키를 표시하려면 마스터 비밀번호를 입력하세요.} copyPrivateKey {비공개 키를 복사하려면 마스터 비밀번호를 입력하세요.} revealOldPassword {이전 비밀번호를 표시하려면 마스터 비밀번호를 입력하세요.} copyOldPassword {이전 비밀번호를 복사하려면 마스터 비밀번호를 입력하세요.} editItem {항목을 편집하려면 마스터 비밀번호를 입력하세요.} cloneItem {항목을 복제하려면 마스터 비밀번호를 입력하세요.} archiveItem {항목을 아카이브에 보관하려면 마스터 비밀번호를 입력하세요.} unarchiveItem {항목 보관을 해제하려면 마스터 비밀번호를 입력하세요.} downloadAttachment {첨부 파일을 다운로드하려면 마스터 비밀번호를 입력하세요.} exportVault {보관함을 내보내려면 마스터 비밀번호를 입력하세요.} updateProtectedItem {보호된 항목을 업데이트하려면 마스터 비밀번호를 입력하세요.} other {계속하려면 마스터 비밀번호를 입력하세요.}}"
-repromptBiometricReason: "{action, select, copyPassword {비밀번호 복사를 위해 인증} copyTOTP {인증 코드 복사를 위해 인증} revealTOTP {인증 코드 표시를 위해 인증} revealPassword {비밀번호 표시를 위해 인증} revealCardNumber {카드 번호 표시를 위해 인증} copyCardNumber {카드 번호 복사를 위해 인증} revealSecurityCode {보안 코드 표시를 위해 인증} copySecurityCode {보안 코드 복사를 위해 인증} revealSSN {주민등록번호 표시를 위해 인증} copySSN {주민등록번호 복사를 위해 인증} revealField {사용자 지정 필드 표시를 위해 인증} copyField {사용자 지정 필드 복사를 위해 인증} revealPrivateKey {비공개 키 표시를 위해 인증} copyPrivateKey {비공개 키 복사를 위해 인증} revealOldPassword {이전 비밀번호 표시를 위해 인증} copyOldPassword {이전 비밀번호 복사를 위해 인증} editItem {항목 편집을 위해 인증} cloneItem {항목 복제를 위해 인증} archiveItem {항목 보관을 위해 인증} unarchiveItem {항목 보관 해제를 위해 인증} downloadAttachment {첨부 파일 다운로드를 위해 인증} exportVault {보관함 내보내기를 위해 인증} updateProtectedItem {보호된 항목 업데이트를 위해 인증} other {계속하려면 인증}}"
+repromptPrompt: "{action, select, copyPassword {비밀번호를 복사하려면 마스터 비밀번호를 입력하세요.} copyTOTP {인증 코드를 복사하려면 마스터 비밀번호를 입력하세요.} revealTOTP {인증 코드를 표시하려면 마스터 비밀번호를 입력하세요.} revealPassword {비밀번호를 표시하려면 마스터 비밀번호를 입력하세요.} revealCardNumber {카드 번호를 표시하려면 마스터 비밀번호를 입력하세요.} copyCardNumber {카드 번호를 복사하려면 마스터 비밀번호를 입력하세요.} revealSecurityCode {보안 코드를 표시하려면 마스터 비밀번호를 입력하세요.} copySecurityCode {보안 코드를 복사하려면 마스터 비밀번호를 입력하세요.} revealSSN {주민등록번호를 표시하려면 마스터 비밀번호를 입력하세요.} copySSN {주민등록번호를 복사하려면 마스터 비밀번호를 입력하세요.} revealField {사용자 지정 필드를 표시하려면 마스터 비밀번호를 입력하세요.} copyField {사용자 지정 필드를 복사하려면 마스터 비밀번호를 입력하세요.} revealPrivateKey {비공개 키를 표시하려면 마스터 비밀번호를 입력하세요.} copyPrivateKey {비공개 키를 복사하려면 마스터 비밀번호를 입력하세요.} revealOldPassword {이전 비밀번호를 표시하려면 마스터 비밀번호를 입력하세요.} copyOldPassword {이전 비밀번호를 복사하려면 마스터 비밀번호를 입력하세요.} editItem {항목을 편집하려면 마스터 비밀번호를 입력하세요.} cloneItem {항목을 복제하려면 마스터 비밀번호를 입력하세요.} archiveItem {항목을 아카이브에 보관하려면 마스터 비밀번호를 입력하세요.} unarchiveItem {항목 보관을 해제하려면 마스터 비밀번호를 입력하세요.} downloadAttachment {첨부 파일을 다운로드하려면 마스터 비밀번호를 입력하세요.} exportVault {보관함을 내보내려면 마스터 비밀번호를 입력하세요.} updateProtectedItem {보호된 항목을 업데이트하려면 마스터 비밀번호를 입력하세요.} revealAccountNumber {계좌 번호를 표시하려면 마스터 비밀번호를 입력하세요.} copyAccountNumber {계좌 번호를 복사하려면 마스터 비밀번호를 입력하세요.} revealBankPin {PIN을 표시하려면 마스터 비밀번호를 입력하세요.} copyBankPin {PIN을 복사하려면 마스터 비밀번호를 입력하세요.} revealTotpQR {인증 코드 QR 코드를 표시하려면 마스터 비밀번호를 입력하세요.} other {계속하려면 마스터 비밀번호를 입력하세요.}}"
+repromptBiometricReason: "{action, select, copyPassword {비밀번호 복사를 위해 인증} copyTOTP {인증 코드 복사를 위해 인증} revealTOTP {인증 코드 표시를 위해 인증} revealPassword {비밀번호 표시를 위해 인증} revealCardNumber {카드 번호 표시를 위해 인증} copyCardNumber {카드 번호 복사를 위해 인증} revealSecurityCode {보안 코드 표시를 위해 인증} copySecurityCode {보안 코드 복사를 위해 인증} revealSSN {주민등록번호 표시를 위해 인증} copySSN {주민등록번호 복사를 위해 인증} revealField {사용자 지정 필드 표시를 위해 인증} copyField {사용자 지정 필드 복사를 위해 인증} revealPrivateKey {비공개 키 표시를 위해 인증} copyPrivateKey {비공개 키 복사를 위해 인증} revealOldPassword {이전 비밀번호 표시를 위해 인증} copyOldPassword {이전 비밀번호 복사를 위해 인증} editItem {항목 편집을 위해 인증} cloneItem {항목 복제를 위해 인증} archiveItem {항목 보관을 위해 인증} unarchiveItem {항목 보관 해제를 위해 인증} downloadAttachment {첨부 파일 다운로드를 위해 인증} exportVault {보관함 내보내기를 위해 인증} updateProtectedItem {보호된 항목 업데이트를 위해 인증} revealAccountNumber {계좌 번호 표시를 위해 인증} copyAccountNumber {계좌 번호 복사를 위해 인증} revealBankPin {PIN 표시를 위해 인증} copyBankPin {PIN 복사를 위해 인증} revealTotpQR {인증 코드 QR 코드 표시를 위해 인증} other {계속하려면 인증}}"
 repromptUnavailable: 마스터 비밀번호 확인을 사용할 수 없습니다.
 incorrectMasterPassword: 마스터 비밀번호가 올바르지 않습니다.
 
@@ -399,8 +431,8 @@ vaultSynced: 보관함 동기화됨
 
 # Editor
 
-newItemOfType: "{kind, select, login {새 로그인} secureNote {새 보안 메모} card {새 카드} identity {새 신원} sshKey {새 SSH 키} other {새 항목}}"
-editItemOfType: "{kind, select, login {로그인 편집} secureNote {보안 메모 편집} card {카드 편집} identity {신원 편집} sshKey {SSH 키 편집} other {항목 편집}}"
+newItemOfType: "{kind, select, login {새 로그인} secureNote {새 보안 메모} card {새 카드} identity {새 신원} sshKey {새 SSH 키} bankAccount {새 은행 계좌} driversLicense {새 운전면허증} passport {새 여권} other {새 항목}}"
+editItemOfType: "{kind, select, login {로그인 편집} secureNote {보안 메모 편집} card {카드 편집} identity {신원 편집} sshKey {SSH 키 편집} bankAccount {은행 계좌 편집} driversLicense {운전면허증 편집} passport {여권 편집} other {항목 편집}}"
 unsavedChanges: 저장되지 않은 변경 사항
 noChanges: 변경 사항 없음
 itemSection: 항목
@@ -519,6 +551,7 @@ useUsername: 이 사용자 이름 사용
 healthReused: 중복 사용
 healthWeak: 취약한 비밀번호
 healthExpiringCards: 만료 예정 카드
+healthExpiringDocuments: 만료 예정 문서
 healthUnsecured: 안전하지 않은 HTTP
 healthFilterEmpty: 이 카테고리에 문제가 없습니다.
 healthAllClear: 모두 안전함
@@ -536,6 +569,8 @@ weakOneClass: 한 가지 문자 유형만 사용
 weakGuessable: 추측하기 쉬움
 cardExpired: "{expiry} 만료됨"
 cardExpires: "{expiry} 만료 예정"
+documentExpired: "{expiry} 만료됨"
+documentExpires: "{expiry} 만료 예정"
 
 # Backup and import
 
@@ -821,6 +856,53 @@ vaultItems: 보관함 항목
 healthDuplicates: 중복
 bulkMoveStopped: 이동이 완료되지 않음
 bulkMoveMaybePartial: "{reason} 일부 항목은 이미 폴더에 있을 수 있습니다."
+mergeDuplicates: 병합…
+mergeDuplicatesConfirm: 병합
+mergeDuplicatesTitle: 중복 항목을 하나로 병합할까요?
+mergeDuplicatesMessage: “{name}”은(는) 비밀번호와 함께 유지됩니다. 다른 {count, plural, other {#개}} 항목의 웹사이트, 메모, 사용자 지정 필드가 추가되고, 해당 비밀번호는 비밀번호 기록으로 이동하며, 항목은 휴지통으로 이동합니다. 휴지통에서는 복원할 수 있습니다. 첨부 파일과 패스키는 복사되지 않습니다.
+mergeDuplicatesDone: "{count, plural, other {로그인 #개를 하나로 병합}}"
+mergeDuplicatesFailed: 병합 실패
+mergeDuplicatesPartial: "{count, plural, other {#개를 휴지통으로 이동하지 못했습니다}}"
+mergeDuplicatesKeptNewest: 유지 · 최신 항목
+mergeDuplicatesDifferentPassword: 다른 비밀번호 → 기록
+mergeDuplicatesAddsPassword: 비밀번호 추가
+mergeDuplicatesPasskeyNotCopied: 패스키는 복사되지 않음
+mergeDuplicatesAttachmentsNotCopied: "{count, plural, other {첨부 파일 #개 복사 안 됨}}"
+mergeDuplicatesKeepHeading: 유지할 항목
+mergeDuplicatesPasswordHeading: 유지할 비밀번호
+mergeDuplicatesKeeperKeeps: 유지되는 항목은 이름, 사용자 이름, 패스키, 첨부 파일을 그대로 유지합니다. 나머지는 모두 통합됩니다.
+mergeDuplicatesAddsWebsites: "{count, plural, other {웹사이트 #개 추가}}"
+mergeDuplicatesAddsNotes: 메모 추가
+mergeDuplicatesAddsFields: "{count, plural, other {사용자 지정 필드 #개 추가}}"
+mergeDuplicatesPasswordStaysActive: 비밀번호는 활성 상태 유지
+mergeDuplicatesPasswordToHistory: 비밀번호는 기록으로 이동
+mergeDuplicatesAddsAuthenticator: 인증기 추가
+mergeDuplicatesAuthenticatorToField: 인증기는 숨겨진 필드로 이동
+mergeDuplicatesNothingAdded: 추가할 새 항목 없음
+mergeDuplicatesNotCopiedHeading: 복사되지 않음
+mergeDuplicatesReasonHidden: 조직에서 숨긴 비밀번호는 병합할 수 없습니다.
+mergeDuplicatesReasonUnavailable: 지금은 병합할 수 없습니다.
+mergeDuplicatesReasonBusy: 병합 중…
+mergedAuthenticatorKey: 병합된 인증기
+healthNoAuthenticator: 인증기 없음
+healthIncomplete: 불완전한 로그인
+healthStale: 오래된 비밀번호
+weaknessPersonal: 사용자 이름 또는 웹사이트 포함
+incompleteNoPassword: 비밀번호 없음
+incompleteNoWebsite: 웹사이트 없음
+incompleteNoPasswordOrWebsite: 비밀번호도 웹사이트도 없음
+staleSince: "{year}년 이후 변경 없음"
+healthNewPassword: 새 비밀번호
+switchToHTTPS: HTTPS로 전환…
+switchToHTTPSConfirm: HTTPS로 전환
+switchHTTPSTitle: HTTPS로 전환할까요?
+switchHTTPSMessage: “{name}”은(는) {old} 대신 {new}을(를) 사용합니다. 웹사이트가 HTTPS를 제공하지 않으면 로그인이 중단될 수 있습니다. 편집기에서 언제든 되돌릴 수 있습니다.
+switchHTTPSDone: HTTPS로 전환했습니다
+trashExpiringSoon: "{count, plural, other {휴지통의 항목 #개가 곧 완전히 삭제됩니다}}"
+weakPasswordDetail: "약한 비밀번호: {reason}"
+expiredCard: 만료된 카드
+expiredDocument: 만료된 문서
+expired: 만료됨
 
 # NSGo catalogs
 

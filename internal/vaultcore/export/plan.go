@@ -44,8 +44,8 @@ type Entry struct {
 	// Ambiguous means several vault items have this item's type, name and
 	// username, so it is matched to none of them.
 	Ambiguous bool
-	// Unsupported means GoVault cannot save items of this type (such as a
-	// bank account, driver's license or passport), so it is only skipped.
+	// Unsupported means GoVault cannot save items of this type, so it is
+	// only skipped.
 	Unsupported bool
 	CanUpdate   bool
 	// UpdateBlocked says why Update is not offered for a backup item that
@@ -61,20 +61,23 @@ type Entry struct {
 type DiffField string
 
 const (
-	FieldName         DiffField = "name"
-	FieldNotes        DiffField = "notes"
-	FieldFolder       DiffField = "folder"
-	FieldFavorite     DiffField = "favorite"
-	FieldReprompt     DiffField = "reprompt"
-	FieldUsername     DiffField = "username"
-	FieldPassword     DiffField = "password"
-	FieldTOTP         DiffField = "totp"
-	FieldWebsites     DiffField = "websites"
-	FieldPasskey      DiffField = "passkey"
-	FieldCard         DiffField = "card"
-	FieldIdentity     DiffField = "identity"
-	FieldSSHKey       DiffField = "sshKey"
-	FieldCustomFields DiffField = "customFields"
+	FieldName           DiffField = "name"
+	FieldNotes          DiffField = "notes"
+	FieldFolder         DiffField = "folder"
+	FieldFavorite       DiffField = "favorite"
+	FieldReprompt       DiffField = "reprompt"
+	FieldUsername       DiffField = "username"
+	FieldPassword       DiffField = "password"
+	FieldTOTP           DiffField = "totp"
+	FieldWebsites       DiffField = "websites"
+	FieldPasskey        DiffField = "passkey"
+	FieldCard           DiffField = "card"
+	FieldIdentity       DiffField = "identity"
+	FieldSSHKey         DiffField = "sshKey"
+	FieldBankAccount    DiffField = "bankAccount"
+	FieldDriversLicense DiffField = "driversLicense"
+	FieldPassport       DiffField = "passport"
+	FieldCustomFields   DiffField = "customFields"
 )
 
 // UpdateBlock is why a backup item cannot safely update its match.
@@ -337,6 +340,9 @@ func diff(it Item, folderName string, c *state.Cipher, currentFolder string) []D
 	add(FieldCard, ptrDiff(cardContentOf(want.Card), cardContentOf(c.Card)))
 	add(FieldIdentity, ptrDiff(identityContentOf(want.Identity), identityContentOf(c.Identity)))
 	add(FieldSSHKey, ptrDiff(sshKeyContentOf(want.SSHKey), sshKeyContentOf(c.SSHKey)))
+	add(FieldBankAccount, ptrDiff(bankAccountContentOf(want.BankAccount), bankAccountContentOf(c.BankAccount)))
+	add(FieldDriversLicense, ptrDiff(driversLicenseContentOf(want.DriversLicense), driversLicenseContentOf(c.DriversLicense)))
+	add(FieldPassport, ptrDiff(passportContentOf(want.Passport), passportContentOf(c.Passport)))
 	add(FieldCustomFields, !slices.EqualFunc(want.Fields, c.Fields, func(x, y state.CustomField) bool {
 		return x.Name == y.Name && x.Value == y.Value && x.Type == y.Type && sameMatch(x.LinkedID, y.LinkedID)
 	}))
@@ -386,6 +392,39 @@ func sshKeyContentOf(t *state.SSHKey) *sshKeyContent {
 		return nil
 	}
 	return &sshKeyContent{t.PrivateKey, t.PublicKey, t.KeyFingerprint}
+}
+
+type bankAccountContent struct {
+	BankName, NameOnAccount, AccountType, AccountNumber, RoutingNumber, BranchNumber, Pin, SwiftCode, IBAN, BankContactPhone string
+}
+
+type driversLicenseContent struct {
+	FirstName, MiddleName, LastName, DateOfBirth, LicenseNumber, IssuingCountry, IssuingState, IssueDate, ExpirationDate, IssuingAuthority, LicenseClass string
+}
+
+type passportContent struct {
+	Surname, GivenName, DateOfBirth, Sex, BirthPlace, Nationality, IssuingCountry, PassportNumber, PassportType, NationalIdentificationNumber, IssuingAuthority, IssueDate, ExpirationDate string
+}
+
+func bankAccountContentOf(t *state.BankAccount) *bankAccountContent {
+	if t == nil {
+		return nil
+	}
+	return &bankAccountContent{t.BankName, t.NameOnAccount, t.AccountType, t.AccountNumber, t.RoutingNumber, t.BranchNumber, t.Pin, t.SwiftCode, t.IBAN, t.BankContactPhone}
+}
+
+func driversLicenseContentOf(t *state.DriversLicense) *driversLicenseContent {
+	if t == nil {
+		return nil
+	}
+	return &driversLicenseContent{t.FirstName, t.MiddleName, t.LastName, t.DateOfBirth, t.LicenseNumber, t.IssuingCountry, t.IssuingState, t.IssueDate, t.ExpirationDate, t.IssuingAuthority, t.LicenseClass}
+}
+
+func passportContentOf(t *state.Passport) *passportContent {
+	if t == nil {
+		return nil
+	}
+	return &passportContent{t.Surname, t.GivenName, t.DateOfBirth, t.Sex, t.BirthPlace, t.Nationality, t.IssuingCountry, t.PassportNumber, t.PassportType, t.NationalIdentificationNumber, t.IssuingAuthority, t.IssueDate, t.ExpirationDate}
 }
 
 func ptrDiff[T comparable](a, b *T) bool {

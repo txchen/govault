@@ -61,6 +61,7 @@ func mainWindowContent(m *AppModel) core.Node {
 			whenUnlocked(m, func(cx *core.Scope) core.Node { return sshApprovalDialog(cx, m) }),
 			whenUnlocked(m, func(cx *core.Scope) core.Node { return backupDialog(cx, m) }),
 			whenUnlocked(m, func(cx *core.Scope) core.Node { return bulkDialog(cx, m) }),
+			whenUnlocked(m, func(cx *core.Scope) core.Node { return mergeDialog(cx, m) }),
 			whenUnlocked(m, func(*core.Scope) core.Node { return folderDialog(m) }),
 			whenUnlocked(m, func(cx *core.Scope) core.Node { return usernameGeneratorDialog(cx, m) }),
 			whenUnlocked(m, func(*core.Scope) core.Node { return localUnlockDialog(m) }),

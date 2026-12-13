@@ -270,9 +270,42 @@ type EditDraft struct {
 	SSHPrivate string
 	SSHPublic  string
 	SSHFinger  string
-	Fields     []EditFieldDraft
-	Revision   *time.Time
-	Source     *state.Cipher
+	// Bank account fields.
+	BankName      string
+	NameOnAccount string
+	AccountType   string
+	AccountNumber string
+	RoutingNumber string
+	BranchNumber  string
+	BankPin       string
+	SwiftCode     string
+	IBAN          string
+	BankPhone     string
+	// Driver's license fields that are not the name and license number
+	// the identity fields above already hold.
+	LicDateOfBirth      string
+	LicIssuingCountry   string
+	LicIssuingState     string
+	LicIssueDate        string
+	LicExpirationDate   string
+	LicIssuingAuthority string
+	LicLicenseClass     string
+	// Passport fields besides the passport number above.
+	PassSurname          string
+	PassGivenName        string
+	PassDateOfBirth      string
+	PassSex              string
+	PassBirthPlace       string
+	PassNationality      string
+	PassIssuingCountry   string
+	PassType             string
+	PassNationalID       string
+	PassIssuingAuthority string
+	PassIssueDate        string
+	PassExpirationDate   string
+	Fields               []EditFieldDraft
+	Revision             *time.Time
+	Source               *state.Cipher
 	// session identifies one opening of the editor; edits keep it, so a
 	// save that finishes late knows whether its draft is still open.
 	session uint64
@@ -498,11 +531,15 @@ type AppModel struct {
 	pendingListOffset               core.Point
 	shownIDs                        []string
 	BulkBusy                        *core.Signal[bool]
+	MergeBusy                       *core.Signal[bool]
+	HealthActionBusy                *core.Signal[bool]
 	BulkDialog                      *core.Signal[*BulkDialog]
 	BulkFolder                      *core.Signal[string]
-	ActiveCipher                    *core.Signal[*state.Cipher]
-	RevealPW                        *core.Signal[bool]
-	RevealCard                      *core.Signal[bool]
+	// MergeDialog is the open merge-duplicates preview, if any (merge.go).
+	MergeDialog  *core.Signal[*MergeDialogState]
+	ActiveCipher *core.Signal[*state.Cipher]
+	RevealPW     *core.Signal[bool]
+	RevealCard   *core.Signal[bool]
 	// TOTPRevealedID is the item whose protected TOTP code was revealed.
 	TOTPRevealedID *core.Signal[string]
 
@@ -621,17 +658,20 @@ func (m *AppModel) publishIfUnlocked(gen uint64, publish func() error) (bool, er
 }
 
 type VaultCounts struct {
-	All        int
-	Favorites  int
-	Trash      int
-	Archive    int
-	NoFolder   int
-	Login      int
-	Card       int
-	Identity   int
-	SecureNote int
-	SSHKey     int
-	ByFolder   map[string]int
+	All            int
+	Favorites      int
+	Trash          int
+	Archive        int
+	NoFolder       int
+	Login          int
+	Card           int
+	Identity       int
+	SecureNote     int
+	SSHKey         int
+	BankAccount    int
+	DriversLicense int
+	Passport       int
+	ByFolder       map[string]int
 
 	ByCollection map[string]int
 }
@@ -753,8 +793,11 @@ func NewAppModel(app *core.Scope, coreSvc state.VaultService, hooks PlatformHook
 	m.LoginPreset = core.NewSignal(app, PresetSelfHosted)
 	m.ListSelection = base.NewSelection(app, true)
 	m.BulkBusy = core.NewSignal(app, false)
+	m.MergeBusy = core.NewSignal(app, false)
+	m.HealthActionBusy = core.NewSignal(app, false)
 	m.BulkDialog = core.NewSignal[*BulkDialog](app, nil)
 	m.BulkFolder = core.NewSignal(app, "")
+	m.MergeDialog = core.NewSignal[*MergeDialogState](app, nil)
 	// The list shows the item SelectedID opens, however it was opened; a
 	// selection of several leaves SelectedID empty and stays.
 	app.Effect(func() {
@@ -835,7 +878,8 @@ func NewAppModel(app *core.Scope, coreSvc state.VaultService, hooks PlatformHook
 
 func cipherSummaryEqual(a, b state.CipherSummary) bool {
 	if a.ID != b.ID || a.Type != b.Type || a.Favorite != b.Favorite || a.Deleted != b.Deleted ||
-		a.Name != b.Name || a.Subtitle != b.Subtitle || a.HasTOTP != b.HasTOTP || a.Reprompt != b.Reprompt ||
+		a.Name != b.Name || a.Subtitle != b.Subtitle || a.HasTOTP != b.HasTOTP || a.HasPasskey != b.HasPasskey ||
+		a.CardExpired != b.CardExpired || a.DocExpired != b.DocExpired || a.Reprompt != b.Reprompt ||
 		!slices.Equal(a.URIs, b.URIs) {
 		return false
 	}
@@ -921,6 +965,23 @@ func (m *AppModel) ShowToast(kind ui.ToastType, title, desc string) {
 		Title:       title,
 		Description: desc,
 		Duration:    3 * time.Second,
+	})
+}
+
+// ShowToastAction shows a toast with one action button; pressing the
+// toast itself runs onPress, when set.
+func (m *AppModel) ShowToastAction(kind ui.ToastType, title, desc, action string, onAction, onPress func(), duration time.Duration) {
+	if m.Toaster == nil {
+		return
+	}
+	m.Toaster.Show(ui.ToastContent{
+		Type:        kind,
+		Title:       title,
+		Description: desc,
+		Action:      action,
+		OnAction:    onAction,
+		OnPress:     onPress,
+		Duration:    duration,
 	})
 }
 
@@ -2282,6 +2343,8 @@ func (m *AppModel) clearUnlockedUI() {
 	m.RepromptError.Set("")
 	m.AttachmentBusy.Set("")
 	m.TrashBusy.Set(false)
+	m.MergeBusy.Set(false)
+	m.HealthActionBusy.Set(false)
 	m.clearBackupState()
 	if m.Route.Get() == RouteImport {
 		m.Route.Set(RouteVault)
@@ -2294,6 +2357,7 @@ func (m *AppModel) clearUnlockedUI() {
 	m.LockAutoFired = true
 	m.ClearSelection()
 	m.BulkDialog.Set(nil)
+	m.MergeDialog.Set(nil)
 	m.ActiveCipher.Set(nil)
 	m.SelectedID.Set("")
 	m.EditMode.Set(false)
@@ -2518,6 +2582,12 @@ func (m *AppModel) recomputeCounts() {
 			counts.SecureNote++
 		case api.CipherTypeSSHKey:
 			counts.SSHKey++
+		case api.CipherTypeBankAccount:
+			counts.BankAccount++
+		case api.CipherTypeDriversLicense:
+			counts.DriversLicense++
+		case api.CipherTypePassport:
+			counts.Passport++
 		}
 	}
 	m.AllCounts.Set(counts)
@@ -3478,6 +3548,49 @@ func draftFromCipher(c *state.Cipher) *EditDraft {
 		d.SSHPublic = c.SSHKey.PublicKey
 		d.SSHFinger = c.SSHKey.KeyFingerprint
 	}
+	if c.BankAccount != nil {
+		b := c.BankAccount
+		d.BankName = b.BankName
+		d.NameOnAccount = b.NameOnAccount
+		d.AccountType = b.AccountType
+		d.AccountNumber = b.AccountNumber
+		d.RoutingNumber = b.RoutingNumber
+		d.BranchNumber = b.BranchNumber
+		d.BankPin = b.Pin
+		d.SwiftCode = b.SwiftCode
+		d.IBAN = b.IBAN
+		d.BankPhone = b.BankContactPhone
+	}
+	if c.DriversLicense != nil {
+		l := c.DriversLicense
+		d.FirstName = l.FirstName
+		d.MiddleName = l.MiddleName
+		d.LastName = l.LastName
+		d.License = l.LicenseNumber
+		d.LicDateOfBirth = l.DateOfBirth
+		d.LicIssuingCountry = l.IssuingCountry
+		d.LicIssuingState = l.IssuingState
+		d.LicIssueDate = l.IssueDate
+		d.LicExpirationDate = l.ExpirationDate
+		d.LicIssuingAuthority = l.IssuingAuthority
+		d.LicLicenseClass = l.LicenseClass
+	}
+	if c.Passport != nil {
+		p := c.Passport
+		d.PassSurname = p.Surname
+		d.PassGivenName = p.GivenName
+		d.PassDateOfBirth = p.DateOfBirth
+		d.PassSex = p.Sex
+		d.PassBirthPlace = p.BirthPlace
+		d.PassNationality = p.Nationality
+		d.PassIssuingCountry = p.IssuingCountry
+		d.Passport = p.PassportNumber
+		d.PassType = p.PassportType
+		d.PassNationalID = p.NationalIdentificationNumber
+		d.PassIssuingAuthority = p.IssuingAuthority
+		d.PassIssueDate = p.IssueDate
+		d.PassExpirationDate = p.ExpirationDate
+	}
 	for _, f := range c.Fields {
 		orig := f
 		d.Fields = append(d.Fields, EditFieldDraft{Name: f.Name, Value: f.Value, Type: f.Type, orig: &orig})
@@ -3530,6 +3643,9 @@ func cipherFromDraft(d *EditDraft) *state.Cipher {
 	base.Card = nil
 	base.Identity = nil
 	base.SSHKey = nil
+	base.BankAccount = nil
+	base.DriversLicense = nil
+	base.Passport = nil
 
 	switch d.Type {
 	case api.CipherTypeLogin:
@@ -3626,6 +3742,61 @@ func cipherFromDraft(d *EditDraft) *state.Cipher {
 		key.PublicKey = strings.TrimSpace(d.SSHPublic)
 		key.KeyFingerprint = strings.TrimSpace(d.SSHFinger)
 		base.SSHKey = key
+	case api.CipherTypeBankAccount:
+		bank := &state.BankAccount{}
+		if src != nil && src.BankAccount != nil {
+			cp := *src.BankAccount
+			bank = &cp
+		}
+		bank.BankName = strings.TrimSpace(d.BankName)
+		bank.NameOnAccount = strings.TrimSpace(d.NameOnAccount)
+		bank.AccountType = strings.TrimSpace(d.AccountType)
+		bank.AccountNumber = strings.TrimSpace(d.AccountNumber)
+		bank.RoutingNumber = strings.TrimSpace(d.RoutingNumber)
+		bank.BranchNumber = strings.TrimSpace(d.BranchNumber)
+		bank.Pin = strings.TrimSpace(d.BankPin)
+		bank.SwiftCode = strings.TrimSpace(d.SwiftCode)
+		bank.IBAN = strings.TrimSpace(d.IBAN)
+		bank.BankContactPhone = strings.TrimSpace(d.BankPhone)
+		base.BankAccount = bank
+	case api.CipherTypeDriversLicense:
+		lic := &state.DriversLicense{}
+		if src != nil && src.DriversLicense != nil {
+			cp := *src.DriversLicense
+			lic = &cp
+		}
+		lic.FirstName = strings.TrimSpace(d.FirstName)
+		lic.MiddleName = strings.TrimSpace(d.MiddleName)
+		lic.LastName = strings.TrimSpace(d.LastName)
+		lic.DateOfBirth = strings.TrimSpace(d.LicDateOfBirth)
+		lic.LicenseNumber = strings.TrimSpace(d.License)
+		lic.IssuingCountry = strings.TrimSpace(d.LicIssuingCountry)
+		lic.IssuingState = strings.TrimSpace(d.LicIssuingState)
+		lic.IssueDate = strings.TrimSpace(d.LicIssueDate)
+		lic.ExpirationDate = strings.TrimSpace(d.LicExpirationDate)
+		lic.IssuingAuthority = strings.TrimSpace(d.LicIssuingAuthority)
+		lic.LicenseClass = strings.TrimSpace(d.LicLicenseClass)
+		base.DriversLicense = lic
+	case api.CipherTypePassport:
+		pass := &state.Passport{}
+		if src != nil && src.Passport != nil {
+			cp := *src.Passport
+			pass = &cp
+		}
+		pass.Surname = strings.TrimSpace(d.PassSurname)
+		pass.GivenName = strings.TrimSpace(d.PassGivenName)
+		pass.DateOfBirth = strings.TrimSpace(d.PassDateOfBirth)
+		pass.Sex = strings.TrimSpace(d.PassSex)
+		pass.BirthPlace = strings.TrimSpace(d.PassBirthPlace)
+		pass.Nationality = strings.TrimSpace(d.PassNationality)
+		pass.IssuingCountry = strings.TrimSpace(d.PassIssuingCountry)
+		pass.PassportNumber = strings.TrimSpace(d.Passport)
+		pass.PassportType = strings.TrimSpace(d.PassType)
+		pass.NationalIdentificationNumber = strings.TrimSpace(d.PassNationalID)
+		pass.IssuingAuthority = strings.TrimSpace(d.PassIssuingAuthority)
+		pass.IssueDate = strings.TrimSpace(d.PassIssueDate)
+		pass.ExpirationDate = strings.TrimSpace(d.PassExpirationDate)
+		base.Passport = pass
 	}
 
 	base.Fields = nil

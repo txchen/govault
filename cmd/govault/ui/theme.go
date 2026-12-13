@@ -219,6 +219,12 @@ func typeGlyph(t api.CipherType) func() *core.SVG {
 		return lucide.StickyNote
 	case api.CipherTypeSSHKey:
 		return lucide.KeyRound
+	case api.CipherTypeBankAccount:
+		return lucide.Landmark
+	case api.CipherTypeDriversLicense:
+		return lucide.Car
+	case api.CipherTypePassport:
+		return lucide.BookUser
 	}
 	return nil
 }

@@ -28,6 +28,12 @@ func NewCipher(it Item) (*state.Cipher, error) {
 		c.Identity = &state.Identity{}
 	case it.Type == api.CipherTypeSSHKey && c.SSHKey == nil:
 		c.SSHKey = &state.SSHKey{}
+	case it.Type == api.CipherTypeBankAccount && c.BankAccount == nil:
+		c.BankAccount = &state.BankAccount{}
+	case it.Type == api.CipherTypeDriversLicense && c.DriversLicense == nil:
+		c.DriversLicense = &state.DriversLicense{}
+	case it.Type == api.CipherTypePassport && c.Passport == nil:
+		c.Passport = &state.Passport{}
 	}
 	if it.FolderID != nil && *it.FolderID != "" {
 		c.FolderID = it.FolderID

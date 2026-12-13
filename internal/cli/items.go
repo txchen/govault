@@ -15,7 +15,7 @@ const fieldTypeHidden = 1
 
 // itemJSON projects a decrypted item. Hidden passwords blank the password,
 // TOTP secret and hidden field values and drop the password history.
-func itemJSON(c *state.Cipher, typeData map[string]any) obj {
+func itemJSON(c *state.Cipher) obj {
 	hide := c.HidePassword
 	o := obj{}.
 		set("type", int(c.Type)).
@@ -81,11 +81,27 @@ func itemJSON(c *state.Cipher, typeData map[string]any) obj {
 			o = o.set("sshKey", obj{}.set("privateKey", private).set("publicKey", k.PublicKey).set("keyFingerprint", k.KeyFingerprint))
 		}
 	case api.CipherTypeBankAccount:
-		o = o.set("bankAccount", typeData)
+		if b := c.BankAccount; b != nil {
+			o = o.set("bankAccount", obj{}.opt("bankName", b.BankName).opt("nameOnAccount", b.NameOnAccount).
+				opt("accountType", b.AccountType).opt("accountNumber", b.AccountNumber).opt("routingNumber", b.RoutingNumber).
+				opt("branchNumber", b.BranchNumber).opt("pin", b.Pin).opt("swiftCode", b.SwiftCode).
+				opt("iban", b.IBAN).opt("bankContactPhone", b.BankContactPhone))
+		}
 	case api.CipherTypeDriversLicense:
-		o = o.set("driversLicense", typeData)
+		if l := c.DriversLicense; l != nil {
+			o = o.set("driversLicense", obj{}.opt("firstName", l.FirstName).opt("middleName", l.MiddleName).
+				opt("lastName", l.LastName).opt("dateOfBirth", l.DateOfBirth).opt("licenseNumber", l.LicenseNumber).
+				opt("issuingCountry", l.IssuingCountry).opt("issuingState", l.IssuingState).opt("issueDate", l.IssueDate).
+				opt("expirationDate", l.ExpirationDate).opt("issuingAuthority", l.IssuingAuthority).opt("licenseClass", l.LicenseClass))
+		}
 	case api.CipherTypePassport:
-		o = o.set("passport", typeData)
+		if p := c.Passport; p != nil {
+			o = o.set("passport", obj{}.opt("surname", p.Surname).opt("givenName", p.GivenName).
+				opt("dateOfBirth", p.DateOfBirth).opt("sex", p.Sex).opt("birthPlace", p.BirthPlace).
+				opt("nationality", p.Nationality).opt("issuingCountry", p.IssuingCountry).opt("passportNumber", p.PassportNumber).
+				opt("passportType", p.PassportType).opt("nationalIdentificationNumber", p.NationalIdentificationNumber).
+				opt("issuingAuthority", p.IssuingAuthority).opt("issueDate", p.IssueDate).opt("expirationDate", p.ExpirationDate))
+		}
 	}
 
 	if !hide {

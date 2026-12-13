@@ -298,8 +298,9 @@ func TestInputFilesAreBoundedBeforeReading(t *testing.T) {
 	}
 }
 
-// A readable item whose type body does not decrypt stops decrypted
-// exports, which would otherwise print it without its body.
+// An item whose type body does not decrypt is unreadable, like a card
+// with a bad field, and stops decrypted exports, which would otherwise
+// print it without its body.
 func TestExportRefusesAnUnreadableTypeBody(t *testing.T) {
 	g := newGV(t)
 	g.srv.Mutate(fakeserver.ItemEmpty, func(it map[string]any, _, personal func(string) any) {
@@ -307,14 +308,14 @@ func TestExportRefusesAnUnreadableTypeBody(t *testing.T) {
 		it["bankAccount"] = map[string]any{"bankName": personal("First Bank"), "accountNumber": "2.AAAAAAAAAAAAAAAAAAAAAA==|AAAAAAAAAAAAAAAAAAAAAA==|AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="}
 	})
 	g.login()
-	if out := g.mustRun("get", "item", fakeserver.ItemEmpty); !strings.Contains(out, fakeserver.ItemEmpty) {
-		t.Fatalf("the item itself should still read: %s", out)
+	if r := g.run("get", "item", fakeserver.ItemEmpty); r.code != 1 {
+		t.Fatalf("the unreadable item should not read: %+v", r)
 	}
 	dir := t.TempDir()
 	for _, args := range [][]string{{"--format", "json"}, {"--password", "pw"}, {"--format", "zip"}} {
 		target := filepath.Join(dir, strings.Join(args, ""))
 		r := g.run(append([]string{"export", "--output", target}, args...)...)
-		if r.code != 1 || !strings.Contains(r.err, fakeserver.ItemEmpty) {
+		if r.code != 1 {
 			t.Fatalf("export %v = %+v", args, r)
 		}
 		if _, err := os.Stat(target); err == nil {
