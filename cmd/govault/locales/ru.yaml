@@ -644,7 +644,7 @@ exportBackup: Экспорт зашифрованной копии
 exportBackupDetail: JSON-файл в формате Bitwarden, защищённый вашим паролем.
 exportEllipsis: Экспорт…
 importBackup: Импорт резервной копии
-importBackupDetail: JSON Bitwarden, зашифрованный или открытый. Просмотр всех элементов перед изменениями.
+importBackupDetail: Экспорты Bitwarden в JSON или CSV. Просмотр всех элементов перед изменениями.
 importEllipsis: Импорт…
 privacy: Конфиденциальность
 showWebsiteIcons: Показывать значки сайтов

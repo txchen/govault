@@ -644,7 +644,7 @@ exportBackup: Exportar copia cifrada
 exportBackupDetail: Archivo JSON compatible con Bitwarden protegido con una contraseña que elijas.
 exportEllipsis: Exportar…
 importBackup: Importar copia de seguridad
-importBackupDetail: JSON de Bitwarden, cifrado o sin cifrar. Revisa cada elemento antes de cambiar nada.
+importBackupDetail: Exportaciones de Bitwarden en JSON o CSV. Revisa cada elemento antes de cambiar nada.
 importEllipsis: Importar…
 privacy: Privacidad
 showWebsiteIcons: Mostrar iconos de sitios web

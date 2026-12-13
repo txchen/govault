@@ -1009,7 +1009,7 @@ exportBackup: Export encrypted backup
 exportBackupDetail: A Bitwarden-compatible JSON file protected by a password you choose.
 exportEllipsis: Export…
 importBackup: Import backup
-importBackupDetail: Bitwarden JSON, encrypted or plain. Review every item before anything changes.
+importBackupDetail: Bitwarden JSON or CSV exports. Review every item before anything changes.
 importEllipsis: Import…
 privacy: Privacy
 showWebsiteIcons: Show website icons

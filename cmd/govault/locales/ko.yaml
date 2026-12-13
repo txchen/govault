@@ -644,7 +644,7 @@ exportBackup: 암호화된 백업 내보내기
 exportBackupDetail: 지정한 비밀번호로 보호되는 Bitwarden 호환 JSON 파일입니다.
 exportEllipsis: 내보내기…
 importBackup: 백업 가져오기
-importBackupDetail: 암호화되거나 일반 텍스트인 Bitwarden JSON 파일. 변경 전에 모든 항목을 검토할 수 있습니다.
+importBackupDetail: Bitwarden JSON 또는 CSV 내보내기. 변경 전에 모든 항목을 검토할 수 있습니다.
 importEllipsis: 가져오기…
 privacy: 개인정보 보호
 showWebsiteIcons: 웹사이트 아이콘 표시

@@ -644,7 +644,7 @@ exportBackup: Verschlüsseltes Backup exportieren
 exportBackupDetail: Eine Bitwarden-kompatible JSON-Datei, geschützt durch ein eigenes Passwort.
 exportEllipsis: Exportieren…
 importBackup: Backup importieren
-importBackupDetail: Bitwarden-JSON, verschlüsselt oder unverschlüsselt. Prüfe jeden Eintrag vor Änderungen.
+importBackupDetail: Bitwarden-JSON- oder CSV-Exporte. Prüfe jeden Eintrag vor Änderungen.
 importEllipsis: Importieren…
 privacy: Datenschutz
 showWebsiteIcons: Website-Symbole anzeigen

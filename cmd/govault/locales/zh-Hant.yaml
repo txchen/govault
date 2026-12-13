@@ -644,7 +644,7 @@ exportBackup: 匯出加密備份
 exportBackupDetail: 由您設定密碼保護的 Bitwarden 相容 JSON 檔案。
 exportEllipsis: 匯出…
 importBackup: 匯入備份
-importBackupDetail: Bitwarden JSON 格式，支援加密或明文。在套用變更前可逐項檢視。
+importBackupDetail: 支援 Bitwarden JSON 或 CSV 格式。在套用變更前可逐項檢視。
 importEllipsis: 匯入…
 privacy: 隱私權
 showWebsiteIcons: 顯示網站圖示

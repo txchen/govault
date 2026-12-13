@@ -171,15 +171,15 @@ func (m *AppModel) confirmExport(cx *core.Scope) {
 	}()
 }
 
-// StartImport picks a Bitwarden JSON export. Nothing in the vault changes
-// until the user approves items in the review.
+// StartImport picks a Bitwarden JSON or CSV export. Nothing in the vault
+// changes until the user approves items in the review.
 func (m *AppModel) StartImport(cx *core.Scope) {
 	if m.LockState.Get() != state.StatusUnlocked {
 		return
 	}
 	m.ResetIdleTimer()
 	gen := m.LockGeneration()
-	cx.PickFiles(core.PickFilesOptions{Title: locales.ImportBackupTitle(cx), Button: locales.ImportButton(cx), Types: []string{".json"}}, func(files []core.File, err error) {
+	cx.PickFiles(core.PickFilesOptions{Title: locales.ImportBackupTitle(cx), Button: locales.ImportButton(cx), Types: []string{".json", ".csv"}}, func(files []core.File, err error) {
 		if err != nil {
 			m.ShowToast(ui.ToastError, locales.CouldNotOpenFile(m.Scope), m.errorText(err))
 			return
@@ -230,6 +230,16 @@ func readBackupFile(f core.File) ([]byte, error) {
 }
 
 func (m *AppModel) receiveBackup(name string, data []byte) {
+	if strings.HasSuffix(strings.ToLower(name), ".csv") {
+		v, err := export.ReadCSV(data)
+		crypto.ZeroBytes(data)
+		if err != nil {
+			m.ShowToast(ui.ToastError, locales.ImportFailed(m.Scope), m.backupError(err))
+			return
+		}
+		m.beginImportReview(name, v)
+		return
+	}
 	needs, err := export.NeedsPassword(data)
 	if err != nil {
 		crypto.ZeroBytes(data)

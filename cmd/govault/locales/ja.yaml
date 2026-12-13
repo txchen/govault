@@ -644,7 +644,7 @@ exportBackup: 暗号化バックアップをエクスポート
 exportBackupDetail: 指定したパスワードで保護された Bitwarden 互換の JSON ファイル。
 exportEllipsis: エクスポート…
 importBackup: バックアップをインポート
-importBackupDetail: 暗号化または平文の Bitwarden JSON。変更前にすべてのアイテムを確認できます。
+importBackupDetail: Bitwarden JSON または CSV エクスポート。変更前にすべてのアイテムを確認できます。
 importEllipsis: インポート…
 privacy: プライバシー
 showWebsiteIcons: ウェブサイトアイコンを表示
