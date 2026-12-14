@@ -251,6 +251,15 @@ websiteNumbered: "网站 {number, number, integer}"
 openWebsite: 打开网站
 copyWebsite: 复制网站
 websites: 网站
+uriMatchDetection: URI 匹配方式
+uriMatchDefault: 默认
+uriMatchBaseDomain: 基础域名
+uriMatchHost: 主机
+uriMatchStartsWith: 开头匹配
+uriMatchExact: 完全匹配
+uriMatchRegularExpression: 正则表达式
+uriMatchNever: 从不匹配
+uriMatchUnknown: 未知模式
 cardholderName: 持卡人姓名
 copyCardholder: 复制持卡人姓名
 cardNumber: 卡号

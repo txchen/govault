@@ -1990,6 +1990,15 @@ const (
 	textOpenWebsite
 	textCopyWebsite
 	textWebsites
+	textUriMatchDetection
+	textUriMatchDefault
+	textUriMatchBaseDomain
+	textUriMatchHost
+	textUriMatchStartsWith
+	textUriMatchExact
+	textUriMatchRegularExpression
+	textUriMatchNever
+	textUriMatchUnknown
 	textCardholderName
 	textCopyCardholder
 	textCardNumber
@@ -2631,6 +2640,15 @@ var keyOfText = [numTexts]string{
 	"openWebsite",
 	"copyWebsite",
 	"websites",
+	"uriMatchDetection",
+	"uriMatchDefault",
+	"uriMatchBaseDomain",
+	"uriMatchHost",
+	"uriMatchStartsWith",
+	"uriMatchExact",
+	"uriMatchRegularExpression",
+	"uriMatchNever",
+	"uriMatchUnknown",
 	"cardholderName",
 	"copyCardholder",
 	"cardNumber",
@@ -3270,6 +3288,15 @@ var textsEn = i18n.NewTexts(""+
 	"Open website"+
 	"Copy website"+
 	"Websites"+
+	"URI match detection"+
+	"Default"+
+	"Base domain"+
+	"Host"+
+	"Starts with"+
+	"Exact"+
+	"Regular expression"+
+	"Never"+
+	"Unknown mode"+
 	"Cardholder Name"+
 	"Copy cardholder name"+
 	"Card Number"+
@@ -3906,6 +3933,15 @@ var textsEn = i18n.NewTexts(""+
 		12,
 		12,
 		8,
+		19,
+		7,
+		11,
+		4,
+		11,
+		5,
+		18,
+		5,
+		12,
 		15,
 		20,
 		11,
@@ -4545,6 +4581,15 @@ var textsDe = i18n.NewTexts(""+
 	"Website öffnen"+
 	"Website kopieren"+
 	"Websites"+
+	"URI-Übereinstimmung"+
+	"Standard"+
+	"Basisdomain"+
+	"Host"+
+	"Beginnt mit"+
+	"Exakt"+
+	"Regulärer Ausdruck"+
+	"Nie"+
+	"Unbekannter Modus"+
 	"Karteninhaber"+
 	"Karteninhaber kopieren"+
 	"Kartennummer"+
@@ -5181,6 +5226,15 @@ var textsDe = i18n.NewTexts(""+
 		15,
 		16,
 		8,
+		20,
+		8,
+		11,
+		4,
+		11,
+		5,
+		19,
+		3,
+		17,
 		13,
 		22,
 		12,
@@ -5820,6 +5874,15 @@ var textsEs = i18n.NewTexts(""+
 	"Abrir sitio web"+
 	"Copiar sitio web"+
 	"Sitios web"+
+	"Coincidencia de URI"+
+	"Predeterminado"+
+	"Dominio base"+
+	"Host"+
+	"Empieza por"+
+	"Exacta"+
+	"Expresión regular"+
+	"Nunca"+
+	"Modo desconocido"+
 	"Titular de la tarjeta"+
 	"Copiar titular"+
 	"Número de tarjeta"+
@@ -6456,6 +6519,15 @@ var textsEs = i18n.NewTexts(""+
 		15,
 		16,
 		10,
+		19,
+		14,
+		12,
+		4,
+		11,
+		6,
+		18,
+		5,
+		16,
 		21,
 		14,
 		18,
@@ -7095,6 +7167,15 @@ var textsFr = i18n.NewTexts(""+
 	"Ouvrir le site web"+
 	"Copier le site web"+
 	"Sites web"+
+	"Correspondance d’URI"+
+	"Par défaut"+
+	"Domaine de base"+
+	"Hôte"+
+	"Commence par"+
+	"Exacte"+
+	"Expression régulière"+
+	"Jamais"+
+	"Mode inconnu"+
 	"Titulaire de la carte"+
 	"Copier le titulaire"+
 	"Numéro de carte"+
@@ -7731,6 +7812,15 @@ var textsFr = i18n.NewTexts(""+
 		18,
 		18,
 		9,
+		22,
+		11,
+		15,
+		5,
+		12,
+		6,
+		22,
+		6,
+		12,
 		21,
 		19,
 		16,
@@ -8370,6 +8460,15 @@ var textsJa = i18n.NewTexts(""+
 	"ウェブサイトを開く"+
 	"ウェブサイトをコピー"+
 	"ウェブサイト"+
+	"URI の一致判定"+
+	"既定"+
+	"ベースドメイン"+
+	"ホスト"+
+	"前方一致"+
+	"完全一致"+
+	"正規表現"+
+	"一致しない"+
+	"不明なモード"+
 	"名義人名"+
 	"名義人名をコピー"+
 	"カード番号"+
@@ -9005,6 +9104,15 @@ var textsJa = i18n.NewTexts(""+
 		18,
 		27,
 		30,
+		18,
+		19,
+		6,
+		21,
+		9,
+		12,
+		12,
+		12,
+		15,
 		18,
 		12,
 		24,
@@ -9645,6 +9753,15 @@ var textsKo = i18n.NewTexts(""+
 	"웹사이트 열기"+
 	"웹사이트 복사"+
 	"웹사이트"+
+	"URI 일치 방식"+
+	"기본값"+
+	"기본 도메인"+
+	"호스트"+
+	"다음으로 시작"+
+	"정확히 일치"+
+	"정규 표현식"+
+	"일치하지 않음"+
+	"알 수 없는 방식"+
 	"카드 소유자 이름"+
 	"카드 소유자 이름 복사"+
 	"카드 번호"+
@@ -10281,6 +10398,15 @@ var textsKo = i18n.NewTexts(""+
 		19,
 		19,
 		12,
+		17,
+		9,
+		16,
+		9,
+		19,
+		16,
+		16,
+		19,
+		21,
 		23,
 		30,
 		13,
@@ -10920,6 +11046,15 @@ var textsPtBR = i18n.NewTexts(""+
 	"Abrir site"+
 	"Copiar site"+
 	"Sites"+
+	"Correspondência de URI"+
+	"Padrão"+
+	"Domínio base"+
+	"Host"+
+	"Começa com"+
+	"Exata"+
+	"Expressão regular"+
+	"Nunca"+
+	"Modo desconhecido"+
 	"Nome do titular"+
 	"Copiar titular"+
 	"Número do cartão"+
@@ -11556,6 +11691,15 @@ var textsPtBR = i18n.NewTexts(""+
 		10,
 		11,
 		5,
+		23,
+		7,
+		13,
+		4,
+		11,
+		5,
+		18,
+		5,
+		17,
 		15,
 		14,
 		18,
@@ -12195,6 +12339,15 @@ var textsRu = i18n.NewTexts(""+
 	"Открыть сайт"+
 	"Копировать сайт"+
 	"Веб-сайты"+
+	"Сопоставление URI"+
+	"По умолчанию"+
+	"Базовый домен"+
+	"Хост"+
+	"Начинается с"+
+	"Точное совпадение"+
+	"Регулярное выражение"+
+	"Никогда"+
+	"Неизвестный режим"+
 	"Владелец карты"+
 	"Копировать владельца"+
 	"Номер карты"+
@@ -12831,6 +12984,15 @@ var textsRu = i18n.NewTexts(""+
 		23,
 		29,
 		17,
+		30,
+		23,
+		25,
+		8,
+		23,
+		33,
+		39,
+		14,
+		33,
 		27,
 		39,
 		21,
@@ -13470,6 +13632,15 @@ var textsZhHans = i18n.NewTexts(""+
 	"打开网站"+
 	"复制网站"+
 	"网站"+
+	"URI 匹配方式"+
+	"默认"+
+	"基础域名"+
+	"主机"+
+	"开头匹配"+
+	"完全匹配"+
+	"正则表达式"+
+	"从不匹配"+
+	"未知模式"+
 	"持卡人姓名"+
 	"复制持卡人姓名"+
 	"卡号"+
@@ -14106,6 +14277,15 @@ var textsZhHans = i18n.NewTexts(""+
 		12,
 		12,
 		6,
+		16,
+		6,
+		12,
+		6,
+		12,
+		12,
+		15,
+		12,
+		12,
 		15,
 		21,
 		6,
@@ -14745,6 +14925,15 @@ var textsZhHant = i18n.NewTexts(""+
 	"開啟網站"+
 	"複製網站"+
 	"網站"+
+	"URI 比對方式"+
+	"預設"+
+	"基礎網域"+
+	"主機"+
+	"開頭相符"+
+	"完全相符"+
+	"正規表示式"+
+	"永不相符"+
+	"未知模式"+
 	"持卡人姓名"+
 	"複製持卡人姓名"+
 	"卡號"+
@@ -15381,6 +15570,15 @@ var textsZhHant = i18n.NewTexts(""+
 		12,
 		12,
 		6,
+		16,
+		6,
+		12,
+		6,
+		12,
+		12,
+		15,
+		12,
+		12,
 		15,
 		21,
 		6,
@@ -19086,6 +19284,71 @@ func Websites(cx *core.Scope) string { return For(cx).Websites() }
 
 // Websites is the package's Websites in the language of msgs.
 func (msgs Messages) Websites() string { return msgs.text(textWebsites) }
+
+// UriMatchDetection says "URI match detection"
+// in the language the app shows under cx.
+func UriMatchDetection(cx *core.Scope) string { return For(cx).UriMatchDetection() }
+
+// UriMatchDetection is the package's UriMatchDetection in the language of msgs.
+func (msgs Messages) UriMatchDetection() string { return msgs.text(textUriMatchDetection) }
+
+// UriMatchDefault says "Default"
+// in the language the app shows under cx.
+func UriMatchDefault(cx *core.Scope) string { return For(cx).UriMatchDefault() }
+
+// UriMatchDefault is the package's UriMatchDefault in the language of msgs.
+func (msgs Messages) UriMatchDefault() string { return msgs.text(textUriMatchDefault) }
+
+// UriMatchBaseDomain says "Base domain"
+// in the language the app shows under cx.
+func UriMatchBaseDomain(cx *core.Scope) string { return For(cx).UriMatchBaseDomain() }
+
+// UriMatchBaseDomain is the package's UriMatchBaseDomain in the language of msgs.
+func (msgs Messages) UriMatchBaseDomain() string { return msgs.text(textUriMatchBaseDomain) }
+
+// UriMatchHost says "Host"
+// in the language the app shows under cx.
+func UriMatchHost(cx *core.Scope) string { return For(cx).UriMatchHost() }
+
+// UriMatchHost is the package's UriMatchHost in the language of msgs.
+func (msgs Messages) UriMatchHost() string { return msgs.text(textUriMatchHost) }
+
+// UriMatchStartsWith says "Starts with"
+// in the language the app shows under cx.
+func UriMatchStartsWith(cx *core.Scope) string { return For(cx).UriMatchStartsWith() }
+
+// UriMatchStartsWith is the package's UriMatchStartsWith in the language of msgs.
+func (msgs Messages) UriMatchStartsWith() string { return msgs.text(textUriMatchStartsWith) }
+
+// UriMatchExact says "Exact"
+// in the language the app shows under cx.
+func UriMatchExact(cx *core.Scope) string { return For(cx).UriMatchExact() }
+
+// UriMatchExact is the package's UriMatchExact in the language of msgs.
+func (msgs Messages) UriMatchExact() string { return msgs.text(textUriMatchExact) }
+
+// UriMatchRegularExpression says "Regular expression"
+// in the language the app shows under cx.
+func UriMatchRegularExpression(cx *core.Scope) string { return For(cx).UriMatchRegularExpression() }
+
+// UriMatchRegularExpression is the package's UriMatchRegularExpression in the language of msgs.
+func (msgs Messages) UriMatchRegularExpression() string {
+	return msgs.text(textUriMatchRegularExpression)
+}
+
+// UriMatchNever says "Never"
+// in the language the app shows under cx.
+func UriMatchNever(cx *core.Scope) string { return For(cx).UriMatchNever() }
+
+// UriMatchNever is the package's UriMatchNever in the language of msgs.
+func (msgs Messages) UriMatchNever() string { return msgs.text(textUriMatchNever) }
+
+// UriMatchUnknown says "Unknown mode"
+// in the language the app shows under cx.
+func UriMatchUnknown(cx *core.Scope) string { return For(cx).UriMatchUnknown() }
+
+// UriMatchUnknown is the package's UriMatchUnknown in the language of msgs.
+func (msgs Messages) UriMatchUnknown() string { return msgs.text(textUriMatchUnknown) }
 
 // CardholderName says "Cardholder Name"
 // in the language the app shows under cx.

@@ -251,6 +251,15 @@ websiteNumbered: "Веб-сайт {number, number, integer}"
 openWebsite: Открыть сайт
 copyWebsite: Копировать сайт
 websites: Веб-сайты
+uriMatchDetection: Сопоставление URI
+uriMatchDefault: По умолчанию
+uriMatchBaseDomain: Базовый домен
+uriMatchHost: Хост
+uriMatchStartsWith: Начинается с
+uriMatchExact: Точное совпадение
+uriMatchRegularExpression: Регулярное выражение
+uriMatchNever: Никогда
+uriMatchUnknown: Неизвестный режим
 cardholderName: Владелец карты
 copyCardholder: Копировать владельца
 cardNumber: Номер карты

@@ -251,6 +251,15 @@ websiteNumbered: "網站 {number, number, integer}"
 openWebsite: 開啟網站
 copyWebsite: 複製網站
 websites: 網站
+uriMatchDetection: URI 比對方式
+uriMatchDefault: 預設
+uriMatchBaseDomain: 基礎網域
+uriMatchHost: 主機
+uriMatchStartsWith: 開頭相符
+uriMatchExact: 完全相符
+uriMatchRegularExpression: 正規表示式
+uriMatchNever: 永不相符
+uriMatchUnknown: 未知模式
 cardholderName: 持卡人姓名
 copyCardholder: 複製持卡人姓名
 cardNumber: 卡號

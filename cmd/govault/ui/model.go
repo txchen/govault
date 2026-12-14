@@ -216,11 +216,26 @@ type SSHAgentHost interface {
 
 const DefaultPrefsKey = "govault.prefs"
 
-// EditURIDraft is one website in the editor. orig is the URI it was opened
-// with, whose match setting, checksum and unknown fields a save keeps.
+// EditURIDraft is one website in the editor. orig keeps the checksum and
+// unknown fields of the URI it was opened with.
 type EditURIDraft struct {
-	URI  string
-	orig *state.LoginURI
+	URI   string
+	Match uriMatch
+	orig  *state.LoginURI
+}
+
+// uriMatch holds a Bitwarden match mode. The zero value means Default;
+// an explicit mode of 0 means Base domain.
+type uriMatch struct {
+	mode     int
+	explicit bool
+}
+
+func uriMatchFromWire(match *int) uriMatch {
+	if match == nil {
+		return uriMatch{}
+	}
+	return uriMatch{mode: *match, explicit: true}
 }
 
 // EditFieldDraft is one custom field in the editor. orig keeps the linked
@@ -3444,7 +3459,7 @@ func draftFromCipher(c *state.Cipher) *EditDraft {
 		d.TOTP = c.Login.TOTP
 		for _, u := range c.Login.URIs {
 			orig := u
-			d.URIs = append(d.URIs, EditURIDraft{URI: u.URI, orig: &orig})
+			d.URIs = append(d.URIs, EditURIDraft{URI: u.URI, Match: uriMatchFromWire(u.Match), orig: &orig})
 		}
 	}
 	if c.Card != nil {
@@ -3496,7 +3511,7 @@ func cloneDraft(d *EditDraft) *EditDraft {
 // cipherFromDraft turns the editor draft into the cipher to save. It starts
 // from the item the editor opened and changes only what the editor shows,
 // so everything else the item holds is saved unchanged: passkeys (unless
-// the user removed them), URI match settings and checksums, linked fields,
+// the user removed them), URI checksums, linked fields,
 // identity fields the editor does not show, and fields GoVault does not
 // model at all.
 func cipherFromDraft(d *EditDraft) *state.Cipher {
@@ -3544,19 +3559,24 @@ func cipherFromDraft(d *EditDraft) *state.Cipher {
 		login.URIs = nil
 		for _, u := range d.URIs {
 			text := strings.TrimSpace(u.URI)
-			if u.orig != nil && text == strings.TrimSpace(u.orig.URI) {
-				// Unchanged, even when blank: it may carry a match setting
-				// or fields GoVault does not show.
-				login.URIs = append(login.URIs, *u.orig)
+			// Keep existing blank URIs, which may carry other fields.
+			unchangedURI := u.orig != nil && text == strings.TrimSpace(u.orig.URI)
+			if text == "" && !unchangedURI {
 				continue
 			}
-			if text == "" {
-				continue
-			}
-			nu := state.LoginURI{URI: text}
+			var nu state.LoginURI
 			if u.orig != nil {
 				nu = *u.orig
+			}
+			if !unchangedURI {
 				nu.URI = text
+			}
+			if u.Match != uriMatchFromWire(nu.Match) {
+				nu.Match = nil
+				if u.Match.explicit {
+					nu.Match = new(u.Match.mode)
+				}
+				nu.Shape = nu.Shape.Without("match")
 			}
 			login.URIs = append(login.URIs, nu)
 		}

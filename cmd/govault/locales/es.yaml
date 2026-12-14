@@ -251,6 +251,15 @@ websiteNumbered: "Sitio web {number, number, integer}"
 openWebsite: Abrir sitio web
 copyWebsite: Copiar sitio web
 websites: Sitios web
+uriMatchDetection: Coincidencia de URI
+uriMatchDefault: Predeterminado
+uriMatchBaseDomain: Dominio base
+uriMatchHost: Host
+uriMatchStartsWith: Empieza por
+uriMatchExact: Exacta
+uriMatchRegularExpression: Expresión regular
+uriMatchNever: Nunca
+uriMatchUnknown: Modo desconocido
 cardholderName: Titular de la tarjeta
 copyCardholder: Copiar titular
 cardNumber: Número de tarjeta

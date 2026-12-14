@@ -325,6 +325,7 @@ func editorLoginFields(cx *core.Scope, m *AppModel, showPW *core.Signal[bool]) c
 									})
 								},
 							}, editorFieldHeight)),
+							editorURIMatch(cx, m, idx),
 							removeButton(cx, m, locales.RemoveWebsite(cx), func() {
 								m.MutateDraft(func(d *EditDraft) {
 									if idx < len(d.URIs) {
@@ -340,6 +341,39 @@ func editorLoginFields(cx *core.Scope, m *AppModel, showPW *core.Signal[bool]) c
 				}))
 				return card(rows...)
 			})),
+		},
+	}
+}
+
+func editorURIMatch(cx *core.Scope, m *AppModel, idx int) core.Node {
+	return ui.Select[uriMatch]{
+		Disabled:    m.EditBusy.Get,
+		TestID:      fmt.Sprintf("editor-uri-match-%d", idx),
+		Label:       locales.UriMatchDetection(cx),
+		Placeholder: locales.UriMatchUnknown(cx),
+		Style:       core.Style{Width: core.Pt(180), Height: core.Pt(editorFieldHeight)},
+		Options: []ui.Option[uriMatch]{
+			{Value: uriMatch{}, Label: locales.UriMatchDefault(cx)},
+			{Value: uriMatch{mode: 0, explicit: true}, Label: locales.UriMatchBaseDomain(cx)},
+			{Value: uriMatch{mode: 1, explicit: true}, Label: locales.UriMatchHost(cx)},
+			{Value: uriMatch{mode: 2, explicit: true}, Label: locales.UriMatchStartsWith(cx)},
+			{Value: uriMatch{mode: 3, explicit: true}, Label: locales.UriMatchExact(cx)},
+			{Value: uriMatch{mode: 4, explicit: true}, Label: locales.UriMatchRegularExpression(cx)},
+			{Value: uriMatch{mode: 5, explicit: true}, Label: locales.UriMatchNever(cx)},
+		},
+		Value: func() uriMatch {
+			d := m.EditDraft.Get()
+			if d == nil || idx >= len(d.URIs) {
+				return uriMatch{}
+			}
+			return d.URIs[idx].Match
+		},
+		OnChange: func(match uriMatch) {
+			m.MutateDraft(func(d *EditDraft) {
+				if idx < len(d.URIs) {
+					d.URIs[idx].Match = match
+				}
+			})
 		},
 	}
 }

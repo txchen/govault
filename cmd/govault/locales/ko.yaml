@@ -251,6 +251,15 @@ websiteNumbered: "웹사이트 {number, number, integer}"
 openWebsite: 웹사이트 열기
 copyWebsite: 웹사이트 복사
 websites: 웹사이트
+uriMatchDetection: URI 일치 방식
+uriMatchDefault: 기본값
+uriMatchBaseDomain: 기본 도메인
+uriMatchHost: 호스트
+uriMatchStartsWith: 다음으로 시작
+uriMatchExact: 정확히 일치
+uriMatchRegularExpression: 정규 표현식
+uriMatchNever: 일치하지 않음
+uriMatchUnknown: 알 수 없는 방식
 cardholderName: 카드 소유자 이름
 copyCardholder: 카드 소유자 이름 복사
 cardNumber: 카드 번호

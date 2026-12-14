@@ -414,6 +414,15 @@ websiteNumbered:
 openWebsite: Open website
 copyWebsite: Copy website
 websites: Websites
+uriMatchDetection: URI match detection
+uriMatchDefault: Default
+uriMatchBaseDomain: Base domain
+uriMatchHost: Host
+uriMatchStartsWith: Starts with
+uriMatchExact: Exact
+uriMatchRegularExpression: Regular expression
+uriMatchNever: Never
+uriMatchUnknown: Unknown mode
 cardholderName: Cardholder Name
 copyCardholder: Copy cardholder name
 cardNumber: Card Number

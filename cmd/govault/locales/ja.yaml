@@ -251,6 +251,15 @@ websiteNumbered: "ウェブサイト {number, number, integer}"
 openWebsite: ウェブサイトを開く
 copyWebsite: ウェブサイトをコピー
 websites: ウェブサイト
+uriMatchDetection: URI の一致判定
+uriMatchDefault: 既定
+uriMatchBaseDomain: ベースドメイン
+uriMatchHost: ホスト
+uriMatchStartsWith: 前方一致
+uriMatchExact: 完全一致
+uriMatchRegularExpression: 正規表現
+uriMatchNever: 一致しない
+uriMatchUnknown: 不明なモード
 cardholderName: 名義人名
 copyCardholder: 名義人名をコピー
 cardNumber: カード番号
