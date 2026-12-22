@@ -23,3 +23,11 @@ Thumbs.db
 .vscode/
 *.swp
 *.swo
+
+# Binaries from `go build ./cmd/govault` and `go build ./cmd/gv`
+/govault
+/gv
+
+# Nix build results
+/result
+/result-*
