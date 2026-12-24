@@ -52,7 +52,7 @@ func (m *AppModel) moveField(from, to int) {
 // step moves a field by one row and keeps the focus on its handle.
 func (r *fieldReorder) step(idx, by int) {
 	to := idx + by
-	if to < 0 || to >= len(r.rows) || r.m.EditBusy.GetUntracked() {
+	if to < 0 || to >= len(r.rows) || r.m.EditBusy.GetUntracked() || r.drag.GetUntracked().rowHeight != 0 {
 		return
 	}
 	r.m.moveField(idx, to)
@@ -120,8 +120,9 @@ func (r *fieldReorder) handle(idx int) core.Node {
 		Label:         locales.MoveField(r.cx),
 		Disabled:      r.m.EditBusy.Get,
 		Focusable:     func() bool { return true },
-		Class:         "w-[24px] h-[24px] rounded-[6px] items-center justify-center focus:bg-gv-fill",
+		Class:         "w-[24px] h-[24px] rounded-[6px] items-center justify-center",
 		Style:         core.Style{Cursor: core.CursorGrab},
+		StyleFunc:     func() core.Style { return core.Style{FocusVisible: ui.FocusRing(r.cx, -2)} },
 		OnPan:         func(e core.PanEvent) { r.pan(idx, e) },
 		PanActivation: core.PanActivation{ActiveOffsetY: 2},
 		OnKeyDown: func(e core.KeyEvent) bool {
@@ -139,7 +140,7 @@ func (r *fieldReorder) handle(idx int) core.Node {
 			return true
 		},
 		AccessibilityValue: func() core.AccessibilityValue {
-			return core.AccessibilityValue{Text: fmt.Sprintf("%d / %d", idx+1, len(r.rows))}
+			return core.AccessibilityValue{Min: 1, Max: float32(len(r.rows)), Now: float32(idx + 1)}
 		},
 		AccessibilityActions: []core.AccessibilityAction{{Name: core.ActionIncrement}, {Name: core.ActionDecrement}},
 		OnAccessibilityAction: func(name string) {
@@ -150,6 +151,6 @@ func (r *fieldReorder) handle(idx int) core.Node {
 				r.step(idx, -1)
 			}
 		},
-		Children: []core.Node{icon(lucide.GripVertical(), 14, "text-gv-fg3")},
+		Children: []core.Node{icon(lucide.GripVertical(), 14, "text-gv-fg2")},
 	}
 }

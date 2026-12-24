@@ -62,6 +62,10 @@ func TestDragCustomFieldBackKeepsDraftClean(t *testing.T) {
 
 func TestReorderedCustomFieldsSaveWhole(t *testing.T) {
 	app, m, svc := fieldEditor(t)
+	value := app.Find("id:editor-field-2-move").Props.Value
+	if value.Min != 1 || value.Max != 3 || value.Now != 3 {
+		t.Fatalf("move handle accessibility value = %+v, want position 3 in range 1 to 3", value)
+	}
 	app.Focus("id:editor-field-2-move")
 	app.Key("up")
 	if !app.Find("id:editor-field-1-move").Focused {
