@@ -498,6 +498,7 @@ fieldTypeHidden: Masqué
 fieldName: Nom du champ
 fieldValue: Valeur
 removeField: Retirer le champ
+moveField: Déplacer le champ
 addField: Ajouter un champ
 passkey: Clé d’accès
 removedWhenSaved: Retirée à l’enregistrement

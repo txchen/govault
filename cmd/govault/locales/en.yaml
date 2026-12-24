@@ -743,6 +743,9 @@ fieldTypeHidden:
 fieldName: Field name
 fieldValue: Value
 removeField: Remove field
+moveField:
+  message: Move field
+  description: The handle that drags a custom field up or down in the editor.
 addField: Add Field
 passkey: Passkey
 removedWhenSaved: Removed when you save

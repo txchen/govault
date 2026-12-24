@@ -705,6 +705,7 @@ func editorCustomFieldsSection(cx *core.Scope, m *AppModel) core.Node {
 		focusLast := addingField
 		addingField = false
 		rows := make([]core.Node, 0, n+1)
+		order := newFieldReorder(cx, m, n)
 		for i := range n {
 			idx := i
 			field := func(part string, get func(EditFieldDraft) string, set func(*EditFieldDraft, string), placeholder string) core.Node {
@@ -731,7 +732,9 @@ func editorCustomFieldsSection(cx *core.Scope, m *AppModel) core.Node {
 				}, editorFieldHeight))
 			}
 			rows = append(rows, core.View{
-				Class: "flex-row items-center gap-2 pl-4 pr-2 py-2",
+				Ref:       order.rows[idx],
+				Class:     "flex-row items-center gap-2 pl-4 pr-2 py-2",
+				StyleFunc: func() core.Style { return order.rowStyle(idx) },
 				Children: []core.Node{
 					ui.Select[int]{
 						Disabled: m.EditBusy.Get,
@@ -764,6 +767,7 @@ func editorCustomFieldsSection(cx *core.Scope, m *AppModel) core.Node {
 							}
 						})
 					}),
+					order.handle(idx),
 				},
 			})
 		}

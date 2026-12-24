@@ -498,6 +498,7 @@ fieldTypeHidden: Verdeckt
 fieldName: Feldname
 fieldValue: Wert
 removeField: Feld entfernen
+moveField: Feld verschieben
 addField: Feld hinzufügen
 passkey: Passkey
 removedWhenSaved: Beim Speichern entfernt
