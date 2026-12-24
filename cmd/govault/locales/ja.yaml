@@ -498,6 +498,7 @@ fieldTypeHidden: 非表示
 fieldName: フィールド名
 fieldValue: 値
 removeField: フィールドを削除
+moveField: フィールドを移動
 addField: フィールドを追加
 passkey: パスキー
 removedWhenSaved: 保存時に削除

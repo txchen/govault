@@ -498,6 +498,7 @@ fieldTypeHidden: Скрытое
 fieldName: Имя поля
 fieldValue: Значение
 removeField: Удалить поле
+moveField: Переместить поле
 addField: Добавить поле
 passkey: Passkey
 removedWhenSaved: Будет удалён при сохранении

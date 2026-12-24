@@ -498,6 +498,7 @@ fieldTypeHidden: 隐藏
 fieldName: 字段名称
 fieldValue: 值
 removeField: 移除字段
+moveField: 移动字段
 addField: 添加字段
 passkey: 通行密钥
 removedWhenSaved: 保存时移除

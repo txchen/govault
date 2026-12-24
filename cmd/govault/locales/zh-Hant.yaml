@@ -498,6 +498,7 @@ fieldTypeHidden: 隱藏
 fieldName: 欄位名稱
 fieldValue: 值
 removeField: 移除欄位
+moveField: 移動欄位
 addField: 新增欄位
 passkey: 密碼金鑰
 removedWhenSaved: 儲存時移除

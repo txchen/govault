@@ -498,6 +498,7 @@ fieldTypeHidden: Oculto
 fieldName: Nombre del campo
 fieldValue: Valor
 removeField: Quitar campo
+moveField: Mover campo
 addField: Añadir campo
 passkey: Clave de acceso
 removedWhenSaved: Se quitará al guardar

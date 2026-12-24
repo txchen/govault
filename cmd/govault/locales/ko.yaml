@@ -498,6 +498,7 @@ fieldTypeHidden: 숨김
 fieldName: 필드 이름
 fieldValue: 값
 removeField: 필드 제거
+moveField: 필드 이동
 addField: 필드 추가
 passkey: 패스키
 removedWhenSaved: 저장 시 제거됨
