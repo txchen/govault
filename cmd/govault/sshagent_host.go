@@ -14,11 +14,17 @@ type sshAgentHost struct {
 	srv *sshagent.Server
 }
 
-// newSSHAgentHost returns nil where SSH clients do not use a Unix socket
-// agent: on Windows, OpenSSH talks to a named pipe. A nil host does nothing.
+// sshAgentPipePath is the named pipe Windows OpenSSH clients dial. They do not
+// read SSH_AUTH_SOCK, so GoVault has to claim this exact name; the Windows
+// ssh-agent service uses it too and cannot run beside GoVault.
+const sshAgentPipePath = `\\.\pipe\openssh-ssh-agent`
+
+// newSSHAgentHost returns the host for goos. Windows SSH clients talk to a
+// named pipe with a fixed name, so the agent claims it; everywhere else the
+// agent listens on a Unix socket in the data directory.
 func newSSHAgentHost(goos, dataDir string) *sshAgentHost {
 	if goos == "windows" {
-		return nil
+		return &sshAgentHost{path: sshAgentPipePath}
 	}
 	return &sshAgentHost{path: filepath.Join(dataDir, "ssh-agent.sock")}
 }

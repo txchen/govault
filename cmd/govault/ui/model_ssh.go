@@ -2,6 +2,7 @@ package ui
 
 import (
 	"fmt"
+	"runtime"
 
 	"github.com/txchen/govault/cmd/govault/locales"
 	"github.com/txchen/govault/internal/vaultcore/api"
@@ -31,9 +32,17 @@ func (m *AppModel) SetSSHAgentFollowVault(on bool) {
 }
 
 func (m *AppModel) CopySSHAuthSock() {
-	if path := m.SSHAgentSocketPath(); path != "" {
-		m.CopyPlainValue(locales.Copied(m.Scope, "SSH_AUTH_SOCK"), fmt.Sprintf("export SSH_AUTH_SOCK=%q", path))
+	path := m.SSHAgentSocketPath()
+	if path == "" {
+		return
 	}
+	// Windows OpenSSH ignores SSH_AUTH_SOCK and dials the pipe by name, so
+	// there is no environment line to copy there.
+	if runtime.GOOS == "windows" {
+		m.CopyPlainValue(locales.Copied(m.Scope, path), path)
+		return
+	}
+	m.CopyPlainValue(locales.Copied(m.Scope, "SSH_AUTH_SOCK"), fmt.Sprintf("export SSH_AUTH_SOCK=%q", path))
 }
 
 func (m *AppModel) syncSSHAgent() {
