@@ -93,6 +93,8 @@ go tool nsgo build -target macos_arm64 ./cmd/govault   # macOS app bundle
 - Generate usernames, passwords, passphrases and Ed25519 keys, and view login password history and live TOTP codes.
 - The optional read-only local `ssh-agent` asks before signing unless you enable **Follow vault lock** to sign while unlocked.
 - **Follow vault lock** keeps eligible public keys in memory while locked so you can unlock to approve matching requests.
+- **Windows OpenSSH:** Enable **Settings → SSH Agent**. GoVault tries `\\.\pipe\openssh-ssh-agent` first. If that pipe is busy or access is denied, GoVault opens a separate pipe and leaves the other agent running. Choose **Copy SSH_AUTH_SOCK** and run the copied command in each PowerShell window that should use GoVault. Check the keys with `ssh-add.exe -l`.
+- Both Windows pipes accept only local clients in your current Windows logon session. The fallback address changes when you sign out of Windows. Copy the command again after signing back in.
 - In the login editor, choose one of seven Bitwarden match modes for each URI.
 - List icons flag passkeys and expired cards, and login details show inline weak-password hints.
 - **Team vaults:** Create any item type in writable organization collections and manage membership from the item header’s **Collections** button or context menus.
@@ -146,7 +148,7 @@ gv lock
 - **Protected items:** GoVault prompts again before you edit an item, reveal or copy secrets, or view verification codes.
 - **Password entry:** Short PINs lack hardware protection against guessing. On macOS, GoVault releases Secure Event Input when password fields no longer need it.
 - **Privacy:** Search excludes masked bank identifiers, PINs and document numbers. Edits preserve passkeys and undisplayed fields. Collection members may gain access to transferred secrets and attachments.
-- **UI-free core:** [`internal/vaultcore`](internal/vaultcore) handles cryptography, server communication and vault logic without GUI or platform imports.
+- **UI-free core:** [`internal/vaultcore`](internal/vaultcore) handles cryptography, server communication and vault logic without GUI dependencies. Go build constraints select platform-specific implementations for credential storage, file permissions and SSH agent connections.
 
 [Architecture](docs/architecture.md) · [Vault core specification](docs/vaultcore-spec.md) · [UI and state machine](docs/ui-and-state-machine.md) · [Protocol research](docs/research/official-client-and-protocol.md) · [Report issues](https://github.com/txchen/govault/issues)
 

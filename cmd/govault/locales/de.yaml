@@ -737,11 +737,14 @@ sshFollowVault: "Tresorsperre beachten"
 sshFollowVaultDetail: "Wenn deaktiviert, vor jeder Signatur nachfragen. Wenn aktiviert, bei entsperrtem Tresor signieren und bei gesperrtem Tresor für passende Anfragen zum Entsperren auffordern. Öffentliche Schlüssel bleiben für lokale Agent-Clients auch bei gesperrtem Tresor verfügbar."
 sshUnlockTitle: "Tresor entsperren, um diese SSH-Signaturanfrage zu genehmigen"
 socket: Socket
+namedPipe: Benannte Pipe
 copySSHAuthSock: SSH_AUTH_SOCK kopieren
 sshAgentUnavailable: "Agent nicht verfügbar: {reason}"
 sshAgentInUse: Ein anderer Prozess verwendet diesen Socket bereits.
+sshAgentPipeUnavailable: Windows hat den Zugriff auf die benannte Pipe verweigert oder ein anderer Prozess verwendet sie.
+sshAgentPipeFallback: Die Standard-Pipe ist nicht verfügbar. Wählen Sie „SSH_AUTH_SOCK kopieren“ und führen Sie den Befehl in PowerShell aus, um GoVault dort zu verwenden.
 sshAgentNotSocket: Der Socket-Pfad existiert und ist kein Socket.
-sshAgentUnsupported: Unix-Sockets werden auf diesem System nicht unterstützt.
+sshAgentUnsupported: Dieses System unterstützt keinen lokalen SSH-Agenten.
 commandLine: Befehlszeile
 commandLineTool: Befehlszeilentool gv
 commandLineToolNotInstalled: Nutze deinen Tresor im Terminal und in Skripten mit Bitwarden-CLI-Befehlen. Die Installation legt einen Link unter /usr/local/bin/gv an.

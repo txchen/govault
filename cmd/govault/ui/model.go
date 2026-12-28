@@ -77,11 +77,11 @@ type PlatformHooks struct {
 var ErrHelloUnsupported = errors.New("persistent Windows Hello unsupported")
 var ErrBiometricCancelled = errors.New("biometric authentication cancelled")
 
-// SSHAgentHost runs the local ssh-agent socket that serves vault SSH keys.
+// SSHAgentHost serves vault SSH keys over a local socket or named pipe.
 type SSHAgentHost interface {
-	SocketPath() string
-	Start(confirm sshagent.ConfirmSign) error
-	Stop()
+	// Run reports the bound address and blocks until cancellation or failure.
+	// Calls are serialized on a worker. Key changes take effect synchronously.
+	Run(ctx context.Context, confirm sshagent.ConfirmSign, ready func(string)) error
 	SetKeys(keys []sshagent.Key, followVault bool)
 	Lock()
 	Clear()
@@ -253,9 +253,11 @@ type AppModel struct {
 	backupOp uint64
 	draftSeq uint64
 
-	SSHAgentError *core.Signal[string]
-	sshApproval   *core.Signal[*sshApproval]
-	vaultRev      *core.Signal[int]
+	sshAgentStatus *core.Signal[sshAgentStatus]
+	sshAgentCancel context.CancelFunc
+	sshAgentRunMu  sync.Mutex
+	sshApproval    *core.Signal[*sshApproval]
+	vaultRev       *core.Signal[int]
 
 	Toaster *ui.Toaster
 
@@ -413,7 +415,7 @@ func NewAppModel(app *core.Scope, coreSvc DesktopVault, hooks PlatformHooks) *Ap
 		ImportRev:           core.NewSignal(app, 0),
 		ImportShowIdentical: core.NewSignal(app, false),
 		ImportBusy:          core.NewSignal(app, false),
-		SSHAgentError:       core.NewSignal(app, ""),
+		sshAgentStatus:      core.NewSignalFunc(app, sshAgentStatus{}, nil),
 		sshApproval:         core.NewSignal[*sshApproval](app, nil),
 		vaultRev:            core.NewSignal(app, 0),
 		Toaster:             ui.NewToaster(app),
@@ -512,9 +514,7 @@ func NewAppModel(app *core.Scope, coreSvc DesktopVault, hooks PlatformHooks) *Ap
 	app.Cleanup(func() {
 		m.totpCtrl.Stop()
 		m.idleTimer.Stop()
-		if m.Hooks.SSHAgent != nil {
-			m.Hooks.SSHAgent.Stop()
-		}
+		m.stopSSHAgent()
 	})
 
 	if m.LockState.Get() == state.StatusUnlocked {

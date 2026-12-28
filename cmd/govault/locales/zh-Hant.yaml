@@ -737,11 +737,14 @@ sshFollowVault: "跟隨密碼庫鎖定"
 sshFollowVaultDetail: "關閉時每次簽章都需核准。開啟後，密碼庫未鎖定時直接簽章，鎖定後只有符合金鑰的要求才會提示解鎖。鎖定期間本機代理程式用戶端仍可讀取公開金鑰。"
 sshUnlockTitle: "解鎖以核准本次 SSH 簽章要求"
 socket: 通訊端
+namedPipe: 具名管道
 copySSHAuthSock: 複製 SSH_AUTH_SOCK
 sshAgentUnavailable: "代理程式無法使用：{reason}"
 sshAgentInUse: 另一個程序已使用此通訊端。
+sshAgentPipeUnavailable: Windows 拒絕存取具名管道，或其他程序正在使用該管道。
+sshAgentPipeFallback: 預設管道無法使用。請選取「複製 SSH_AUTH_SOCK」，然後在 PowerShell 中執行該命令，即可在目前的工作階段中使用 GoVault。
 sshAgentNotSocket: 該路徑已存在，且不是通訊端檔案。
-sshAgentUnsupported: 此系統不支援 Unix 通訊端。
+sshAgentUnsupported: 此系統不支援本機 SSH 代理程式。
 commandLine: 命令列
 commandLineTool: gv 命令列工具
 commandLineToolNotInstalled: 在「終端機」與指令碼中使用 Bitwarden CLI 指令存取密碼庫。安裝會在 /usr/local/bin/gv 建立連結。

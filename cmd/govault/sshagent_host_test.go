@@ -1,15 +1,19 @@
 package main
 
-import "testing"
+import (
+	"path/filepath"
+	"testing"
+)
 
-func TestSSHAgentHostUnavailableOnWindows(t *testing.T) {
-	h := newSSHAgentHost("windows", t.TempDir())
-	if h != nil {
-		t.Fatal("Windows got a Unix socket ssh-agent host")
-	}
-	h.Clear()
-	h.Stop()
-	if newSSHAgentHost("linux", t.TempDir()) == nil {
-		t.Fatal("Linux lost its ssh-agent host")
+func TestSSHAgentHostPath(t *testing.T) {
+	dir := t.TempDir()
+	for goos, want := range map[string]string{
+		"windows": `\\.\pipe\openssh-ssh-agent`,
+		"linux":   filepath.Join(dir, "ssh-agent.sock"),
+		"darwin":  filepath.Join(dir, "ssh-agent.sock"),
+	} {
+		if got := newSSHAgentHost(goos, dir).path; got != want {
+			t.Errorf("%s agent path = %q, want %q", goos, got, want)
+		}
 	}
 }

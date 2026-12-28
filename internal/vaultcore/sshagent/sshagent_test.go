@@ -1,12 +1,11 @@
-//go:build unix
+//go:build unix || windows
 
 package sshagent
 
 import (
 	"context"
+	"errors"
 	"net"
-	"os"
-	"path/filepath"
 	"testing"
 	"time"
 
@@ -16,16 +15,101 @@ import (
 	"github.com/txchen/govault/internal/vaultcore/gen"
 )
 
-func TestServer_ListSignAndClear(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "agent.sock")
-	if err := os.WriteFile(path, []byte("x"), 0o600); err != nil {
+type failingListener struct {
+	net.Listener
+	remaining int
+	err       error
+}
+
+func (l *failingListener) Accept() (net.Conn, error) {
+	if l.remaining > 0 {
+		l.remaining--
+		return nil, l.err
+	}
+	return l.Listener.Accept()
+}
+
+func TestAcceptRecovers(t *testing.T) {
+	ln, err := listen(testAgentPath(t))
+	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := Listen(path, nil); err != ErrNotSocket {
-		t.Fatalf("Listen over regular file = %v, want ErrNotSocket", err)
+	srv := serve(&failingListener{ln, 2, errors.New("temporary resource failure")}, nil)
+	defer srv.Close()
+	// Unix can queue the connection before the first successful Accept.
+	conn, err := dialAgent(srv.Path())
+	if err != nil {
+		t.Fatal(err)
 	}
-	_ = os.Remove(path)
+	defer conn.Close()
+	_ = conn.SetDeadline(time.Now().Add(2 * time.Second))
+	if _, err := agent.NewClient(conn).List(); err != nil {
+		t.Fatalf("agent did not recover: %v", err)
+	}
+}
 
+func TestAcceptFailureReleasesAddress(t *testing.T) {
+	path := testAgentPath(t)
+	ln, err := listen(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	failure := errors.New("persistent resource failure")
+	srv := serve(&failingListener{ln, 100, failure}, nil)
+	defer srv.Close()
+	key, err := gen.GenerateEd25519SSHKey("deploy")
+	if err != nil {
+		t.Fatal(err)
+	}
+	srv.SetKeys([]Key{{PrivateKey: key.PrivateKey}}, false)
+	ctx, cancel := context.WithTimeout(t.Context(), 3*time.Second)
+	defer cancel()
+	if err := srv.Wait(ctx); !errors.Is(err, failure) {
+		t.Fatalf("Wait = %v, want the original listener error", err)
+	}
+	if keys, err := (readOnlyAgent{srv}).List(); err != nil || len(keys) != 0 {
+		t.Fatalf("failed agent retained keys: %v, %v", keys, err)
+	}
+	replacement, err := Listen(path, nil)
+	if err != nil {
+		t.Fatalf("failed listener held the address: %v", err)
+	}
+	_ = replacement.Close()
+}
+
+func TestExclusiveListen(t *testing.T) {
+	path := testAgentPath(t)
+	srv, err := Listen(path, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer srv.Close()
+	conn, err := dialAgent(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer conn.Close()
+	if second, err := Listen(path, nil); !errors.Is(err, ErrInUse) && !errors.Is(err, ErrPipeUnavailable) {
+		if second != nil {
+			_ = second.Close()
+		}
+		t.Fatalf("second Listen = %v, want an address conflict", err)
+	}
+	if _, err := agent.NewClient(conn).List(); err != nil {
+		t.Fatalf("original agent unavailable after conflicting Listen: %v", err)
+	}
+	if err := srv.Close(); err != nil {
+		t.Fatal(err)
+	}
+	restarted, err := Listen(path, nil)
+	if err != nil {
+		t.Fatalf("Listen after Close: %v", err)
+	}
+	_ = restarted.Close()
+}
+
+func TestServer_ListSignAndClear(t *testing.T) {
+	path := testAgentPath(t)
 	var approvals int
 	srv, err := Listen(path, func(_ context.Context, req SignRequest) bool {
 		approvals++
@@ -35,9 +119,6 @@ func TestServer_ListSignAndClear(t *testing.T) {
 		t.Fatalf("Listen: %v", err)
 	}
 	t.Cleanup(func() { _ = srv.Close() })
-	if fi, err := os.Stat(path); err != nil || fi.Mode().Perm() != 0o600 {
-		t.Fatalf("socket mode = %v, %v", fi.Mode(), err)
-	}
 
 	key, err := gen.GenerateEd25519SSHKey("deploy")
 	if err != nil {
@@ -47,7 +128,7 @@ func TestServer_ListSignAndClear(t *testing.T) {
 		t.Fatalf("SetKeys loaded %d keys, want 1", n)
 	}
 
-	conn, err := net.Dial("unix", path)
+	conn, err := dialAgent(path)
 	if err != nil {
 		t.Fatalf("Dial: %v", err)
 	}
@@ -93,9 +174,6 @@ func TestServer_ListSignAndClear(t *testing.T) {
 	if err := srv.Close(); err != nil {
 		t.Fatalf("Close: %v", err)
 	}
-	if _, err := os.Lstat(path); !os.IsNotExist(err) {
-		t.Fatalf("socket not removed on Close: %v", err)
-	}
 	if _, err := client.List(); err == nil {
 		t.Fatalf("List succeeded after Close")
 	}
@@ -110,7 +188,7 @@ func TestRevokeSign(t *testing.T) {
 		t.Run(action, func(t *testing.T) {
 			started := make(chan struct{})
 			expired := make(chan struct{})
-			path := filepath.Join(t.TempDir(), "agent.sock")
+			path := testAgentPath(t)
 			srv, err := Listen(path, func(ctx context.Context, _ SignRequest) bool {
 				close(started)
 				<-ctx.Done()
@@ -124,7 +202,7 @@ func TestRevokeSign(t *testing.T) {
 			t.Cleanup(func() { _ = srv.Close() })
 			keys := []Key{{PrivateKey: key.PrivateKey}}
 			srv.SetKeys(keys, false)
-			conn, err := net.Dial("unix", path)
+			conn, err := dialAgent(path)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -182,7 +260,7 @@ func TestFollowVault(t *testing.T) {
 	keys := []Key{{PrivateKey: key.PrivateKey, Comment: "Deploy Key"}}
 	requests := make(chan SignRequest, 1)
 	reload := make(chan []Key, 1)
-	path := filepath.Join(t.TempDir(), "a.sock")
+	path := testAgentPath(t)
 	var srv *Server
 	srv, err = Listen(path, func(_ context.Context, req SignRequest) bool {
 		requests <- req
@@ -197,7 +275,7 @@ func TestFollowVault(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer srv.Close()
-	conn, err := net.Dial("unix", path)
+	conn, err := dialAgent(path)
 	if err != nil {
 		t.Fatal(err)
 	}

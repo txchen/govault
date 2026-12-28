@@ -737,11 +737,14 @@ sshFollowVault: "跟随密码库锁定"
 sshFollowVaultDetail: "关闭时每次签名都需要审批。开启后，密码库未锁定时直接签名，锁定后只有匹配到密钥的请求才会要求解锁。锁定期间本地代理客户端仍可读取公钥。"
 sshUnlockTitle: "解锁以批准本次 SSH 签名请求"
 socket: 套接字
+namedPipe: 命名管道
 copySSHAuthSock: 复制 SSH_AUTH_SOCK
 sshAgentUnavailable: "代理不可用：{reason}"
 sshAgentInUse: 另一个进程已占用此套接字。
+sshAgentPipeUnavailable: Windows 拒绝访问命名管道，或其他进程正在使用该管道。
+sshAgentPipeFallback: 默认管道不可用。请选择“复制 SSH_AUTH_SOCK”，然后在 PowerShell 中运行该命令，即可在当前会话中使用 GoVault。
 sshAgentNotSocket: 该路径已存在，且不是套接字文件。
-sshAgentUnsupported: 此系统不支持 Unix 套接字。
+sshAgentUnsupported: 此系统不支持本地 SSH 代理。
 commandLine: 命令行
 commandLineTool: gv 命令行工具
 commandLineToolNotInstalled: 在“终端”和脚本中使用 Bitwarden CLI 命令访问密码库。安装后会在 /usr/local/bin/gv 创建链接。
