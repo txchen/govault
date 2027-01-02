@@ -726,6 +726,7 @@ developmentVersion: "{version} (разработка)"
 development: "(разработка)"
 updatesSigned: Обновления подписаны и устанавливаются автоматически.
 checkForUpdates: Проверить обновления
+restartToUpdate: Перезапустить для обновления
 sshAgent: SSH-агент
 enableSSHAgent: Включить SSH-агент
 enableSSHAgentDetail: Предоставлять ключи SSH из разблокированного хранилища. Ключи с запросом мастер-пароля не предоставляются.
@@ -967,6 +968,29 @@ github.com/nsgo-dev/nsgo/desktop/locales:
   stateExpanded: развёрнуто
   stateCollapsed: свёрнуто
   spokenSeparator: ", "
+  guidePickerAccessibility: "Нажмите + в разделе «Отключение защиты системы и приложений». Выберите {app} в разделе «Недавние запросы» или нажмите «Выбрать приложение…»."
+  guidePickerAppManagement: "Включите {app} в разделе «Управление приложениями». Если приложения нет в списке, нажмите +, чтобы добавить его."
+  guidePickerBluetooth: "Включите {app} в разделе «Bluetooth». Если приложения нет в списке, нажмите +, чтобы добавить его."
+  guidePickerDeveloperTools: "Включите {app} в разделе «Инструменты разработчика». Если приложения нет в списке, нажмите +, чтобы добавить его."
+  guidePickerFullDiskAccess: "При необходимости откройте раздел «Доступ ко всему диску». Выберите {app} или нажмите +, чтобы добавить приложение."
+  guidePickerInputMonitoring: "Включите {app} в разделе «Мониторинг ввода». Если приложения нет в списке, нажмите +, чтобы добавить его."
+  guidePickerMediaLibrary: "Включите {app} в разделе «Медиатека и Apple Music». Если приложения нет в списке, нажмите +, чтобы добавить его."
+  guidePickerScreenRecording: "Для записи экрана включите {app} в верхнем списке. Чтобы добавить приложение, нажмите верхнюю кнопку +."
+  guidePickerCopy: "Скопировать путь к приложению"
+  guidePickerCopied: "Скопировано"
+  guidePickerFailed: "Не удалось скопировать"
+  guidePickerPaste: "В окне выбора нажмите ⇧⌘G и вставьте путь."
+  permissionSystemAndAppProtectionOverride: "Отключение защиты системы и приложений"
+  file: "Файл"
+  view: "Вид"
+  speech: "Речь"
+  roleTabPanel: "Панель вкладки"
+  stateCurrent: "Текущий элемент"
+  stateCurrentPage: "Текущая страница"
+  stateCurrentStep: "Текущий шаг"
+  stateCurrentLocation: "Текущее местоположение"
+  stateCurrentDate: "Текущая дата"
+  stateCurrentTime: "Текущее время"
 
 github.com/nsgo-dev/nsgo/updater/locales:
   updateReadyMessage: "Новая версия {app} готова. Перезапустите приложение, чтобы использовать её."
@@ -1050,9 +1074,23 @@ github.com/nsgo-dev/nsgo/base/locales:
   calendarWeekday: "{d, date, ::EEEEE}"
   breadcrumbsMore: Ещё
   flowLabel: "{nodes, plural, one {# узел} few {# узла} many {# узлов} other {# узла}}, {edges, plural, one {# ребро} few {# ребра} many {# рёбер} other {# ребра}}"
+  sheetGrabber: "Размер панели"
+  editCut: "Вырезать"
+  editCopy: "Скопировать"
+  editPaste: "Вставить"
+  editSelectAll: "Выбрать все"
+  splitViewShowSidebar: "Показать боковую панель"
+  splitViewHideSidebar: "Скрыть боковую панель"
+  richEditorDetails: "Подробности"
+  richEditorMoveBlock: "Перетащите блок для перемещения"
+  resizeHandle: "Изменить размер"
+  resizeColumn: "Изменить размер столбца «{column}»"
+  editorFoldLine: "Свернуть строку {line}"
+  editorUnfoldLine: "Развернуть строку {line}"
 
 github.com/nsgo-dev/nsgo/mobile/locales:
   tabBadgeNew: "Новое"
+  headerBadgeNew: "Новые элементы"
   shareSaved: "Сохранено. Откройте {app}, чтобы продолжить."
   shareFailed: "Не удалось передать данные в {app}. Попробуйте поделиться ещё раз."
   shareTooLarge: "Слишком много данных для одной отправки. Выберите меньше элементов или элементы меньшего размера."
@@ -1065,3 +1103,5 @@ github.com/nsgo-dev/nsgo/base/textview/locales:
   alertImportant: Важно
   alertWarning: Предупреждение
   alertCaution: Внимание
+  openLink: "Открыть ссылку"
+  copyLink: "Скопировать ссылку"

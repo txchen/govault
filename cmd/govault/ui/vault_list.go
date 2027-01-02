@@ -225,7 +225,7 @@ func itemListPane(cx *core.Scope, m *AppModel) core.Node {
 					}
 					return it.Name
 				},
-				ItemStyle: core.Style{FocusVisible: ui.FocusRing(cx, -2), CornerRadius: 8},
+				ItemStyle: core.Style{FocusVisible: ui.FocusRing(-2), CornerRadius: 8},
 				Empty:     listEmptyState(m),
 				Row: func(cx *core.Scope, row core.ListRow) core.Node {
 					itemAt := func() (state.CipherSummary, bool) {
@@ -391,7 +391,7 @@ func listSearchBar(cx *core.Scope, m *AppModel) core.Node {
 					Role:   core.RoleButton,
 					Class:  "w-[30px] h-[30px] shrink-0 items-center justify-center rounded-[8px] active:bg-gv-fill-strong",
 					StyleFunc: func() core.Style {
-						return core.Style{FocusVisible: ui.FocusRing(cx, -2)}
+						return core.Style{FocusVisible: ui.FocusRing(-2)}
 					},
 					AccessibilityValue: func() core.AccessibilityValue {
 						return core.AccessibilityValue{Text: order()}

@@ -1,12 +1,25 @@
 package main
 
 import (
+	"runtime"
 	"testing"
 	"time"
 
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/nsgotest"
 )
+
+func TestClipboardConcealment(t *testing.T) {
+	platforms := map[string]bool{"darwin": true, "windows": true, "linux": false}
+	for goos, want := range platforms {
+		if got := clipboardConcealedOn(goos); got != want {
+			t.Errorf("clipboardConcealedOn(%q) = %v, want %v", goos, got, want)
+		}
+	}
+	if got, want := NewClipboardAdapter(nil).IsConcealed(), platforms[runtime.GOOS]; got != want {
+		t.Fatalf("IsConcealed on %s = %v, want %v", runtime.GOOS, got, want)
+	}
+}
 
 func TestSensitiveClipboardExpiryAndQuit(t *testing.T) {
 	var cleared []string
@@ -17,7 +30,12 @@ func TestSensitiveClipboardExpiryAndQuit(t *testing.T) {
 	})
 	copySecret := func(d time.Duration) {
 		t.Helper()
-		app.Post(func() { c.CopySecret("secret", d) })
+		app.Post(func() {
+			concealed, err := c.CopySecret("secret", d)
+			if err != nil || concealed != c.IsConcealed() {
+				t.Errorf("CopySecret = (%v, %v), want (%v, nil)", concealed, err, c.IsConcealed())
+			}
+		})
 		app.Settle()
 		if app.Clipboard != "secret" || !app.ClipboardSensitive {
 			t.Fatal("secret not marked sensitive")

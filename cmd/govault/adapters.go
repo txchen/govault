@@ -40,7 +40,13 @@ func NewClipboardAdapter(scope *core.Scope) *ClipboardAdapter {
 }
 
 func (c *ClipboardAdapter) IsConcealed() bool {
-	return runtime.GOOS == "darwin" || runtime.GOOS == "windows" || runtime.GOOS == "linux"
+	return clipboardConcealedOn(runtime.GOOS)
+}
+
+func clipboardConcealedOn(goos string) bool {
+	// GTK 4's gdk_intern_mime_type rejects x-kde-passwordManagerHint on
+	// Wayland and X11 (nsgo-dev/nsgo#5796). Still request sensitive writes.
+	return goos == "darwin" || goos == "windows"
 }
 
 func (c *ClipboardAdapter) CopySecret(secret string, clearAfter time.Duration) (bool, error) {

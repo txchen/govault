@@ -17,8 +17,9 @@ func TestSearchEscapeAndListFocus(t *testing.T) {
 	const search = "id:vault-search"
 	app.Key("mod+f")
 	app.Type(search, "Alpha")
-	app.Compose(search, "あ")
 	for _, key := range []string{"escape", "down", "enter"} {
+		// Escape cancels composition, so start each key with fresh preedit text.
+		app.Compose(search, "あ")
 		app.Key(key)
 		if !m.SearchRef.HoldsFocus() || m.SearchQuery.Get() != "Alpha" || m.SelectedID.Get() != "" {
 			t.Fatalf("%s interrupted composition", key)

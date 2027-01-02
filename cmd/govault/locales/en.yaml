@@ -1103,6 +1103,7 @@ development:
   description: The version of a build made for development, which has no version number.
 updatesSigned: Updates are signed and installed automatically.
 checkForUpdates: Check for Updates
+restartToUpdate: Restart to update
 sshAgent: SSH Agent
 enableSSHAgent: Enable SSH agent
 enableSSHAgentDetail: Serve SSH keys from the unlocked vault. Keys with master password reprompt are not served.

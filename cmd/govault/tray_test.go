@@ -1,16 +1,202 @@
 package main
 
 import (
+	"errors"
+	"slices"
+	"strings"
 	"testing"
 	"time"
 
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/desktop"
 	"github.com/nsgo-dev/nsgo/nsgotest"
+	"github.com/nsgo-dev/nsgo/updater"
+	updatelocales "github.com/nsgo-dev/nsgo/updater/locales"
 	"github.com/txchen/govault/cmd/govault/demo"
+	"github.com/txchen/govault/cmd/govault/locales"
 	govaultui "github.com/txchen/govault/cmd/govault/ui"
 	"github.com/txchen/govault/internal/vaultcore/state"
 )
+
+type updateTestApp struct {
+	*nsgotest.App
+	shell        DesktopShell
+	quitRequests int
+}
+
+const updatePage = "https://example.com/releases/1.1"
+
+func startUpdateTest(t *testing.T, os core.OS, tray bool) *updateTestApp {
+	t.Helper()
+	a := &updateTestApp{}
+	a.App = nsgotest.StartApp(t, func(cx *core.Scope) {
+		a.shell.scope = cx
+		a.shell.model = govaultui.NewAppModel(cx, demo.NewService(state.StatusUnlocked), govaultui.PlatformHooks{})
+		cx.OnQuitRequest(func(*core.QuitRequest) { a.quitRequests++ })
+		a.shell.model.UpdatePrefs(func(p govaultui.UserPrefs) govaultui.UserPrefs {
+			p.ShowTrayIcon = tray
+			return p
+		})
+		a.shell.SetTrayVisible(tray)
+	}, nsgotest.Environment(core.Environment{OS: os, Idiom: core.IdiomDesktop, Locale: "en-US"}),
+		nsgotest.Size(1100, 900), nsgotest.UpdaterState(core.UpdaterState{
+			Managed: core.UpdaterSelf, ReadsManifest: true, AutomaticChecks: true, AutomaticDownloads: true,
+		}))
+	a.Update = func(bool) core.UpdateCheck {
+		return core.UpdateCheck{App: "GoVault", Current: "1.0", Version: "1.1", URL: updatePage,
+			Download: "https://example.com/govault.dmg", SHA256: strings.Repeat("ab", 32), Size: 3}
+	}
+	return a
+}
+
+func (a *updateTestApp) stage() {
+	a.Post(func() { updater.CheckInBackground(a.shell.scope) })
+	a.WaitUntil(5*time.Second, a.shell.model.UpdateReady)
+}
+
+func (a *updateTestApp) editDraft() {
+	a.Post(a.shell.OpenMainWindow)
+	a.Settle()
+	a.Post(func() {
+		a.shell.model.StartCreateCipher(a.shell.windowScope)
+		a.shell.model.MutateDraft(func(d *govaultui.EditDraft) { d.Name = "unsaved" })
+	})
+	a.Settle()
+}
+
+func (a *updateTestApp) chooseTray(label string) {
+	a.ClickTray("index:0", core.MouseButtonRight)
+	a.ChoosePopup(label)
+}
+
+func (a *updateTestApp) checkExit(t *testing.T, wantRestarts int) {
+	t.Helper()
+	a.WaitUntil(2*time.Second, func() bool { return a.Quits > 0 })
+	if a.quitRequests != 1 || len(a.Installs) != 1 || a.Restarts != wantRestarts {
+		t.Fatalf("quit requests=%d installs=%d restarts=%d, want 1, 1, %d", a.quitRequests, len(a.Installs), a.Restarts, wantRestarts)
+	}
+}
+
+func TestStagedUpdateActions(t *testing.T) {
+	en := locales.In("en")
+	t.Run("tray quit", func(t *testing.T) {
+		app := startUpdateTest(t, core.OSMacOS, true)
+		app.stage()
+		app.chooseTray(en.QuitGoVault())
+		app.checkExit(t, 0)
+	})
+	t.Run("tray restart", func(t *testing.T) {
+		app := startUpdateTest(t, core.OSMacOS, true)
+		app.ClickTray("index:0", core.MouseButtonRight)
+		hasItem := func(label string) bool {
+			return slices.ContainsFunc(app.PopupMenu, func(item nsgotest.MenuItem) bool { return item.Label == label })
+		}
+		if hasItem(en.RestartToUpdate()) || !hasItem(en.CheckForUpdatesMenu()) {
+			t.Fatal("expected only the regular update check before staging")
+		}
+		app.ClosePopup()
+		app.stage()
+		app.chooseTray(en.RestartToUpdate())
+		app.checkExit(t, 1)
+		if app.shell.mainWin != nil {
+			t.Fatal("a clean tray restart opened the vault")
+		}
+	})
+	t.Run("hidden draft", func(t *testing.T) {
+		app := startUpdateTest(t, core.OSWindows, true)
+		app.editDraft()
+		app.stage()
+		win, model := app.shell.mainWin, app.shell.model
+		app.Post(win.Hide)
+		app.Settle()
+		if win.Visible() || model.MainWinVisible.Get() {
+			t.Fatal("draft window did not hide")
+		}
+		app.chooseTray(en.RestartToUpdate())
+		if !win.Visible() || !model.MainWinVisible.Get() || len(app.Alerts()) != 1 || app.Alerts()[0].Title != en.DiscardChangesTitle() {
+			t.Fatal("restart did not reveal the draft and ask before discarding")
+		}
+		app.Answer(0) // Keep editing.
+		if !win.Visible() || !model.EditDirty.Get() || !model.UpdateReady() ||
+			len(app.Installs) != 0 || app.quitRequests != 0 || app.Quits != 0 {
+			t.Fatal("canceling restart should keep the draft visible and the update ready")
+		}
+		app.chooseTray(en.RestartToUpdate())
+		app.Answer(1) // Discard.
+		app.checkExit(t, 1)
+	})
+	for _, os := range []core.OS{core.OSWindows, core.OSLinux} {
+		t.Run("close last window/"+string(os), func(t *testing.T) {
+			app := startUpdateTest(t, os, false)
+			app.editDraft()
+			app.stage()
+			if app.CloseWindow() || len(app.Alerts()) != 1 || app.Alerts()[0].Title != en.DiscardChangesTitle() {
+				t.Fatal("last window should wait for discard confirmation")
+			}
+			app.Answer(1)
+			app.checkExit(t, 0)
+		})
+	}
+	t.Run("settings restart while installing", func(t *testing.T) {
+		app := startUpdateTest(t, core.OSWindows, true)
+		app.Post(app.shell.OpenMainWindow)
+		app.Post(func() { app.shell.model.Route.Set(govaultui.RouteSettings) })
+		app.WaitFor("id:settings-check-updates", time.Second)
+		app.stage()
+		const restart = "id:settings-restart-to-update"
+		app.WaitFor(restart+" >> text:"+en.RestartToUpdate(), time.Second)
+		app.InstallPackage = func(string) error {
+			// Inspect the committed UI before the headless installer replies.
+			app.PostTest(func() {
+				if updater.Status(app.shell.scope).Phase != updater.PhaseInstalling {
+					t.Fatal("expected installation in progress")
+				}
+				items := app.shell.trayMenu()
+				if !slices.ContainsFunc(items, func(item desktop.MenuItem) bool {
+					return item.Label == en.RestartToUpdate() && item.Disabled
+				}) {
+					t.Fatal("tray restart not disabled while installing")
+				}
+				if !app.FindMounted(restart).Props.Busy || app.Exists("id:settings-check-updates") {
+					t.Fatal("Settings must keep the busy restart action while installing")
+				}
+			})
+			return errors.New("install failed")
+		}
+		app.Press(restart)
+		app.WaitUntil(time.Second, func() bool { return len(app.Alerts()) == 1 })
+		app.Answer(1) // Later.
+		if len(app.OpenedURLs) != 0 || app.FindMounted(restart).Props.Busy {
+			t.Fatal("Later should leave Settings ready to retry without opening the page")
+		}
+		app.InstallPackage = nil
+		app.Press(restart)
+		app.WaitUntil(2*time.Second, func() bool { return app.Restarts == 1 })
+		if app.quitRequests != 1 || len(app.Installs) != 2 {
+			t.Fatal("expected only the successful retry to request a restart")
+		}
+	})
+	t.Run("tray install failed", func(t *testing.T) {
+		app := startUpdateTest(t, core.OSMacOS, true)
+		app.stage()
+		app.InstallPackage = func(string) error { return errors.New("install failed") }
+		app.chooseTray(en.RestartToUpdate())
+		app.WaitUntil(2*time.Second, func() bool { return len(app.Alerts()) > 0 })
+		if app.quitRequests != 0 || app.Quits != 0 || !app.shell.model.UpdateReady() {
+			t.Fatal("failed install should leave the app running and the update ready to retry")
+		}
+		msgs := updatelocales.In("en")
+		alert := app.Alerts()[0]
+		if alert.Title != msgs.InstallError() || alert.Message != msgs.InstallErrorMessage("GoVault", "1.1") ||
+			len(alert.Actions) != 2 || alert.Actions[0].Label != msgs.OpenPage() || alert.Actions[1].Label != msgs.Later() {
+			t.Fatalf("unexpected install alert: %+v", alert)
+		}
+		app.Answer(0)
+		if !slices.Equal(app.OpenedURLs, []string{updatePage}) {
+			t.Fatalf("opened %v, want %s", app.OpenedURLs, updatePage)
+		}
+	})
+}
 
 func TestMainWindowRestoresHiddenDock(t *testing.T) {
 	for _, tc := range []struct {

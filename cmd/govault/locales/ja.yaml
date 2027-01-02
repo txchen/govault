@@ -726,6 +726,7 @@ developmentVersion: "{version} (開発版)"
 development: "(開発版)"
 updatesSigned: アップデートは署名され、自動的にインストールされます。
 checkForUpdates: アップデートを確認
+restartToUpdate: 再起動してアップデート
 sshAgent: SSH エージェント
 enableSSHAgent: SSH エージェントを有効にする
 enableSSHAgentDetail: ロック解除中の保管庫から SSH キーを提供します。マスターパスワード再要求が設定されたキーは提供されません。

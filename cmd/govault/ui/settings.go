@@ -1,12 +1,14 @@
 package ui
 
 import (
+	"cmp"
 	"runtime"
 
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/icons/lucide"
 	"github.com/nsgo-dev/nsgo/ui"
 	"github.com/nsgo-dev/nsgo/updater"
+	updatelocales "github.com/nsgo-dev/nsgo/updater/locales"
 	"github.com/txchen/govault/cmd/govault/locales"
 )
 
@@ -35,6 +37,7 @@ func SettingsView(cx *core.Scope, m *AppModel) core.Node {
 	canBio := core.NewMemo(cx, m.CanUseBiometric)
 	bioOn := core.NewMemo(cx, func() bool { return m.Prefs.Get().BiometricEnabled })
 	showTray := core.NewMemo(cx, func() bool { return m.Prefs.Get().ShowTrayIcon })
+	updatePhase := core.NewMemo(cx, func() updater.Phase { return updater.Status(m.Scope).Phase })
 
 	return core.Scroll{
 		TestID: "settings-view",
@@ -229,6 +232,7 @@ func SettingsView(cx *core.Scope, m *AppModel) core.Node {
 							locales.ConcealedClipboard(cx),
 							locales.ConcealedClipboardDetail(cx),
 							ui.Badge{
+								TestID: "settings-concealed-clipboard",
 								TextFunc: func() string {
 									if m.Hooks.IsClipboardConcealed != nil && m.Hooks.IsClipboardConcealed() {
 										return locales.ConcealedActive(cx)
@@ -309,19 +313,81 @@ func SettingsView(cx *core.Scope, m *AppModel) core.Node {
 						settingsRow(
 							locales.AppVersion(cx, appVersionLabel(cx)),
 							locales.UpdatesSigned(cx),
-							ui.Button{
-								TestID:  "settings-check-updates",
-								Text:    locales.CheckForUpdates(cx),
-								Icon:    lucide.RefreshCw,
-								Variant: ui.ButtonSecondary,
-								OnPress: func() { updater.Check(cx) },
-							},
+							core.Dynamic(func(cx *core.Scope) core.Node {
+								button := ui.Button{
+									TestID:  "settings-check-updates",
+									Text:    locales.CheckForUpdates(cx),
+									Icon:    lucide.RefreshCw,
+									Variant: ui.ButtonSecondary,
+									OnPress: func() { updater.Check(cx) },
+								}
+								if phase := updatePhase.Get(); phase == updater.PhaseReady || phase == updater.PhaseInstalling {
+									button.TestID = "settings-restart-to-update"
+									button.Text = locales.RestartToUpdate(cx)
+									button.Busy = func() bool { return updatePhase.Get() == updater.PhaseInstalling }
+									button.BusyLabel = button.Text
+									button.Disabled = m.EditBusy.Get
+									button.OnPress = m.RestartToUpdate
+								}
+								return button
+							}),
 						),
 					)),
 				},
 			},
 		},
 	}
+}
+
+// UpdateReady tracks a verified download, not just a newer release.
+func (m *AppModel) UpdateReady() bool {
+	return updater.Status(m.Scope).Phase == updater.PhaseReady
+}
+
+func (m *AppModel) RestartToUpdate() {
+	if m.EditBusy.Get() {
+		return
+	}
+	m.confirmDirty(m.updateAlertScope(), func() {
+		if !m.UpdateReady() {
+			return
+		}
+		updater.Install(m.Scope, func(err error) {
+			if err != nil {
+				m.showUpdateInstallError()
+			}
+		})
+	})
+}
+
+func (m *AppModel) updateAlertScope() *core.Scope {
+	if m.windowScope != nil && m.MainWinVisible.GetUntracked() {
+		return m.windowScope
+	}
+	return m.Scope
+}
+
+func (m *AppModel) showUpdateInstallError() {
+	cx := m.updateAlertScope()
+	msgs := updatelocales.For(m.Scope)
+	alert := core.AlertConfig{Title: msgs.InstallError()}
+	// A failed install stays staged. Use its page, not a later check's result.
+	staged, _, ok := core.StagedUpdate(m.Scope)
+	if !ok || staged.Version == "" || staged.URL == "" {
+		cx.ShowAlert(alert, nil)
+		return
+	}
+	alert.Message = msgs.InstallErrorMessage(cmp.Or(staged.App, "GoVault"), staged.Version)
+	alert.Actions = []core.AlertAction{
+		{Label: msgs.OpenPage(), Role: core.AlertDefault},
+		{Label: msgs.Later(), Role: core.AlertCancel},
+	}
+	alert.Cancelable = true
+	cx.ShowAlert(alert, func(index int) {
+		if index == 0 {
+			m.Scope.OpenURL(staged.URL, nil)
+		}
+	})
 }
 
 func sshAgentSection(m *AppModel) core.Node {

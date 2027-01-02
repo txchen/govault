@@ -25,60 +25,53 @@ func GovaultTheme() *core.Theme {
 	t.Radius = 8
 	t.Mono = `"SF Mono", Menlo, monospace`
 
-	light := map[string]core.Color{
-		"gv-sidebar":     core.RGB(0xeeeef1),
-		"gv-list":        core.RGB(0xffffff),
-		"gv-canvas":      core.RGB(0xf5f5f7),
-		"gv-card":        core.RGB(0xffffff),
-		"gv-panel":       core.RGB(0xfbfbfc),
-		"gv-line":        core.RGBA(0x000000, 0.09),
-		"gv-line-soft":   core.RGBA(0x000000, 0.06),
-		"gv-fg":          core.RGB(0x1d1d1f),
-		"gv-fg2":         core.RGB(0x6e6e73),
-		"gv-fg3":         core.RGB(0x9b9ba1),
-		"gv-sel":         core.RGBA(0x000000, 0.075),
-		"gv-accent":      accentLight,
-		"gv-accent-soft": core.RGBA(0x175ddc, 0.10),
-		"gv-fill":        core.RGBA(0x000000, 0.045),
-		"gv-fill-strong": core.RGBA(0x000000, 0.075),
-		"gv-digit":       core.RGB(0x175ddc),
-		"gv-symbol":      core.RGB(0xc4420f),
-		"gv-star":        core.RGB(0xf2a60c),
-		"gv-danger":      core.RGB(0xd93025),
-		"gv-success":     core.RGB(0x1e9e5a),
-		"gv-warn":        core.RGB(0xb86e00),
-		"gv-warn-soft":   core.RGBA(0xf2a60c, 0.14),
-	}
-	dark := map[string]core.Color{
-		"gv-sidebar":     core.RGB(0x242427),
-		"gv-list":        core.RGB(0x1c1c1e),
-		"gv-canvas":      core.RGB(0x161618),
-		"gv-card":        core.RGB(0x212124),
-		"gv-panel":       core.RGB(0x1f1f22),
-		"gv-line":        core.RGBA(0xffffff, 0.085),
-		"gv-line-soft":   core.RGBA(0xffffff, 0.06),
-		"gv-fg":          core.RGB(0xf2f2f4),
-		"gv-fg2":         core.RGB(0xa1a1a8),
-		"gv-fg3":         core.RGB(0x6f6f77),
-		"gv-sel":         core.RGBA(0xffffff, 0.09),
-		"gv-accent":      accentDark,
-		"gv-accent-soft": core.RGBA(0x4c8dff, 0.17),
-		"gv-fill":        core.RGBA(0xffffff, 0.06),
-		"gv-fill-strong": core.RGBA(0xffffff, 0.10),
-		"gv-digit":       core.RGB(0x74abff),
-		"gv-symbol":      core.RGB(0xff9f5a),
-		"gv-star":        core.RGB(0xffc23d),
-		"gv-danger":      core.RGB(0xff6b5e),
-		"gv-success":     core.RGB(0x3ccf82),
-		"gv-warn":        core.RGB(0xffb547),
-		"gv-warn-soft":   core.RGBA(0xffb547, 0.14),
-	}
-	for name, c := range light {
-		t.Light.SetColor(name, c)
-	}
-	for name, c := range dark {
-		t.Dark.SetColor(name, c)
-	}
+	t.Light.SetColor("gv-sidebar", core.RGB(0xeeeef1))
+	t.Light.SetColor("gv-list", core.RGB(0xffffff))
+	t.Light.SetColor("gv-canvas", core.RGB(0xf5f5f7))
+	t.Light.SetColor("gv-card", core.RGB(0xffffff))
+	t.Light.SetColor("gv-panel", core.RGB(0xfbfbfc))
+	t.Light.SetColor("gv-line", core.RGBA(0x000000, 0.09))
+	t.Light.SetColor("gv-line-soft", core.RGBA(0x000000, 0.06))
+	t.Light.SetColor("gv-fg", core.RGB(0x1d1d1f))
+	t.Light.SetColor("gv-fg2", core.RGB(0x6e6e73))
+	t.Light.SetColor("gv-fg3", core.RGB(0x9b9ba1))
+	t.Light.SetColor("gv-sel", core.RGBA(0x000000, 0.075))
+	t.Light.SetColor("gv-accent", accentLight)
+	t.Light.SetColor("gv-accent-soft", core.RGBA(0x175ddc, 0.10))
+	t.Light.SetColor("gv-fill", core.RGBA(0x000000, 0.045))
+	t.Light.SetColor("gv-fill-strong", core.RGBA(0x000000, 0.075))
+	t.Light.SetColor("gv-digit", core.RGB(0x175ddc))
+	t.Light.SetColor("gv-symbol", core.RGB(0xc4420f))
+	t.Light.SetColor("gv-star", core.RGB(0xf2a60c))
+	t.Light.SetColor("gv-danger", core.RGB(0xd93025))
+	t.Light.SetColor("gv-success", core.RGB(0x1e9e5a))
+	t.Light.SetColor("gv-warn", core.RGB(0xb86e00))
+	t.Light.SetColor("gv-warn-soft", core.RGBA(0xf2a60c, 0.14))
+
+	t.Dark.SetColor("gv-sidebar", core.RGB(0x242427))
+	t.Dark.SetColor("gv-list", core.RGB(0x1c1c1e))
+	t.Dark.SetColor("gv-canvas", core.RGB(0x161618))
+	t.Dark.SetColor("gv-card", core.RGB(0x212124))
+	t.Dark.SetColor("gv-panel", core.RGB(0x1f1f22))
+	t.Dark.SetColor("gv-line", core.RGBA(0xffffff, 0.085))
+	t.Dark.SetColor("gv-line-soft", core.RGBA(0xffffff, 0.06))
+	t.Dark.SetColor("gv-fg", core.RGB(0xf2f2f4))
+	t.Dark.SetColor("gv-fg2", core.RGB(0xa1a1a8))
+	t.Dark.SetColor("gv-fg3", core.RGB(0x6f6f77))
+	t.Dark.SetColor("gv-sel", core.RGBA(0xffffff, 0.09))
+	t.Dark.SetColor("gv-accent", accentDark)
+	t.Dark.SetColor("gv-accent-soft", core.RGBA(0x4c8dff, 0.17))
+	t.Dark.SetColor("gv-fill", core.RGBA(0xffffff, 0.06))
+	t.Dark.SetColor("gv-fill-strong", core.RGBA(0xffffff, 0.10))
+	t.Dark.SetColor("gv-digit", core.RGB(0x74abff))
+	t.Dark.SetColor("gv-symbol", core.RGB(0xff9f5a))
+	t.Dark.SetColor("gv-star", core.RGB(0xffc23d))
+	t.Dark.SetColor("gv-danger", core.RGB(0xff6b5e))
+	t.Dark.SetColor("gv-success", core.RGB(0x3ccf82))
+	t.Dark.SetColor("gv-warn", core.RGB(0xffb547))
+	t.Dark.SetColor("gv-warn-soft", core.RGBA(0xffb547, 0.14))
+
+	light, dark := t.Light.Colors, t.Dark.Colors
 
 	t.Light.Background, t.Light.Surface = light["gv-list"], light["gv-card"]
 	t.Light.Text, t.Light.TextMuted, t.Light.Border = light["gv-fg"], light["gv-fg2"], light["gv-line"]

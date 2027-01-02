@@ -10,6 +10,7 @@ import (
 
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/nsgotest"
+	"github.com/txchen/govault/cmd/govault/locales"
 	"github.com/txchen/govault/internal/vaultcore/state"
 )
 
@@ -26,6 +27,49 @@ func startSecurityApp(t *testing.T, svc *mockVaultService, hooks PlatformHooks) 
 		return MainWindowView(cx, model)
 	}, nsgotest.Size(1100, 900), nsgotest.Environment(core.Environment{OS: core.OSLinux, Idiom: core.IdiomDesktop}))
 	return app, model, root
+}
+
+func TestClipboardBadgeAndCopyToast(t *testing.T) {
+	en := locales.In("en")
+	for _, tc := range []struct {
+		name      string
+		concealed bool
+		seconds   int
+		badge     string
+		detail    string
+	}{
+		{"expiry only", false, 30, en.NotAvailable(), en.ClearsIn(30)},
+		{"unmarked", false, 0, en.NotAvailable(), ""},
+		{"concealed with expiry", true, 30, en.ConcealedActive(), en.ClearsInConcealed(30)},
+		{"concealed", true, 0, en.ConcealedActive(), en.ConcealedFromHistory()},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			app, m, _ := startSecurityApp(t, newMockVaultService(state.StatusUnlocked), PlatformHooks{
+				IsClipboardConcealed: func() bool { return tc.concealed },
+				CopySecret: func(_ string, expiry time.Duration) (bool, error) {
+					if expiry != time.Duration(tc.seconds)*time.Second {
+						t.Errorf("expiry = %v, want %ds", expiry, tc.seconds)
+					}
+					return tc.concealed, nil
+				},
+			})
+			app.Post(func() {
+				m.UpdatePrefs(func(p UserPrefs) UserPrefs {
+					p.ClipboardClearSeconds = tc.seconds
+					return p
+				})
+				m.Route.Set(RouteSettings)
+			})
+			app.WaitFor("id:settings-concealed-clipboard >> text:"+tc.badge, 2*time.Second)
+			app.Post(func() { m.CopySecretValue(en.PasswordCopied(), "dummy") })
+			app.WaitFor("text:"+en.PasswordCopied(), 2*time.Second)
+			for _, detail := range []string{en.ClearsIn(30), en.ClearsInConcealed(30), en.ConcealedFromHistory()} {
+				if app.Exists("text:"+detail) != (detail == tc.detail) {
+					t.Errorf("unexpected visibility of %q, want toast detail %q", detail, tc.detail)
+				}
+			}
+		})
+	}
 }
 
 func verifyReprompt(app *nsgotest.App, m *AppModel) {

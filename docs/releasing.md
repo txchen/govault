@@ -3,9 +3,11 @@
 Release packages carry the app and `gv`, its command-line client. Build them with the repository's script, which runs `nsgo build` with every flag it is given and gives `gv` the app's version:
 
 ```sh
-scripts/build-release.sh -installers            # every target in cmd/govault/nsgo.yaml
+scripts/build-release.sh -installers -sign -   # all targets; sign macOS locally (ad hoc)
 scripts/build-release.sh -target linux_x64 -installers -output /tmp/out
 ```
+
+NSGo 0.8.0 leaves macOS bundles unsigned without a signing identity. Use `-sign -` for local builds only; for releases, use the Developer ID and notarization commands below.
 
 `nsgo.yaml` declares `gv` under `commands`, so `nsgo build` compiles it for each desktop target (`CGO_ENABLED=0`, the app's build tags, stripped and `-trimpath` for a release) and packages it with the app. The script passes `-ldflags "-X main.version=<nsgo.yaml's version>"`, which NSGo links into its commands (the app has no `main.version`); a plain `go tool nsgo build` or `go build ./cmd/gv` makes a `gv` that reports `0.0.0-dev`.
 

@@ -17,7 +17,7 @@
   <a href="https://github.com/delip/declauded"><img src="https://raw.githubusercontent.com/delip/declauded/main/declauded.svg" alt="declauded"></a>
 </p>
 
-<p align="center">Built with <a href="https://nsgo.dev">NSGo v0.7.0</a>.</p>
+<p align="center">Built with <a href="https://nsgo.dev">NSGo v0.8.0</a>.</p>
 
 <p align="center">
   <picture>
@@ -71,7 +71,7 @@ The script detects your architecture, verifies SHA-256 and installs for your acc
 git clone https://github.com/txchen/govault && cd govault
 go run ./cmd/govault --demo        # built-in sample vault, separate settings, no server needed
 CGO_ENABLED=0 go build ./cmd/govault
-go tool nsgo build -target macos_arm64 ./cmd/govault   # macOS app bundle
+go tool nsgo build -target macos_arm64 -sign - ./cmd/govault   # ad-hoc signed macOS app bundle
 ```
 
 ## Features
@@ -87,7 +87,7 @@ go tool nsgo build -target macos_arm64 ./cmd/govault   # macOS app bundle
 - Confirm your master password to set a device-local **app password** or PIN for offline unlock.
 - App passwords expire on exit unless saved in the system credential store; five failed attempts disable them.
 - GoVault locks after inactivity or when your Mac sleeps or locks the screen.
-- Copied secrets clear after a configurable timeout; GoVault hides them from Windows history and cloud sync, marks them concealed and transient on macOS and asks Linux clipboard managers not to save them.
+- Copied secrets clear after a configurable timeout; GoVault hides them from Windows history and cloud sync, marks them concealed and transient on macOS and requests concealment on Linux. Linux clipboard managers may keep secrets in history even after auto-clear.
 ### Your vault
 - Manage all eight types: logins, cards, identities, secure notes, bank accounts, driver’s licenses, passports and SSH keys.
 - Generate usernames, passwords, passphrases and Ed25519 keys, and view login password history and live TOTP codes.
@@ -110,7 +110,7 @@ go tool nsgo build -target macos_arm64 ./cmd/govault   # macOS app bundle
 - Search includes names, usernames, sites, notes, custom fields, card and identity details, SSH fingerprints, banks, account holders and document issuers.
 - Resize three panes, choose Light, Dark or System appearance and toggle website icons from your server.
 - Use keyboard shortcuts, Back/Forward (including Mac mouse side buttons), an optional global show/hide shortcut, menu bar icon and launch at login.
-- GoVault supports native save dialogs on all three platforms and signed automatic updates.
+- GoVault supports native save dialogs on all three platforms and signed automatic updates. When an update is ready, choose **Restart to update** in the tray or Settings to install it now.
 - Follow the system language or choose one of [10 locales](docs/i18n.md): English, 简体中文, 繁體中文, 日本語, 한국어, Deutsch, Français, Español, Português (Brasil) and Русский.
 
 ## Command line: `gv`

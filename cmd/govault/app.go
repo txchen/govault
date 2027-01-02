@@ -261,9 +261,25 @@ func (s *DesktopShell) trayMenu() []desktop.MenuItem {
 	unlocked := s.model.LockState.Get() == state.StatusUnlocked
 	offline := s.model.SyncState.Get() == govaultui.SyncOffline
 	msgs := locales.For(s.scope)
+	update := desktop.MenuItem{Label: msgs.CheckForUpdatesMenu(), OnSelect: func() { updater.Check(s.scope) }}
+	if phase := updater.Status(s.scope).Phase; phase == updater.PhaseReady || phase == updater.PhaseInstalling {
+		update = desktop.MenuItem{
+			Label:    msgs.RestartToUpdate(),
+			Disabled: phase == updater.PhaseInstalling || s.model.EditBusy.Get(),
+			OnSelect: func() {
+				if s.model.EditMode.Get() && s.model.EditDirty.Get() {
+					// Restore the draft before Windows draws the alert inside its window.
+					s.OpenMainWindow()
+					s.scope.Post(s.model.RestartToUpdate)
+					return
+				}
+				s.model.RestartToUpdate()
+			},
+		}
+	}
 	items := []desktop.MenuItem{
 		{Label: msgs.OpenGoVault(), OnSelect: s.OpenMainWindow},
-		{Label: msgs.CheckForUpdatesMenu(), OnSelect: func() { updater.Check(s.scope) }},
+		update,
 		{Separator: true},
 		{
 			Label:    msgs.SyncNowMenu(),
@@ -282,7 +298,7 @@ func (s *DesktopShell) trayMenu() []desktop.MenuItem {
 	}
 	items = append(items,
 		desktop.MenuItem{Separator: true},
-		desktop.MenuItem{Label: msgs.QuitGoVault(), OnSelect: s.scope.Quit},
+		desktop.MenuItem{Label: msgs.QuitGoVault(), OnSelect: s.scope.RequestQuit},
 	)
 	return items
 }
@@ -373,6 +389,11 @@ func (s *DesktopShell) OpenMainWindow() {
 			if s.model.EditMode.Get() && s.model.EditDirty.Get() {
 				ev.Cancel()
 				s.model.GuardDirty(cx, func() {
+					// A direct Close skips install-on-quit when this window ends the app.
+					if s.quitOnClose(s.model.Prefs.Get().ShowTrayIcon) {
+						s.scope.RequestQuit()
+						return
+					}
 					win.Close()
 				})
 			}
@@ -387,9 +408,13 @@ func (s *DesktopShell) OpenMainWindow() {
 	desktop.SetMainWindow(s.scope, s.mainWin)
 }
 
+func (s *DesktopShell) quitOnClose(showTray bool) bool {
+	return !showTray && s.scope.Env().OS() != core.OSMacOS
+}
+
 func (s *DesktopShell) SetTrayVisible(on bool) {
 	mode := desktop.ShutdownOnExplicit
-	if !on && runtime.GOOS != "darwin" {
+	if s.quitOnClose(on) {
 		mode = desktop.ShutdownOnLastWindowClose
 	}
 	desktop.SetShutdownMode(s.scope, mode)

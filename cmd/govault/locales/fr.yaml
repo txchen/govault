@@ -726,6 +726,7 @@ developmentVersion: "{version} (développement)"
 development: "(développement)"
 updatesSigned: Les mises à jour sont signées et installées automatiquement.
 checkForUpdates: Rechercher des mises à jour
+restartToUpdate: Redémarrer pour mettre à jour
 sshAgent: Agent SSH
 enableSSHAgent: Activer l’agent SSH
 enableSSHAgentDetail: Sert les clés SSH du coffre déverrouillé. Les clés avec ressaisie du mot de passe principal ne sont pas servies.
@@ -967,6 +968,29 @@ github.com/nsgo-dev/nsgo/desktop/locales:
   stateExpanded: développé
   stateCollapsed: réduit
   spokenSeparator: ", "
+  guidePickerAccessibility: "Cliquez sur + dans « Contourner la protection du système et des apps ». Sélectionnez {app} dans « Demandes récentes » ou cliquez sur « Choisir une app… »."
+  guidePickerAppManagement: "Activez {app} dans « Gestion d’apps ». Si l’app n’apparaît pas, cliquez sur + pour l’ajouter."
+  guidePickerBluetooth: "Activez {app} dans « Bluetooth ». Si l’app n’apparaît pas, cliquez sur + pour l’ajouter."
+  guidePickerDeveloperTools: "Activez {app} dans « Outils de développement ». Si l’app n’apparaît pas, cliquez sur + pour l’ajouter."
+  guidePickerFullDiskAccess: "Si nécessaire, ouvrez « Accès complet au disque ». Sélectionnez {app} ou cliquez sur + pour l’ajouter."
+  guidePickerInputMonitoring: "Activez {app} dans « Surveillance de l’entrée ». Si l’app n’apparaît pas, cliquez sur + pour l’ajouter."
+  guidePickerMediaLibrary: "Activez {app} dans « Multimédia et Apple Music ». Si l’app n’apparaît pas, cliquez sur + pour l’ajouter."
+  guidePickerScreenRecording: "Pour enregistrer l’écran, activez {app} dans la liste du haut. Utilisez le bouton + du haut pour l’ajouter."
+  guidePickerCopy: "Copier le chemin de l’app"
+  guidePickerCopied: "Chemin copié"
+  guidePickerFailed: "Échec de la copie"
+  guidePickerPaste: "Dans la fenêtre de sélection, appuyez sur ⇧⌘G et collez le chemin."
+  permissionSystemAndAppProtectionOverride: "Contourner la protection du système et des apps"
+  file: "Fichier"
+  view: "Présentation"
+  speech: "Parole"
+  roleTabPanel: "Panneau d’onglet"
+  stateCurrent: "Actuel"
+  stateCurrentPage: "Page actuelle"
+  stateCurrentStep: "Étape actuelle"
+  stateCurrentLocation: "Position actuelle"
+  stateCurrentDate: "Date actuelle"
+  stateCurrentTime: "Heure actuelle"
 
 github.com/nsgo-dev/nsgo/updater/locales:
   updateReadyMessage: "Une nouvelle version de {app} est prête. Redémarrez l’application pour l’utiliser."
@@ -1050,9 +1074,23 @@ github.com/nsgo-dev/nsgo/base/locales:
   calendarWeekday: "{d, date, ::EEEEE}"
   breadcrumbsMore: Plus
   flowLabel: "{nodes, plural, one {# nœud} other {# nœuds}}, {edges, plural, one {# arête} other {# arêtes}}"
+  sheetGrabber: "Taille de la feuille"
+  editCut: "Couper"
+  editCopy: "Copier"
+  editPaste: "Coller"
+  editSelectAll: "Tout sélectionner"
+  splitViewShowSidebar: "Afficher la barre latérale"
+  splitViewHideSidebar: "Masquer la barre latérale"
+  richEditorDetails: "Détails"
+  richEditorMoveBlock: "Faire glisser pour déplacer le bloc"
+  resizeHandle: "Redimensionner"
+  resizeColumn: "Redimensionner « {column} »"
+  editorFoldLine: "Replier la ligne {line}"
+  editorUnfoldLine: "Déplier la ligne {line}"
 
 github.com/nsgo-dev/nsgo/mobile/locales:
   tabBadgeNew: "Nouveau"
+  headerBadgeNew: "Nouveaux éléments"
   shareSaved: "Enregistré. Ouvrez {app} pour continuer."
   shareFailed: "{app} n’a pas pu recevoir ce contenu. Réessayez de le partager."
   shareTooLarge: "Trop de contenu à partager en une fois. Partagez moins d’éléments ou des éléments plus petits."
@@ -1065,3 +1103,5 @@ github.com/nsgo-dev/nsgo/base/textview/locales:
   alertImportant: Important
   alertWarning: Avertissement
   alertCaution: Prudence
+  openLink: "Ouvrir le lien"
+  copyLink: "Copier le lien"

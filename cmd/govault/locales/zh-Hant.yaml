@@ -726,6 +726,7 @@ developmentVersion: "{version} (開發版)"
 development: "(開發版)"
 updatesSigned: 更新經過簽章並會自動安裝。
 checkForUpdates: 檢查更新
+restartToUpdate: 重新啟動以更新
 sshAgent: SSH 代理程式
 enableSSHAgent: 啟用 SSH 代理程式
 enableSSHAgentDetail: 從已解鎖的密碼庫提供 SSH 金鑰。已啟用重新詢問主密碼的金鑰不會提供。

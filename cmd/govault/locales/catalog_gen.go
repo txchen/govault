@@ -85,6 +85,16 @@ func init() {
 			"commandLoading":            "Laden…",
 			"commandList":               "Befehle",
 			"breadcrumbsMore":           "Mehr",
+			"sheetGrabber":              "Größe des Einblendfensters",
+			"editCut":                   "Ausschneiden",
+			"editCopy":                  "Kopieren",
+			"editPaste":                 "Einsetzen",
+			"editSelectAll":             "Alles auswählen",
+			"splitViewShowSidebar":      "Seitenleiste einblenden",
+			"splitViewHideSidebar":      "Seitenleiste ausblenden",
+			"richEditorDetails":         "Details",
+			"richEditorMoveBlock":       "Ziehen, um den Block zu verschieben",
+			"resizeHandle":              "Größe ändern",
 		},
 		CalendarWeekdayName: func(hc string, d time.Time) string {
 			msgs := Messages{hc: hc}
@@ -162,6 +172,15 @@ func init() {
 			}
 			return b.String()
 		},
+		ResizeColumn: func(column string) string {
+			return "Größe von „" + column + "“ ändern"
+		},
+		EditorFoldLine: func(line int) string {
+			return "Zeile " + i18n.FormatNumber("de", float64(line)) + " einklappen"
+		},
+		EditorUnfoldLine: func(line int) string {
+			return "Zeile " + i18n.FormatNumber("de", float64(line)) + " ausklappen"
+		},
 	})
 	baselocales.Supply("es", baselocales.Translation{
 		Texts: map[string]string{
@@ -218,6 +237,16 @@ func init() {
 			"commandLoading":            "Cargando…",
 			"commandList":               "Comandos",
 			"breadcrumbsMore":           "Más",
+			"sheetGrabber":              "Tamaño de la hoja",
+			"editCut":                   "Cortar",
+			"editCopy":                  "Copiar",
+			"editPaste":                 "Pegar",
+			"editSelectAll":             "Seleccionar todo",
+			"splitViewShowSidebar":      "Mostrar barra lateral",
+			"splitViewHideSidebar":      "Ocultar barra lateral",
+			"richEditorDetails":         "Detalles",
+			"richEditorMoveBlock":       "Arrastra para mover el bloque",
+			"resizeHandle":              "Cambiar tamaño",
 		},
 		CalendarWeekdayName: func(hc string, d time.Time) string {
 			msgs := Messages{hc: hc}
@@ -295,6 +324,15 @@ func init() {
 			}
 			return b.String()
 		},
+		ResizeColumn: func(column string) string {
+			return "Cambiar el tamaño de «" + column + "»"
+		},
+		EditorFoldLine: func(line int) string {
+			return "Plegar línea " + i18n.FormatNumber("es", float64(line))
+		},
+		EditorUnfoldLine: func(line int) string {
+			return "Desplegar línea " + i18n.FormatNumber("es", float64(line))
+		},
 	})
 	baselocales.Supply("fr", baselocales.Translation{
 		Texts: map[string]string{
@@ -351,6 +389,16 @@ func init() {
 			"commandLoading":            "Chargement…",
 			"commandList":               "Commandes",
 			"breadcrumbsMore":           "Plus",
+			"sheetGrabber":              "Taille de la feuille",
+			"editCut":                   "Couper",
+			"editCopy":                  "Copier",
+			"editPaste":                 "Coller",
+			"editSelectAll":             "Tout sélectionner",
+			"splitViewShowSidebar":      "Afficher la barre latérale",
+			"splitViewHideSidebar":      "Masquer la barre latérale",
+			"richEditorDetails":         "Détails",
+			"richEditorMoveBlock":       "Faire glisser pour déplacer le bloc",
+			"resizeHandle":              "Redimensionner",
 		},
 		CalendarWeekdayName: func(hc string, d time.Time) string {
 			msgs := Messages{hc: hc}
@@ -427,6 +475,15 @@ func init() {
 				b.WriteString(" arêtes")
 			}
 			return b.String()
+		},
+		ResizeColumn: func(column string) string {
+			return "Redimensionner « " + column + " »"
+		},
+		EditorFoldLine: func(line int) string {
+			return "Replier la ligne " + i18n.FormatNumber("fr", float64(line))
+		},
+		EditorUnfoldLine: func(line int) string {
+			return "Déplier la ligne " + i18n.FormatNumber("fr", float64(line))
 		},
 	})
 	baselocales.Supply("ja", baselocales.Translation{
@@ -559,6 +616,16 @@ func init() {
 			"commandLoading":            "불러오는 중…",
 			"commandList":               "명령",
 			"breadcrumbsMore":           "더 보기",
+			"sheetGrabber":              "시트 크기",
+			"editCut":                   "오려두기",
+			"editCopy":                  "복사하기",
+			"editPaste":                 "붙여넣기",
+			"editSelectAll":             "전체 선택",
+			"splitViewShowSidebar":      "사이드바 보기",
+			"splitViewHideSidebar":      "사이드바 가리기",
+			"richEditorDetails":         "세부사항",
+			"richEditorMoveBlock":       "드래그하여 블록 이동",
+			"resizeHandle":              "크기 조절",
 		},
 		CalendarWeekdayName: func(hc string, d time.Time) string {
 			msgs := Messages{hc: hc}
@@ -628,6 +695,15 @@ func init() {
 			}
 			return b.String()
 		},
+		ResizeColumn: func(column string) string {
+			return column + " 크기 조절"
+		},
+		EditorFoldLine: func(line int) string {
+			return i18n.FormatNumber("ko", float64(line)) + "행 접기"
+		},
+		EditorUnfoldLine: func(line int) string {
+			return i18n.FormatNumber("ko", float64(line)) + "행 펼치기"
+		},
 	})
 	baselocales.Supply("pt-BR", baselocales.Translation{
 		Texts: map[string]string{
@@ -684,6 +760,16 @@ func init() {
 			"commandLoading":            "Carregando…",
 			"commandList":               "Comandos",
 			"breadcrumbsMore":           "Mais",
+			"sheetGrabber":              "Tamanho da folha",
+			"editCut":                   "Cortar",
+			"editCopy":                  "Copiar",
+			"editPaste":                 "Colar",
+			"editSelectAll":             "Selecionar Tudo",
+			"splitViewShowSidebar":      "Mostrar Barra Lateral",
+			"splitViewHideSidebar":      "Ocultar Barra Lateral",
+			"richEditorDetails":         "Detalhes",
+			"richEditorMoveBlock":       "Arraste para mover o bloco",
+			"resizeHandle":              "Redimensionar",
 		},
 		CalendarWeekdayName: func(hc string, d time.Time) string {
 			msgs := Messages{hc: hc}
@@ -761,6 +847,15 @@ func init() {
 			}
 			return b.String()
 		},
+		ResizeColumn: func(column string) string {
+			return "Redimensionar “" + column + "”"
+		},
+		EditorFoldLine: func(line int) string {
+			return "Recolher linha " + i18n.FormatNumber("pt-BR", float64(line))
+		},
+		EditorUnfoldLine: func(line int) string {
+			return "Expandir linha " + i18n.FormatNumber("pt-BR", float64(line))
+		},
 	})
 	baselocales.Supply("ru", baselocales.Translation{
 		Texts: map[string]string{
@@ -817,6 +912,16 @@ func init() {
 			"commandLoading":            "Загрузка…",
 			"commandList":               "Команды",
 			"breadcrumbsMore":           "Ещё",
+			"sheetGrabber":              "Размер панели",
+			"editCut":                   "Вырезать",
+			"editCopy":                  "Скопировать",
+			"editPaste":                 "Вставить",
+			"editSelectAll":             "Выбрать все",
+			"splitViewShowSidebar":      "Показать боковую панель",
+			"splitViewHideSidebar":      "Скрыть боковую панель",
+			"richEditorDetails":         "Подробности",
+			"richEditorMoveBlock":       "Перетащите блок для перемещения",
+			"resizeHandle":              "Изменить размер",
 		},
 		CalendarWeekdayName: func(hc string, d time.Time) string {
 			msgs := Messages{hc: hc}
@@ -918,6 +1023,15 @@ func init() {
 			}
 			return b.String()
 		},
+		ResizeColumn: func(column string) string {
+			return "Изменить размер столбца «" + column + "»"
+		},
+		EditorFoldLine: func(line int) string {
+			return "Свернуть строку " + i18n.FormatNumber("ru", float64(line))
+		},
+		EditorUnfoldLine: func(line int) string {
+			return "Развернуть строку " + i18n.FormatNumber("ru", float64(line))
+		},
 	})
 	baselocales.Supply("zh-Hant", baselocales.Translation{
 		Texts: map[string]string{
@@ -1000,6 +1114,8 @@ func init() {
 			"alertImportant": "Wichtig",
 			"alertWarning":   "Warnung",
 			"alertCaution":   "Vorsicht",
+			"openLink":       "Link öffnen",
+			"copyLink":       "Link kopieren",
 		},
 	})
 	textviewlocales.Supply("es", textviewlocales.Translation{
@@ -1009,6 +1125,8 @@ func init() {
 			"alertImportant": "Importante",
 			"alertWarning":   "Advertencia",
 			"alertCaution":   "Precaución",
+			"openLink":       "Abrir enlace",
+			"copyLink":       "Copiar enlace",
 		},
 	})
 	textviewlocales.Supply("fr", textviewlocales.Translation{
@@ -1018,6 +1136,8 @@ func init() {
 			"alertImportant": "Important",
 			"alertWarning":   "Avertissement",
 			"alertCaution":   "Prudence",
+			"openLink":       "Ouvrir le lien",
+			"copyLink":       "Copier le lien",
 		},
 	})
 	textviewlocales.Supply("ja", textviewlocales.Translation{
@@ -1036,6 +1156,8 @@ func init() {
 			"alertImportant": "중요",
 			"alertWarning":   "경고",
 			"alertCaution":   "주의",
+			"openLink":       "링크 열기",
+			"copyLink":       "링크 복사",
 		},
 	})
 	textviewlocales.Supply("pt-BR", textviewlocales.Translation{
@@ -1045,6 +1167,8 @@ func init() {
 			"alertImportant": "Importante",
 			"alertWarning":   "Aviso",
 			"alertCaution":   "Cuidado",
+			"openLink":       "Abrir Link",
+			"copyLink":       "Copiar Link",
 		},
 	})
 	textviewlocales.Supply("ru", textviewlocales.Translation{
@@ -1054,6 +1178,8 @@ func init() {
 			"alertImportant": "Важно",
 			"alertWarning":   "Предупреждение",
 			"alertCaution":   "Внимание",
+			"openLink":       "Открыть ссылку",
+			"copyLink":       "Скопировать ссылку",
 		},
 	})
 	textviewlocales.Supply("zh-Hant", textviewlocales.Translation{
@@ -1151,6 +1277,21 @@ func init() {
 			"stateExpanded":                  "aufgeklappt",
 			"stateCollapsed":                 "zugeklappt",
 			"spokenSeparator":                ", ",
+			"guidePickerCopy":                "App-Pfad kopieren",
+			"guidePickerCopied":              "Kopiert",
+			"guidePickerFailed":              "Kopieren fehlgeschlagen",
+			"guidePickerPaste":               "Drücke im Auswahlfenster ⇧⌘G und füge den Pfad ein.",
+			"permissionSystemAndAppProtectionOverride": "System- und App-Schutz außer Kraft setzen",
+			"file":                 "Ablage",
+			"view":                 "Darstellung",
+			"speech":               "Sprachausgabe",
+			"roleTabPanel":         "Tabbereich",
+			"stateCurrent":         "aktuell",
+			"stateCurrentPage":     "aktuelle Seite",
+			"stateCurrentStep":     "aktueller Schritt",
+			"stateCurrentLocation": "aktueller Ort",
+			"stateCurrentDate":     "aktuelles Datum",
+			"stateCurrentTime":     "aktuelle Uhrzeit",
 		},
 		RoleHeadingLevel: func(level string) string {
 			return "Überschrift der Ebene " + level
@@ -1169,6 +1310,30 @@ func init() {
 		},
 		GuideDrag: func(app string, permission string) string {
 			return "Ziehe " + app + " in die Liste oben, um „" + permission + "“ zu erlauben."
+		},
+		GuidePickerAccessibility: func(app string) string {
+			return "Klicke unter „System- und App-Schutz außer Kraft setzen“ auf +. Wähle " + app + " unter „Zuletzt angefordert“ aus oder klicke auf „App auswählen…“."
+		},
+		GuidePickerAppManagement: func(app string) string {
+			return "Aktiviere " + app + " unter „App-Verwaltung“. Fehlt die App, klicke auf +, um sie hinzuzufügen."
+		},
+		GuidePickerBluetooth: func(app string) string {
+			return "Aktiviere " + app + " unter „Bluetooth“. Fehlt die App, klicke auf +, um sie hinzuzufügen."
+		},
+		GuidePickerDeveloperTools: func(app string) string {
+			return "Aktiviere " + app + " unter „Entwicklerwerkzeuge“. Fehlt die App, klicke auf +, um sie hinzuzufügen."
+		},
+		GuidePickerFullDiskAccess: func(app string) string {
+			return "Öffne bei Bedarf „Festplattenvollzugriff“. Wähle " + app + " aus oder klicke auf +, um die App hinzuzufügen."
+		},
+		GuidePickerInputMonitoring: func(app string) string {
+			return "Aktiviere " + app + " unter „Eingabeüberwachung“. Fehlt die App, klicke auf +, um sie hinzuzufügen."
+		},
+		GuidePickerMediaLibrary: func(app string) string {
+			return "Aktiviere " + app + " unter „Medien & Apple Music“. Fehlt die App, klicke auf +, um sie hinzuzufügen."
+		},
+		GuidePickerScreenRecording: func(app string) string {
+			return "Aktiviere " + app + " für die Bildschirmaufnahme in der oberen Liste. Klicke zum Hinzufügen auf das obere +."
 		},
 	})
 	desktoplocales.Supply("es", desktoplocales.Translation{
@@ -1257,6 +1422,21 @@ func init() {
 			"stateExpanded":                  "desplegado",
 			"stateCollapsed":                 "contraído",
 			"spokenSeparator":                ", ",
+			"guidePickerCopy":                "Copiar ruta de la app",
+			"guidePickerCopied":              "Copiada",
+			"guidePickerFailed":              "Error al copiar",
+			"guidePickerPaste":               "En el selector, pulsa ⇧⌘G y pega la ruta.",
+			"permissionSystemAndAppProtectionOverride": "Anular la protección del sistema y de las apps",
+			"file":                 "Archivo",
+			"view":                 "Visualización",
+			"speech":               "Habla",
+			"roleTabPanel":         "Panel de pestaña",
+			"stateCurrent":         "Actual",
+			"stateCurrentPage":     "Página actual",
+			"stateCurrentStep":     "Paso actual",
+			"stateCurrentLocation": "Ubicación actual",
+			"stateCurrentDate":     "Fecha actual",
+			"stateCurrentTime":     "Hora actual",
 		},
 		RoleHeadingLevel: func(level string) string {
 			return "encabezado de nivel " + level
@@ -1275,6 +1455,30 @@ func init() {
 		},
 		GuideDrag: func(app string, permission string) string {
 			return "Arrastra " + app + " a la lista de arriba para permitir “" + permission + "”."
+		},
+		GuidePickerAccessibility: func(app string) string {
+			return "Haz clic en + en «Anular la protección del sistema y de las apps». Selecciona " + app + " en «Solicitudes recientes» o haz clic en «Elegir app…»."
+		},
+		GuidePickerAppManagement: func(app string) string {
+			return "Activa " + app + " en «Gestión de apps». Si no aparece, haz clic en + para añadirla."
+		},
+		GuidePickerBluetooth: func(app string) string {
+			return "Activa " + app + " en «Bluetooth». Si no aparece, haz clic en + para añadirla."
+		},
+		GuidePickerDeveloperTools: func(app string) string {
+			return "Activa " + app + " en «Herramientas para desarrolladores». Si no aparece, haz clic en + para añadirla."
+		},
+		GuidePickerFullDiskAccess: func(app string) string {
+			return "Si es necesario, abre «Acceso total al disco». Selecciona " + app + " o haz clic en + para añadirla."
+		},
+		GuidePickerInputMonitoring: func(app string) string {
+			return "Activa " + app + " en «Monitorización de entrada». Si no aparece, haz clic en + para añadirla."
+		},
+		GuidePickerMediaLibrary: func(app string) string {
+			return "Activa " + app + " en «Contenido multimedia y Apple Music». Si no aparece, haz clic en + para añadirla."
+		},
+		GuidePickerScreenRecording: func(app string) string {
+			return "Para grabar la pantalla, activa " + app + " en la lista superior. Usa el botón + de arriba para añadirla."
 		},
 	})
 	desktoplocales.Supply("fr", desktoplocales.Translation{
@@ -1363,6 +1567,21 @@ func init() {
 			"stateExpanded":                  "développé",
 			"stateCollapsed":                 "réduit",
 			"spokenSeparator":                ", ",
+			"guidePickerCopy":                "Copier le chemin de l’app",
+			"guidePickerCopied":              "Chemin copié",
+			"guidePickerFailed":              "Échec de la copie",
+			"guidePickerPaste":               "Dans la fenêtre de sélection, appuyez sur ⇧⌘G et collez le chemin.",
+			"permissionSystemAndAppProtectionOverride": "Contourner la protection du système et des apps",
+			"file":                 "Fichier",
+			"view":                 "Présentation",
+			"speech":               "Parole",
+			"roleTabPanel":         "Panneau d’onglet",
+			"stateCurrent":         "Actuel",
+			"stateCurrentPage":     "Page actuelle",
+			"stateCurrentStep":     "Étape actuelle",
+			"stateCurrentLocation": "Position actuelle",
+			"stateCurrentDate":     "Date actuelle",
+			"stateCurrentTime":     "Heure actuelle",
 		},
 		RoleHeadingLevel: func(level string) string {
 			return "titre de niveau " + level
@@ -1381,6 +1600,30 @@ func init() {
 		},
 		GuideDrag: func(app string, permission string) string {
 			return "Faites glisser " + app + " dans la liste ci-dessus pour autoriser « " + permission + " »."
+		},
+		GuidePickerAccessibility: func(app string) string {
+			return "Cliquez sur + dans « Contourner la protection du système et des apps ». Sélectionnez " + app + " dans « Demandes récentes » ou cliquez sur « Choisir une app… »."
+		},
+		GuidePickerAppManagement: func(app string) string {
+			return "Activez " + app + " dans « Gestion d’apps ». Si l’app n’apparaît pas, cliquez sur + pour l’ajouter."
+		},
+		GuidePickerBluetooth: func(app string) string {
+			return "Activez " + app + " dans « Bluetooth ». Si l’app n’apparaît pas, cliquez sur + pour l’ajouter."
+		},
+		GuidePickerDeveloperTools: func(app string) string {
+			return "Activez " + app + " dans « Outils de développement ». Si l’app n’apparaît pas, cliquez sur + pour l’ajouter."
+		},
+		GuidePickerFullDiskAccess: func(app string) string {
+			return "Si nécessaire, ouvrez « Accès complet au disque ». Sélectionnez " + app + " ou cliquez sur + pour l’ajouter."
+		},
+		GuidePickerInputMonitoring: func(app string) string {
+			return "Activez " + app + " dans « Surveillance de l’entrée ». Si l’app n’apparaît pas, cliquez sur + pour l’ajouter."
+		},
+		GuidePickerMediaLibrary: func(app string) string {
+			return "Activez " + app + " dans « Multimédia et Apple Music ». Si l’app n’apparaît pas, cliquez sur + pour l’ajouter."
+		},
+		GuidePickerScreenRecording: func(app string) string {
+			return "Pour enregistrer l’écran, activez " + app + " dans la liste du haut. Utilisez le bouton + du haut pour l’ajouter."
 		},
 	})
 	desktoplocales.Supply("ja", desktoplocales.Translation{
@@ -1542,6 +1785,21 @@ func init() {
 			"stateExpanded":                  "펼쳐짐",
 			"stateCollapsed":                 "접힘",
 			"spokenSeparator":                ", ",
+			"guidePickerCopy":                "앱 경로 복사",
+			"guidePickerCopied":              "복사됨",
+			"guidePickerFailed":              "복사 실패",
+			"guidePickerPaste":               "선택 창에서 ⇧⌘G를 누르고 경로를 붙여넣으세요.",
+			"permissionSystemAndAppProtectionOverride": "시스템 및 앱 보호 무시",
+			"file":                 "파일",
+			"view":                 "보기",
+			"speech":               "말하기",
+			"roleTabPanel":         "탭 패널",
+			"stateCurrent":         "현재 항목",
+			"stateCurrentPage":     "현재 페이지",
+			"stateCurrentStep":     "현재 단계",
+			"stateCurrentLocation": "현재 위치",
+			"stateCurrentDate":     "현재 날짜",
+			"stateCurrentTime":     "현재 시간",
 		},
 		RoleHeadingLevel: func(level string) string {
 			return "수준 " + level + " 제목"
@@ -1560,6 +1818,30 @@ func init() {
 		},
 		GuideDrag: func(app string, permission string) string {
 			return "“" + permission + "”을(를) 허용하려면 " + app + "을(를) 위 목록으로 드래그하세요."
+		},
+		GuidePickerAccessibility: func(app string) string {
+			return "‘시스템 및 앱 보호 무시’에서 +를 클릭하세요. ‘최근 요청’에서 " + app + "을(를) 선택하거나 ‘앱 선택…’을 클릭하세요."
+		},
+		GuidePickerAppManagement: func(app string) string {
+			return "‘앱 관리’에서 " + app + "을(를) 켜세요. 목록에 없으면 +를 클릭하여 추가하세요."
+		},
+		GuidePickerBluetooth: func(app string) string {
+			return "‘Bluetooth’에서 " + app + "을(를) 켜세요. 목록에 없으면 +를 클릭하여 추가하세요."
+		},
+		GuidePickerDeveloperTools: func(app string) string {
+			return "‘개발자 도구’에서 " + app + "을(를) 켜세요. 목록에 없으면 +를 클릭하여 추가하세요."
+		},
+		GuidePickerFullDiskAccess: func(app string) string {
+			return "필요하면 ‘전체 디스크 접근 권한’을 여세요. " + app + "을(를) 선택하거나 +를 클릭하여 추가하세요."
+		},
+		GuidePickerInputMonitoring: func(app string) string {
+			return "‘입력 모니터링’에서 " + app + "을(를) 켜세요. 목록에 없으면 +를 클릭하여 추가하세요."
+		},
+		GuidePickerMediaLibrary: func(app string) string {
+			return "‘미디어 및 Apple Music’에서 " + app + "을(를) 켜세요. 목록에 없으면 +를 클릭하여 추가하세요."
+		},
+		GuidePickerScreenRecording: func(app string) string {
+			return "화면을 기록하려면 위쪽 목록에서 " + app + "을(를) 켜세요. 추가하려면 위쪽의 +를 클릭하세요."
 		},
 	})
 	desktoplocales.Supply("pt-BR", desktoplocales.Translation{
@@ -1648,6 +1930,21 @@ func init() {
 			"stateExpanded":                  "expandido",
 			"stateCollapsed":                 "recolhido",
 			"spokenSeparator":                ", ",
+			"guidePickerCopy":                "Copiar Caminho do App",
+			"guidePickerCopied":              "Copiado",
+			"guidePickerFailed":              "Falha ao Copiar",
+			"guidePickerPaste":               "Na janela de seleção, pressione ⇧⌘G e cole o caminho.",
+			"permissionSystemAndAppProtectionOverride": "Ignorar Proteção do Sistema e dos Apps",
+			"file":                 "Arquivo",
+			"view":                 "Visualizar",
+			"speech":               "Fala",
+			"roleTabPanel":         "Painel da aba",
+			"stateCurrent":         "Atual",
+			"stateCurrentPage":     "Página atual",
+			"stateCurrentStep":     "Etapa atual",
+			"stateCurrentLocation": "Localização atual",
+			"stateCurrentDate":     "Data atual",
+			"stateCurrentTime":     "Hora atual",
 		},
 		RoleHeadingLevel: func(level string) string {
 			return "título de nível " + level
@@ -1666,6 +1963,30 @@ func init() {
 		},
 		GuideDrag: func(app string, permission string) string {
 			return "Arraste " + app + " para a lista acima para permitir “" + permission + "”."
+		},
+		GuidePickerAccessibility: func(app string) string {
+			return "Clique em + em “Ignorar Proteção do Sistema e dos Apps”. Selecione " + app + " em “Solicitações Recentes” ou clique em “Escolher App…”."
+		},
+		GuidePickerAppManagement: func(app string) string {
+			return "Ative " + app + " em “Gerenciamento de Apps”. Se o app não aparecer, clique em + para adicioná-lo."
+		},
+		GuidePickerBluetooth: func(app string) string {
+			return "Ative " + app + " em “Bluetooth”. Se o app não aparecer, clique em + para adicioná-lo."
+		},
+		GuidePickerDeveloperTools: func(app string) string {
+			return "Ative " + app + " em “Ferramentas de Desenvolvedor”. Se o app não aparecer, clique em + para adicioná-lo."
+		},
+		GuidePickerFullDiskAccess: func(app string) string {
+			return "Se necessário, abra “Acesso Total ao Disco”. Selecione " + app + " ou clique em + para adicioná-lo."
+		},
+		GuidePickerInputMonitoring: func(app string) string {
+			return "Ative " + app + " em “Monitoramento de Entrada”. Se o app não aparecer, clique em + para adicioná-lo."
+		},
+		GuidePickerMediaLibrary: func(app string) string {
+			return "Ative " + app + " em “Mídia e Apple Music”. Se o app não aparecer, clique em + para adicioná-lo."
+		},
+		GuidePickerScreenRecording: func(app string) string {
+			return "Para gravar a tela, ative " + app + " na lista superior. Use o botão + de cima para adicionar o app."
 		},
 	})
 	desktoplocales.Supply("ru", desktoplocales.Translation{
@@ -1754,6 +2075,21 @@ func init() {
 			"stateExpanded":                  "развёрнуто",
 			"stateCollapsed":                 "свёрнуто",
 			"spokenSeparator":                ", ",
+			"guidePickerCopy":                "Скопировать путь к приложению",
+			"guidePickerCopied":              "Скопировано",
+			"guidePickerFailed":              "Не удалось скопировать",
+			"guidePickerPaste":               "В окне выбора нажмите ⇧⌘G и вставьте путь.",
+			"permissionSystemAndAppProtectionOverride": "Отключение защиты системы и приложений",
+			"file":                 "Файл",
+			"view":                 "Вид",
+			"speech":               "Речь",
+			"roleTabPanel":         "Панель вкладки",
+			"stateCurrent":         "Текущий элемент",
+			"stateCurrentPage":     "Текущая страница",
+			"stateCurrentStep":     "Текущий шаг",
+			"stateCurrentLocation": "Текущее местоположение",
+			"stateCurrentDate":     "Текущая дата",
+			"stateCurrentTime":     "Текущее время",
 		},
 		RoleHeadingLevel: func(level string) string {
 			return "заголовок уровня " + level
@@ -1772,6 +2108,30 @@ func init() {
 		},
 		GuideDrag: func(app string, permission string) string {
 			return "Перетащите " + app + " в список выше, чтобы разрешить «" + permission + "»."
+		},
+		GuidePickerAccessibility: func(app string) string {
+			return "Нажмите + в разделе «Отключение защиты системы и приложений». Выберите " + app + " в разделе «Недавние запросы» или нажмите «Выбрать приложение…»."
+		},
+		GuidePickerAppManagement: func(app string) string {
+			return "Включите " + app + " в разделе «Управление приложениями». Если приложения нет в списке, нажмите +, чтобы добавить его."
+		},
+		GuidePickerBluetooth: func(app string) string {
+			return "Включите " + app + " в разделе «Bluetooth». Если приложения нет в списке, нажмите +, чтобы добавить его."
+		},
+		GuidePickerDeveloperTools: func(app string) string {
+			return "Включите " + app + " в разделе «Инструменты разработчика». Если приложения нет в списке, нажмите +, чтобы добавить его."
+		},
+		GuidePickerFullDiskAccess: func(app string) string {
+			return "При необходимости откройте раздел «Доступ ко всему диску». Выберите " + app + " или нажмите +, чтобы добавить приложение."
+		},
+		GuidePickerInputMonitoring: func(app string) string {
+			return "Включите " + app + " в разделе «Мониторинг ввода». Если приложения нет в списке, нажмите +, чтобы добавить его."
+		},
+		GuidePickerMediaLibrary: func(app string) string {
+			return "Включите " + app + " в разделе «Медиатека и Apple Music». Если приложения нет в списке, нажмите +, чтобы добавить его."
+		},
+		GuidePickerScreenRecording: func(app string) string {
+			return "Для записи экрана включите " + app + " в верхнем списке. Чтобы добавить приложение, нажмите верхнюю кнопку +."
 		},
 	})
 	desktoplocales.Supply("zh-Hant", desktoplocales.Translation{
@@ -1849,10 +2209,11 @@ func init() {
 	})
 	mobilelocales.Supply("de", mobilelocales.Translation{
 		Texts: map[string]string{
-			"tabBadgeNew":   "Neu",
-			"shareTooLarge": "Das ist zu viel auf einmal. Teile weniger oder kleinere Elemente.",
-			"shareDone":     "Fertig",
-			"shareCancel":   "Abbrechen",
+			"tabBadgeNew":    "Neu",
+			"headerBadgeNew": "Neue Objekte",
+			"shareTooLarge":  "Das ist zu viel auf einmal. Teile weniger oder kleinere Elemente.",
+			"shareDone":      "Fertig",
+			"shareCancel":    "Abbrechen",
 		},
 		ShareSaved: func(app string) string {
 			return "Gespeichert. Öffne " + app + ", um fortzufahren."
@@ -1863,10 +2224,11 @@ func init() {
 	})
 	mobilelocales.Supply("es", mobilelocales.Translation{
 		Texts: map[string]string{
-			"tabBadgeNew":   "Nuevo",
-			"shareTooLarge": "Es demasiado para compartir de una vez. Comparte menos elementos o elementos más pequeños.",
-			"shareDone":     "Listo",
-			"shareCancel":   "Cancelar",
+			"tabBadgeNew":    "Nuevo",
+			"headerBadgeNew": "Elementos nuevos",
+			"shareTooLarge":  "Es demasiado para compartir de una vez. Comparte menos elementos o elementos más pequeños.",
+			"shareDone":      "Listo",
+			"shareCancel":    "Cancelar",
 		},
 		ShareSaved: func(app string) string {
 			return "Guardado. Abre " + app + " para continuar."
@@ -1877,10 +2239,11 @@ func init() {
 	})
 	mobilelocales.Supply("fr", mobilelocales.Translation{
 		Texts: map[string]string{
-			"tabBadgeNew":   "Nouveau",
-			"shareTooLarge": "Trop de contenu à partager en une fois. Partagez moins d’éléments ou des éléments plus petits.",
-			"shareDone":     "Terminé",
-			"shareCancel":   "Annuler",
+			"tabBadgeNew":    "Nouveau",
+			"headerBadgeNew": "Nouveaux éléments",
+			"shareTooLarge":  "Trop de contenu à partager en une fois. Partagez moins d’éléments ou des éléments plus petits.",
+			"shareDone":      "Terminé",
+			"shareCancel":    "Annuler",
 		},
 		ShareSaved: func(app string) string {
 			return "Enregistré. Ouvrez " + app + " pour continuer."
@@ -1891,10 +2254,11 @@ func init() {
 	})
 	mobilelocales.Supply("ko", mobilelocales.Translation{
 		Texts: map[string]string{
-			"tabBadgeNew":   "새 항목",
-			"shareTooLarge": "한 번에 공유하기에는 너무 많습니다. 항목 수나 크기를 줄여 주세요.",
-			"shareDone":     "완료",
-			"shareCancel":   "취소",
+			"tabBadgeNew":    "새 항목",
+			"headerBadgeNew": "새 항목",
+			"shareTooLarge":  "한 번에 공유하기에는 너무 많습니다. 항목 수나 크기를 줄여 주세요.",
+			"shareDone":      "완료",
+			"shareCancel":    "취소",
 		},
 		ShareSaved: func(app string) string {
 			return "저장했습니다. 계속하려면 " + app + "을 여세요."
@@ -1905,10 +2269,11 @@ func init() {
 	})
 	mobilelocales.Supply("pt-BR", mobilelocales.Translation{
 		Texts: map[string]string{
-			"tabBadgeNew":   "Novo",
-			"shareTooLarge": "Há muito conteúdo para compartilhar de uma vez. Compartilhe menos itens ou itens menores.",
-			"shareDone":     "Concluído",
-			"shareCancel":   "Cancelar",
+			"tabBadgeNew":    "Novo",
+			"headerBadgeNew": "Novos itens",
+			"shareTooLarge":  "Há muito conteúdo para compartilhar de uma vez. Compartilhe menos itens ou itens menores.",
+			"shareDone":      "Concluído",
+			"shareCancel":    "Cancelar",
 		},
 		ShareSaved: func(app string) string {
 			return "Salvo. Abra o " + app + " para continuar."
@@ -1919,10 +2284,11 @@ func init() {
 	})
 	mobilelocales.Supply("ru", mobilelocales.Translation{
 		Texts: map[string]string{
-			"tabBadgeNew":   "Новое",
-			"shareTooLarge": "Слишком много данных для одной отправки. Выберите меньше элементов или элементы меньшего размера.",
-			"shareDone":     "Готово",
-			"shareCancel":   "Отмена",
+			"tabBadgeNew":    "Новое",
+			"headerBadgeNew": "Новые элементы",
+			"shareTooLarge":  "Слишком много данных для одной отправки. Выберите меньше элементов или элементы меньшего размера.",
+			"shareDone":      "Готово",
+			"shareCancel":    "Отмена",
 		},
 		ShareSaved: func(app string) string {
 			return "Сохранено. Откройте " + app + ", чтобы продолжить."
@@ -3058,6 +3424,7 @@ const (
 	textDevelopment
 	textUpdatesSigned
 	textCheckForUpdates
+	textRestartToUpdate
 	textSshAgent
 	textEnableSSHAgent
 	textEnableSSHAgentDetail
@@ -3748,6 +4115,7 @@ var keyOfText = [numTexts]string{
 	"development",
 	"updatesSigned",
 	"checkForUpdates",
+	"restartToUpdate",
 	"sshAgent",
 	"enableSSHAgent",
 	"enableSSHAgentDetail",
@@ -3861,485 +4229,6895 @@ var keyOfText = [numTexts]string{
 	"weakPassword",
 }
 
-// textsEn are the messages without arguments in en.
-var textsEn = i18n.NewTexts("Show/hide global shortcutRecord shortcutPress a modified key (Esc to cancel)Waiting for shortcut registration…Shortcut already in useShortcut not supportedCancelSaveDeleteRemoveEditRestoreVerifyCopyUndoNever—LoginSecure NoteCardIdentitySSH KeyBank AccountDriver's LicensePassportBank AccountsDriver's LicensesPassportsBank NameName on AccountAccount TypeAccount NumberRouting NumberBranch NumberPINSWIFT CodeIBANBank PhoneGiven NameMiddle NameSurnameDate of BirthIssuing CountryIssuing StateIssue DateExpiration DateIssuing AuthorityLicense ClassSexPlace of BirthNationalityPassport TypeNational ID NumberCheckingSavingsCertificate of DepositLine of CreditInvestment / BrokerageMoney MarketOtherItemLoginsCardsIdentitiesSecure NotesSSH KeysSign in to GoVaultConnect to your Bitwarden or Vaultwarden server.Server URLEmailMaster PasswordMaster passwordRequiredname@example.comThis server does not use HTTPS. Your master password and vault data are sent unencrypted; use it only on a network you trust.Sign InBack to UnlockEnd-to-end encrypted. Your master password never leaves this device.Server URL, email, and master password are required.Sign in with SSOorServer URL is required to sign in with SSO.Complete sign-in in your browserFinish single sign-on in the browser window that opened, then return to GoVault.Could not open the browser. Set a default browser and try signing in again.Open browser againToggle password visibilityTwo-step verificationEnter the code sent to your email.Enter the 6-digit code from your authenticator app.Insert your YubiKey and touch it.Verification methodAuthenticator AppEmailYubiKeyDuoDuo (Organization)FIDO U2FPasskey / WebAuthnRemembered DeviceVerification CodeRemember this deviceBack to Sign InSend CodeResend CodeTwo-step login keeps your vault safe even if your password leaks.Enter the verification code.Invalid verification code. Check the code and try again.Touch your YubiKey to enter its code.That is not a code from a YubiKey. Touch your YubiKey to enter a new one.The server did not accept this YubiKey code. Touch your YubiKey again to enter a new one.This YubiKey is not registered with your account. Use a YubiKey you added in your vault web settings.A verification code was sent to your email.Verify your identityInvalid or expired verification code. Check the code, or choose Resend Code to get a new one.Bitwarden asks for this code on each new device for accounts without two-step login.GoVault is LockedUnlockor use your master passwordApp passwordUnlock GoVault on this device.Set Up…Change…Turn OffConfirm with your master password to save an app password for this device.Confirm with your master password to turn off app password unlock on this device.Use 6 to 128 characters with at least 6 after trimming surrounding spaces. You can use just digits.Confirm app passwordThe two entries must match.Enter your app password.Incorrect app password.Disabled after five failed attempts. Use your master password.App password unlock is unavailable. Try again or use your master password.Local unlock requires access to the system credential store.or use your app passwordUse app passwordOnly until GoVault quits.Available after restarting GoVault.Unlock with the app password after restarting GoVault. A short PIN has no hardware-backed guess protection.Log Out or Switch Account…Log Out or Switch AccountLocked vaults stay encrypted at rest on this device.Enter your master password.BiometricsUnlock GoVaultunlock GoVaultSaved biometric key unavailable. Unlock with master password.Corrupt biometric key. Unlock with master password.Invalid biometric key. Unlock with master password.Biometric authentication failed. Enter master password.Keychain unavailableCannot access system keychain.Could not turn off biometric unlockCould not turn on biometric unlockVault lockedLocked automatically due to inactivity.Log out of GoVault?Your local encrypted vault cache and saved biometric key will be removed from this device.Log OutLogged outBackForwardSearch vaultClear searchOfflineSync nowLock vaultNew ItemAll ItemsFavoritesCategoriesFoldersNew FolderCollectionsAssign to CollectionOwnerPersonalMove to OrganizationCollection members may gain access to passwords, password history, custom fields, passkeys and attachments. You cannot move transferred items back to your personal vault.This collection may hide passwords and other secrets from you after the move.Enter your master password to complete the transfer.Item saved, but collections were not updatedSelect at least one writable collection.This collection is read-only.This collection is no longer available. Sync and try again.You cannot change the owner this way.This item or an attachment lacks a separate encryption key. It cannot be transferred with its attachments.The item or its collections changed. Sync and try again.ToolsGeneratorVault HealthArchiveTrashSettingsImportNo FolderCollectionFolderFolder actionsRename Folder…Delete FolderResize paneSyncing…Sync pendingOffline · cached vaultSession expiredSyncedjust nowSign in again to sync. Your vault is available offline until then.Session expired — your cached vault is still readable. Sign in again to resume syncing.Your sign-in could not be saved. Sign in again so GoVault can still sync after you lock.Sign In AgainItems in Trash can be restored.Empty TrashIn All ItemsSearch All ItemsNo ResultsTrash Is EmptyNo ItemsItems you delete appear here.Choose New Item to add your first entry.No Item SelectedChoose an item from the list to see its details.SearchNew ItemLockCopy UsernameCopy PasswordCopy Verification CodeCopy Public KeyDelete Permanently…Add to FavoritesRemove from FavoritesCloneArchiveUnarchiveMove to TrashUsernamePasswordHidden by your organizationReveal passwordCopy passwordCopy usernameCredentialsWebsiteOpen websiteCopy websiteWebsitesURI match detectionDefaultBase domainHostStarts withExactRegular expressionNeverUnknown modeCardholder NameCopy cardholder nameCard NumberReveal card numberCopy card numberExpirationCopy expirationSecurity CodeBrandCard DetailsFull NameCompanyPhonePersonalAddressCopy addressSocial Security NumberPassport NumberLicense NumberDocumentsCustom FieldsNotesFingerprintCopy fingerprintPublic KeyCopy public keyPrivate Keyold passwordView onlyPassword repromptIn TrashArchivedDelete PermanentlyClone itemTime remainingReveal verification codeCopy verification codeCARDCARDHOLDEREXPIRESPassword copiedUsername copiedVerification code copiedPublic key copiedWebsite copiedCardholder name copiedCard number copiedExpiration copiedSecurity code copiedFull name copiedCompany copiedEmail copiedPhone copiedAddress copiedSocial Security Number copiedPassport number copiedLicense number copiedFingerprint copiedPrivate key copiedOld password copiedGenerated password copiedCopy failedConcealed from clipboard historyMaster Password VerificationMaster password verification is unavailable.Incorrect master password.Discard unsaved changes?Your edits to this item have not been saved.Keep EditingDiscardName is required.Cannot save while offline.Item savedSave failedItem changed on another deviceThis item was updated elsewhere since your last sync. Reload the latest version to avoid overwriting changes.Reload LatestSaved on the server, but the copy on this device could not be updated.Sync nowUpdate failedFavorite updatedMove to Trash failedMoved to TrashArchive failedUnarchive failedItem archivedItem unarchivedRestore failedItem restoredDelete permanently?Delete failedPermanently deletedEmpty Trash?Empty Trash failedTrash emptiedPasskeys are not copiedThe copy has the login details without the passkey.Rename FolderFolder nameFolder name is required.Folder savedDelete folder?Delete folder failedFolder deletedSign in again to resume syncing.Showing cached vault.Sync failedVault syncedUnsaved changesNo changesItemTypeNameFavoriteMaster password repromptAdd a noteGenerate passwordAuthenticatorotpauth:// URI or setup keyRemove websiteAdd WebsiteCardholderName on cardVisa, Mastercard, Amex…NumberMMYYYYCVVFirstLast+1 555 0100Street123 Main StCityState / ZIPStatePostal codeCountryGenerate Ed25519 KeyTextHiddenField nameValueRemove fieldAdd FieldPasskeyRemoved when you saveRemove passkeyRemove passkey?You will no longer be able to sign in with this passkey.Stored in this itemAttachmentsAttach FileAttachDownload failedAttachment savedCould not open fileFile too largeAttachments are limited to 100 MiB.Upload failedFile attachedDelete attachment?Attachment deletedPasswordPassphraseWeakFairStrongVery StrongRegenerateUse passwordLengthCharactersUppercaseLowercaseNumbersSymbolsAvoid ambiguous charactersExcludes l, 1, I, O and 0WordsOptionsWord separatorPlaced between each wordCapitalize wordsCorrect-Horse-BatteryInclude a numberAppends a digit to one wordGenerate usernameRandom wordPlus-addressed emailCatch-all emailCapitalizeAppends four digitsMail to the generated address arrives hereDomainSet up to accept mail for any addressEnter an email addressEnter your catch-all domainUse usernameReusedWeakExpiring CardsUnsecured HTTPNo issues in this category.All clearNo reused or weak passwords, expiring cards or unsecured websites.Reused PasswordsWeak PasswordsUnsecured WebsitesChecked on this device only. Nothing is sent to a server.Common passwordMostly a sequence or repeated charactersUses only one type of characterEasy to guessBackup PasswordProtect Your BackupEnter the password this backup was exported with.Choose a password for the encrypted backup. It cannot be recovered if you forget it.Backup passwordConfirm passwordExportDecryptThe passwords do not match.Export failedEncrypted backup savedKeep the backup password safe; it cannot be recovered.Import BackupImportImport failedEnter the backup password.Incorrect backup password.This is not a valid Bitwarden CSV export.This is not a Bitwarden JSON export.This backup is locked to its account. Export it again as a password-protected file.CreateCreate CopyUpdate ExistingSkipNo Import in ProgressChoose Import Backup in Settings to review a backup.Review ImportSelect All NewSkip All ConflictsCopy All ConflictsUpdate All ConflictsSkip Allyour personal vaultan organizationuse JSON to update existing itemscannot update: the backup item is incompletecannot update: its fields or websites cannot be matched safelyexisting item is read-onlyprotected: Update asks for your master passwordGoVault cannot save this type of item yet, so it is skipped.Several vault items have this name, so it is not matched to any. Choose Create to add it as a new item.Archived in the backup; it is created in your vault, since Archive needs a premium membership.FolderFavoriteRepromptUsernameGeneralLanguageThe language GoVault shows. System default follows your system’s language.System defaultAccountAdd Account…Multiple accountsSign in to another account and switch between them by clicking the account name in the sidebar.Switch AccountCouldn’t switch accountsSync NowKey derivationLast syncNot yet syncedLogging out removes the local vault cache.SecurityAuto-lockLock the vault after a period of inactivity.Lock on sleep or screen lockLock the vault when your Mac sleeps or the screen locks.BackupExport encrypted backupA Bitwarden-compatible JSON file protected by a password you choose.Export…Import backupBitwarden JSON or CSV exports. Review every item before anything changes.Import…PrivacyShow website iconsFetch site icons from your Vaultwarden server.Icon cacheRemove downloaded site icons from this device.Clear Icon CacheIcon cache clearedCould not clear icon cacheClipboardClear copied secretsClears the clipboard if it still holds the copied value.Concealed clipboardMarks secrets so clipboard managers skip them.ActiveMenu BarTrayShow menu bar iconShow tray iconOpen GoVault, sync or lock from the menu bar.Open GoVault, sync or lock from the tray.Launch at loginStart GoVault automatically when you sign in.Hide Dock iconKeep GoVault in the menu bar only.Turn on the menu bar icon first, so GoVault stays reachable.About(development)Updates are signed and installed automatically.Check for UpdatesSSH AgentEnable SSH agentServe SSH keys from the unlocked vault. Keys with master password reprompt are not served.Allow SSH signing?An SSH agent client is asking to sign with this vault key. Allow only if you expected this request.DenyAllow OnceFollow vault lockAsk before every signature when off. When on, sign while unlocked and ask you to unlock for a matching request after lock. Public keys stay available to local agent clients while locked.Unlock to approve this SSH signing requestSocketCopy SSH_AUTH_SOCKAnother process already serves this socket.The socket path exists and is not a socket.Unix sockets are not supported on this system.Command Linegv command-line toolUse your vault from Terminal and scripts with Bitwarden CLI commands. Installing adds a link at /usr/local/bin/gv.This copy of GoVault does not include the gv command.To install the gv command for all users of this Mac, use the signed GoVault release in the Applications folder.InstallRepairUninstallGoVault wants to change the gv command in /usr/local/bin.The gv command changed in the meantime. Review its status and try again.Could not change the gv commandTouch ID unavailable on this Mac — pair a Touch ID keyboard or enroll in System Settings.After unlocking GoVault once per launch, use your Windows PIN, face, or fingerprint.Works after you quit and reopen GoVault.Unlock with your master password to set up Windows Hello again.Windows Hello is unavailable. Check your Windows sign-in options.Keeps a wrapped key in the system keychain for fast unlock.Hardware-enforced: macOS releases the key only after Touch ID.Prompt automaticallyOpen GoVaultCheck for Updates…Sync NowLock NowQuit GoVaultEditWindowTwo-step login is required for this account.Invalid email or master password.Server unreachable. Check your connection and server URL.GoVault cannot open this encryption format. Update GoVault or use the Bitwarden web vault.GoVault could not verify the vault’s security information. Sign in again or check the account in the web vault.Sign-in succeeded, but the vault could not be loaded. Check your connection and sign in again with a new code.Sign-in succeeded, but GoVault could not save the account. Check local storage and permissions, then sign in again.The server redirected to another address, which GoVault does not follow.The server could not find this item. Sync and try again.This item changed on another device. Sync and try again.This server does not support Archive. It needs Vaultwarden 1.36 or later.Archive needs a premium membership.Could not confirm your account ID with the server. Sync and try again.The server did not confirm the change. GoVault synced to show where the item is now.Items in Trash cannot be archived. Restore the item first.The vault is locked. Unlock it and try again.You are not signed in.This item is no longer in your vault.This folder is no longer in your vault.This item is read-only.GoVault cannot read this organization’s items. Sync and try again.This attachment is no longer in the item.Your organization hides this item’s secrets.The server asked for an attachment upload GoVault does not support.The saved sign-in belongs to a different server than this vault copy. Sign in again.This signs in to a different account than the vault on this device. To use a different account, log out first.This SSO account does not have a master password yet. Set one in the web vault first.Your organization requires a master password reset. Reset your master password in the web vault first.SSO with Key Connector is not supported yet.SSO with Trusted Device Encryption is not supported yet.Could not start the local SSO callback listener (ports 8065–8070 are in use).The SSO callback could not be verified. Try signing in again.The account changed since this was confirmed. Try again.The server has the change, but the copy on this device could not be updated. Sync to refresh it.This item holds encrypted data GoVault cannot copy to a new key.This item is in a format GoVault cannot read yet.The item changed after you reviewed the import. Review it again.Updating this protected item needs your master password.GoVault cannot save this type of item yet.GoVault cannot tell which existing items the backup items are.A passkey could not be decrypted.The backup password is incorrect.The encrypted backup would be too large for GoVault to import back.Sort itemsName A–ZName Z–AModified, newest firstModified, oldest firstServerSelf-hostedbitwarden.com (US)bitwarden.eu (EU)AppearanceShow GoVault light or dark, or follow the system.SystemLightDarkHas a passkeyDuplicate LoginsMove to Folder…Move to Trash…You can restore items from Trash until you delete them permanently.This cannot be undone. The items are removed from every device.MoveOffline. Reconnect to change these items.Vault itemsDuplicatesThe move did not finishExpired cardWeak password",
-	[]uint16{
-		25, 15, 36, 36, 23, 22, 6, 4, 6, 6, 4, 7, 6, 4, 4, 5,
-		3, 5, 11, 4, 8, 7, 12, 16, 8, 13, 17, 9, 9, 15, 12, 14,
-		14, 13, 3, 10, 4, 10, 10, 11, 7, 13, 15, 13, 10, 15, 17, 13,
-		3, 14, 11, 13, 18, 8, 7, 22, 14, 22, 12, 5, 4, 6, 5, 10,
-		12, 8, 18, 48, 10, 5, 15, 15, 8, 16, 125, 7, 14, 68, 52, 16,
-		2, 43, 32, 80, 75, 18, 26, 21, 34, 51, 33, 19, 17, 5, 7, 3,
-		18, 8, 18, 17, 17, 20, 15, 9, 11, 65, 28, 56, 37, 73, 89, 101,
-		43, 20, 93, 84, 17, 6, 27, 12, 30, 9, 9, 8, 74, 81, 99, 20,
-		27, 24, 23, 62, 74, 60, 24, 16, 25, 35, 107, 28, 25, 52, 27, 10,
-		14, 14, 61, 51, 51, 55, 20, 30, 35, 34, 12, 39, 19, 90, 7, 10,
-		4, 7, 12, 12, 7, 8, 10, 8, 9, 9, 10, 7, 10, 11, 20, 5,
-		8, 20, 170, 77, 52, 44, 40, 29, 59, 37, 106, 56, 5, 9, 12, 7,
-		5, 8, 6, 9, 10, 6, 14, 16, 13, 11, 10, 12, 23, 15, 6, 8,
-		66, 89, 88, 13, 31, 11, 12, 16, 10, 14, 8, 29, 40, 16, 48, 6,
-		8, 4, 13, 13, 22, 15, 21, 16, 21, 5, 7, 9, 13, 8, 8, 27,
-		15, 13, 13, 11, 7, 12, 12, 8, 19, 7, 11, 4, 11, 5, 18, 5,
-		12, 15, 20, 11, 18, 16, 10, 15, 13, 5, 12, 9, 7, 5, 8, 7,
-		12, 22, 15, 14, 9, 13, 5, 11, 16, 10, 15, 11, 12, 9, 17, 8,
-		8, 18, 10, 14, 24, 22, 4, 10, 7, 15, 15, 24, 17, 14, 22, 18,
-		17, 20, 16, 14, 12, 12, 14, 29, 22, 21, 18, 18, 19, 25, 11, 32,
-		28, 44, 26, 24, 44, 12, 7, 17, 26, 10, 11, 30, 109, 13, 70, 8,
-		13, 16, 20, 14, 14, 16, 13, 15, 14, 13, 19, 13, 19, 12, 18, 13,
-		23, 51, 13, 11, 24, 12, 14, 20, 14, 32, 21, 11, 12, 15, 10, 4,
-		4, 4, 8, 24, 10, 17, 13, 27, 14, 11, 10, 12, 25, 6, 2, 4,
-		3, 5, 4, 11, 6, 11, 4, 11, 5, 11, 7, 20, 4, 6, 10, 5,
-		12, 9, 7, 21, 14, 15, 56, 19, 11, 11, 6, 15, 16, 19, 14, 35,
-		13, 13, 18, 18, 8, 10, 4, 4, 6, 11, 10, 12, 6, 10, 9, 9,
-		7, 7, 26, 25, 5, 7, 14, 24, 16, 21, 16, 27, 17, 11, 20, 15,
-		10, 19, 42, 6, 37, 22, 27, 12, 6, 4, 14, 14, 27, 9, 66, 16,
-		14, 18, 57, 15, 40, 31, 13, 15, 19, 49, 84, 15, 16, 6, 7, 27,
-		13, 22, 54, 13, 6, 13, 26, 26, 41, 36, 83, 6, 11, 15, 4, 21,
-		52, 13, 14, 18, 18, 20, 8, 19, 15, 33, 44, 62, 26, 47, 60, 103,
-		94, 6, 8, 8, 8, 7, 8, 76, 14, 7, 14, 17, 95, 14, 26, 8,
-		14, 9, 14, 42, 8, 9, 44, 28, 56, 6, 23, 68, 9, 13, 73, 9,
-		7, 18, 46, 10, 46, 16, 18, 26, 9, 20, 56, 19, 46, 6, 8, 4,
-		18, 14, 45, 41, 15, 45, 14, 34, 60, 5, 13, 47, 17, 9, 16, 90,
-		18, 99, 4, 10, 17, 186, 42, 6, 18, 43, 43, 46, 12, 20, 114, 53,
-		111, 7, 6, 9, 57, 72, 31, 91, 84, 40, 63, 65, 59, 62, 20, 12,
-		20, 8, 8, 12, 4, 6, 44, 33, 57, 90, 113, 110, 115, 72, 56, 56,
-		73, 35, 70, 84, 58, 45, 22, 37, 39, 23, 68, 41, 46, 67, 84, 110,
-		85, 102, 44, 56, 79, 61, 56, 96, 64, 49, 64, 56, 42, 62, 33, 33,
-		67, 10, 10, 10, 22, 22, 6, 11, 18, 17, 10, 49, 6, 5, 4, 13,
-		16, 17, 16, 67, 63, 4, 41, 11, 10, 23, 12, 13,
-	})
+// textsEn are the messages without arguments in en, one a line.
+var textsEn = i18n.NewTextLines(`
+Show/hide global shortcut
+Record shortcut
+Press a modified key (Esc to cancel)
+Waiting for shortcut registration…
+Shortcut already in use
+Shortcut not supported
+Cancel
+Save
+Delete
+Remove
+Edit
+Restore
+Verify
+Copy
+Undo
+Never
+—
+Login
+Secure Note
+Card
+Identity
+SSH Key
+Bank Account
+Driver's License
+Passport
+Bank Accounts
+Driver's Licenses
+Passports
+Bank Name
+Name on Account
+Account Type
+Account Number
+Routing Number
+Branch Number
+PIN
+SWIFT Code
+IBAN
+Bank Phone
+Given Name
+Middle Name
+Surname
+Date of Birth
+Issuing Country
+Issuing State
+Issue Date
+Expiration Date
+Issuing Authority
+License Class
+Sex
+Place of Birth
+Nationality
+Passport Type
+National ID Number
+Checking
+Savings
+Certificate of Deposit
+Line of Credit
+Investment / Brokerage
+Money Market
+Other
+Item
+Logins
+Cards
+Identities
+Secure Notes
+SSH Keys
+Sign in to GoVault
+Connect to your Bitwarden or Vaultwarden server.
+Server URL
+Email
+Master Password
+Master password
+Required
+name@example.com
+This server does not use HTTPS. Your master password and vault data are sent unencrypted; use it only on a network you trust.
+Sign In
+Back to Unlock
+End-to-end encrypted. Your master password never leaves this device.
+Server URL, email, and master password are required.
+Sign in with SSO
+or
+Server URL is required to sign in with SSO.
+Complete sign-in in your browser
+Finish single sign-on in the browser window that opened, then return to GoVault.
+Could not open the browser. Set a default browser and try signing in again.
+Open browser again
+Toggle password visibility
+Two-step verification
+Enter the code sent to your email.
+Enter the 6-digit code from your authenticator app.
+Insert your YubiKey and touch it.
+Verification method
+Authenticator App
+Email
+YubiKey
+Duo
+Duo (Organization)
+FIDO U2F
+Passkey / WebAuthn
+Remembered Device
+Verification Code
+Remember this device
+Back to Sign In
+Send Code
+Resend Code
+Two-step login keeps your vault safe even if your password leaks.
+Enter the verification code.
+Invalid verification code. Check the code and try again.
+Touch your YubiKey to enter its code.
+That is not a code from a YubiKey. Touch your YubiKey to enter a new one.
+The server did not accept this YubiKey code. Touch your YubiKey again to enter a new one.
+This YubiKey is not registered with your account. Use a YubiKey you added in your vault web settings.
+A verification code was sent to your email.
+Verify your identity
+Invalid or expired verification code. Check the code, or choose Resend Code to get a new one.
+Bitwarden asks for this code on each new device for accounts without two-step login.
+GoVault is Locked
+Unlock
+or use your master password
+App password
+Unlock GoVault on this device.
+Set Up…
+Change…
+Turn Off
+Confirm with your master password to save an app password for this device.
+Confirm with your master password to turn off app password unlock on this device.
+Use 6 to 128 characters with at least 6 after trimming surrounding spaces. You can use just digits.
+Confirm app password
+The two entries must match.
+Enter your app password.
+Incorrect app password.
+Disabled after five failed attempts. Use your master password.
+App password unlock is unavailable. Try again or use your master password.
+Local unlock requires access to the system credential store.
+or use your app password
+Use app password
+Only until GoVault quits.
+Available after restarting GoVault.
+Unlock with the app password after restarting GoVault. A short PIN has no hardware-backed guess protection.
+Log Out or Switch Account…
+Log Out or Switch Account
+Locked vaults stay encrypted at rest on this device.
+Enter your master password.
+Biometrics
+Unlock GoVault
+unlock GoVault
+Saved biometric key unavailable. Unlock with master password.
+Corrupt biometric key. Unlock with master password.
+Invalid biometric key. Unlock with master password.
+Biometric authentication failed. Enter master password.
+Keychain unavailable
+Cannot access system keychain.
+Could not turn off biometric unlock
+Could not turn on biometric unlock
+Vault locked
+Locked automatically due to inactivity.
+Log out of GoVault?
+Your local encrypted vault cache and saved biometric key will be removed from this device.
+Log Out
+Logged out
+Back
+Forward
+Search vault
+Clear search
+Offline
+Sync now
+Lock vault
+New Item
+All Items
+Favorites
+Categories
+Folders
+New Folder
+Collections
+Assign to Collection
+Owner
+Personal
+Move to Organization
+Collection members may gain access to passwords, password history, custom fields, passkeys and attachments. You cannot move transferred items back to your personal vault.
+This collection may hide passwords and other secrets from you after the move.
+Enter your master password to complete the transfer.
+Item saved, but collections were not updated
+Select at least one writable collection.
+This collection is read-only.
+This collection is no longer available. Sync and try again.
+You cannot change the owner this way.
+This item or an attachment lacks a separate encryption key. It cannot be transferred with its attachments.
+The item or its collections changed. Sync and try again.
+Tools
+Generator
+Vault Health
+Archive
+Trash
+Settings
+Import
+No Folder
+Collection
+Folder
+Folder actions
+Rename Folder…
+Delete Folder
+Resize pane
+Syncing…
+Sync pending
+Offline · cached vault
+Session expired
+Synced
+just now
+Sign in again to sync. Your vault is available offline until then.
+Session expired — your cached vault is still readable. Sign in again to resume syncing.
+Your sign-in could not be saved. Sign in again so GoVault can still sync after you lock.
+Sign In Again
+Items in Trash can be restored.
+Empty Trash
+In All Items
+Search All Items
+No Results
+Trash Is Empty
+No Items
+Items you delete appear here.
+Choose New Item to add your first entry.
+No Item Selected
+Choose an item from the list to see its details.
+Search
+New Item
+Lock
+Copy Username
+Copy Password
+Copy Verification Code
+Copy Public Key
+Delete Permanently…
+Add to Favorites
+Remove from Favorites
+Clone
+Archive
+Unarchive
+Move to Trash
+Username
+Password
+Hidden by your organization
+Reveal password
+Copy password
+Copy username
+Credentials
+Website
+Open website
+Copy website
+Websites
+URI match detection
+Default
+Base domain
+Host
+Starts with
+Exact
+Regular expression
+Never
+Unknown mode
+Cardholder Name
+Copy cardholder name
+Card Number
+Reveal card number
+Copy card number
+Expiration
+Copy expiration
+Security Code
+Brand
+Card Details
+Full Name
+Company
+Phone
+Personal
+Address
+Copy address
+Social Security Number
+Passport Number
+License Number
+Documents
+Custom Fields
+Notes
+Fingerprint
+Copy fingerprint
+Public Key
+Copy public key
+Private Key
+old password
+View only
+Password reprompt
+In Trash
+Archived
+Delete Permanently
+Clone item
+Time remaining
+Reveal verification code
+Copy verification code
+CARD
+CARDHOLDER
+EXPIRES
+Password copied
+Username copied
+Verification code copied
+Public key copied
+Website copied
+Cardholder name copied
+Card number copied
+Expiration copied
+Security code copied
+Full name copied
+Company copied
+Email copied
+Phone copied
+Address copied
+Social Security Number copied
+Passport number copied
+License number copied
+Fingerprint copied
+Private key copied
+Old password copied
+Generated password copied
+Copy failed
+Concealed from clipboard history
+Master Password Verification
+Master password verification is unavailable.
+Incorrect master password.
+Discard unsaved changes?
+Your edits to this item have not been saved.
+Keep Editing
+Discard
+Name is required.
+Cannot save while offline.
+Item saved
+Save failed
+Item changed on another device
+This item was updated elsewhere since your last sync. Reload the latest version to avoid overwriting changes.
+Reload Latest
+Saved on the server, but the copy on this device could not be updated.
+Sync now
+Update failed
+Favorite updated
+Move to Trash failed
+Moved to Trash
+Archive failed
+Unarchive failed
+Item archived
+Item unarchived
+Restore failed
+Item restored
+Delete permanently?
+Delete failed
+Permanently deleted
+Empty Trash?
+Empty Trash failed
+Trash emptied
+Passkeys are not copied
+The copy has the login details without the passkey.
+Rename Folder
+Folder name
+Folder name is required.
+Folder saved
+Delete folder?
+Delete folder failed
+Folder deleted
+Sign in again to resume syncing.
+Showing cached vault.
+Sync failed
+Vault synced
+Unsaved changes
+No changes
+Item
+Type
+Name
+Favorite
+Master password reprompt
+Add a note
+Generate password
+Authenticator
+otpauth:// URI or setup key
+Remove website
+Add Website
+Cardholder
+Name on card
+Visa, Mastercard, Amex…
+Number
+MM
+YYYY
+CVV
+First
+Last
++1 555 0100
+Street
+123 Main St
+City
+State / ZIP
+State
+Postal code
+Country
+Generate Ed25519 Key
+Text
+Hidden
+Field name
+Value
+Remove field
+Add Field
+Passkey
+Removed when you save
+Remove passkey
+Remove passkey?
+You will no longer be able to sign in with this passkey.
+Stored in this item
+Attachments
+Attach File
+Attach
+Download failed
+Attachment saved
+Could not open file
+File too large
+Attachments are limited to 100 MiB.
+Upload failed
+File attached
+Delete attachment?
+Attachment deleted
+Password
+Passphrase
+Weak
+Fair
+Strong
+Very Strong
+Regenerate
+Use password
+Length
+Characters
+Uppercase
+Lowercase
+Numbers
+Symbols
+Avoid ambiguous characters
+Excludes l, 1, I, O and 0
+Words
+Options
+Word separator
+Placed between each word
+Capitalize words
+Correct-Horse-Battery
+Include a number
+Appends a digit to one word
+Generate username
+Random word
+Plus-addressed email
+Catch-all email
+Capitalize
+Appends four digits
+Mail to the generated address arrives here
+Domain
+Set up to accept mail for any address
+Enter an email address
+Enter your catch-all domain
+Use username
+Reused
+Weak
+Expiring Cards
+Unsecured HTTP
+No issues in this category.
+All clear
+No reused or weak passwords, expiring cards or unsecured websites.
+Reused Passwords
+Weak Passwords
+Unsecured Websites
+Checked on this device only. Nothing is sent to a server.
+Common password
+Mostly a sequence or repeated characters
+Uses only one type of character
+Easy to guess
+Backup Password
+Protect Your Backup
+Enter the password this backup was exported with.
+Choose a password for the encrypted backup. It cannot be recovered if you forget it.
+Backup password
+Confirm password
+Export
+Decrypt
+The passwords do not match.
+Export failed
+Encrypted backup saved
+Keep the backup password safe; it cannot be recovered.
+Import Backup
+Import
+Import failed
+Enter the backup password.
+Incorrect backup password.
+This is not a valid Bitwarden CSV export.
+This is not a Bitwarden JSON export.
+This backup is locked to its account. Export it again as a password-protected file.
+Create
+Create Copy
+Update Existing
+Skip
+No Import in Progress
+Choose Import Backup in Settings to review a backup.
+Review Import
+Select All New
+Skip All Conflicts
+Copy All Conflicts
+Update All Conflicts
+Skip All
+your personal vault
+an organization
+use JSON to update existing items
+cannot update: the backup item is incomplete
+cannot update: its fields or websites cannot be matched safely
+existing item is read-only
+protected: Update asks for your master password
+GoVault cannot save this type of item yet, so it is skipped.
+Several vault items have this name, so it is not matched to any. Choose Create to add it as a new item.
+Archived in the backup; it is created in your vault, since Archive needs a premium membership.
+Folder
+Favorite
+Reprompt
+Username
+General
+Language
+The language GoVault shows. System default follows your system’s language.
+System default
+Account
+Add Account…
+Multiple accounts
+Sign in to another account and switch between them by clicking the account name in the sidebar.
+Switch Account
+Couldn’t switch accounts
+Sync Now
+Key derivation
+Last sync
+Not yet synced
+Logging out removes the local vault cache.
+Security
+Auto-lock
+Lock the vault after a period of inactivity.
+Lock on sleep or screen lock
+Lock the vault when your Mac sleeps or the screen locks.
+Backup
+Export encrypted backup
+A Bitwarden-compatible JSON file protected by a password you choose.
+Export…
+Import backup
+Bitwarden JSON or CSV exports. Review every item before anything changes.
+Import…
+Privacy
+Show website icons
+Fetch site icons from your Vaultwarden server.
+Icon cache
+Remove downloaded site icons from this device.
+Clear Icon Cache
+Icon cache cleared
+Could not clear icon cache
+Clipboard
+Clear copied secrets
+Clears the clipboard if it still holds the copied value.
+Concealed clipboard
+Marks secrets so clipboard managers skip them.
+Active
+Menu Bar
+Tray
+Show menu bar icon
+Show tray icon
+Open GoVault, sync or lock from the menu bar.
+Open GoVault, sync or lock from the tray.
+Launch at login
+Start GoVault automatically when you sign in.
+Hide Dock icon
+Keep GoVault in the menu bar only.
+Turn on the menu bar icon first, so GoVault stays reachable.
+About
+(development)
+Updates are signed and installed automatically.
+Check for Updates
+Restart to update
+SSH Agent
+Enable SSH agent
+Serve SSH keys from the unlocked vault. Keys with master password reprompt are not served.
+Allow SSH signing?
+An SSH agent client is asking to sign with this vault key. Allow only if you expected this request.
+Deny
+Allow Once
+Follow vault lock
+Ask before every signature when off. When on, sign while unlocked and ask you to unlock for a matching request after lock. Public keys stay available to local agent clients while locked.
+Unlock to approve this SSH signing request
+Socket
+Copy SSH_AUTH_SOCK
+Another process already serves this socket.
+The socket path exists and is not a socket.
+Unix sockets are not supported on this system.
+Command Line
+gv command-line tool
+Use your vault from Terminal and scripts with Bitwarden CLI commands. Installing adds a link at /usr/local/bin/gv.
+This copy of GoVault does not include the gv command.
+To install the gv command for all users of this Mac, use the signed GoVault release in the Applications folder.
+Install
+Repair
+Uninstall
+GoVault wants to change the gv command in /usr/local/bin.
+The gv command changed in the meantime. Review its status and try again.
+Could not change the gv command
+Touch ID unavailable on this Mac — pair a Touch ID keyboard or enroll in System Settings.
+After unlocking GoVault once per launch, use your Windows PIN, face, or fingerprint.
+Works after you quit and reopen GoVault.
+Unlock with your master password to set up Windows Hello again.
+Windows Hello is unavailable. Check your Windows sign-in options.
+Keeps a wrapped key in the system keychain for fast unlock.
+Hardware-enforced: macOS releases the key only after Touch ID.
+Prompt automatically
+Open GoVault
+Check for Updates…
+Sync Now
+Lock Now
+Quit GoVault
+Edit
+Window
+Two-step login is required for this account.
+Invalid email or master password.
+Server unreachable. Check your connection and server URL.
+GoVault cannot open this encryption format. Update GoVault or use the Bitwarden web vault.
+GoVault could not verify the vault’s security information. Sign in again or check the account in the web vault.
+Sign-in succeeded, but the vault could not be loaded. Check your connection and sign in again with a new code.
+Sign-in succeeded, but GoVault could not save the account. Check local storage and permissions, then sign in again.
+The server redirected to another address, which GoVault does not follow.
+The server could not find this item. Sync and try again.
+This item changed on another device. Sync and try again.
+This server does not support Archive. It needs Vaultwarden 1.36 or later.
+Archive needs a premium membership.
+Could not confirm your account ID with the server. Sync and try again.
+The server did not confirm the change. GoVault synced to show where the item is now.
+Items in Trash cannot be archived. Restore the item first.
+The vault is locked. Unlock it and try again.
+You are not signed in.
+This item is no longer in your vault.
+This folder is no longer in your vault.
+This item is read-only.
+GoVault cannot read this organization’s items. Sync and try again.
+This attachment is no longer in the item.
+Your organization hides this item’s secrets.
+The server asked for an attachment upload GoVault does not support.
+The saved sign-in belongs to a different server than this vault copy. Sign in again.
+This signs in to a different account than the vault on this device. To use a different account, log out first.
+This SSO account does not have a master password yet. Set one in the web vault first.
+Your organization requires a master password reset. Reset your master password in the web vault first.
+SSO with Key Connector is not supported yet.
+SSO with Trusted Device Encryption is not supported yet.
+Could not start the local SSO callback listener (ports 8065–8070 are in use).
+The SSO callback could not be verified. Try signing in again.
+The account changed since this was confirmed. Try again.
+The server has the change, but the copy on this device could not be updated. Sync to refresh it.
+This item holds encrypted data GoVault cannot copy to a new key.
+This item is in a format GoVault cannot read yet.
+The item changed after you reviewed the import. Review it again.
+Updating this protected item needs your master password.
+GoVault cannot save this type of item yet.
+GoVault cannot tell which existing items the backup items are.
+A passkey could not be decrypted.
+The backup password is incorrect.
+The encrypted backup would be too large for GoVault to import back.
+Sort items
+Name A–Z
+Name Z–A
+Modified, newest first
+Modified, oldest first
+Server
+Self-hosted
+bitwarden.com (US)
+bitwarden.eu (EU)
+Appearance
+Show GoVault light or dark, or follow the system.
+System
+Light
+Dark
+Has a passkey
+Duplicate Logins
+Move to Folder…
+Move to Trash…
+You can restore items from Trash until you delete them permanently.
+This cannot be undone. The items are removed from every device.
+Move
+Offline. Reconnect to change these items.
+Vault items
+Duplicates
+The move did not finish
+Expired card
+Weak password
+`)
 
-// textsDe are the messages without arguments in de.
-var textsDe = i18n.NewTexts("Globales Tastenkürzel zum Ein-/AusblendenTastenkürzel aufnehmenTastenkombination drücken (Esc zum Abbrechen)Warten auf die Registrierung des Tastenkürzels…Tastenkürzel bereits belegtTastenkürzel nicht unterstütztAbbrechenSpeichernLöschenEntfernenBearbeitenWiederherstellenPrüfenKopierenRückgängigNie—ZugangsdatenSichere NotizKarteIdentitätSSH-SchlüsselBankkontoFührerscheinReisepassBankkontenFührerscheineReisepässeBanknameKontoinhaberKontoartKontonummerBankleitzahlFilialnummerPINSWIFT-CodeIBANTelefon der BankVornameZweiter VornameNachnameGeburtsdatumAusstellungslandBundeslandAusstellungsdatumAblaufdatumAusstellende BehördeFührerscheinklasseGeschlechtGeburtsortStaatsangehörigkeitPassartNationale IdentifikationsnummerGirokontoSparkontoEinlagenzertifikatKreditlinieAnlagekonto / DepotGeldmarktkontoSonstigesEintragZugangsdatenKartenIdentitätenSichere NotizenSSH-SchlüsselBei GoVault anmeldenMit deinem Bitwarden- oder Vaultwarden-Server verbinden.Server-URLE-MailMaster-PasswortMaster-PasswortErforderlichname@example.comDieser Server verwendet kein HTTPS. Dein Master-Passwort und deine Tresordaten werden unverschlüsselt übertragen; nutze ihn nur in einem vertrauenswürdigen Netzwerk.AnmeldenZurück zum EntsperrenEnde-zu-Ende-verschlüsselt. Dein Master-Passwort verlässt dieses Gerät nie.Server-URL, E-Mail und Master-Passwort sind erforderlich.Mit SSO anmeldenoderFür die Anmeldung mit SSO ist eine Server-URL erforderlich.Anmeldung im Browser abschließenSchließe das Single Sign-On im geöffneten Browserfenster ab und kehre dann zu GoVault zurück.Der Browser konnte nicht geöffnet werden. Legen Sie einen Standardbrowser fest und melden Sie sich erneut an.Browser erneut öffnenPasswort ein- oder ausblendenBestätigung in zwei SchrittenGib den Code ein, der an deine E-Mail gesendet wurde.Gib den 6-stelligen Code aus deiner Authenticator-App ein.Stecke deinen YubiKey ein und berühre ihn.BestätigungsmethodeAuthenticator-AppE-MailYubiKeyDuoDuo (Organisation)FIDO U2FPasskey / WebAuthnGemerktes GerätVerifizierungscodeDieses Gerät merkenZurück zur AnmeldungCode sendenCode erneut sendenDie Zwei-Faktor-Authentifizierung schützt deinen Tresor selbst bei einem Passwortleck.Gib den Verifizierungscode ein.Ungültiger Verifizierungscode. Prüfe den Code und versuche es erneut.Berühre deinen YubiKey, um den Code einzugeben.Das ist kein Code von einem YubiKey. Berühre deinen YubiKey für einen neuen Code.Der Server hat diesen YubiKey-Code nicht akzeptiert. Berühre deinen YubiKey erneut für einen neuen Code.Dieser YubiKey ist nicht für dein Konto registriert. Verwende einen YubiKey aus deinen Web-Tresor-Einstellungen.Ein Verifizierungscode wurde an deine E-Mail gesendet.Verifiziere deine IdentitätUngültiger oder abgelaufener Verifizierungscode. Prüfe den Code oder wähle „Code erneut senden“.Bei Konten ohne Zwei-Faktor-Authentifizierung fragt Bitwarden auf jedem neuen Gerät nach diesem Code.GoVault ist gesperrtEntsperrenoder Master-Passwort verwendenApp-PasswortGoVault auf diesem Gerät entsperren.Einrichten…Ändern…AusschaltenZum Einrichten mit dem Master-Passwort bestätigen.Zum Ausschalten mit dem Master-Passwort bestätigen.6 bis 128 Zeichen, davon mindestens 6 ohne äußere Leerzeichen. Auch eine reine Ziffernfolge ist möglich.App-Passwort bestätigenDie Eingaben müssen übereinstimmen.App-Passwort eingeben.Falsches App-Passwort.Nach fünf Fehlversuchen deaktiviert. Bitte Master-Passwort verwenden.Entsperren nicht verfügbar. Erneut versuchen oder Master-Passwort verwenden.Der Zugriff auf den Anmeldedatenspeicher ist erforderlich.oder App-Passwort verwendenApp-Passwort verwendenNur bis zum Beenden von GoVault.Auch nach einem Neustart verfügbar.Nach Neustarts mit App-Passwort entsperren. Eine kurze PIN hat keinen hardwaregestützten Schutz vor Rateversuchen.Abmelden oder Konto wechseln…Abmelden oder Konto wechselnGesperrte Tresore bleiben auf diesem Gerät verschlüsselt.Gib dein Master-Passwort ein.BiometrieGoVault entsperrenGoVault zu entsperrenGespeicherter biometrischer Schlüssel nicht verfügbar. Mit Master-Passwort entsperren.Beschädigter biometrischer Schlüssel. Mit Master-Passwort entsperren.Ungültiger biometrischer Schlüssel. Mit Master-Passwort entsperren.Biometrische Authentifizierung fehlgeschlagen. Master-Passwort eingeben.Schlüsselbund nicht verfügbarKein Zugriff auf den System-Schlüsselbund.Biometrisches Entsperren konnte nicht deaktiviert werdenBiometrisches Entsperren konnte nicht aktiviert werdenTresor gesperrtAutomatisch wegen Inaktivität gesperrt.Von GoVault abmelden?Dein lokaler verschlüsselter Tresor-Cache und der gespeicherte biometrische Schlüssel werden von diesem Gerät entfernt.AbmeldenAbgemeldetZurückVorwärtsTresor durchsuchenSuche löschenOfflineJetzt synchronisierenTresor sperrenNeuAlle EinträgeFavoritenKategorienOrdnerNeuer OrdnerSammlungenSammlung zuweisenEigentümerPersönlichIn Organisation verschiebenMitglieder der Sammlung erhalten möglicherweise Zugriff auf Passwörter, Passwortverlauf, benutzerdefinierte Felder, Passkeys und Anhänge. Du kannst übertragene Einträge nicht in deinen persönlichen Tresor zurückverschieben.Nach dem Verschieben sind Passwörter und andere vertrauliche Daten in dieser Sammlung möglicherweise auch für dich verborgen.Gib zum Übertragen dein Master-Passwort ein.Eintrag gespeichert, Sammlungen nicht aktualisiertWähle mindestens eine Sammlung mit Schreibzugriff aus.Diese Sammlung ist schreibgeschützt.Diese Sammlung ist nicht mehr verfügbar. Synchronisiere und versuche es erneut.Der Eigentümer lässt sich so nicht ändern.Dem Eintrag oder einem Anhang fehlt ein eigener Schlüssel. Eine Übertragung mit Anhängen ist nicht möglich.Der Eintrag oder seine Sammlungen haben sich geändert. Synchronisiere und versuche es erneut.WerkzeugeGeneratorTresor-CheckArchivPapierkorbEinstellungenImportKein OrdnerSammlungOrdnerOrdneraktionenOrdner umbenennen…Ordner löschenBereichsgröße ändernSynchronisiere…Sync ausstehendOffline · lokaler TresorSitzung abgelaufenSynchronisiertgerade ebenZum Synchronisieren erneut anmelden. Bis dahin ist dein Tresor offline verfügbar.Sitzung abgelaufen – dein lokaler Tresor ist weiter lesbar. Melde dich erneut an, um wieder zu synchronisieren.Deine Anmeldung konnte nicht gespeichert werden. Melde dich erneut an, damit GoVault nach dem Sperren weiter synchronisieren kann.Erneut anmeldenEinträge im Papierkorb können wiederhergestellt werden.Papierkorb leerenIn „Alle Einträge“Alle Einträge durchsuchenKeine TrefferPapierkorb ist leerKeine EinträgeGelöschte Einträge erscheinen hier.Wähle „Neu“, um deinen ersten Eintrag anzulegen.Kein Eintrag ausgewähltWähle einen Eintrag aus der Liste, um Details zu sehen.SuchenNeuSperrenNutzername kopierenPasswort kopierenVerifizierungscode kopierenÖffentlichen Schlüssel kopierenDauerhaft löschen…Zu Favoriten hinzufügenAus Favoriten entfernenDuplizierenArchivierenDearchivierenIn PapierkorbNutzernamePasswortVon deiner Organisation ausgeblendetPasswort anzeigenPasswort kopierenNutzername kopierenZugangsdatenWebsiteWebsite öffnenWebsite kopierenWebsitesURI-ÜbereinstimmungStandardBasisdomainHostBeginnt mitExaktRegulärer AusdruckNieUnbekannter ModusKarteninhaberKarteninhaber kopierenKartennummerKartennummer anzeigenKartennummer kopierenGültig bisAblaufdatum kopierenSicherheitscodeMarkeKartendetailsVollständiger NameUnternehmenTelefonPersönlichAdresseAdresse kopierenSozialversicherungsnummerReisepassnummerFührerscheinnummerDokumenteBenutzerdefinierte FelderNotizenFingerabdruckFingerabdruck kopierenÖffentlicher SchlüsselÖffentlichen Schlüssel kopierenPrivater SchlüsselAltes PasswortNur lesenPasswort-AbfrageIm PapierkorbArchiviertDauerhaft löschenEintrag duplizierenVerbleibende ZeitVerifizierungscode anzeigenVerifizierungscode kopierenKARTEINHABERGÜLTIG BISPasswort kopiertNutzername kopiertVerifizierungscode kopiertÖffentlicher Schlüssel kopiertWebsite kopiertKarteninhaber kopiertKartennummer kopiertAblaufdatum kopiertSicherheitscode kopiertName kopiertUnternehmen kopiertE-Mail kopiertTelefon kopiertAdresse kopiertSozialversicherungsnummer kopiertReisepassnummer kopiertFührerscheinnummer kopiertFingerabdruck kopiertPrivater Schlüssel kopiertAltes Passwort kopiertGeneriertes Passwort kopiertKopieren fehlgeschlagenVor dem Zwischenablageverlauf verborgenMaster-Passwort-PrüfungMaster-Passwort-Prüfung nicht verfügbar.Falsches Master-Passwort.Ungespeicherte Änderungen verwerfen?Deine Änderungen an diesem Eintrag wurden noch nicht gespeichert.Weiter bearbeitenVerwerfenName ist erforderlich.Offline kann nicht gespeichert werden.Eintrag gespeichertSpeichern fehlgeschlagenEintrag auf anderem Gerät geändertDieser Eintrag wurde seit der letzten Synchronisierung anderswo aktualisiert. Lade die neueste Version, um nichts zu überschreiben.Neu ladenAuf dem Server gespeichert, aber die lokale Kopie konnte nicht aktualisiert werden.Jetzt synchronisierenAktualisierung fehlgeschlagenFavorit aktualisiertVerschieben in Papierkorb fehlgeschlagenIn Papierkorb verschobenArchivieren fehlgeschlagenDearchivieren fehlgeschlagenEintrag archiviertEintrag dearchiviertWiederherstellen fehlgeschlagenEintrag wiederhergestelltDauerhaft löschen?Löschen fehlgeschlagenDauerhaft gelöschtPapierkorb leeren?Papierkorb konnte nicht geleert werdenPapierkorb geleertPasskeys werden nicht kopiertDie Kopie enthält die Zugangsdaten ohne den Passkey.Ordner umbenennenOrdnernameOrdnername ist erforderlich.Ordner gespeichertOrdner löschen?Ordner konnte nicht gelöscht werdenOrdner gelöschtMelde dich erneut an, um wieder zu synchronisieren.Lokaler Tresor wird angezeigt.Synchronisierung fehlgeschlagenTresor synchronisiertUngespeicherte ÄnderungenKeine ÄnderungenEintragTypNameFavoritMaster-Passwort erneut abfragenNotiz hinzufügenPasswort generierenAuthenticatorotpauth://-URI oder EinrichtungsschlüsselWebsite entfernenWebsite hinzufügenKarteninhaberName auf der KarteVisa, Mastercard, Amex…NummerMMJJJJCVVVornameNachname+49 30 123456StraßeHauptstraße 12OrtBundesland / PLZBundeslandPLZLandEd25519-Schlüssel erzeugenTextVerdecktFeldnameWertFeld entfernenFeld hinzufügenPasskeyBeim Speichern entferntPasskey entfernenPasskey entfernen?Du kannst dich mit diesem Passkey nicht mehr anmelden.In diesem Eintrag gespeichertAnhängeDatei anhängenAnhängenDownload fehlgeschlagenAnhang gespeichertDatei konnte nicht geöffnet werdenDatei zu großAnhänge dürfen höchstens 100 MiB groß sein.Upload fehlgeschlagenDatei angehängtAnhang löschen?Anhang gelöschtPasswortPassphraseSchwachMittelStarkSehr starkNeu generierenPasswort verwendenLängeZeichenGroßbuchstabenKleinbuchstabenZiffernSonderzeichenVerwechselbare Zeichen vermeidenSchließt l, 1, I, O und 0 ausWörterOptionenWorttrennzeichenWird zwischen den Wörtern eingefügtGroßschreibungCorrect-Horse-BatteryZahl einschließenHängt eine Ziffer an ein Wort anBenutzernamen generierenZufälliges WortPlus-adressierte E-MailCatch-all-E-MailGroßschreibungHängt vier Ziffern anMails an die generierte Adresse kommen hier anDomainNimmt Mails an jede Adresse anGib eine E-Mail-Adresse einGib deine Catch-all-Domain einBenutzernamen verwendenWiederverwendetSchwachAblaufende KartenUnsicheres HTTPKeine Probleme in dieser Kategorie.Alles in OrdnungKeine wiederverwendeten oder schwachen Passwörter, ablaufenden Karten oder unsicheren Websites.Wiederverwendete PasswörterSchwache PasswörterUnsichere WebsitesWird nur auf diesem Gerät geprüft. Nichts wird an einen Server gesendet.Häufiges PasswortÜberwiegend Zeichenfolge oder WiederholungenVerwendet nur einen ZeichentypLeicht zu erratenBackup-PasswortBackup schützenGib das Passwort ein, mit dem dieses Backup exportiert wurde.Wähle ein Passwort für das verschlüsselte Backup. Es kann bei Verlust nicht wiederhergestellt werden.Backup-PasswortPasswort bestätigenExportierenEntschlüsselnDie Passwörter stimmen nicht überein.Export fehlgeschlagenVerschlüsseltes Backup gespeichertBewahre das Backup-Passwort sicher auf; es kann nicht wiederhergestellt werden.Backup importierenImportierenImport fehlgeschlagenGib das Backup-Passwort ein.Falsches Backup-Passwort.Dies ist kein gültiger Bitwarden-CSV-Export.Dies ist kein Bitwarden-JSON-Export.Dieses Backup ist an sein Konto gebunden. Exportiere es erneut als passwortgeschützte Datei.ErstellenKopie erstellenVorhandenen aktualisierenÜberspringenKein Import aktivWähle in den Einstellungen „Backup importieren“, um ein Backup zu prüfen.Import prüfenAlle neuen wählenAlle Konflikte überspringenAlle Konflikte kopierenAlle Konflikte aktualisierenAlle überspringendeinem persönlichen Tresoreiner OrganisationZum Aktualisieren vorhandener Einträge JSON verwendenAktualisierung nicht möglich: Der Backup-Eintrag ist unvollständigAktualisierung nicht möglich: Felder oder Websites lassen sich nicht sicher zuordnenVorhandener Eintrag ist schreibgeschütztGeschützt: Aktualisieren fragt dein Master-Passwort abGoVault kann diesen Eintragstyp noch nicht speichern, daher wird er übersprungen.Mehrere Einträge tragen diesen Namen, daher keine automatische Zuordnung. Wähle „Erstellen“, um ihn neu anzulegen.Im Backup archiviert; wird im Tresor erstellt, da Archiv Premium erfordert.OrdnerFavoritPasswort-AbfrageNutzernameAllgemeinSpracheDie Anzeigesprache von GoVault. „Systemstandard“ folgt der Systemsprache.SystemstandardKontoKonto hinzufügen…Mehrere KontenMelden Sie sich bei einem weiteren Konto an und wechseln Sie per Klick auf den Kontonamen in der Seitenleiste.Konto wechselnKonto konnte nicht gewechselt werdenJetzt synchronisierenSchlüsselableitungLetzte SynchronisierungNoch nicht synchronisiertDurch Abmelden wird der lokale Tresor-Cache entfernt.SicherheitAutomatisch sperrenSperrt den Tresor nach einer Zeit ohne Aktivität.Bei Ruhezustand oder Bildschirmsperre sperrenSperrt den Tresor, wenn dein Mac in den Ruhezustand geht oder der Bildschirm gesperrt wird.BackupVerschlüsseltes Backup exportierenEine Bitwarden-kompatible JSON-Datei, geschützt durch ein eigenes Passwort.Exportieren…Backup importierenBitwarden-JSON- oder CSV-Exporte. Prüfe jeden Eintrag vor Änderungen.Importieren…DatenschutzWebsite-Symbole anzeigenLädt Website-Symbole von deinem Vaultwarden-Server.Symbol-CacheEntfernt heruntergeladene Website-Symbole von diesem Gerät.Symbol-Cache leerenSymbol-Cache geleertSymbol-Cache konnte nicht geleert werdenZwischenablageKopierte Geheimnisse löschenLeert die Zwischenablage, wenn sie den kopierten Wert noch enthält.Private ZwischenablageMarkiert Geheimnisse, sodass Zwischenablage-Manager sie überspringen.AktivMenüleisteInfoleisteMenüleisten-Symbol anzeigenInfoleisten-Symbol anzeigenGoVault über die Menüleiste öffnen, synchronisieren oder sperren.GoVault über die Infoleiste öffnen, synchronisieren oder sperren.Bei Anmeldung startenStartet GoVault automatisch beim Anmelden.Dock-Symbol ausblendenGoVault nur in der Menüleiste anzeigen.Aktiviere zuerst das Menüleisten-Symbol, damit GoVault erreichbar bleibt.Über(Entwicklung)Updates sind signiert und werden automatisch installiert.Nach Updates suchenSSH-AgentSSH-Agent aktivierenStellt SSH-Schlüssel aus dem entsperrten Tresor bereit. Schlüssel mit Master-Passwort-Abfrage werden nicht bereitgestellt.SSH-Signatur erlauben?Ein SSH-Agent-Client möchte mit diesem Tresorschlüssel signieren. Erlauben Sie dies nur, wenn Sie die Anfrage erwartet haben.AblehnenEinmal erlaubenTresorsperre beachtenWenn deaktiviert, vor jeder Signatur nachfragen. Wenn aktiviert, bei entsperrtem Tresor signieren und bei gesperrtem Tresor für passende Anfragen zum Entsperren auffordern. Öffentliche Schlüssel bleiben für lokale Agent-Clients auch bei gesperrtem Tresor verfügbar.Tresor entsperren, um diese SSH-Signaturanfrage zu genehmigenSocketSSH_AUTH_SOCK kopierenEin anderer Prozess verwendet diesen Socket bereits.Der Socket-Pfad existiert und ist kein Socket.Unix-Sockets werden auf diesem System nicht unterstützt.BefehlszeileBefehlszeilentool gvNutze deinen Tresor im Terminal und in Skripten mit Bitwarden-CLI-Befehlen. Die Installation legt einen Link unter /usr/local/bin/gv an.Diese Kopie von GoVault enthält den Befehl gv nicht.Um den Befehl gv für alle Benutzer dieses Mac zu installieren, verwende die signierte GoVault-Version im Ordner „Programme“.InstallierenReparierenDeinstallierenGoVault möchte den Befehl gv in /usr/local/bin ändern.Der Befehl gv wurde inzwischen geändert. Prüfe den Status und versuche es erneut.Befehl gv konnte nicht geändert werdenTouch ID auf diesem Mac nicht verfügbar – kopple eine Touch ID-Tastatur oder richte es in den Systemeinstellungen ein.Nach dem ersten Entsperren von GoVault verwenden Sie bis zum Beenden Ihre Windows-PIN, Ihr Gesicht oder Ihren Fingerabdruck.Funktioniert auch nach einem Neustart von GoVault.Entsperre mit deinem Master-Passwort, um Windows Hello erneut einzurichten.Windows Hello ist nicht verfügbar. Prüfe die Windows-Anmeldeoptionen.Speichert einen geschützten Schlüssel im System-Schlüsselbund zum schnellen Entsperren.Hardware-Schutz: macOS gibt den Schlüssel erst nach Touch ID frei.Automatisch abfragenGoVault öffnenNach Updates suchen…Jetzt synchronisierenJetzt sperrenGoVault beendenBearbeitenFensterDieses Konto erfordert Zwei-Faktor-Authentifizierung.Ungültige E-Mail oder falsches Master-Passwort.Server nicht erreichbar. Prüfe Verbindung und Server-URL.GoVault kann dieses Verschlüsselungsformat nicht öffnen. Aktualisiere GoVault oder nutze den Bitwarden-Web-Tresor.GoVault konnte die Sicherheitsinformationen des Tresors nicht prüfen. Melde dich erneut an oder prüfe das Konto im Web-Tresor.Anmeldung erfolgreich, aber der Tresor konnte nicht geladen werden. Prüfe die Verbindung und melde dich mit einem neuen Code an.Anmeldung erfolgreich, aber GoVault konnte das Konto nicht speichern. Prüfe Speicherplatz und Berechtigungen und melde dich erneut an.Der Server hat auf eine andere Adresse weitergeleitet; GoVault folgt keinen Weiterleitungen.Der Server konnte diesen Eintrag nicht finden. Synchronisiere und versuche es erneut.Dieser Eintrag wurde auf einem anderen Gerät geändert. Synchronisiere und versuche es erneut.Dieser Server unterstützt kein Archiv. Erfordert Vaultwarden 1.36 oder neuer.Das Archiv erfordert eine Premium-Mitgliedschaft.Deine Konto-ID konnte vom Server nicht bestätigt werden. Synchronisiere und versuche es erneut.Der Server hat die Änderung nicht bestätigt. GoVault hat synchronisiert, um den aktuellen Stand anzuzeigen.Einträge im Papierkorb können nicht archiviert werden. Stelle den Eintrag zuerst wieder her.Der Tresor ist gesperrt. Entsperre ihn und versuche es erneut.Du bist nicht angemeldet.Dieser Eintrag ist nicht mehr in deinem Tresor.Dieser Ordner ist nicht mehr in deinem Tresor.Dieser Eintrag ist schreibgeschützt.GoVault kann die Einträge dieser Organisation nicht lesen. Synchronisiere und versuche es erneut.Dieser Anhang ist nicht mehr im Eintrag vorhanden.Deine Organisation blendet die Geheimnisse dieses Eintrags aus.Der Server verlangt einen Anhang-Upload, den GoVault nicht unterstützt.Die gespeicherte Anmeldung gehört zu einem anderen Server als diese Tresorkopie. Melde dich erneut an.Diese Anmeldung gehört zu einem anderen Konto als der Tresor auf diesem Gerät. Melde dich zuerst ab, um das Konto zu wechseln.Dieses SSO-Konto hat noch kein Master-Passwort. Lege zuerst im Web-Tresor eines fest.Deine Organisation erfordert das Zurücksetzen des Master-Passworts. Setze es zuerst im Web-Tresor zurück.SSO mit Key Connector wird noch nicht unterstützt.SSO mit Trusted Device Encryption wird noch nicht unterstützt.Der lokale SSO-Callback-Listener konnte nicht gestartet werden (Ports 8065–8070 sind belegt).Der SSO-Callback konnte nicht überprüft werden. Versuche dich erneut anzumelden.Das Konto hat sich seit der Bestätigung geändert. Versuche es erneut.Der Server hat die Änderung, aber die lokale Kopie konnte nicht aktualisiert werden. Synchronisiere zum Aktualisieren.Dieser Eintrag enthält verschlüsselte Daten, die GoVault nicht auf einen neuen Schlüssel kopieren kann.Dieser Eintrag hat ein Format, das GoVault noch nicht lesen kann.Der Eintrag wurde nach der Importprüfung geändert. Prüfe ihn erneut.Zum Aktualisieren dieses geschützten Eintrags ist dein Master-Passwort erforderlich.GoVault kann diesen Eintragstyp noch nicht speichern.GoVault kann nicht erkennen, welchen vorhandenen Einträgen die Backup-Einträge entsprechen.Ein Passkey konnte nicht entschlüsselt werden.Das Backup-Passwort ist falsch.Das verschlüsselte Backup wäre zu groß für den erneuten Import in GoVault.Einträge sortierenName A–ZName Z–AGeändert, neueste zuerstGeändert, älteste zuerstServerSelbst gehostetbitwarden.com (US)bitwarden.eu (EU)ErscheinungsbildGoVault hell oder dunkel anzeigen oder dem System folgen.SystemHellDunkelHat einen PasskeyDoppelte ZugangsdatenIn Ordner…In Papierkorb…Du kannst Einträge aus dem Papierkorb wiederherstellen, bis sie dauerhaft gelöscht werden.Dies kann nicht rückgängig gemacht werden. Die Einträge werden von allen Geräten entfernt.VerschiebenOffline. Verbinde dich erneut, um diese Einträge zu ändern.TresoreinträgeDuplikateVerschieben nicht abgeschlossenAbgelaufene KarteSchwaches Passwort",
-	[]uint16{
-		42, 23, 46, 50, 28, 32, 9, 9, 8, 9, 10, 16, 7, 8, 12, 3,
-		3, 12, 13, 5, 10, 14, 9, 13, 9, 10, 14, 11, 8, 12, 8, 11,
-		12, 12, 3, 10, 4, 16, 7, 15, 8, 12, 16, 10, 17, 11, 21, 19,
-		10, 10, 20, 7, 31, 9, 9, 18, 11, 19, 14, 9, 7, 12, 6, 12,
-		15, 14, 20, 56, 10, 6, 15, 15, 12, 16, 168, 8, 22, 78, 57, 16,
-		4, 60, 33, 96, 110, 22, 29, 30, 53, 58, 43, 20, 17, 6, 7, 3,
-		18, 8, 18, 16, 18, 20, 21, 11, 18, 87, 31, 71, 48, 83, 106, 113,
-		54, 28, 103, 102, 20, 10, 30, 12, 37, 13, 10, 11, 51, 52, 107, 24,
-		37, 22, 22, 70, 77, 58, 27, 22, 32, 36, 115, 31, 28, 59, 29, 9,
-		18, 21, 88, 71, 69, 72, 31, 43, 56, 54, 15, 40, 21, 122, 8, 10,
-		7, 9, 18, 14, 7, 21, 14, 3, 14, 9, 10, 6, 12, 10, 17, 11,
-		11, 27, 230, 128, 45, 50, 55, 37, 80, 45, 111, 94, 9, 9, 12, 6,
-		10, 13, 6, 11, 8, 6, 14, 20, 15, 23, 17, 15, 25, 18, 14, 11,
-		82, 113, 130, 15, 57, 17, 23, 26, 13, 19, 15, 37, 53, 24, 56, 6,
-		3, 7, 19, 17, 27, 33, 21, 24, 23, 11, 11, 13, 13, 10, 8, 36,
-		17, 17, 19, 12, 7, 15, 16, 8, 20, 8, 11, 4, 11, 5, 19, 3,
-		17, 13, 22, 12, 21, 21, 11, 20, 15, 5, 13, 19, 11, 7, 11, 7,
-		16, 25, 15, 19, 9, 25, 7, 13, 22, 24, 33, 19, 14, 9, 16, 13,
-		10, 18, 19, 17, 27, 27, 5, 7, 11, 16, 18, 26, 32, 15, 21, 20,
-		19, 23, 12, 19, 14, 15, 15, 33, 23, 27, 21, 27, 22, 28, 23, 39,
-		24, 42, 25, 37, 66, 17, 9, 22, 38, 19, 24, 36, 132, 9, 83, 21,
-		29, 20, 40, 24, 26, 28, 18, 20, 31, 25, 19, 23, 19, 18, 38, 18,
-		29, 53, 17, 10, 28, 18, 16, 36, 16, 51, 30, 31, 21, 26, 17, 7,
-		3, 4, 7, 31, 17, 19, 13, 42, 17, 19, 13, 18, 25, 6, 2, 4,
-		3, 7, 8, 13, 7, 15, 3, 16, 10, 3, 4, 27, 4, 8, 8, 4,
-		14, 16, 7, 23, 17, 18, 54, 29, 8, 15, 9, 23, 18, 35, 14, 47,
-		21, 16, 16, 16, 8, 10, 7, 6, 5, 10, 14, 18, 6, 7, 15, 15,
-		7, 13, 32, 30, 7, 8, 16, 37, 15, 21, 18, 33, 24, 16, 23, 16,
-		15, 22, 46, 6, 30, 27, 30, 23, 15, 7, 17, 15, 35, 16, 96, 28,
-		20, 18, 74, 18, 45, 30, 17, 15, 16, 61, 104, 15, 20, 11, 14, 39,
-		21, 35, 79, 18, 11, 21, 28, 25, 45, 36, 93, 9, 15, 25, 13, 17,
-		79, 14, 18, 28, 23, 28, 18, 27, 18, 54, 68, 85, 41, 55, 82, 120,
-		75, 6, 7, 16, 10, 9, 7, 77, 14, 5, 20, 14, 110, 14, 36, 21,
-		19, 23, 25, 53, 10, 19, 50, 45, 91, 6, 35, 76, 14, 18, 71, 14,
-		11, 24, 52, 12, 60, 19, 20, 40, 14, 29, 68, 22, 70, 5, 11, 10,
-		28, 27, 68, 67, 21, 42, 22, 40, 74, 5, 13, 57, 19, 9, 20, 124,
-		22, 127, 8, 15, 21, 270, 61, 6, 22, 52, 46, 57, 12, 20, 136, 53,
-		129, 12, 10, 14, 56, 83, 39, 121, 124, 50, 75, 71, 90, 67, 20, 15,
-		22, 21, 13, 15, 10, 7, 53, 48, 58, 116, 128, 129, 135, 92, 85, 95,
-		78, 49, 96, 109, 94, 62, 25, 47, 46, 37, 98, 50, 63, 72, 103, 128,
-		85, 107, 51, 63, 95, 82, 71, 119, 106, 65, 71, 85, 53, 93, 47, 31,
-		78, 19, 10, 10, 25, 26, 6, 15, 18, 17, 16, 57, 6, 4, 6, 17,
-		21, 12, 16, 92, 94, 11, 61, 15, 9, 31, 17, 18,
-	})
+// textsDe are the messages without arguments in de, one a line.
+var textsDe = i18n.NewTextLines(`
+Globales Tastenkürzel zum Ein-/Ausblenden
+Tastenkürzel aufnehmen
+Tastenkombination drücken (Esc zum Abbrechen)
+Warten auf die Registrierung des Tastenkürzels…
+Tastenkürzel bereits belegt
+Tastenkürzel nicht unterstützt
+Abbrechen
+Speichern
+Löschen
+Entfernen
+Bearbeiten
+Wiederherstellen
+Prüfen
+Kopieren
+Rückgängig
+Nie
+—
+Zugangsdaten
+Sichere Notiz
+Karte
+Identität
+SSH-Schlüssel
+Bankkonto
+Führerschein
+Reisepass
+Bankkonten
+Führerscheine
+Reisepässe
+Bankname
+Kontoinhaber
+Kontoart
+Kontonummer
+Bankleitzahl
+Filialnummer
+PIN
+SWIFT-Code
+IBAN
+Telefon der Bank
+Vorname
+Zweiter Vorname
+Nachname
+Geburtsdatum
+Ausstellungsland
+Bundesland
+Ausstellungsdatum
+Ablaufdatum
+Ausstellende Behörde
+Führerscheinklasse
+Geschlecht
+Geburtsort
+Staatsangehörigkeit
+Passart
+Nationale Identifikationsnummer
+Girokonto
+Sparkonto
+Einlagenzertifikat
+Kreditlinie
+Anlagekonto / Depot
+Geldmarktkonto
+Sonstiges
+Eintrag
+Zugangsdaten
+Karten
+Identitäten
+Sichere Notizen
+SSH-Schlüssel
+Bei GoVault anmelden
+Mit deinem Bitwarden- oder Vaultwarden-Server verbinden.
+Server-URL
+E-Mail
+Master-Passwort
+Master-Passwort
+Erforderlich
+name@example.com
+Dieser Server verwendet kein HTTPS. Dein Master-Passwort und deine Tresordaten werden unverschlüsselt übertragen; nutze ihn nur in einem vertrauenswürdigen Netzwerk.
+Anmelden
+Zurück zum Entsperren
+Ende-zu-Ende-verschlüsselt. Dein Master-Passwort verlässt dieses Gerät nie.
+Server-URL, E-Mail und Master-Passwort sind erforderlich.
+Mit SSO anmelden
+oder
+Für die Anmeldung mit SSO ist eine Server-URL erforderlich.
+Anmeldung im Browser abschließen
+Schließe das Single Sign-On im geöffneten Browserfenster ab und kehre dann zu GoVault zurück.
+Der Browser konnte nicht geöffnet werden. Legen Sie einen Standardbrowser fest und melden Sie sich erneut an.
+Browser erneut öffnen
+Passwort ein- oder ausblenden
+Bestätigung in zwei Schritten
+Gib den Code ein, der an deine E-Mail gesendet wurde.
+Gib den 6-stelligen Code aus deiner Authenticator-App ein.
+Stecke deinen YubiKey ein und berühre ihn.
+Bestätigungsmethode
+Authenticator-App
+E-Mail
+YubiKey
+Duo
+Duo (Organisation)
+FIDO U2F
+Passkey / WebAuthn
+Gemerktes Gerät
+Verifizierungscode
+Dieses Gerät merken
+Zurück zur Anmeldung
+Code senden
+Code erneut senden
+Die Zwei-Faktor-Authentifizierung schützt deinen Tresor selbst bei einem Passwortleck.
+Gib den Verifizierungscode ein.
+Ungültiger Verifizierungscode. Prüfe den Code und versuche es erneut.
+Berühre deinen YubiKey, um den Code einzugeben.
+Das ist kein Code von einem YubiKey. Berühre deinen YubiKey für einen neuen Code.
+Der Server hat diesen YubiKey-Code nicht akzeptiert. Berühre deinen YubiKey erneut für einen neuen Code.
+Dieser YubiKey ist nicht für dein Konto registriert. Verwende einen YubiKey aus deinen Web-Tresor-Einstellungen.
+Ein Verifizierungscode wurde an deine E-Mail gesendet.
+Verifiziere deine Identität
+Ungültiger oder abgelaufener Verifizierungscode. Prüfe den Code oder wähle „Code erneut senden“.
+Bei Konten ohne Zwei-Faktor-Authentifizierung fragt Bitwarden auf jedem neuen Gerät nach diesem Code.
+GoVault ist gesperrt
+Entsperren
+oder Master-Passwort verwenden
+App-Passwort
+GoVault auf diesem Gerät entsperren.
+Einrichten…
+Ändern…
+Ausschalten
+Zum Einrichten mit dem Master-Passwort bestätigen.
+Zum Ausschalten mit dem Master-Passwort bestätigen.
+6 bis 128 Zeichen, davon mindestens 6 ohne äußere Leerzeichen. Auch eine reine Ziffernfolge ist möglich.
+App-Passwort bestätigen
+Die Eingaben müssen übereinstimmen.
+App-Passwort eingeben.
+Falsches App-Passwort.
+Nach fünf Fehlversuchen deaktiviert. Bitte Master-Passwort verwenden.
+Entsperren nicht verfügbar. Erneut versuchen oder Master-Passwort verwenden.
+Der Zugriff auf den Anmeldedatenspeicher ist erforderlich.
+oder App-Passwort verwenden
+App-Passwort verwenden
+Nur bis zum Beenden von GoVault.
+Auch nach einem Neustart verfügbar.
+Nach Neustarts mit App-Passwort entsperren. Eine kurze PIN hat keinen hardwaregestützten Schutz vor Rateversuchen.
+Abmelden oder Konto wechseln…
+Abmelden oder Konto wechseln
+Gesperrte Tresore bleiben auf diesem Gerät verschlüsselt.
+Gib dein Master-Passwort ein.
+Biometrie
+GoVault entsperren
+GoVault zu entsperren
+Gespeicherter biometrischer Schlüssel nicht verfügbar. Mit Master-Passwort entsperren.
+Beschädigter biometrischer Schlüssel. Mit Master-Passwort entsperren.
+Ungültiger biometrischer Schlüssel. Mit Master-Passwort entsperren.
+Biometrische Authentifizierung fehlgeschlagen. Master-Passwort eingeben.
+Schlüsselbund nicht verfügbar
+Kein Zugriff auf den System-Schlüsselbund.
+Biometrisches Entsperren konnte nicht deaktiviert werden
+Biometrisches Entsperren konnte nicht aktiviert werden
+Tresor gesperrt
+Automatisch wegen Inaktivität gesperrt.
+Von GoVault abmelden?
+Dein lokaler verschlüsselter Tresor-Cache und der gespeicherte biometrische Schlüssel werden von diesem Gerät entfernt.
+Abmelden
+Abgemeldet
+Zurück
+Vorwärts
+Tresor durchsuchen
+Suche löschen
+Offline
+Jetzt synchronisieren
+Tresor sperren
+Neu
+Alle Einträge
+Favoriten
+Kategorien
+Ordner
+Neuer Ordner
+Sammlungen
+Sammlung zuweisen
+Eigentümer
+Persönlich
+In Organisation verschieben
+Mitglieder der Sammlung erhalten möglicherweise Zugriff auf Passwörter, Passwortverlauf, benutzerdefinierte Felder, Passkeys und Anhänge. Du kannst übertragene Einträge nicht in deinen persönlichen Tresor zurückverschieben.
+Nach dem Verschieben sind Passwörter und andere vertrauliche Daten in dieser Sammlung möglicherweise auch für dich verborgen.
+Gib zum Übertragen dein Master-Passwort ein.
+Eintrag gespeichert, Sammlungen nicht aktualisiert
+Wähle mindestens eine Sammlung mit Schreibzugriff aus.
+Diese Sammlung ist schreibgeschützt.
+Diese Sammlung ist nicht mehr verfügbar. Synchronisiere und versuche es erneut.
+Der Eigentümer lässt sich so nicht ändern.
+Dem Eintrag oder einem Anhang fehlt ein eigener Schlüssel. Eine Übertragung mit Anhängen ist nicht möglich.
+Der Eintrag oder seine Sammlungen haben sich geändert. Synchronisiere und versuche es erneut.
+Werkzeuge
+Generator
+Tresor-Check
+Archiv
+Papierkorb
+Einstellungen
+Import
+Kein Ordner
+Sammlung
+Ordner
+Ordneraktionen
+Ordner umbenennen…
+Ordner löschen
+Bereichsgröße ändern
+Synchronisiere…
+Sync ausstehend
+Offline · lokaler Tresor
+Sitzung abgelaufen
+Synchronisiert
+gerade eben
+Zum Synchronisieren erneut anmelden. Bis dahin ist dein Tresor offline verfügbar.
+Sitzung abgelaufen – dein lokaler Tresor ist weiter lesbar. Melde dich erneut an, um wieder zu synchronisieren.
+Deine Anmeldung konnte nicht gespeichert werden. Melde dich erneut an, damit GoVault nach dem Sperren weiter synchronisieren kann.
+Erneut anmelden
+Einträge im Papierkorb können wiederhergestellt werden.
+Papierkorb leeren
+In „Alle Einträge“
+Alle Einträge durchsuchen
+Keine Treffer
+Papierkorb ist leer
+Keine Einträge
+Gelöschte Einträge erscheinen hier.
+Wähle „Neu“, um deinen ersten Eintrag anzulegen.
+Kein Eintrag ausgewählt
+Wähle einen Eintrag aus der Liste, um Details zu sehen.
+Suchen
+Neu
+Sperren
+Nutzername kopieren
+Passwort kopieren
+Verifizierungscode kopieren
+Öffentlichen Schlüssel kopieren
+Dauerhaft löschen…
+Zu Favoriten hinzufügen
+Aus Favoriten entfernen
+Duplizieren
+Archivieren
+Dearchivieren
+In Papierkorb
+Nutzername
+Passwort
+Von deiner Organisation ausgeblendet
+Passwort anzeigen
+Passwort kopieren
+Nutzername kopieren
+Zugangsdaten
+Website
+Website öffnen
+Website kopieren
+Websites
+URI-Übereinstimmung
+Standard
+Basisdomain
+Host
+Beginnt mit
+Exakt
+Regulärer Ausdruck
+Nie
+Unbekannter Modus
+Karteninhaber
+Karteninhaber kopieren
+Kartennummer
+Kartennummer anzeigen
+Kartennummer kopieren
+Gültig bis
+Ablaufdatum kopieren
+Sicherheitscode
+Marke
+Kartendetails
+Vollständiger Name
+Unternehmen
+Telefon
+Persönlich
+Adresse
+Adresse kopieren
+Sozialversicherungsnummer
+Reisepassnummer
+Führerscheinnummer
+Dokumente
+Benutzerdefinierte Felder
+Notizen
+Fingerabdruck
+Fingerabdruck kopieren
+Öffentlicher Schlüssel
+Öffentlichen Schlüssel kopieren
+Privater Schlüssel
+Altes Passwort
+Nur lesen
+Passwort-Abfrage
+Im Papierkorb
+Archiviert
+Dauerhaft löschen
+Eintrag duplizieren
+Verbleibende Zeit
+Verifizierungscode anzeigen
+Verifizierungscode kopieren
+KARTE
+INHABER
+GÜLTIG BIS
+Passwort kopiert
+Nutzername kopiert
+Verifizierungscode kopiert
+Öffentlicher Schlüssel kopiert
+Website kopiert
+Karteninhaber kopiert
+Kartennummer kopiert
+Ablaufdatum kopiert
+Sicherheitscode kopiert
+Name kopiert
+Unternehmen kopiert
+E-Mail kopiert
+Telefon kopiert
+Adresse kopiert
+Sozialversicherungsnummer kopiert
+Reisepassnummer kopiert
+Führerscheinnummer kopiert
+Fingerabdruck kopiert
+Privater Schlüssel kopiert
+Altes Passwort kopiert
+Generiertes Passwort kopiert
+Kopieren fehlgeschlagen
+Vor dem Zwischenablageverlauf verborgen
+Master-Passwort-Prüfung
+Master-Passwort-Prüfung nicht verfügbar.
+Falsches Master-Passwort.
+Ungespeicherte Änderungen verwerfen?
+Deine Änderungen an diesem Eintrag wurden noch nicht gespeichert.
+Weiter bearbeiten
+Verwerfen
+Name ist erforderlich.
+Offline kann nicht gespeichert werden.
+Eintrag gespeichert
+Speichern fehlgeschlagen
+Eintrag auf anderem Gerät geändert
+Dieser Eintrag wurde seit der letzten Synchronisierung anderswo aktualisiert. Lade die neueste Version, um nichts zu überschreiben.
+Neu laden
+Auf dem Server gespeichert, aber die lokale Kopie konnte nicht aktualisiert werden.
+Jetzt synchronisieren
+Aktualisierung fehlgeschlagen
+Favorit aktualisiert
+Verschieben in Papierkorb fehlgeschlagen
+In Papierkorb verschoben
+Archivieren fehlgeschlagen
+Dearchivieren fehlgeschlagen
+Eintrag archiviert
+Eintrag dearchiviert
+Wiederherstellen fehlgeschlagen
+Eintrag wiederhergestellt
+Dauerhaft löschen?
+Löschen fehlgeschlagen
+Dauerhaft gelöscht
+Papierkorb leeren?
+Papierkorb konnte nicht geleert werden
+Papierkorb geleert
+Passkeys werden nicht kopiert
+Die Kopie enthält die Zugangsdaten ohne den Passkey.
+Ordner umbenennen
+Ordnername
+Ordnername ist erforderlich.
+Ordner gespeichert
+Ordner löschen?
+Ordner konnte nicht gelöscht werden
+Ordner gelöscht
+Melde dich erneut an, um wieder zu synchronisieren.
+Lokaler Tresor wird angezeigt.
+Synchronisierung fehlgeschlagen
+Tresor synchronisiert
+Ungespeicherte Änderungen
+Keine Änderungen
+Eintrag
+Typ
+Name
+Favorit
+Master-Passwort erneut abfragen
+Notiz hinzufügen
+Passwort generieren
+Authenticator
+otpauth://-URI oder Einrichtungsschlüssel
+Website entfernen
+Website hinzufügen
+Karteninhaber
+Name auf der Karte
+Visa, Mastercard, Amex…
+Nummer
+MM
+JJJJ
+CVV
+Vorname
+Nachname
++49 30 123456
+Straße
+Hauptstraße 12
+Ort
+Bundesland / PLZ
+Bundesland
+PLZ
+Land
+Ed25519-Schlüssel erzeugen
+Text
+Verdeckt
+Feldname
+Wert
+Feld entfernen
+Feld hinzufügen
+Passkey
+Beim Speichern entfernt
+Passkey entfernen
+Passkey entfernen?
+Du kannst dich mit diesem Passkey nicht mehr anmelden.
+In diesem Eintrag gespeichert
+Anhänge
+Datei anhängen
+Anhängen
+Download fehlgeschlagen
+Anhang gespeichert
+Datei konnte nicht geöffnet werden
+Datei zu groß
+Anhänge dürfen höchstens 100 MiB groß sein.
+Upload fehlgeschlagen
+Datei angehängt
+Anhang löschen?
+Anhang gelöscht
+Passwort
+Passphrase
+Schwach
+Mittel
+Stark
+Sehr stark
+Neu generieren
+Passwort verwenden
+Länge
+Zeichen
+Großbuchstaben
+Kleinbuchstaben
+Ziffern
+Sonderzeichen
+Verwechselbare Zeichen vermeiden
+Schließt l, 1, I, O und 0 aus
+Wörter
+Optionen
+Worttrennzeichen
+Wird zwischen den Wörtern eingefügt
+Großschreibung
+Correct-Horse-Battery
+Zahl einschließen
+Hängt eine Ziffer an ein Wort an
+Benutzernamen generieren
+Zufälliges Wort
+Plus-adressierte E-Mail
+Catch-all-E-Mail
+Großschreibung
+Hängt vier Ziffern an
+Mails an die generierte Adresse kommen hier an
+Domain
+Nimmt Mails an jede Adresse an
+Gib eine E-Mail-Adresse ein
+Gib deine Catch-all-Domain ein
+Benutzernamen verwenden
+Wiederverwendet
+Schwach
+Ablaufende Karten
+Unsicheres HTTP
+Keine Probleme in dieser Kategorie.
+Alles in Ordnung
+Keine wiederverwendeten oder schwachen Passwörter, ablaufenden Karten oder unsicheren Websites.
+Wiederverwendete Passwörter
+Schwache Passwörter
+Unsichere Websites
+Wird nur auf diesem Gerät geprüft. Nichts wird an einen Server gesendet.
+Häufiges Passwort
+Überwiegend Zeichenfolge oder Wiederholungen
+Verwendet nur einen Zeichentyp
+Leicht zu erraten
+Backup-Passwort
+Backup schützen
+Gib das Passwort ein, mit dem dieses Backup exportiert wurde.
+Wähle ein Passwort für das verschlüsselte Backup. Es kann bei Verlust nicht wiederhergestellt werden.
+Backup-Passwort
+Passwort bestätigen
+Exportieren
+Entschlüsseln
+Die Passwörter stimmen nicht überein.
+Export fehlgeschlagen
+Verschlüsseltes Backup gespeichert
+Bewahre das Backup-Passwort sicher auf; es kann nicht wiederhergestellt werden.
+Backup importieren
+Importieren
+Import fehlgeschlagen
+Gib das Backup-Passwort ein.
+Falsches Backup-Passwort.
+Dies ist kein gültiger Bitwarden-CSV-Export.
+Dies ist kein Bitwarden-JSON-Export.
+Dieses Backup ist an sein Konto gebunden. Exportiere es erneut als passwortgeschützte Datei.
+Erstellen
+Kopie erstellen
+Vorhandenen aktualisieren
+Überspringen
+Kein Import aktiv
+Wähle in den Einstellungen „Backup importieren“, um ein Backup zu prüfen.
+Import prüfen
+Alle neuen wählen
+Alle Konflikte überspringen
+Alle Konflikte kopieren
+Alle Konflikte aktualisieren
+Alle überspringen
+deinem persönlichen Tresor
+einer Organisation
+Zum Aktualisieren vorhandener Einträge JSON verwenden
+Aktualisierung nicht möglich: Der Backup-Eintrag ist unvollständig
+Aktualisierung nicht möglich: Felder oder Websites lassen sich nicht sicher zuordnen
+Vorhandener Eintrag ist schreibgeschützt
+Geschützt: Aktualisieren fragt dein Master-Passwort ab
+GoVault kann diesen Eintragstyp noch nicht speichern, daher wird er übersprungen.
+Mehrere Einträge tragen diesen Namen, daher keine automatische Zuordnung. Wähle „Erstellen“, um ihn neu anzulegen.
+Im Backup archiviert; wird im Tresor erstellt, da Archiv Premium erfordert.
+Ordner
+Favorit
+Passwort-Abfrage
+Nutzername
+Allgemein
+Sprache
+Die Anzeigesprache von GoVault. „Systemstandard“ folgt der Systemsprache.
+Systemstandard
+Konto
+Konto hinzufügen…
+Mehrere Konten
+Melden Sie sich bei einem weiteren Konto an und wechseln Sie per Klick auf den Kontonamen in der Seitenleiste.
+Konto wechseln
+Konto konnte nicht gewechselt werden
+Jetzt synchronisieren
+Schlüsselableitung
+Letzte Synchronisierung
+Noch nicht synchronisiert
+Durch Abmelden wird der lokale Tresor-Cache entfernt.
+Sicherheit
+Automatisch sperren
+Sperrt den Tresor nach einer Zeit ohne Aktivität.
+Bei Ruhezustand oder Bildschirmsperre sperren
+Sperrt den Tresor, wenn dein Mac in den Ruhezustand geht oder der Bildschirm gesperrt wird.
+Backup
+Verschlüsseltes Backup exportieren
+Eine Bitwarden-kompatible JSON-Datei, geschützt durch ein eigenes Passwort.
+Exportieren…
+Backup importieren
+Bitwarden-JSON- oder CSV-Exporte. Prüfe jeden Eintrag vor Änderungen.
+Importieren…
+Datenschutz
+Website-Symbole anzeigen
+Lädt Website-Symbole von deinem Vaultwarden-Server.
+Symbol-Cache
+Entfernt heruntergeladene Website-Symbole von diesem Gerät.
+Symbol-Cache leeren
+Symbol-Cache geleert
+Symbol-Cache konnte nicht geleert werden
+Zwischenablage
+Kopierte Geheimnisse löschen
+Leert die Zwischenablage, wenn sie den kopierten Wert noch enthält.
+Private Zwischenablage
+Markiert Geheimnisse, sodass Zwischenablage-Manager sie überspringen.
+Aktiv
+Menüleiste
+Infoleiste
+Menüleisten-Symbol anzeigen
+Infoleisten-Symbol anzeigen
+GoVault über die Menüleiste öffnen, synchronisieren oder sperren.
+GoVault über die Infoleiste öffnen, synchronisieren oder sperren.
+Bei Anmeldung starten
+Startet GoVault automatisch beim Anmelden.
+Dock-Symbol ausblenden
+GoVault nur in der Menüleiste anzeigen.
+Aktiviere zuerst das Menüleisten-Symbol, damit GoVault erreichbar bleibt.
+Über
+(Entwicklung)
+Updates sind signiert und werden automatisch installiert.
+Nach Updates suchen
+Zum Aktualisieren neu starten
+SSH-Agent
+SSH-Agent aktivieren
+Stellt SSH-Schlüssel aus dem entsperrten Tresor bereit. Schlüssel mit Master-Passwort-Abfrage werden nicht bereitgestellt.
+SSH-Signatur erlauben?
+Ein SSH-Agent-Client möchte mit diesem Tresorschlüssel signieren. Erlauben Sie dies nur, wenn Sie die Anfrage erwartet haben.
+Ablehnen
+Einmal erlauben
+Tresorsperre beachten
+Wenn deaktiviert, vor jeder Signatur nachfragen. Wenn aktiviert, bei entsperrtem Tresor signieren und bei gesperrtem Tresor für passende Anfragen zum Entsperren auffordern. Öffentliche Schlüssel bleiben für lokale Agent-Clients auch bei gesperrtem Tresor verfügbar.
+Tresor entsperren, um diese SSH-Signaturanfrage zu genehmigen
+Socket
+SSH_AUTH_SOCK kopieren
+Ein anderer Prozess verwendet diesen Socket bereits.
+Der Socket-Pfad existiert und ist kein Socket.
+Unix-Sockets werden auf diesem System nicht unterstützt.
+Befehlszeile
+Befehlszeilentool gv
+Nutze deinen Tresor im Terminal und in Skripten mit Bitwarden-CLI-Befehlen. Die Installation legt einen Link unter /usr/local/bin/gv an.
+Diese Kopie von GoVault enthält den Befehl gv nicht.
+Um den Befehl gv für alle Benutzer dieses Mac zu installieren, verwende die signierte GoVault-Version im Ordner „Programme“.
+Installieren
+Reparieren
+Deinstallieren
+GoVault möchte den Befehl gv in /usr/local/bin ändern.
+Der Befehl gv wurde inzwischen geändert. Prüfe den Status und versuche es erneut.
+Befehl gv konnte nicht geändert werden
+Touch ID auf diesem Mac nicht verfügbar – kopple eine Touch ID-Tastatur oder richte es in den Systemeinstellungen ein.
+Nach dem ersten Entsperren von GoVault verwenden Sie bis zum Beenden Ihre Windows-PIN, Ihr Gesicht oder Ihren Fingerabdruck.
+Funktioniert auch nach einem Neustart von GoVault.
+Entsperre mit deinem Master-Passwort, um Windows Hello erneut einzurichten.
+Windows Hello ist nicht verfügbar. Prüfe die Windows-Anmeldeoptionen.
+Speichert einen geschützten Schlüssel im System-Schlüsselbund zum schnellen Entsperren.
+Hardware-Schutz: macOS gibt den Schlüssel erst nach Touch ID frei.
+Automatisch abfragen
+GoVault öffnen
+Nach Updates suchen…
+Jetzt synchronisieren
+Jetzt sperren
+GoVault beenden
+Bearbeiten
+Fenster
+Dieses Konto erfordert Zwei-Faktor-Authentifizierung.
+Ungültige E-Mail oder falsches Master-Passwort.
+Server nicht erreichbar. Prüfe Verbindung und Server-URL.
+GoVault kann dieses Verschlüsselungsformat nicht öffnen. Aktualisiere GoVault oder nutze den Bitwarden-Web-Tresor.
+GoVault konnte die Sicherheitsinformationen des Tresors nicht prüfen. Melde dich erneut an oder prüfe das Konto im Web-Tresor.
+Anmeldung erfolgreich, aber der Tresor konnte nicht geladen werden. Prüfe die Verbindung und melde dich mit einem neuen Code an.
+Anmeldung erfolgreich, aber GoVault konnte das Konto nicht speichern. Prüfe Speicherplatz und Berechtigungen und melde dich erneut an.
+Der Server hat auf eine andere Adresse weitergeleitet; GoVault folgt keinen Weiterleitungen.
+Der Server konnte diesen Eintrag nicht finden. Synchronisiere und versuche es erneut.
+Dieser Eintrag wurde auf einem anderen Gerät geändert. Synchronisiere und versuche es erneut.
+Dieser Server unterstützt kein Archiv. Erfordert Vaultwarden 1.36 oder neuer.
+Das Archiv erfordert eine Premium-Mitgliedschaft.
+Deine Konto-ID konnte vom Server nicht bestätigt werden. Synchronisiere und versuche es erneut.
+Der Server hat die Änderung nicht bestätigt. GoVault hat synchronisiert, um den aktuellen Stand anzuzeigen.
+Einträge im Papierkorb können nicht archiviert werden. Stelle den Eintrag zuerst wieder her.
+Der Tresor ist gesperrt. Entsperre ihn und versuche es erneut.
+Du bist nicht angemeldet.
+Dieser Eintrag ist nicht mehr in deinem Tresor.
+Dieser Ordner ist nicht mehr in deinem Tresor.
+Dieser Eintrag ist schreibgeschützt.
+GoVault kann die Einträge dieser Organisation nicht lesen. Synchronisiere und versuche es erneut.
+Dieser Anhang ist nicht mehr im Eintrag vorhanden.
+Deine Organisation blendet die Geheimnisse dieses Eintrags aus.
+Der Server verlangt einen Anhang-Upload, den GoVault nicht unterstützt.
+Die gespeicherte Anmeldung gehört zu einem anderen Server als diese Tresorkopie. Melde dich erneut an.
+Diese Anmeldung gehört zu einem anderen Konto als der Tresor auf diesem Gerät. Melde dich zuerst ab, um das Konto zu wechseln.
+Dieses SSO-Konto hat noch kein Master-Passwort. Lege zuerst im Web-Tresor eines fest.
+Deine Organisation erfordert das Zurücksetzen des Master-Passworts. Setze es zuerst im Web-Tresor zurück.
+SSO mit Key Connector wird noch nicht unterstützt.
+SSO mit Trusted Device Encryption wird noch nicht unterstützt.
+Der lokale SSO-Callback-Listener konnte nicht gestartet werden (Ports 8065–8070 sind belegt).
+Der SSO-Callback konnte nicht überprüft werden. Versuche dich erneut anzumelden.
+Das Konto hat sich seit der Bestätigung geändert. Versuche es erneut.
+Der Server hat die Änderung, aber die lokale Kopie konnte nicht aktualisiert werden. Synchronisiere zum Aktualisieren.
+Dieser Eintrag enthält verschlüsselte Daten, die GoVault nicht auf einen neuen Schlüssel kopieren kann.
+Dieser Eintrag hat ein Format, das GoVault noch nicht lesen kann.
+Der Eintrag wurde nach der Importprüfung geändert. Prüfe ihn erneut.
+Zum Aktualisieren dieses geschützten Eintrags ist dein Master-Passwort erforderlich.
+GoVault kann diesen Eintragstyp noch nicht speichern.
+GoVault kann nicht erkennen, welchen vorhandenen Einträgen die Backup-Einträge entsprechen.
+Ein Passkey konnte nicht entschlüsselt werden.
+Das Backup-Passwort ist falsch.
+Das verschlüsselte Backup wäre zu groß für den erneuten Import in GoVault.
+Einträge sortieren
+Name A–Z
+Name Z–A
+Geändert, neueste zuerst
+Geändert, älteste zuerst
+Server
+Selbst gehostet
+bitwarden.com (US)
+bitwarden.eu (EU)
+Erscheinungsbild
+GoVault hell oder dunkel anzeigen oder dem System folgen.
+System
+Hell
+Dunkel
+Hat einen Passkey
+Doppelte Zugangsdaten
+In Ordner…
+In Papierkorb…
+Du kannst Einträge aus dem Papierkorb wiederherstellen, bis sie dauerhaft gelöscht werden.
+Dies kann nicht rückgängig gemacht werden. Die Einträge werden von allen Geräten entfernt.
+Verschieben
+Offline. Verbinde dich erneut, um diese Einträge zu ändern.
+Tresoreinträge
+Duplikate
+Verschieben nicht abgeschlossen
+Abgelaufene Karte
+Schwaches Passwort
+`)
 
-// textsEs are the messages without arguments in es.
-var textsEs = i18n.NewTexts("Atajo global para mostrar u ocultarGrabar atajoPulsa una combinación (Esc para cancelar)Esperando el registro del atajo…Atajo ya en usoAtajo no compatibleCancelarGuardarEliminarQuitarEditarRestaurarVerificarCopiarDeshacerNunca—EntradaNota seguraTarjetaIdentidadClave SSHCuenta bancariaLicencia de conducirPasaporteCuentas bancariasLicencias de conducirPasaportesNombre del bancoTitular de la cuentaTipo de cuentaNúmero de cuentaNúmero de rutaNúmero de sucursalPINCódigo SWIFTIBANTeléfono del bancoNombreSegundo nombreApellidosFecha de nacimientoPaís de expediciónEstado de expediciónFecha de expediciónFecha de vencimientoAutoridad emisoraClase de licenciaSexoLugar de nacimientoNacionalidadTipo de pasaporteNúmero de identificación nacionalCuenta corrienteCuenta de ahorrosCertificado de depósitoLínea de créditoInversión / corretajeMercado monetarioOtroElementoEntradasTarjetasIdentidadesNotas segurasClaves SSHIniciar sesión en GoVaultConéctate a tu servidor Bitwarden o Vaultwarden.URL del servidorCorreo electrónicoContraseña maestraContraseña maestraObligatorionombre@ejemplo.comEste servidor no usa HTTPS. Tu contraseña maestra y los datos de tu caja fuerte se envían sin cifrar; úsalo solo en una red de confianza.Iniciar sesiónVolver a desbloquearCifrado de extremo a extremo. Tu contraseña maestra nunca sale de este dispositivo.La URL del servidor, el correo electrónico y la contraseña maestra son obligatorios.Iniciar sesión con SSOoSe requiere la URL del servidor para iniciar sesión con SSO.Completa el inicio de sesión en tu navegadorCompleta el inicio de sesión único en la ventana del navegador que se abrió y vuelve a GoVault.No se pudo abrir el navegador. Configura un navegador predeterminado e intenta iniciar sesión de nuevo.Volver a abrir el navegadorMostrar u ocultar contraseñaVerificación en dos pasosIntroduce el código enviado a tu correo electrónico.Introduce el código de 6 dígitos de tu app de autenticación.Inserta tu YubiKey y tócala.Método de verificaciónApp de autenticaciónCorreo electrónicoYubiKeyDuoDuo (Organización)FIDO U2FClave de acceso / WebAuthnDispositivo recordadoCódigo de verificaciónRecordar este dispositivoVolver a iniciar sesiónEnviar códigoReenviar códigoLa autenticación en dos pasos protege tu caja fuerte incluso si se filtra tu contraseña.Introduce el código de verificación.Código de verificación no válido. Compruébalo e inténtalo de nuevo.Toca tu YubiKey para introducir su código.Ese no es un código de una YubiKey. Toca tu YubiKey para introducir uno nuevo.El servidor no aceptó este código de YubiKey. Toca tu YubiKey de nuevo para introducir uno nuevo.Esta YubiKey no está registrada en tu cuenta. Usa una YubiKey que hayas añadido en los ajustes web de tu caja fuerte.Se envió un código de verificación a tu correo electrónico.Verifica tu identidadCódigo de verificación no válido o caducado. Compruébalo o elige “Reenviar código” para obtener uno nuevo.Bitwarden pide este código en cada dispositivo nuevo para cuentas sin autenticación en dos pasos.GoVault está bloqueadoDesbloquearo usa tu contraseña maestraContraseña de la aplicaciónDesbloquea GoVault en este dispositivo.Configurar…Cambiar…DesactivarConfirma con tu contraseña maestra para configurar el desbloqueo.Confirma con tu contraseña maestra para desactivarlo.Usa de 6 a 128 caracteres, al menos 6 sin contar los espacios de los extremos. Puedes usar solo dígitos.Confirmar contraseña de la aplicaciónLas entradas deben coincidir.Introduce la contraseña de la aplicación.Contraseña de la aplicación incorrecta.Desactivada tras cinco intentos fallidos. Usa tu contraseña maestra.Desbloqueo no disponible. Reinténtalo o usa tu contraseña maestra.Se necesita acceso al almacén de credenciales del sistema.o usa la contraseña de la aplicaciónUsar contraseña de la aplicaciónSolo hasta cerrar GoVault.Disponible incluso después de reiniciar.Desbloquear con la contraseña de la aplicación después de reiniciar. Un PIN corto no tiene protección por hardware contra intentos de adivinación.Cerrar sesión o cambiar cuenta…Cerrar sesión o cambiar cuentaLas cajas fuertes bloqueadas permanecen cifradas en este dispositivo.Introduce tu contraseña maestra.BiometríaDesbloquear GoVaultdesbloquear GoVaultClave biométrica guardada no disponible. Desbloquea con tu contraseña maestra.Clave biométrica dañada. Desbloquea con tu contraseña maestra.Clave biométrica no válida. Desbloquea con tu contraseña maestra.Error de autenticación biométrica. Introduce tu contraseña maestra.Llavero no disponibleNo se puede acceder al llavero del sistema.No se pudo desactivar el desbloqueo biométricoNo se pudo activar el desbloqueo biométricoCaja fuerte bloqueadaBloqueado automáticamente por inactividad.¿Cerrar sesión en GoVault?Se eliminarán de este dispositivo la caché cifrada local de la caja fuerte y la clave biométrica guardada.Cerrar sesiónSesión cerradaAtrásAdelanteBuscar en la caja fuerteBorrar búsquedaSin conexiónSincronizar ahoraBloquear caja fuerteNuevo elementoTodosFavoritosCategoríasCarpetasNueva carpetaColeccionesAsignar a colecciónPropietarioPersonalMover a la organizaciónLos miembros de la colección podrían acceder a las contraseñas, su historial, los campos personalizados, las claves de acceso y los archivos adjuntos. No podrás devolver los elementos transferidos a tu bóveda personal.Tras el traslado, esta colección podría ocultarte las contraseñas y otros datos secretos.Introduce tu contraseña maestra para realizar la transferencia.Elemento guardado, pero no se actualizaron las coleccionesSelecciona al menos una colección con permiso de escritura.Esta colección es de solo lectura.Esta colección ya no está disponible. Sincroniza e inténtalo de nuevo.No puedes cambiar el propietario de esta forma.El elemento o uno de sus adjuntos no tiene una clave de cifrado propia. No se puede transferir con los adjuntos.El elemento o sus colecciones han cambiado. Sincroniza e inténtalo de nuevo.HerramientasGeneradorSalud de la cajaArchivoPapeleraAjustesImportarSin carpetaColecciónCarpetaAcciones de carpetaRenombrar carpeta…Eliminar carpetaCambiar tamaño del panelSincronizando…Sync pendienteSin conexión · caché localSesión caducadaSincronizadoahora mismoInicia sesión de nuevo para sincronizar. Mientras tanto tu caja fuerte está disponible sin conexión.Sesión caducada — tu caja fuerte en caché sigue siendo legible. Inicia sesión de nuevo para reanudar la sincronización.No se pudo guardar tu inicio de sesión. Inicia sesión de nuevo para que GoVault pueda sincronizar tras bloquearse.Iniciar sesión de nuevoLos elementos de la papelera se pueden restaurar.Vaciar papeleraEn TodosBuscar en todoSin resultadosLa papelera está vacíaNo hay elementosLos elementos que elimines aparecen aquí.Elige “Nuevo elemento” para añadir tu primera entrada.Ningún elemento seleccionadoElige un elemento de la lista para ver sus detalles.BuscarNuevo elementoBloquearCopiar usuarioCopiar contraseñaCopiar código de verificaciónCopiar clave públicaEliminar permanentemente…Añadir a favoritosQuitar de favoritosClonarArchivarDesarchivarMover a la papeleraUsuarioContraseñaOculto por tu organizaciónMostrar contraseñaCopiar contraseñaCopiar usuarioCredencialesSitio webAbrir sitio webCopiar sitio webSitios webCoincidencia de URIPredeterminadoDominio baseHostEmpieza porExactaExpresión regularNuncaModo desconocidoTitular de la tarjetaCopiar titularNúmero de tarjetaMostrar número de tarjetaCopiar número de tarjetaCaducidadCopiar caducidadCódigo de seguridadMarcaDetalles de la tarjetaNombre completoEmpresaTeléfonoPersonalDirecciónCopiar direcciónNº de seguridad socialNº de pasaporteNúmero de licenciaDocumentosCampos personalizadosNotasHuella digitalCopiar huella digitalClave públicaCopiar clave públicaClave privadacontraseña anteriorSolo lecturaPedir contraseñaEn la papeleraArchivadoEliminar permanentementeClonar elementoTiempo restanteMostrar código de verificaciónCopiar código de verificaciónTARJETATITULARCADUCAContraseña copiadaUsuario copiadoCódigo de verificación copiadoClave pública copiadaSitio web copiadoTitular copiadoNúmero de tarjeta copiadoCaducidad copiadaCódigo de seguridad copiadoNombre completo copiadoEmpresa copiadaCorreo electrónico copiadoTeléfono copiadoDirección copiadaNº de seguridad social copiadoNº de pasaporte copiadoNúmero de licencia copiadoHuella digital copiadaClave privada copiadaContraseña anterior copiadaContraseña generada copiadaError al copiarOculto del historial del portapapelesVerificación de contraseña maestraLa verificación de contraseña maestra no está disponible.Contraseña maestra incorrecta.¿Descartar cambios sin guardar?Tus cambios en este elemento no se han guardado.Seguir editandoDescartarEl nombre es obligatorio.No se puede guardar sin conexión.Elemento guardadoError al guardarElemento modificado en otro dispositivoEste elemento se actualizó en otro lugar desde tu última sincronización. Recarga la última versión para evitar sobrescribir cambios.Recargar versiónGuardado en el servidor, pero no se pudo actualizar la copia en este dispositivo.SincronizarError al actualizarFavorito actualizadoError al mover a la papeleraMovido a la papeleraError al archivarError al desarchivarElemento archivadoElemento desarchivadoError al restaurarElemento restaurado¿Eliminar permanentemente?Error al eliminarEliminado permanentemente¿Vaciar la papelera?Error al vaciar la papeleraPapelera vaciadaLas claves de acceso no se copianLa copia incluye los datos de acceso sin la clave de acceso.Renombrar carpetaNombre de la carpetaEl nombre de la carpeta es obligatorio.Carpeta guardada¿Eliminar carpeta?Error al eliminar la carpetaCarpeta eliminadaInicia sesión de nuevo para reanudar la sincronización.Mostrando caja fuerte en caché.Error de sincronizaciónCaja fuerte sincronizadaCambios sin guardarSin cambiosElementoTipoNombreFavoritoVolver a pedir contraseña maestraAñadir una notaGenerar contraseñaAutenticadorURI otpauth:// o clave de configuraciónQuitar sitio webAñadir sitio webTitularNombre en la tarjetaVisa, Mastercard, Amex…NúmeroMMAAAACVVNombreApellidos+34 612 345 678CalleCalle Mayor 12CiudadProvincia / CPProvinciaCódigo postalPaísGenerar clave Ed25519TextoOcultoNombre del campoValorQuitar campoAñadir campoClave de accesoSe quitará al guardarQuitar clave de acceso¿Quitar clave de acceso?Ya no podrás iniciar sesión con esta clave de acceso.Guardada en este elementoAdjuntosAdjuntar archivoAdjuntarError al descargarAdjunto guardadoNo se pudo abrir el archivoArchivo demasiado grandeLos adjuntos tienen un límite de 100 MiB.Error al subirArchivo adjuntado¿Eliminar adjunto?Adjunto eliminadoContraseñaFrase de contraseñaDébilAceptableFuerteMuy fuerteRegenerarUsar contraseñaLongitudCaracteresMayúsculasMinúsculasNúmerosSímbolosEvitar caracteres ambiguosExcluye l, 1, I, O y 0PalabrasOpcionesSeparador de palabrasSe coloca entre cada palabraInicial en mayúsculaCorrect-Horse-BatteryIncluir un númeroAñade un dígito a una palabraGenerar nombre de usuarioPalabra aleatoriaCorreo con signo +Correo comodínInicial en mayúsculaAñade cuatro dígitosEl correo enviado a la dirección generada llega aquíDominioConfigurado para aceptar correo de cualquier direcciónIntroduce una dirección de correoIntroduce tu dominio comodínUsar nombre de usuarioReutilizadasDébilesTarjetas por caducarHTTP inseguroNo hay problemas en esta categoría.Todo correctoNo hay contraseñas reutilizadas o débiles, tarjetas por caducar ni sitios inseguros.Contraseñas reutilizadasContraseñas débilesSitios web insegurosComprobado solo en este dispositivo. No se envía nada a ningún servidor.Contraseña comúnSobre todo una secuencia o caracteres repetidosUsa un solo tipo de carácterFácil de adivinarContraseña de copiaProteger tu copia de seguridadIntroduce la contraseña con la que se exportó esta copia de seguridad.Elige una contraseña para la copia cifrada. No se podrá recuperar si la olvidas.Contraseña de copiaConfirmar contraseñaExportarDescifrarLas contraseñas no coinciden.Error al exportarCopia cifrada guardadaGuarda esta contraseña en un lugar seguro; no se puede recuperar.Importar copia de seguridadImportarError al importarIntroduce la contraseña de la copia.Contraseña de copia incorrecta.Este archivo no es una exportación CSV válida de Bitwarden.Esto no es una exportación JSON de Bitwarden.Esta copia está bloqueada a su cuenta. Expórtala de nuevo como archivo protegido con contraseña.CrearCrear copiaActualizar existenteOmitirNinguna importación en cursoElige “Importar copia de seguridad” en Ajustes para revisar una copia.Revisar importaciónSeleccionar nuevosOmitir conflictosCopiar conflictosActualizar conflictosOmitir todotu caja fuerte personaluna organizaciónusa JSON para actualizar los elementos existentesno se puede actualizar: el elemento de copia está incompletono se puede actualizar: sus campos o sitios web no pueden emparejarse con seguridadel elemento existente es de solo lecturaprotegido: actualizar solicita tu contraseña maestraGoVault aún no puede guardar este tipo de elemento, por lo que se omite.Varios elementos tienen este nombre y no se puede emparejar con ninguno. Elige “Crear” para añadirlo como nuevo.Archivado en la copia; se crea en tu caja fuerte porque el archivo requiere suscripción Premium.CarpetaFavoritoPedir contraseñaUsuarioGeneralIdiomaIdioma que muestra GoVault. “Predeterminado del sistema” sigue el idioma del sistema.Predeterminado del sistemaCuentaAñadir cuenta…Varias cuentasInicia sesión en otra cuenta y cambia entre ellas haciendo clic en el nombre de la cuenta en la barra lateral.Cambiar de cuentaNo se pudo cambiar de cuentaSincronizar ahoraDerivación de claveÚltima sincronizaciónAún no sincronizadoCerrar sesión elimina la caché local de la caja fuerte.SeguridadBloqueo automáticoBloquea la caja fuerte tras un periodo de inactividad.Bloquear al reposar o bloquear pantallaBloquea la caja fuerte cuando tu Mac entra en reposo o se bloquea la pantalla.Copia de seguridadExportar copia cifradaArchivo JSON compatible con Bitwarden protegido con una contraseña que elijas.Exportar…Importar copia de seguridadExportaciones de Bitwarden en JSON o CSV. Revisa cada elemento antes de cambiar nada.Importar…PrivacidadMostrar iconos de sitios webObtiene iconos de sitios desde tu servidor Vaultwarden.Caché de iconosElimina los iconos de sitios descargados de este dispositivo.Borrar caché de iconosCaché de iconos borradaNo se pudo borrar la caché de iconosPortapapelesBorrar secretos copiadosBorra el portapapeles si aún contiene el valor copiado.Portapapeles privadoMarca los secretos para que los gestores de portapapeles los omitan.ActivoBarra de menúsBandejaMostrar icono en barra de menúsMostrar icono en bandejaAbre, sincroniza o bloquea GoVault desde la barra de menús.Abre, sincroniza o bloquea GoVault desde la bandeja del sistema.Abrir al iniciar sesiónInicia GoVault automáticamente al iniciar sesión.Ocultar icono del DockMantener GoVault solo en la barra de menús.Activa primero el icono de la barra de menús para mantener accesible GoVault.Acerca de(desarrollo)Las actualizaciones están firmadas y se instalan automáticamente.Buscar actualizacionesAgente SSHActivar agente SSHSirve claves SSH desde la caja fuerte desbloqueada. Las claves con petición de contraseña maestra no se sirven.¿Permitir la firma SSH?Un cliente del agente SSH solicita firmar con esta clave de la bóveda. Permítelo solo si esperabas esta solicitud.DenegarPermitir una vezSeguir el bloqueo de la bóvedaSi se desactiva, se pide permiso antes de cada firma. Si se activa, se firma con la bóveda desbloqueada y se pide desbloquearla cuando una solicitud coincide con una clave. Las claves públicas siguen disponibles para los clientes locales del agente mientras la bóveda está bloqueada.Desbloquea la bóveda para aprobar esta solicitud de firma SSHSocketCopiar SSH_AUTH_SOCKOtro proceso ya está usando este socket.La ruta del socket existe y no es un socket.Los sockets Unix no son compatibles en este sistema.Línea de comandosHerramienta de línea de comandos gvUsa tu caja fuerte desde Terminal y scripts con comandos de Bitwarden CLI. Al instalar se añade un enlace en /usr/local/bin/gv.Esta copia de GoVault no incluye el comando gv.Para instalar el comando gv para todos los usuarios de este Mac, usa la versión firmada de GoVault en la carpeta Aplicaciones.InstalarRepararDesinstalarGoVault quiere cambiar el comando gv en /usr/local/bin.El comando gv cambió mientras tanto. Revisa su estado e inténtalo de nuevo.No se pudo cambiar el comando gvTouch ID no está disponible en este Mac — enlaza un teclado con Touch ID o configúralo en Ajustes del Sistema.Tras desbloquear GoVault una vez en cada inicio, puedes usar tu PIN de Windows, tu rostro o tu huella.Funciona después de cerrar y volver a abrir GoVault.Desbloquea con tu contraseña maestra para volver a configurar Windows Hello.Windows Hello no está disponible. Revisa las opciones de inicio de sesión de Windows.Guarda una clave envuelta en el llavero del sistema para desbloquear rápido.Protección por hardware: macOS solo libera la clave tras Touch ID.Solicitar automáticamenteAbrir GoVaultBuscar actualizaciones…Sincronizar ahoraBloquear ahoraSalir de GoVaultEdiciónVentanaEsta cuenta requiere autenticación en dos pasos.Correo electrónico o contraseña maestra no válidos.Servidor inaccesible. Comprueba tu conexión y la URL del servidor.GoVault no puede abrir este formato de cifrado. Actualiza GoVault o usa la caja fuerte web de Bitwarden.GoVault no pudo verificar la información de seguridad de la caja fuerte. Vuelve a iniciar sesión o revisa la cuenta en la web.Se inició sesión, pero no se pudo cargar la caja fuerte. Comprueba la conexión e inicia sesión con un código nuevo.Se inició sesión, pero GoVault no pudo guardar la cuenta. Revisa el almacenamiento y los permisos locales y vuelve a iniciar sesión.El servidor redirigió a otra dirección; GoVault no sigue redirecciones.El servidor no encontró este elemento. Sincroniza e inténtalo de nuevo.Este elemento cambió en otro dispositivo. Sincroniza e inténtalo de nuevo.Este servidor no admite Archivo. Requiere Vaultwarden 1.36 o posterior.El archivo requiere una suscripción Premium.No se pudo confirmar tu ID de cuenta con el servidor. Sincroniza e inténtalo de nuevo.El servidor no confirmó el cambio. GoVault sincronizó para mostrar dónde está el elemento.Los elementos de la papelera no pueden archivarse. Restaura el elemento primero.La caja fuerte está bloqueada. Desbloquéala e inténtalo de nuevo.No has iniciado sesión.Este elemento ya no está en tu caja fuerte.Esta carpeta ya no está en tu caja fuerte.Este elemento es de solo lectura.GoVault no puede leer los elementos de esta organización. Sincroniza e inténtalo de nuevo.Este adjunto ya no está en el elemento.Tu organización oculta los secretos de este elemento.El servidor solicitó una carga de adjunto no compatible con GoVault.El inicio de sesión guardado pertenece a un servidor distinto al de esta copia. Inicia sesión de nuevo.Esto inicia sesión en una cuenta distinta a la de la caja fuerte en este dispositivo. Para cambiar de cuenta, cierra sesión primero.Esta cuenta SSO aún no tiene contraseña maestra. Configura una primero en la caja fuerte web.Tu organización requiere restablecer la contraseña maestra. Restablécela primero en la caja fuerte web.SSO con Key Connector aún no es compatible.SSO con cifrado de dispositivo de confianza aún no es compatible.No se pudo iniciar la escucha local de SSO (los puertos 8065–8070 están en uso).No se pudo verificar la respuesta de SSO. Intenta iniciar sesión de nuevo.La cuenta cambió desde que se confirmó. Inténtalo de nuevo.El servidor tiene el cambio, pero no se pudo actualizar la copia en este dispositivo. Sincroniza para actualizarla.Este elemento contiene datos cifrados que GoVault no puede copiar a una nueva clave.Este elemento tiene un formato que GoVault aún no puede leer.El elemento cambió después de revisar la importación. Revísala de nuevo.Actualizar este elemento protegido requiere tu contraseña maestra.GoVault aún no puede guardar este tipo de elemento.GoVault no puede determinar a qué elementos existentes corresponden los de la copia.No se pudo descifrar una clave de acceso.La contraseña de la copia de seguridad es incorrecta.La copia cifrada sería demasiado grande para volver a importarla en GoVault.Ordenar elementosNombre A–ZNombre Z–AModificado, más recientesModificado, más antiguosServidorAutoalojadobitwarden.com (US)bitwarden.eu (EU)AspectoMuestra GoVault en modo claro u oscuro, o sigue el sistema.SistemaClaroOscuroTiene clave de accesoEntradas duplicadasMover a carpeta…Mover a la papelera…Puedes restaurar los elementos de la papelera hasta que los elimines permanentemente.Esto no se puede deshacer. Los elementos se eliminan de todos los dispositivos.MoverSin conexión. Vuelve a conectarte para cambiar estos elementos.Elementos de la caja fuerteDuplicadosEl traslado no finalizóTarjeta caducadaContraseña débil",
-	[]uint16{
-		35, 12, 42, 34, 15, 19, 8, 7, 8, 6, 6, 9, 9, 6, 8, 5,
-		3, 7, 11, 7, 9, 9, 15, 20, 9, 17, 21, 10, 16, 20, 14, 17,
-		15, 19, 3, 13, 4, 19, 6, 14, 9, 19, 20, 21, 20, 20, 17, 17,
-		4, 19, 12, 17, 35, 16, 17, 24, 18, 22, 17, 4, 8, 8, 8, 11,
-		13, 10, 26, 49, 16, 19, 19, 19, 11, 18, 140, 15, 20, 84, 86, 23,
-		1, 61, 45, 98, 104, 27, 29, 26, 54, 63, 29, 24, 21, 19, 7, 3,
-		19, 8, 26, 21, 24, 25, 24, 14, 16, 90, 38, 72, 43, 79, 99, 119,
-		63, 21, 115, 99, 23, 11, 28, 29, 39, 13, 10, 10, 66, 54, 105, 39,
-		29, 43, 41, 69, 68, 59, 38, 34, 26, 41, 151, 34, 31, 69, 33, 10,
-		19, 19, 80, 65, 68, 70, 21, 43, 47, 44, 21, 43, 28, 109, 14, 15,
-		6, 8, 24, 16, 13, 17, 20, 14, 5, 9, 11, 8, 13, 11, 20, 11,
-		8, 24, 223, 92, 64, 58, 60, 35, 73, 47, 112, 77, 12, 9, 16, 7,
-		8, 7, 8, 11, 10, 7, 19, 20, 16, 25, 16, 14, 29, 16, 12, 11,
-		103, 125, 116, 24, 49, 15, 8, 14, 14, 24, 16, 42, 59, 29, 52, 6,
-		14, 8, 14, 18, 31, 21, 27, 19, 19, 6, 8, 11, 19, 7, 11, 27,
-		19, 18, 14, 12, 9, 15, 16, 10, 19, 14, 12, 4, 11, 6, 18, 5,
-		16, 21, 14, 18, 26, 25, 9, 16, 20, 5, 22, 15, 7, 9, 8, 10,
-		17, 23, 16, 19, 10, 21, 5, 14, 21, 14, 21, 13, 20, 12, 17, 14,
-		9, 24, 15, 15, 32, 31, 7, 7, 6, 19, 15, 32, 22, 17, 15, 26,
-		17, 28, 23, 15, 27, 17, 18, 31, 24, 27, 22, 21, 28, 28, 15, 37,
-		36, 60, 31, 32, 48, 15, 9, 25, 34, 17, 16, 39, 137, 17, 81, 11,
-		19, 20, 28, 20, 17, 20, 18, 21, 18, 19, 27, 17, 25, 21, 27, 16,
-		33, 60, 17, 20, 39, 16, 19, 28, 17, 57, 32, 24, 24, 19, 11, 8,
-		4, 6, 8, 34, 16, 19, 12, 40, 16, 17, 7, 20, 25, 7, 2, 4,
-		3, 6, 9, 15, 5, 14, 6, 14, 9, 14, 5, 21, 5, 6, 16, 5,
-		12, 13, 15, 22, 22, 25, 55, 25, 8, 16, 8, 18, 16, 27, 24, 42,
-		14, 17, 19, 17, 11, 20, 6, 9, 6, 10, 9, 16, 8, 10, 11, 11,
-		8, 9, 26, 22, 8, 8, 21, 28, 21, 21, 18, 31, 25, 17, 18, 15,
-		21, 22, 54, 7, 55, 34, 29, 22, 12, 8, 20, 13, 36, 13, 86, 25,
-		21, 20, 74, 18, 47, 29, 18, 20, 30, 72, 82, 20, 21, 8, 9, 30,
-		17, 22, 66, 27, 8, 17, 37, 32, 61, 46, 99, 5, 11, 20, 6, 29,
-		74, 20, 18, 17, 17, 21, 11, 23, 17, 49, 61, 83, 40, 53, 73, 117,
-		97, 7, 8, 17, 7, 7, 6, 89, 26, 6, 17, 14, 111, 17, 28, 17,
-		20, 23, 20, 57, 9, 19, 54, 39, 78, 18, 22, 79, 11, 27, 85, 11,
-		10, 28, 55, 16, 61, 23, 24, 37, 12, 24, 56, 20, 68, 6, 15, 7,
-		32, 24, 60, 64, 24, 51, 22, 44, 78, 9, 12, 67, 22, 10, 18, 113,
-		24, 116, 7, 16, 31, 287, 62, 6, 20, 41, 44, 52, 18, 36, 128, 47,
-		127, 8, 7, 11, 55, 77, 32, 114, 102, 53, 77, 87, 77, 67, 26, 13,
-		25, 17, 14, 16, 8, 7, 49, 54, 67, 104, 128, 120, 135, 73, 73, 76,
-		71, 45, 87, 94, 80, 68, 24, 44, 43, 33, 92, 40, 54, 69, 105, 134,
-		95, 106, 44, 66, 83, 75, 62, 115, 84, 62, 76, 67, 52, 85, 41, 54,
-		77, 17, 12, 12, 26, 25, 8, 11, 18, 17, 7, 59, 7, 5, 6, 21,
-		19, 18, 22, 85, 79, 5, 64, 27, 10, 24, 16, 18,
-	})
+// textsEs are the messages without arguments in es, one a line.
+var textsEs = i18n.NewTextLines(`
+Atajo global para mostrar u ocultar
+Grabar atajo
+Pulsa una combinación (Esc para cancelar)
+Esperando el registro del atajo…
+Atajo ya en uso
+Atajo no compatible
+Cancelar
+Guardar
+Eliminar
+Quitar
+Editar
+Restaurar
+Verificar
+Copiar
+Deshacer
+Nunca
+—
+Entrada
+Nota segura
+Tarjeta
+Identidad
+Clave SSH
+Cuenta bancaria
+Licencia de conducir
+Pasaporte
+Cuentas bancarias
+Licencias de conducir
+Pasaportes
+Nombre del banco
+Titular de la cuenta
+Tipo de cuenta
+Número de cuenta
+Número de ruta
+Número de sucursal
+PIN
+Código SWIFT
+IBAN
+Teléfono del banco
+Nombre
+Segundo nombre
+Apellidos
+Fecha de nacimiento
+País de expedición
+Estado de expedición
+Fecha de expedición
+Fecha de vencimiento
+Autoridad emisora
+Clase de licencia
+Sexo
+Lugar de nacimiento
+Nacionalidad
+Tipo de pasaporte
+Número de identificación nacional
+Cuenta corriente
+Cuenta de ahorros
+Certificado de depósito
+Línea de crédito
+Inversión / corretaje
+Mercado monetario
+Otro
+Elemento
+Entradas
+Tarjetas
+Identidades
+Notas seguras
+Claves SSH
+Iniciar sesión en GoVault
+Conéctate a tu servidor Bitwarden o Vaultwarden.
+URL del servidor
+Correo electrónico
+Contraseña maestra
+Contraseña maestra
+Obligatorio
+nombre@ejemplo.com
+Este servidor no usa HTTPS. Tu contraseña maestra y los datos de tu caja fuerte se envían sin cifrar; úsalo solo en una red de confianza.
+Iniciar sesión
+Volver a desbloquear
+Cifrado de extremo a extremo. Tu contraseña maestra nunca sale de este dispositivo.
+La URL del servidor, el correo electrónico y la contraseña maestra son obligatorios.
+Iniciar sesión con SSO
+o
+Se requiere la URL del servidor para iniciar sesión con SSO.
+Completa el inicio de sesión en tu navegador
+Completa el inicio de sesión único en la ventana del navegador que se abrió y vuelve a GoVault.
+No se pudo abrir el navegador. Configura un navegador predeterminado e intenta iniciar sesión de nuevo.
+Volver a abrir el navegador
+Mostrar u ocultar contraseña
+Verificación en dos pasos
+Introduce el código enviado a tu correo electrónico.
+Introduce el código de 6 dígitos de tu app de autenticación.
+Inserta tu YubiKey y tócala.
+Método de verificación
+App de autenticación
+Correo electrónico
+YubiKey
+Duo
+Duo (Organización)
+FIDO U2F
+Clave de acceso / WebAuthn
+Dispositivo recordado
+Código de verificación
+Recordar este dispositivo
+Volver a iniciar sesión
+Enviar código
+Reenviar código
+La autenticación en dos pasos protege tu caja fuerte incluso si se filtra tu contraseña.
+Introduce el código de verificación.
+Código de verificación no válido. Compruébalo e inténtalo de nuevo.
+Toca tu YubiKey para introducir su código.
+Ese no es un código de una YubiKey. Toca tu YubiKey para introducir uno nuevo.
+El servidor no aceptó este código de YubiKey. Toca tu YubiKey de nuevo para introducir uno nuevo.
+Esta YubiKey no está registrada en tu cuenta. Usa una YubiKey que hayas añadido en los ajustes web de tu caja fuerte.
+Se envió un código de verificación a tu correo electrónico.
+Verifica tu identidad
+Código de verificación no válido o caducado. Compruébalo o elige “Reenviar código” para obtener uno nuevo.
+Bitwarden pide este código en cada dispositivo nuevo para cuentas sin autenticación en dos pasos.
+GoVault está bloqueado
+Desbloquear
+o usa tu contraseña maestra
+Contraseña de la aplicación
+Desbloquea GoVault en este dispositivo.
+Configurar…
+Cambiar…
+Desactivar
+Confirma con tu contraseña maestra para configurar el desbloqueo.
+Confirma con tu contraseña maestra para desactivarlo.
+Usa de 6 a 128 caracteres, al menos 6 sin contar los espacios de los extremos. Puedes usar solo dígitos.
+Confirmar contraseña de la aplicación
+Las entradas deben coincidir.
+Introduce la contraseña de la aplicación.
+Contraseña de la aplicación incorrecta.
+Desactivada tras cinco intentos fallidos. Usa tu contraseña maestra.
+Desbloqueo no disponible. Reinténtalo o usa tu contraseña maestra.
+Se necesita acceso al almacén de credenciales del sistema.
+o usa la contraseña de la aplicación
+Usar contraseña de la aplicación
+Solo hasta cerrar GoVault.
+Disponible incluso después de reiniciar.
+Desbloquear con la contraseña de la aplicación después de reiniciar. Un PIN corto no tiene protección por hardware contra intentos de adivinación.
+Cerrar sesión o cambiar cuenta…
+Cerrar sesión o cambiar cuenta
+Las cajas fuertes bloqueadas permanecen cifradas en este dispositivo.
+Introduce tu contraseña maestra.
+Biometría
+Desbloquear GoVault
+desbloquear GoVault
+Clave biométrica guardada no disponible. Desbloquea con tu contraseña maestra.
+Clave biométrica dañada. Desbloquea con tu contraseña maestra.
+Clave biométrica no válida. Desbloquea con tu contraseña maestra.
+Error de autenticación biométrica. Introduce tu contraseña maestra.
+Llavero no disponible
+No se puede acceder al llavero del sistema.
+No se pudo desactivar el desbloqueo biométrico
+No se pudo activar el desbloqueo biométrico
+Caja fuerte bloqueada
+Bloqueado automáticamente por inactividad.
+¿Cerrar sesión en GoVault?
+Se eliminarán de este dispositivo la caché cifrada local de la caja fuerte y la clave biométrica guardada.
+Cerrar sesión
+Sesión cerrada
+Atrás
+Adelante
+Buscar en la caja fuerte
+Borrar búsqueda
+Sin conexión
+Sincronizar ahora
+Bloquear caja fuerte
+Nuevo elemento
+Todos
+Favoritos
+Categorías
+Carpetas
+Nueva carpeta
+Colecciones
+Asignar a colección
+Propietario
+Personal
+Mover a la organización
+Los miembros de la colección podrían acceder a las contraseñas, su historial, los campos personalizados, las claves de acceso y los archivos adjuntos. No podrás devolver los elementos transferidos a tu bóveda personal.
+Tras el traslado, esta colección podría ocultarte las contraseñas y otros datos secretos.
+Introduce tu contraseña maestra para realizar la transferencia.
+Elemento guardado, pero no se actualizaron las colecciones
+Selecciona al menos una colección con permiso de escritura.
+Esta colección es de solo lectura.
+Esta colección ya no está disponible. Sincroniza e inténtalo de nuevo.
+No puedes cambiar el propietario de esta forma.
+El elemento o uno de sus adjuntos no tiene una clave de cifrado propia. No se puede transferir con los adjuntos.
+El elemento o sus colecciones han cambiado. Sincroniza e inténtalo de nuevo.
+Herramientas
+Generador
+Salud de la caja
+Archivo
+Papelera
+Ajustes
+Importar
+Sin carpeta
+Colección
+Carpeta
+Acciones de carpeta
+Renombrar carpeta…
+Eliminar carpeta
+Cambiar tamaño del panel
+Sincronizando…
+Sync pendiente
+Sin conexión · caché local
+Sesión caducada
+Sincronizado
+ahora mismo
+Inicia sesión de nuevo para sincronizar. Mientras tanto tu caja fuerte está disponible sin conexión.
+Sesión caducada — tu caja fuerte en caché sigue siendo legible. Inicia sesión de nuevo para reanudar la sincronización.
+No se pudo guardar tu inicio de sesión. Inicia sesión de nuevo para que GoVault pueda sincronizar tras bloquearse.
+Iniciar sesión de nuevo
+Los elementos de la papelera se pueden restaurar.
+Vaciar papelera
+En Todos
+Buscar en todo
+Sin resultados
+La papelera está vacía
+No hay elementos
+Los elementos que elimines aparecen aquí.
+Elige “Nuevo elemento” para añadir tu primera entrada.
+Ningún elemento seleccionado
+Elige un elemento de la lista para ver sus detalles.
+Buscar
+Nuevo elemento
+Bloquear
+Copiar usuario
+Copiar contraseña
+Copiar código de verificación
+Copiar clave pública
+Eliminar permanentemente…
+Añadir a favoritos
+Quitar de favoritos
+Clonar
+Archivar
+Desarchivar
+Mover a la papelera
+Usuario
+Contraseña
+Oculto por tu organización
+Mostrar contraseña
+Copiar contraseña
+Copiar usuario
+Credenciales
+Sitio web
+Abrir sitio web
+Copiar sitio web
+Sitios web
+Coincidencia de URI
+Predeterminado
+Dominio base
+Host
+Empieza por
+Exacta
+Expresión regular
+Nunca
+Modo desconocido
+Titular de la tarjeta
+Copiar titular
+Número de tarjeta
+Mostrar número de tarjeta
+Copiar número de tarjeta
+Caducidad
+Copiar caducidad
+Código de seguridad
+Marca
+Detalles de la tarjeta
+Nombre completo
+Empresa
+Teléfono
+Personal
+Dirección
+Copiar dirección
+Nº de seguridad social
+Nº de pasaporte
+Número de licencia
+Documentos
+Campos personalizados
+Notas
+Huella digital
+Copiar huella digital
+Clave pública
+Copiar clave pública
+Clave privada
+contraseña anterior
+Solo lectura
+Pedir contraseña
+En la papelera
+Archivado
+Eliminar permanentemente
+Clonar elemento
+Tiempo restante
+Mostrar código de verificación
+Copiar código de verificación
+TARJETA
+TITULAR
+CADUCA
+Contraseña copiada
+Usuario copiado
+Código de verificación copiado
+Clave pública copiada
+Sitio web copiado
+Titular copiado
+Número de tarjeta copiado
+Caducidad copiada
+Código de seguridad copiado
+Nombre completo copiado
+Empresa copiada
+Correo electrónico copiado
+Teléfono copiado
+Dirección copiada
+Nº de seguridad social copiado
+Nº de pasaporte copiado
+Número de licencia copiado
+Huella digital copiada
+Clave privada copiada
+Contraseña anterior copiada
+Contraseña generada copiada
+Error al copiar
+Oculto del historial del portapapeles
+Verificación de contraseña maestra
+La verificación de contraseña maestra no está disponible.
+Contraseña maestra incorrecta.
+¿Descartar cambios sin guardar?
+Tus cambios en este elemento no se han guardado.
+Seguir editando
+Descartar
+El nombre es obligatorio.
+No se puede guardar sin conexión.
+Elemento guardado
+Error al guardar
+Elemento modificado en otro dispositivo
+Este elemento se actualizó en otro lugar desde tu última sincronización. Recarga la última versión para evitar sobrescribir cambios.
+Recargar versión
+Guardado en el servidor, pero no se pudo actualizar la copia en este dispositivo.
+Sincronizar
+Error al actualizar
+Favorito actualizado
+Error al mover a la papelera
+Movido a la papelera
+Error al archivar
+Error al desarchivar
+Elemento archivado
+Elemento desarchivado
+Error al restaurar
+Elemento restaurado
+¿Eliminar permanentemente?
+Error al eliminar
+Eliminado permanentemente
+¿Vaciar la papelera?
+Error al vaciar la papelera
+Papelera vaciada
+Las claves de acceso no se copian
+La copia incluye los datos de acceso sin la clave de acceso.
+Renombrar carpeta
+Nombre de la carpeta
+El nombre de la carpeta es obligatorio.
+Carpeta guardada
+¿Eliminar carpeta?
+Error al eliminar la carpeta
+Carpeta eliminada
+Inicia sesión de nuevo para reanudar la sincronización.
+Mostrando caja fuerte en caché.
+Error de sincronización
+Caja fuerte sincronizada
+Cambios sin guardar
+Sin cambios
+Elemento
+Tipo
+Nombre
+Favorito
+Volver a pedir contraseña maestra
+Añadir una nota
+Generar contraseña
+Autenticador
+URI otpauth:// o clave de configuración
+Quitar sitio web
+Añadir sitio web
+Titular
+Nombre en la tarjeta
+Visa, Mastercard, Amex…
+Número
+MM
+AAAA
+CVV
+Nombre
+Apellidos
++34 612 345 678
+Calle
+Calle Mayor 12
+Ciudad
+Provincia / CP
+Provincia
+Código postal
+País
+Generar clave Ed25519
+Texto
+Oculto
+Nombre del campo
+Valor
+Quitar campo
+Añadir campo
+Clave de acceso
+Se quitará al guardar
+Quitar clave de acceso
+¿Quitar clave de acceso?
+Ya no podrás iniciar sesión con esta clave de acceso.
+Guardada en este elemento
+Adjuntos
+Adjuntar archivo
+Adjuntar
+Error al descargar
+Adjunto guardado
+No se pudo abrir el archivo
+Archivo demasiado grande
+Los adjuntos tienen un límite de 100 MiB.
+Error al subir
+Archivo adjuntado
+¿Eliminar adjunto?
+Adjunto eliminado
+Contraseña
+Frase de contraseña
+Débil
+Aceptable
+Fuerte
+Muy fuerte
+Regenerar
+Usar contraseña
+Longitud
+Caracteres
+Mayúsculas
+Minúsculas
+Números
+Símbolos
+Evitar caracteres ambiguos
+Excluye l, 1, I, O y 0
+Palabras
+Opciones
+Separador de palabras
+Se coloca entre cada palabra
+Inicial en mayúscula
+Correct-Horse-Battery
+Incluir un número
+Añade un dígito a una palabra
+Generar nombre de usuario
+Palabra aleatoria
+Correo con signo +
+Correo comodín
+Inicial en mayúscula
+Añade cuatro dígitos
+El correo enviado a la dirección generada llega aquí
+Dominio
+Configurado para aceptar correo de cualquier dirección
+Introduce una dirección de correo
+Introduce tu dominio comodín
+Usar nombre de usuario
+Reutilizadas
+Débiles
+Tarjetas por caducar
+HTTP inseguro
+No hay problemas en esta categoría.
+Todo correcto
+No hay contraseñas reutilizadas o débiles, tarjetas por caducar ni sitios inseguros.
+Contraseñas reutilizadas
+Contraseñas débiles
+Sitios web inseguros
+Comprobado solo en este dispositivo. No se envía nada a ningún servidor.
+Contraseña común
+Sobre todo una secuencia o caracteres repetidos
+Usa un solo tipo de carácter
+Fácil de adivinar
+Contraseña de copia
+Proteger tu copia de seguridad
+Introduce la contraseña con la que se exportó esta copia de seguridad.
+Elige una contraseña para la copia cifrada. No se podrá recuperar si la olvidas.
+Contraseña de copia
+Confirmar contraseña
+Exportar
+Descifrar
+Las contraseñas no coinciden.
+Error al exportar
+Copia cifrada guardada
+Guarda esta contraseña en un lugar seguro; no se puede recuperar.
+Importar copia de seguridad
+Importar
+Error al importar
+Introduce la contraseña de la copia.
+Contraseña de copia incorrecta.
+Este archivo no es una exportación CSV válida de Bitwarden.
+Esto no es una exportación JSON de Bitwarden.
+Esta copia está bloqueada a su cuenta. Expórtala de nuevo como archivo protegido con contraseña.
+Crear
+Crear copia
+Actualizar existente
+Omitir
+Ninguna importación en curso
+Elige “Importar copia de seguridad” en Ajustes para revisar una copia.
+Revisar importación
+Seleccionar nuevos
+Omitir conflictos
+Copiar conflictos
+Actualizar conflictos
+Omitir todo
+tu caja fuerte personal
+una organización
+usa JSON para actualizar los elementos existentes
+no se puede actualizar: el elemento de copia está incompleto
+no se puede actualizar: sus campos o sitios web no pueden emparejarse con seguridad
+el elemento existente es de solo lectura
+protegido: actualizar solicita tu contraseña maestra
+GoVault aún no puede guardar este tipo de elemento, por lo que se omite.
+Varios elementos tienen este nombre y no se puede emparejar con ninguno. Elige “Crear” para añadirlo como nuevo.
+Archivado en la copia; se crea en tu caja fuerte porque el archivo requiere suscripción Premium.
+Carpeta
+Favorito
+Pedir contraseña
+Usuario
+General
+Idioma
+Idioma que muestra GoVault. “Predeterminado del sistema” sigue el idioma del sistema.
+Predeterminado del sistema
+Cuenta
+Añadir cuenta…
+Varias cuentas
+Inicia sesión en otra cuenta y cambia entre ellas haciendo clic en el nombre de la cuenta en la barra lateral.
+Cambiar de cuenta
+No se pudo cambiar de cuenta
+Sincronizar ahora
+Derivación de clave
+Última sincronización
+Aún no sincronizado
+Cerrar sesión elimina la caché local de la caja fuerte.
+Seguridad
+Bloqueo automático
+Bloquea la caja fuerte tras un periodo de inactividad.
+Bloquear al reposar o bloquear pantalla
+Bloquea la caja fuerte cuando tu Mac entra en reposo o se bloquea la pantalla.
+Copia de seguridad
+Exportar copia cifrada
+Archivo JSON compatible con Bitwarden protegido con una contraseña que elijas.
+Exportar…
+Importar copia de seguridad
+Exportaciones de Bitwarden en JSON o CSV. Revisa cada elemento antes de cambiar nada.
+Importar…
+Privacidad
+Mostrar iconos de sitios web
+Obtiene iconos de sitios desde tu servidor Vaultwarden.
+Caché de iconos
+Elimina los iconos de sitios descargados de este dispositivo.
+Borrar caché de iconos
+Caché de iconos borrada
+No se pudo borrar la caché de iconos
+Portapapeles
+Borrar secretos copiados
+Borra el portapapeles si aún contiene el valor copiado.
+Portapapeles privado
+Marca los secretos para que los gestores de portapapeles los omitan.
+Activo
+Barra de menús
+Bandeja
+Mostrar icono en barra de menús
+Mostrar icono en bandeja
+Abre, sincroniza o bloquea GoVault desde la barra de menús.
+Abre, sincroniza o bloquea GoVault desde la bandeja del sistema.
+Abrir al iniciar sesión
+Inicia GoVault automáticamente al iniciar sesión.
+Ocultar icono del Dock
+Mantener GoVault solo en la barra de menús.
+Activa primero el icono de la barra de menús para mantener accesible GoVault.
+Acerca de
+(desarrollo)
+Las actualizaciones están firmadas y se instalan automáticamente.
+Buscar actualizaciones
+Reiniciar para actualizar
+Agente SSH
+Activar agente SSH
+Sirve claves SSH desde la caja fuerte desbloqueada. Las claves con petición de contraseña maestra no se sirven.
+¿Permitir la firma SSH?
+Un cliente del agente SSH solicita firmar con esta clave de la bóveda. Permítelo solo si esperabas esta solicitud.
+Denegar
+Permitir una vez
+Seguir el bloqueo de la bóveda
+Si se desactiva, se pide permiso antes de cada firma. Si se activa, se firma con la bóveda desbloqueada y se pide desbloquearla cuando una solicitud coincide con una clave. Las claves públicas siguen disponibles para los clientes locales del agente mientras la bóveda está bloqueada.
+Desbloquea la bóveda para aprobar esta solicitud de firma SSH
+Socket
+Copiar SSH_AUTH_SOCK
+Otro proceso ya está usando este socket.
+La ruta del socket existe y no es un socket.
+Los sockets Unix no son compatibles en este sistema.
+Línea de comandos
+Herramienta de línea de comandos gv
+Usa tu caja fuerte desde Terminal y scripts con comandos de Bitwarden CLI. Al instalar se añade un enlace en /usr/local/bin/gv.
+Esta copia de GoVault no incluye el comando gv.
+Para instalar el comando gv para todos los usuarios de este Mac, usa la versión firmada de GoVault en la carpeta Aplicaciones.
+Instalar
+Reparar
+Desinstalar
+GoVault quiere cambiar el comando gv en /usr/local/bin.
+El comando gv cambió mientras tanto. Revisa su estado e inténtalo de nuevo.
+No se pudo cambiar el comando gv
+Touch ID no está disponible en este Mac — enlaza un teclado con Touch ID o configúralo en Ajustes del Sistema.
+Tras desbloquear GoVault una vez en cada inicio, puedes usar tu PIN de Windows, tu rostro o tu huella.
+Funciona después de cerrar y volver a abrir GoVault.
+Desbloquea con tu contraseña maestra para volver a configurar Windows Hello.
+Windows Hello no está disponible. Revisa las opciones de inicio de sesión de Windows.
+Guarda una clave envuelta en el llavero del sistema para desbloquear rápido.
+Protección por hardware: macOS solo libera la clave tras Touch ID.
+Solicitar automáticamente
+Abrir GoVault
+Buscar actualizaciones…
+Sincronizar ahora
+Bloquear ahora
+Salir de GoVault
+Edición
+Ventana
+Esta cuenta requiere autenticación en dos pasos.
+Correo electrónico o contraseña maestra no válidos.
+Servidor inaccesible. Comprueba tu conexión y la URL del servidor.
+GoVault no puede abrir este formato de cifrado. Actualiza GoVault o usa la caja fuerte web de Bitwarden.
+GoVault no pudo verificar la información de seguridad de la caja fuerte. Vuelve a iniciar sesión o revisa la cuenta en la web.
+Se inició sesión, pero no se pudo cargar la caja fuerte. Comprueba la conexión e inicia sesión con un código nuevo.
+Se inició sesión, pero GoVault no pudo guardar la cuenta. Revisa el almacenamiento y los permisos locales y vuelve a iniciar sesión.
+El servidor redirigió a otra dirección; GoVault no sigue redirecciones.
+El servidor no encontró este elemento. Sincroniza e inténtalo de nuevo.
+Este elemento cambió en otro dispositivo. Sincroniza e inténtalo de nuevo.
+Este servidor no admite Archivo. Requiere Vaultwarden 1.36 o posterior.
+El archivo requiere una suscripción Premium.
+No se pudo confirmar tu ID de cuenta con el servidor. Sincroniza e inténtalo de nuevo.
+El servidor no confirmó el cambio. GoVault sincronizó para mostrar dónde está el elemento.
+Los elementos de la papelera no pueden archivarse. Restaura el elemento primero.
+La caja fuerte está bloqueada. Desbloquéala e inténtalo de nuevo.
+No has iniciado sesión.
+Este elemento ya no está en tu caja fuerte.
+Esta carpeta ya no está en tu caja fuerte.
+Este elemento es de solo lectura.
+GoVault no puede leer los elementos de esta organización. Sincroniza e inténtalo de nuevo.
+Este adjunto ya no está en el elemento.
+Tu organización oculta los secretos de este elemento.
+El servidor solicitó una carga de adjunto no compatible con GoVault.
+El inicio de sesión guardado pertenece a un servidor distinto al de esta copia. Inicia sesión de nuevo.
+Esto inicia sesión en una cuenta distinta a la de la caja fuerte en este dispositivo. Para cambiar de cuenta, cierra sesión primero.
+Esta cuenta SSO aún no tiene contraseña maestra. Configura una primero en la caja fuerte web.
+Tu organización requiere restablecer la contraseña maestra. Restablécela primero en la caja fuerte web.
+SSO con Key Connector aún no es compatible.
+SSO con cifrado de dispositivo de confianza aún no es compatible.
+No se pudo iniciar la escucha local de SSO (los puertos 8065–8070 están en uso).
+No se pudo verificar la respuesta de SSO. Intenta iniciar sesión de nuevo.
+La cuenta cambió desde que se confirmó. Inténtalo de nuevo.
+El servidor tiene el cambio, pero no se pudo actualizar la copia en este dispositivo. Sincroniza para actualizarla.
+Este elemento contiene datos cifrados que GoVault no puede copiar a una nueva clave.
+Este elemento tiene un formato que GoVault aún no puede leer.
+El elemento cambió después de revisar la importación. Revísala de nuevo.
+Actualizar este elemento protegido requiere tu contraseña maestra.
+GoVault aún no puede guardar este tipo de elemento.
+GoVault no puede determinar a qué elementos existentes corresponden los de la copia.
+No se pudo descifrar una clave de acceso.
+La contraseña de la copia de seguridad es incorrecta.
+La copia cifrada sería demasiado grande para volver a importarla en GoVault.
+Ordenar elementos
+Nombre A–Z
+Nombre Z–A
+Modificado, más recientes
+Modificado, más antiguos
+Servidor
+Autoalojado
+bitwarden.com (US)
+bitwarden.eu (EU)
+Aspecto
+Muestra GoVault en modo claro u oscuro, o sigue el sistema.
+Sistema
+Claro
+Oscuro
+Tiene clave de acceso
+Entradas duplicadas
+Mover a carpeta…
+Mover a la papelera…
+Puedes restaurar los elementos de la papelera hasta que los elimines permanentemente.
+Esto no se puede deshacer. Los elementos se eliminan de todos los dispositivos.
+Mover
+Sin conexión. Vuelve a conectarte para cambiar estos elementos.
+Elementos de la caja fuerte
+Duplicados
+El traslado no finalizó
+Tarjeta caducada
+Contraseña débil
+`)
 
-// textsFr are the messages without arguments in fr.
-var textsFr = i18n.NewTexts("Raccourci global pour afficher ou masquerEnregistrer un raccourciAppuyez sur une combinaison (Échap pour annuler)En attente de l’enregistrement du raccourci…Raccourci déjà utiliséRaccourci non pris en chargeAnnulerEnregistrerSupprimerRetirerModifierRestaurerVérifierCopierAnnulerJamais—IdentifiantNote sécuriséeCarteIdentitéClé SSHCompte bancairePermis de conduirePasseportComptes bancairesPermis de conduirePasseportsNom de la banqueTitulaire du compteType de compteNuméro de compteNuméro de routageNuméro d’agenceCode PINCode SWIFTIBANTéléphone de la banquePrénomDeuxième prénomNom de familleDate de naissancePays de délivranceÉtat de délivranceDate de délivranceDate d’expirationAutorité de délivranceCatégorie du permisSexeLieu de naissanceNationalitéType de passeportNuméro national d’identitéCompte courantCompte d’épargneCertificat de dépôtLigne de créditPlacement / courtageMarché monétaireAutreÉlémentIdentifiantsCartesIdentitésNotes sécuriséesClés SSHSe connecter à GoVaultConnectez-vous à votre serveur Bitwarden ou Vaultwarden.URL du serveurAdresse e-mailMot de passe principalMot de passe principalRequisnom@exemple.frCe serveur n’utilise pas HTTPS. Votre mot de passe principal et vos données seront transmis en clair ; utilisez-le uniquement sur un réseau de confiance.Se connecterRetour au déverrouillageChiffrement de bout en bout. Votre mot de passe principal ne quitte jamais cet appareil.L’URL du serveur, l’adresse e-mail et le mot de passe principal sont requis.Se connecter avec SSOouL’URL du serveur est requise pour la connexion SSO.Terminez la connexion dans votre navigateurTerminez l’authentification unique dans la fenêtre de navigateur ouverte, puis revenez dans GoVault.Impossible d’ouvrir le navigateur. Définissez un navigateur par défaut et réessayez de vous connecter.Rouvrir le navigateurAfficher ou masquer le mot de passeVérification en deux étapesSaisissez le code envoyé à votre adresse e-mail.Saisissez le code à 6 chiffres de votre application d’authentification.Insérez votre YubiKey et touchez-la.Méthode de vérificationApplication d’authentificationE-mailYubiKeyDuoDuo (Organisation)FIDO U2FClé d’accès / WebAuthnAppareil mémoriséCode de vérificationMémoriser cet appareilRetour à la connexionEnvoyer le codeRenvoyer le codeL’authentification à deux facteurs protège votre coffre même si votre mot de passe est compromis.Saisissez le code de vérification.Code de vérification invalide. Vérifiez-le et réessayez.Touchez votre YubiKey pour saisir son code.Ce code ne provient pas d’une YubiKey. Touchez votre YubiKey pour en saisir un nouveau.Le serveur n’a pas accepté ce code YubiKey. Touchez à nouveau votre YubiKey pour en saisir un nouveau.Cette YubiKey n’est pas enregistrée sur votre compte. Utilisez une YubiKey ajoutée dans les paramètres web de votre coffre.Un code de vérification a été envoyé à votre adresse e-mail.Vérifiez votre identitéCode de vérification invalide ou expiré. Vérifiez-le ou choisissez « Renvoyer le code ».Bitwarden demande ce code sur chaque nouvel appareil pour les comptes sans authentification à deux facteurs.GoVault est verrouilléDéverrouillerou utiliser le mot de passe principalMot de passe de l’applicationDéverrouillez GoVault sur cet appareil.Configurer…Modifier…DésactiverConfirmez la configuration avec votre mot de passe maître.Confirmez la désactivation avec votre mot de passe maître.Utilisez de 6 à 128 caractères, dont au moins 6 hors espaces en début et fin. Les chiffres seuls sont acceptés.Confirmer le mot de passe de l’applicationLes deux saisies doivent correspondre.Saisissez le mot de passe de l’application.Mot de passe de l’application incorrect.Désactivé après cinq échecs. Utilisez votre mot de passe maître.Déverrouillage indisponible. Réessayez ou utilisez votre mot de passe maître.L’accès au trousseau du système est nécessaire.ou utilisez le mot de passe de l’applicationUtiliser le mot de passe de l’applicationJusqu’à la fermeture de GoVault uniquement.Disponible même après un redémarrage.Déverrouiller après redémarrage avec le mot de passe de l’application. Un code court ne bénéficie d’aucune protection matérielle contre les essais répétés.Se déconnecter ou changer de compte…Se déconnecter ou changer de compteLes coffres verrouillés restent chiffrés sur cet appareil.Saisissez votre mot de passe principal.BiométrieDéverrouiller GoVaultdéverrouiller GoVaultClé biométrique enregistrée indisponible. Déverrouillez avec le mot de passe principal.Clé biométrique corrompue. Déverrouillez avec le mot de passe principal.Clé biométrique invalide. Déverrouillez avec le mot de passe principal.Échec de l’authentification biométrique. Saisissez le mot de passe principal.Trousseau indisponibleImpossible d’accéder au trousseau système.Impossible de désactiver le déverrouillage biométriqueImpossible d’activer le déverrouillage biométriqueCoffre verrouilléVerrouillé automatiquement après inactivité.Se déconnecter de GoVault ?Le cache chiffré local du coffre et la clé biométrique enregistrée seront supprimés de cet appareil.Se déconnecterDéconnectéPrécédentSuivantRechercher dans le coffreEffacer la rechercheHors ligneSynchroniser maintenantVerrouiller le coffreNouvel élémentTous les élémentsFavorisCatégoriesDossiersNouveau dossierCollectionsAffecter à une collectionPropriétairePersonnelDéplacer vers l’organisationLes membres de la collection pourront avoir accès aux mots de passe, à leur historique, aux champs personnalisés, aux clés d’accès et aux pièces jointes. Vous ne pourrez pas remettre les éléments transférés dans votre coffre personnel.Après le transfert, cette collection pourra vous masquer les mots de passe et d’autres données confidentielles.Saisissez votre mot de passe maître pour effectuer le transfert.Élément enregistré, mais collections non mises à jourChoisissez au moins une collection accessible en écriture.Cette collection est en lecture seule.Cette collection n’est plus disponible. Synchronisez et réessayez.Vous ne pouvez pas changer de propriétaire de cette façon.L’élément ou une pièce jointe n’a pas de clé de chiffrement propre. Le transfert avec les pièces jointes est impossible.L’élément ou ses collections ont changé. Synchronisez et réessayez.OutilsGénérateurSanté du coffreArchiveCorbeilleParamètresImporterAucun dossierCollectionDossierActions du dossierRenommer le dossier…Supprimer le dossierRedimensionner le panneauSynchronisation…Sync en attenteHors ligne · coffre en cacheSession expiréeSynchroniséà l’instantReconnectez-vous pour synchroniser. Votre coffre reste accessible hors ligne en attendant.Session expirée — votre coffre en cache reste lisible. Reconnectez-vous pour reprendre la synchronisation.Votre connexion n’a pas pu être enregistrée. Reconnectez-vous afin que GoVault puisse synchroniser après le verrouillage.Se reconnecterLes éléments de la corbeille peuvent être restaurés.Vider la corbeilleDans tous les élémentsTout rechercherAucun résultatCorbeille videAucun élémentLes éléments supprimés apparaissent ici.Choisissez « Nouvel élément » pour ajouter votre première entrée.Aucun élément sélectionnéSélectionnez un élément dans la liste pour afficher ses détails.RechercherNouvel élémentVerrouillerCopier le nom d’utilisateurCopier le mot de passeCopier le code de vérificationCopier la clé publiqueSupprimer définitivement…Ajouter aux favorisRetirer des favorisClonerArchiverDésarchiverMettre à la corbeilleNom d’utilisateurMot de passeMasqué par votre organisationAfficher le mot de passeCopier le mot de passeCopier le nom d’utilisateurIdentifiantsSite webOuvrir le site webCopier le site webSites webCorrespondance d’URIPar défautDomaine de baseHôteCommence parExacteExpression régulièreJamaisMode inconnuTitulaire de la carteCopier le titulaireNuméro de carteAfficher le numéro de carteCopier le numéro de carteExpirationCopier l’expirationCode de sécuritéMarqueDétails de la carteNom completEntrepriseTéléphonePersonnelAdresseCopier l’adresseNuméro de sécurité socialeNuméro de passeportNuméro de permisDocumentsChamps personnalisésNotesEmpreinteCopier l’empreinteClé publiqueCopier la clé publiqueClé privéeancien mot de passeLecture seuleRessaisie requiseDans la corbeilleArchivéSupprimer définitivementCloner l’élémentTemps restantAfficher le code de vérificationCopier le code de vérificationCARTETITULAIREEXPIREMot de passe copiéNom d’utilisateur copiéCode de vérification copiéClé publique copiéeSite web copiéTitulaire copiéNuméro de carte copiéExpiration copiéeCode de sécurité copiéNom complet copiéEntreprise copiéeAdresse e-mail copiéeTéléphone copiéAdresse copiéeNuméro de sécurité sociale copiéNuméro de passeport copiéNuméro de permis copiéEmpreinte copiéeClé privée copiéeAncien mot de passe copiéMot de passe généré copiéÉchec de la copieMasqué de l’historique du presse-papiersVérification du mot de passe principalVérification du mot de passe principal indisponible.Mot de passe principal incorrect.Ignorer les modifications non enregistrées ?Vos modifications sur cet élément n’ont pas été enregistrées.ContinuerIgnorerLe nom est requis.Impossible d’enregistrer hors ligne.Élément enregistréÉchec de l’enregistrementÉlément modifié sur un autre appareilCet élément a été mis à jour ailleurs depuis la dernière synchronisation. Rechargez la dernière version pour éviter d’écraser des modifications.RechargerEnregistré sur le serveur, mais la copie sur cet appareil n’a pas pu être mise à jour.SynchroniserÉchec de la mise à jourFavori mis à jourImpossible de mettre à la corbeilleMis à la corbeilleÉchec de l’archivageÉchec du désarchivageÉlément archivéÉlément désarchivéÉchec de la restaurationÉlément restauréSupprimer définitivement ?Échec de la suppressionSupprimé définitivementVider la corbeille ?Impossible de vider la corbeilleCorbeille vidéeLes clés d’accès ne sont pas copiéesLa copie contient les identifiants sans la clé d’accès.Renommer le dossierNom du dossierLe nom du dossier est requis.Dossier enregistréSupprimer le dossier ?Impossible de supprimer le dossierDossier suppriméReconnectez-vous pour reprendre la synchronisation.Affichage du coffre en cache.Échec de la synchronisationCoffre synchroniséModifications non enregistréesAucune modificationÉlémentTypeNomFavoriRessaisir le mot de passe principalAjouter une noteGénérer un mot de passeAuthentificateurURI otpauth:// ou clé de configurationRetirer le site webAjouter un site webTitulaireNom sur la carteVisa, Mastercard, Amex…NuméroMMAAAACVVPrénomNom+33 1 42 68 53 00Rue12 rue de RivoliVilleRégion / Code postalRégionCode postalPaysGénérer une clé Ed25519TexteMasquéNom du champValeurRetirer le champAjouter un champClé d’accèsRetirée à l’enregistrementRetirer la clé d’accèsRetirer la clé d’accès ?Vous ne pourrez plus vous connecter avec cette clé d’accès.Stockée dans cet élémentPièces jointesJoindre un fichierJoindreÉchec du téléchargementPièce jointe enregistréeImpossible d’ouvrir le fichierFichier trop volumineuxLes pièces jointes sont limitées à 100 MiB.Échec de l’envoiFichier jointSupprimer la pièce jointe ?Pièce jointe suppriméeMot de passePhrase de passeFaibleMoyenFortTrès fortRégénérerUtiliser ce mot de passeLongueurCaractèresMajusculesMinusculesChiffresSymbolesÉviter les caractères ambigusExclut l, 1, I, O et 0MotsOptionsSéparateur de motsPlacé entre chaque motMajuscule initialeCorrect-Horse-BatteryInclure un chiffreAjoute un chiffre à un motGénérer un nom d’utilisateurMot aléatoireAdresse e-mail avec « + »Adresse e-mail fourre-toutMajuscule initialeAjoute quatre chiffresLes e-mails envoyés à l’adresse générée arrivent iciDomaineConfiguré pour accepter les e-mails de toute adresseSaisissez une adresse e-mailSaisissez votre domaine fourre-toutUtiliser ce nom d’utilisateurRéutilisésFaiblesCartes expirant bientôtHTTP non sécuriséAucun problème dans cette catégorie.Tout est en ordreAucun mot de passe réutilisé ou faible, aucune carte expirant bientôt ni aucun site non sécurisé.Mots de passe réutilisésMots de passe faiblesSites web non sécurisésVérifié uniquement sur cet appareil. Rien n’est envoyé au serveur.Mot de passe courantSurtout une suite ou des répétitionsN’utilise qu’un seul type de caractèreFacile à devinerMot de passe de sauvegardeProtéger votre sauvegardeSaisissez le mot de passe utilisé lors de l’export de cette sauvegarde.Choisissez un mot de passe pour la sauvegarde chiffrée. Il ne pourra pas être récupéré en cas d’oubli.Mot de passe de sauvegardeConfirmer le mot de passeExporterDéchiffrerLes mots de passe ne correspondent pas.Échec de l’exportSauvegarde chiffrée enregistréeConservez ce mot de passe en lieu sûr ; il ne peut pas être récupéré.Importer une sauvegardeImporterÉchec de l’importSaisissez le mot de passe de sauvegarde.Mot de passe de sauvegarde incorrect.Ce fichier n’est pas un export CSV Bitwarden valide.Ce fichier n’est pas un export JSON Bitwarden.Cette sauvegarde est liée à son compte. Exportez-la à nouveau en fichier protégé par mot de passe.CréerCréer une copieMettre à jourIgnorerAucun import en coursChoisissez « Importer une sauvegarde » dans Paramètres pour examiner un fichier.Examiner l’importTout sélectionner (nouveaux)Ignorer les conflitsCopier les conflitsMettre à jour les conflitsTout ignorervotre coffre personnelune organisationutilisez JSON pour mettre à jour les éléments existantsImpossible de mettre à jour : l’élément de sauvegarde est incompletImpossible de mettre à jour : ses champs ou sites web ne peuvent pas être associés de façon sûrel’élément existant est en lecture seuleprotégé : la mise à jour demande votre mot de passe principalGoVault ne peut pas encore enregistrer ce type d’élément ; il est ignoré.Plusieurs éléments portent ce nom et aucune correspondance n’est sûre. Choisissez « Créer » pour l’ajouter comme nouvel élément.Archivé dans la sauvegarde ; créé dans votre coffre car l’archive nécessite un abonnement Premium.DossierFavoriRessaisieNom d’utilisateurGénéralLangueLangue affichée par GoVault. « Langue du système » suit celle de votre appareil.Langue du systèmeCompteAjouter un compte…Plusieurs comptesConnectez-vous à un autre compte et passez de l’un à l’autre en cliquant sur le nom du compte dans la barre latérale.Changer de compteImpossible de changer de compteSynchroniserDérivation de cléDernière synchronisationPas encore synchroniséLa déconnexion supprime le cache local du coffre.SécuritéVerrouillage automatiqueVerrouille le coffre après une période d’inactivité.Verrouiller en veille ou écran verrouilléVerrouille le coffre lorsque votre Mac passe en veille ou que l’écran se verrouille.SauvegardeExporter une sauvegarde chiffréeFichier JSON compatible Bitwarden protégé par un mot de passe de votre choix.Exporter…Importer une sauvegardeExports Bitwarden JSON ou CSV. Examinez chaque élément avant toute modification.Importer…ConfidentialitéAfficher les icônes des sites webRécupère les icônes depuis votre serveur Vaultwarden.Cache des icônesSupprime les icônes de sites téléchargées sur cet appareil.Vider le cacheCache des icônes vidéImpossible de vider le cache des icônesPresse-papiersEffacer les secrets copiésEfface le presse-papiers s’il contient encore la valeur copiée.Presse-papiers privéMarque les secrets afin que les gestionnaires de presse-papiers les ignorent.ActifBarre des menusZone de notificationAfficher l’icône dans la barre des menusAfficher l’icône dans la zone de notificationOuvrir, synchroniser ou verrouiller GoVault depuis la barre des menus.Ouvrir, synchroniser ou verrouiller GoVault depuis la zone de notification.Lancer à la connexionDémarre GoVault automatiquement à l’ouverture de session.Masquer l’icône du DockGarder GoVault uniquement dans la barre des menus.Activez d’abord l’icône de la barre des menus pour garder accès à GoVault.À propos(développement)Les mises à jour sont signées et installées automatiquement.Rechercher des mises à jourAgent SSHActiver l’agent SSHSert les clés SSH du coffre déverrouillé. Les clés avec ressaisie du mot de passe principal ne sont pas servies.Autoriser la signature SSH ?Un client de l’agent SSH demande à signer avec cette clé du coffre. N’autorisez la signature que si vous attendiez cette demande.RefuserAutoriser une foisSuivre le verrouillage du coffreSi cette option est désactivée, chaque signature nécessite votre accord. Sinon, l’agent signe lorsque le coffre est déverrouillé et demande de le déverrouiller pour toute demande correspondant à une clé. Les clés publiques restent accessibles aux clients locaux de l’agent lorsque le coffre est verrouillé.Déverrouillez le coffre pour approuver cette demande de signature SSHSocketCopier SSH_AUTH_SOCKUn autre processus utilise déjà ce socket.Ce chemin existe et n’est pas un socket.Les sockets Unix ne sont pas pris en charge sur ce système.Ligne de commandeOutil en ligne de commande gvUtilisez votre coffre dans Terminal et vos scripts avec des commandes Bitwarden CLI. L’installation crée un lien dans /usr/local/bin/gv.Cette copie de GoVault n’inclut pas la commande gv.Pour installer la commande gv pour tous les utilisateurs de ce Mac, utilisez la version signée de GoVault dans le dossier Applications.InstallerRéparerDésinstallerGoVault souhaite modifier la commande gv dans /usr/local/bin.La commande gv a été modifiée entre-temps. Vérifiez son état et réessayez.Impossible de modifier la commande gvTouch ID indisponible sur ce Mac — jumelez un clavier Touch ID ou configurez-le dans Réglages Système.Après avoir déverrouillé GoVault une fois à chaque démarrage, utilisez votre code PIN Windows, votre visage ou votre empreinte.Fonctionne après avoir quitté et rouvert GoVault.Déverrouillez avec votre mot de passe maître pour reconfigurer Windows Hello.Windows Hello est indisponible. Vérifiez les options de connexion de Windows.Conserve une clé chiffrée dans le trousseau système pour un déverrouillage rapide.Protection matérielle : macOS ne libère la clé qu’après Touch ID.Demander automatiquementOuvrir GoVaultRechercher des mises à jour…Synchroniser maintenantVerrouiller maintenantQuitter GoVaultÉditionFenêtreCe compte nécessite une connexion en deux étapes.Adresse e-mail ou mot de passe principal invalide.Serveur inaccessible. Vérifiez votre connexion et l’URL du serveur.GoVault ne peut pas ouvrir ce format de chiffrement. Mettez GoVault à jour ou utilisez le coffre web de Bitwarden.GoVault n’a pas pu vérifier les informations de sécurité du coffre. Reconnectez-vous ou vérifiez le compte dans le coffre web.Connexion réussie, mais impossible de charger le coffre. Vérifiez le réseau et reconnectez-vous avec un nouveau code.Connexion réussie, mais GoVault n’a pas pu enregistrer le compte. Vérifiez le stockage local et les autorisations, puis reconnectez-vous.Le serveur a redirigé vers une autre adresse ; GoVault ne suit pas les redirections.Le serveur n’a pas trouvé cet élément. Synchronisez et réessayez.Cet élément a été modifié sur un autre appareil. Synchronisez et réessayez.Ce serveur ne prend pas en charge l’archive. Vaultwarden 1.36 ou supérieur est requis.L’archive nécessite un abonnement Premium.Impossible de confirmer votre identifiant de compte auprès du serveur. Synchronisez et réessayez.Le serveur n’a pas confirmé la modification. GoVault a synchronisé pour afficher l’emplacement actuel.Les éléments de la corbeille ne peuvent pas être archivés. Restaurez l’élément d’abord.Le coffre est verrouillé. Déverrouillez-le et réessayez.Vous n’êtes pas connecté.Cet élément ne se trouve plus dans votre coffre.Ce dossier ne se trouve plus dans votre coffre.Cet élément est en lecture seule.GoVault ne peut pas lire les éléments de cette organisation. Synchronisez et réessayez.Cette pièce jointe ne figure plus dans l’élément.Votre organisation masque les secrets de cet élément.Le serveur a demandé un envoi de pièce jointe non pris en charge par GoVault.La connexion enregistrée correspond à un autre serveur que cette copie du coffre. Reconnectez-vous.Cette connexion correspond à un autre compte que le coffre sur cet appareil. Déconnectez-vous d’abord pour changer de compte.Ce compte SSO n’a pas encore de mot de passe principal. Définissez-en un d’abord dans le coffre web.Votre organisation exige la réinitialisation du mot de passe principal. Réinitialisez-le d’abord dans le coffre web.La connexion SSO avec Key Connector n’est pas encore prise en charge.La connexion SSO avec chiffrement d’appareil de confiance n’est pas encore prise en charge.Impossible de démarrer l’écoute locale SSO (les ports 8065–8070 sont utilisés).Impossible de vérifier le retour SSO. Essayez de vous reconnecter.Le compte a changé depuis la confirmation. Réessayez.Le serveur a enregistré la modification, mais la copie locale n’a pas pu être mise à jour. Synchronisez pour actualiser.Cet élément contient des données chiffrées que GoVault ne peut pas copier vers une nouvelle clé.Cet élément utilise un format que GoVault ne peut pas encore lire.L’élément a changé après votre examen de l’import. Examinez-le à nouveau.La mise à jour de cet élément protégé requiert votre mot de passe principal.GoVault ne peut pas encore enregistrer ce type d’élément.GoVault ne parvient pas à associer les éléments de la sauvegarde aux éléments existants.Une clé d’accès n’a pas pu être déchiffrée.Le mot de passe de sauvegarde est incorrect.La sauvegarde chiffrée serait trop volumineuse pour être réimportée dans GoVault.Trier les élémentsNom A–ZNom Z–AModifié, plus récentsModifié, plus anciensServeurAuto-hébergébitwarden.com (US)bitwarden.eu (EU)ApparenceAfficher GoVault en clair ou en sombre, ou suivre le système.SystèmeClairSombreContient une clé d’accèsIdentifiants en doubleVers un dossier…Mettre à la corbeille…Vous pouvez restaurer les éléments de la corbeille tant qu’ils ne sont pas supprimés définitivement.Cette action est irréversible. Les éléments sont supprimés de tous vos appareils.DéplacerHors ligne. Reconnectez-vous pour modifier ces éléments.Éléments du coffreDoublonsLe déplacement ne s’est pas terminéCarte expiréeMot de passe faible",
-	[]uint16{
-		41, 24, 49, 48, 25, 28, 7, 11, 9, 7, 8, 9, 9, 6, 7, 6,
-		3, 11, 16, 5, 9, 8, 15, 18, 9, 17, 18, 10, 16, 19, 14, 17,
-		18, 18, 8, 10, 4, 24, 7, 17, 14, 17, 19, 20, 19, 19, 24, 20,
-		4, 17, 12, 17, 30, 14, 19, 21, 16, 20, 18, 5, 9, 12, 6, 10,
-		18, 9, 23, 57, 14, 14, 22, 22, 6, 14, 157, 12, 25, 88, 80, 21,
-		2, 53, 43, 103, 107, 21, 35, 29, 50, 74, 37, 25, 32, 6, 7, 3,
-		18, 8, 26, 19, 21, 23, 22, 15, 16, 102, 35, 59, 43, 89, 106, 128,
-		65, 25, 93, 109, 23, 14, 37, 31, 40, 13, 11, 11, 59, 60, 115, 44,
-		38, 45, 42, 69, 80, 52, 46, 43, 46, 40, 168, 39, 36, 60, 39, 10,
-		22, 22, 91, 75, 74, 81, 22, 46, 57, 54, 18, 47, 28, 105, 15, 12,
-		11, 7, 25, 20, 10, 23, 21, 16, 19, 7, 11, 8, 15, 11, 26, 13,
-		9, 31, 247, 115, 65, 57, 59, 38, 69, 60, 129, 73, 6, 12, 16, 7,
-		9, 11, 8, 13, 10, 7, 18, 22, 20, 25, 18, 15, 29, 16, 12, 14,
-		90, 109, 126, 14, 56, 18, 24, 15, 15, 14, 15, 43, 71, 29, 68, 10,
-		16, 11, 29, 22, 31, 23, 28, 19, 19, 6, 8, 12, 22, 19, 12, 30,
-		24, 22, 29, 12, 8, 18, 18, 9, 22, 11, 15, 5, 12, 6, 22, 6,
-		12, 21, 19, 16, 28, 26, 10, 21, 18, 6, 20, 11, 10, 11, 9, 7,
-		18, 29, 20, 17, 9, 21, 5, 9, 20, 13, 23, 12, 19, 13, 17, 17,
-		8, 25, 20, 13, 33, 31, 5, 9, 6, 19, 26, 28, 21, 15, 16, 23,
-		18, 25, 18, 18, 22, 18, 15, 36, 27, 24, 17, 20, 26, 29, 18, 43,
-		39, 53, 33, 45, 68, 9, 7, 18, 38, 21, 28, 40, 155, 9, 91, 12,
-		25, 18, 36, 19, 23, 23, 18, 22, 25, 19, 27, 24, 25, 20, 32, 16,
-		41, 59, 19, 14, 29, 19, 22, 34, 17, 51, 29, 28, 19, 31, 19, 9,
-		4, 3, 6, 35, 16, 25, 16, 39, 19, 19, 9, 16, 25, 7, 2, 4,
-		3, 7, 3, 17, 3, 16, 5, 21, 7, 11, 4, 26, 5, 7, 12, 6,
-		16, 16, 15, 30, 26, 28, 63, 27, 15, 18, 7, 26, 26, 32, 23, 46,
-		19, 13, 28, 24, 12, 15, 6, 5, 4, 10, 12, 24, 8, 11, 10, 10,
-		8, 8, 31, 22, 4, 7, 19, 23, 18, 21, 18, 27, 32, 14, 27, 26,
-		18, 22, 59, 7, 53, 28, 35, 31, 12, 7, 24, 19, 38, 17, 102, 26,
-		21, 25, 71, 20, 38, 43, 17, 26, 26, 74, 109, 26, 25, 8, 11, 39,
-		20, 33, 74, 23, 8, 20, 40, 37, 54, 48, 103, 6, 16, 14, 7, 21,
-		83, 19, 29, 20, 19, 27, 12, 22, 16, 58, 72, 101, 43, 64, 78, 140,
-		104, 7, 6, 9, 19, 9, 6, 84, 18, 6, 20, 17, 124, 17, 31, 12,
-		19, 25, 23, 50, 10, 24, 57, 43, 87, 10, 33, 79, 11, 23, 82, 11,
-		16, 34, 56, 17, 63, 14, 23, 40, 14, 27, 66, 21, 77, 5, 15, 20,
-		43, 48, 70, 75, 22, 61, 26, 50, 81, 9, 16, 63, 28, 9, 21, 116,
-		28, 135, 7, 18, 32, 320, 70, 6, 20, 44, 42, 60, 17, 29, 139, 53,
-		136, 9, 8, 13, 61, 80, 37, 106, 132, 51, 79, 78, 86, 71, 24, 14,
-		31, 23, 22, 15, 8, 8, 51, 50, 70, 115, 132, 120, 141, 85, 71, 81,
-		89, 45, 99, 108, 97, 59, 29, 50, 47, 35, 90, 54, 55, 79, 101, 129,
-		105, 120, 71, 95, 86, 67, 55, 125, 101, 68, 82, 81, 61, 93, 52, 44,
-		85, 20, 9, 9, 23, 22, 7, 14, 18, 17, 9, 62, 8, 5, 6, 28,
-		22, 18, 25, 106, 85, 9, 58, 20, 8, 39, 14, 19,
-	})
+// textsFr are the messages without arguments in fr, one a line.
+var textsFr = i18n.NewTextLines(`
+Raccourci global pour afficher ou masquer
+Enregistrer un raccourci
+Appuyez sur une combinaison (Échap pour annuler)
+En attente de l’enregistrement du raccourci…
+Raccourci déjà utilisé
+Raccourci non pris en charge
+Annuler
+Enregistrer
+Supprimer
+Retirer
+Modifier
+Restaurer
+Vérifier
+Copier
+Annuler
+Jamais
+—
+Identifiant
+Note sécurisée
+Carte
+Identité
+Clé SSH
+Compte bancaire
+Permis de conduire
+Passeport
+Comptes bancaires
+Permis de conduire
+Passeports
+Nom de la banque
+Titulaire du compte
+Type de compte
+Numéro de compte
+Numéro de routage
+Numéro d’agence
+Code PIN
+Code SWIFT
+IBAN
+Téléphone de la banque
+Prénom
+Deuxième prénom
+Nom de famille
+Date de naissance
+Pays de délivrance
+État de délivrance
+Date de délivrance
+Date d’expiration
+Autorité de délivrance
+Catégorie du permis
+Sexe
+Lieu de naissance
+Nationalité
+Type de passeport
+Numéro national d’identité
+Compte courant
+Compte d’épargne
+Certificat de dépôt
+Ligne de crédit
+Placement / courtage
+Marché monétaire
+Autre
+Élément
+Identifiants
+Cartes
+Identités
+Notes sécurisées
+Clés SSH
+Se connecter à GoVault
+Connectez-vous à votre serveur Bitwarden ou Vaultwarden.
+URL du serveur
+Adresse e-mail
+Mot de passe principal
+Mot de passe principal
+Requis
+nom@exemple.fr
+Ce serveur n’utilise pas HTTPS. Votre mot de passe principal et vos données seront transmis en clair ; utilisez-le uniquement sur un réseau de confiance.
+Se connecter
+Retour au déverrouillage
+Chiffrement de bout en bout. Votre mot de passe principal ne quitte jamais cet appareil.
+L’URL du serveur, l’adresse e-mail et le mot de passe principal sont requis.
+Se connecter avec SSO
+ou
+L’URL du serveur est requise pour la connexion SSO.
+Terminez la connexion dans votre navigateur
+Terminez l’authentification unique dans la fenêtre de navigateur ouverte, puis revenez dans GoVault.
+Impossible d’ouvrir le navigateur. Définissez un navigateur par défaut et réessayez de vous connecter.
+Rouvrir le navigateur
+Afficher ou masquer le mot de passe
+Vérification en deux étapes
+Saisissez le code envoyé à votre adresse e-mail.
+Saisissez le code à 6 chiffres de votre application d’authentification.
+Insérez votre YubiKey et touchez-la.
+Méthode de vérification
+Application d’authentification
+E-mail
+YubiKey
+Duo
+Duo (Organisation)
+FIDO U2F
+Clé d’accès / WebAuthn
+Appareil mémorisé
+Code de vérification
+Mémoriser cet appareil
+Retour à la connexion
+Envoyer le code
+Renvoyer le code
+L’authentification à deux facteurs protège votre coffre même si votre mot de passe est compromis.
+Saisissez le code de vérification.
+Code de vérification invalide. Vérifiez-le et réessayez.
+Touchez votre YubiKey pour saisir son code.
+Ce code ne provient pas d’une YubiKey. Touchez votre YubiKey pour en saisir un nouveau.
+Le serveur n’a pas accepté ce code YubiKey. Touchez à nouveau votre YubiKey pour en saisir un nouveau.
+Cette YubiKey n’est pas enregistrée sur votre compte. Utilisez une YubiKey ajoutée dans les paramètres web de votre coffre.
+Un code de vérification a été envoyé à votre adresse e-mail.
+Vérifiez votre identité
+Code de vérification invalide ou expiré. Vérifiez-le ou choisissez « Renvoyer le code ».
+Bitwarden demande ce code sur chaque nouvel appareil pour les comptes sans authentification à deux facteurs.
+GoVault est verrouillé
+Déverrouiller
+ou utiliser le mot de passe principal
+Mot de passe de l’application
+Déverrouillez GoVault sur cet appareil.
+Configurer…
+Modifier…
+Désactiver
+Confirmez la configuration avec votre mot de passe maître.
+Confirmez la désactivation avec votre mot de passe maître.
+Utilisez de 6 à 128 caractères, dont au moins 6 hors espaces en début et fin. Les chiffres seuls sont acceptés.
+Confirmer le mot de passe de l’application
+Les deux saisies doivent correspondre.
+Saisissez le mot de passe de l’application.
+Mot de passe de l’application incorrect.
+Désactivé après cinq échecs. Utilisez votre mot de passe maître.
+Déverrouillage indisponible. Réessayez ou utilisez votre mot de passe maître.
+L’accès au trousseau du système est nécessaire.
+ou utilisez le mot de passe de l’application
+Utiliser le mot de passe de l’application
+Jusqu’à la fermeture de GoVault uniquement.
+Disponible même après un redémarrage.
+Déverrouiller après redémarrage avec le mot de passe de l’application. Un code court ne bénéficie d’aucune protection matérielle contre les essais répétés.
+Se déconnecter ou changer de compte…
+Se déconnecter ou changer de compte
+Les coffres verrouillés restent chiffrés sur cet appareil.
+Saisissez votre mot de passe principal.
+Biométrie
+Déverrouiller GoVault
+déverrouiller GoVault
+Clé biométrique enregistrée indisponible. Déverrouillez avec le mot de passe principal.
+Clé biométrique corrompue. Déverrouillez avec le mot de passe principal.
+Clé biométrique invalide. Déverrouillez avec le mot de passe principal.
+Échec de l’authentification biométrique. Saisissez le mot de passe principal.
+Trousseau indisponible
+Impossible d’accéder au trousseau système.
+Impossible de désactiver le déverrouillage biométrique
+Impossible d’activer le déverrouillage biométrique
+Coffre verrouillé
+Verrouillé automatiquement après inactivité.
+Se déconnecter de GoVault ?
+Le cache chiffré local du coffre et la clé biométrique enregistrée seront supprimés de cet appareil.
+Se déconnecter
+Déconnecté
+Précédent
+Suivant
+Rechercher dans le coffre
+Effacer la recherche
+Hors ligne
+Synchroniser maintenant
+Verrouiller le coffre
+Nouvel élément
+Tous les éléments
+Favoris
+Catégories
+Dossiers
+Nouveau dossier
+Collections
+Affecter à une collection
+Propriétaire
+Personnel
+Déplacer vers l’organisation
+Les membres de la collection pourront avoir accès aux mots de passe, à leur historique, aux champs personnalisés, aux clés d’accès et aux pièces jointes. Vous ne pourrez pas remettre les éléments transférés dans votre coffre personnel.
+Après le transfert, cette collection pourra vous masquer les mots de passe et d’autres données confidentielles.
+Saisissez votre mot de passe maître pour effectuer le transfert.
+Élément enregistré, mais collections non mises à jour
+Choisissez au moins une collection accessible en écriture.
+Cette collection est en lecture seule.
+Cette collection n’est plus disponible. Synchronisez et réessayez.
+Vous ne pouvez pas changer de propriétaire de cette façon.
+L’élément ou une pièce jointe n’a pas de clé de chiffrement propre. Le transfert avec les pièces jointes est impossible.
+L’élément ou ses collections ont changé. Synchronisez et réessayez.
+Outils
+Générateur
+Santé du coffre
+Archive
+Corbeille
+Paramètres
+Importer
+Aucun dossier
+Collection
+Dossier
+Actions du dossier
+Renommer le dossier…
+Supprimer le dossier
+Redimensionner le panneau
+Synchronisation…
+Sync en attente
+Hors ligne · coffre en cache
+Session expirée
+Synchronisé
+à l’instant
+Reconnectez-vous pour synchroniser. Votre coffre reste accessible hors ligne en attendant.
+Session expirée — votre coffre en cache reste lisible. Reconnectez-vous pour reprendre la synchronisation.
+Votre connexion n’a pas pu être enregistrée. Reconnectez-vous afin que GoVault puisse synchroniser après le verrouillage.
+Se reconnecter
+Les éléments de la corbeille peuvent être restaurés.
+Vider la corbeille
+Dans tous les éléments
+Tout rechercher
+Aucun résultat
+Corbeille vide
+Aucun élément
+Les éléments supprimés apparaissent ici.
+Choisissez « Nouvel élément » pour ajouter votre première entrée.
+Aucun élément sélectionné
+Sélectionnez un élément dans la liste pour afficher ses détails.
+Rechercher
+Nouvel élément
+Verrouiller
+Copier le nom d’utilisateur
+Copier le mot de passe
+Copier le code de vérification
+Copier la clé publique
+Supprimer définitivement…
+Ajouter aux favoris
+Retirer des favoris
+Cloner
+Archiver
+Désarchiver
+Mettre à la corbeille
+Nom d’utilisateur
+Mot de passe
+Masqué par votre organisation
+Afficher le mot de passe
+Copier le mot de passe
+Copier le nom d’utilisateur
+Identifiants
+Site web
+Ouvrir le site web
+Copier le site web
+Sites web
+Correspondance d’URI
+Par défaut
+Domaine de base
+Hôte
+Commence par
+Exacte
+Expression régulière
+Jamais
+Mode inconnu
+Titulaire de la carte
+Copier le titulaire
+Numéro de carte
+Afficher le numéro de carte
+Copier le numéro de carte
+Expiration
+Copier l’expiration
+Code de sécurité
+Marque
+Détails de la carte
+Nom complet
+Entreprise
+Téléphone
+Personnel
+Adresse
+Copier l’adresse
+Numéro de sécurité sociale
+Numéro de passeport
+Numéro de permis
+Documents
+Champs personnalisés
+Notes
+Empreinte
+Copier l’empreinte
+Clé publique
+Copier la clé publique
+Clé privée
+ancien mot de passe
+Lecture seule
+Ressaisie requise
+Dans la corbeille
+Archivé
+Supprimer définitivement
+Cloner l’élément
+Temps restant
+Afficher le code de vérification
+Copier le code de vérification
+CARTE
+TITULAIRE
+EXPIRE
+Mot de passe copié
+Nom d’utilisateur copié
+Code de vérification copié
+Clé publique copiée
+Site web copié
+Titulaire copié
+Numéro de carte copié
+Expiration copiée
+Code de sécurité copié
+Nom complet copié
+Entreprise copiée
+Adresse e-mail copiée
+Téléphone copié
+Adresse copiée
+Numéro de sécurité sociale copié
+Numéro de passeport copié
+Numéro de permis copié
+Empreinte copiée
+Clé privée copiée
+Ancien mot de passe copié
+Mot de passe généré copié
+Échec de la copie
+Masqué de l’historique du presse-papiers
+Vérification du mot de passe principal
+Vérification du mot de passe principal indisponible.
+Mot de passe principal incorrect.
+Ignorer les modifications non enregistrées ?
+Vos modifications sur cet élément n’ont pas été enregistrées.
+Continuer
+Ignorer
+Le nom est requis.
+Impossible d’enregistrer hors ligne.
+Élément enregistré
+Échec de l’enregistrement
+Élément modifié sur un autre appareil
+Cet élément a été mis à jour ailleurs depuis la dernière synchronisation. Rechargez la dernière version pour éviter d’écraser des modifications.
+Recharger
+Enregistré sur le serveur, mais la copie sur cet appareil n’a pas pu être mise à jour.
+Synchroniser
+Échec de la mise à jour
+Favori mis à jour
+Impossible de mettre à la corbeille
+Mis à la corbeille
+Échec de l’archivage
+Échec du désarchivage
+Élément archivé
+Élément désarchivé
+Échec de la restauration
+Élément restauré
+Supprimer définitivement ?
+Échec de la suppression
+Supprimé définitivement
+Vider la corbeille ?
+Impossible de vider la corbeille
+Corbeille vidée
+Les clés d’accès ne sont pas copiées
+La copie contient les identifiants sans la clé d’accès.
+Renommer le dossier
+Nom du dossier
+Le nom du dossier est requis.
+Dossier enregistré
+Supprimer le dossier ?
+Impossible de supprimer le dossier
+Dossier supprimé
+Reconnectez-vous pour reprendre la synchronisation.
+Affichage du coffre en cache.
+Échec de la synchronisation
+Coffre synchronisé
+Modifications non enregistrées
+Aucune modification
+Élément
+Type
+Nom
+Favori
+Ressaisir le mot de passe principal
+Ajouter une note
+Générer un mot de passe
+Authentificateur
+URI otpauth:// ou clé de configuration
+Retirer le site web
+Ajouter un site web
+Titulaire
+Nom sur la carte
+Visa, Mastercard, Amex…
+Numéro
+MM
+AAAA
+CVV
+Prénom
+Nom
++33 1 42 68 53 00
+Rue
+12 rue de Rivoli
+Ville
+Région / Code postal
+Région
+Code postal
+Pays
+Générer une clé Ed25519
+Texte
+Masqué
+Nom du champ
+Valeur
+Retirer le champ
+Ajouter un champ
+Clé d’accès
+Retirée à l’enregistrement
+Retirer la clé d’accès
+Retirer la clé d’accès ?
+Vous ne pourrez plus vous connecter avec cette clé d’accès.
+Stockée dans cet élément
+Pièces jointes
+Joindre un fichier
+Joindre
+Échec du téléchargement
+Pièce jointe enregistrée
+Impossible d’ouvrir le fichier
+Fichier trop volumineux
+Les pièces jointes sont limitées à 100 MiB.
+Échec de l’envoi
+Fichier joint
+Supprimer la pièce jointe ?
+Pièce jointe supprimée
+Mot de passe
+Phrase de passe
+Faible
+Moyen
+Fort
+Très fort
+Régénérer
+Utiliser ce mot de passe
+Longueur
+Caractères
+Majuscules
+Minuscules
+Chiffres
+Symboles
+Éviter les caractères ambigus
+Exclut l, 1, I, O et 0
+Mots
+Options
+Séparateur de mots
+Placé entre chaque mot
+Majuscule initiale
+Correct-Horse-Battery
+Inclure un chiffre
+Ajoute un chiffre à un mot
+Générer un nom d’utilisateur
+Mot aléatoire
+Adresse e-mail avec « + »
+Adresse e-mail fourre-tout
+Majuscule initiale
+Ajoute quatre chiffres
+Les e-mails envoyés à l’adresse générée arrivent ici
+Domaine
+Configuré pour accepter les e-mails de toute adresse
+Saisissez une adresse e-mail
+Saisissez votre domaine fourre-tout
+Utiliser ce nom d’utilisateur
+Réutilisés
+Faibles
+Cartes expirant bientôt
+HTTP non sécurisé
+Aucun problème dans cette catégorie.
+Tout est en ordre
+Aucun mot de passe réutilisé ou faible, aucune carte expirant bientôt ni aucun site non sécurisé.
+Mots de passe réutilisés
+Mots de passe faibles
+Sites web non sécurisés
+Vérifié uniquement sur cet appareil. Rien n’est envoyé au serveur.
+Mot de passe courant
+Surtout une suite ou des répétitions
+N’utilise qu’un seul type de caractère
+Facile à deviner
+Mot de passe de sauvegarde
+Protéger votre sauvegarde
+Saisissez le mot de passe utilisé lors de l’export de cette sauvegarde.
+Choisissez un mot de passe pour la sauvegarde chiffrée. Il ne pourra pas être récupéré en cas d’oubli.
+Mot de passe de sauvegarde
+Confirmer le mot de passe
+Exporter
+Déchiffrer
+Les mots de passe ne correspondent pas.
+Échec de l’export
+Sauvegarde chiffrée enregistrée
+Conservez ce mot de passe en lieu sûr ; il ne peut pas être récupéré.
+Importer une sauvegarde
+Importer
+Échec de l’import
+Saisissez le mot de passe de sauvegarde.
+Mot de passe de sauvegarde incorrect.
+Ce fichier n’est pas un export CSV Bitwarden valide.
+Ce fichier n’est pas un export JSON Bitwarden.
+Cette sauvegarde est liée à son compte. Exportez-la à nouveau en fichier protégé par mot de passe.
+Créer
+Créer une copie
+Mettre à jour
+Ignorer
+Aucun import en cours
+Choisissez « Importer une sauvegarde » dans Paramètres pour examiner un fichier.
+Examiner l’import
+Tout sélectionner (nouveaux)
+Ignorer les conflits
+Copier les conflits
+Mettre à jour les conflits
+Tout ignorer
+votre coffre personnel
+une organisation
+utilisez JSON pour mettre à jour les éléments existants
+Impossible de mettre à jour : l’élément de sauvegarde est incomplet
+Impossible de mettre à jour : ses champs ou sites web ne peuvent pas être associés de façon sûre
+l’élément existant est en lecture seule
+protégé : la mise à jour demande votre mot de passe principal
+GoVault ne peut pas encore enregistrer ce type d’élément ; il est ignoré.
+Plusieurs éléments portent ce nom et aucune correspondance n’est sûre. Choisissez « Créer » pour l’ajouter comme nouvel élément.
+Archivé dans la sauvegarde ; créé dans votre coffre car l’archive nécessite un abonnement Premium.
+Dossier
+Favori
+Ressaisie
+Nom d’utilisateur
+Général
+Langue
+Langue affichée par GoVault. « Langue du système » suit celle de votre appareil.
+Langue du système
+Compte
+Ajouter un compte…
+Plusieurs comptes
+Connectez-vous à un autre compte et passez de l’un à l’autre en cliquant sur le nom du compte dans la barre latérale.
+Changer de compte
+Impossible de changer de compte
+Synchroniser
+Dérivation de clé
+Dernière synchronisation
+Pas encore synchronisé
+La déconnexion supprime le cache local du coffre.
+Sécurité
+Verrouillage automatique
+Verrouille le coffre après une période d’inactivité.
+Verrouiller en veille ou écran verrouillé
+Verrouille le coffre lorsque votre Mac passe en veille ou que l’écran se verrouille.
+Sauvegarde
+Exporter une sauvegarde chiffrée
+Fichier JSON compatible Bitwarden protégé par un mot de passe de votre choix.
+Exporter…
+Importer une sauvegarde
+Exports Bitwarden JSON ou CSV. Examinez chaque élément avant toute modification.
+Importer…
+Confidentialité
+Afficher les icônes des sites web
+Récupère les icônes depuis votre serveur Vaultwarden.
+Cache des icônes
+Supprime les icônes de sites téléchargées sur cet appareil.
+Vider le cache
+Cache des icônes vidé
+Impossible de vider le cache des icônes
+Presse-papiers
+Effacer les secrets copiés
+Efface le presse-papiers s’il contient encore la valeur copiée.
+Presse-papiers privé
+Marque les secrets afin que les gestionnaires de presse-papiers les ignorent.
+Actif
+Barre des menus
+Zone de notification
+Afficher l’icône dans la barre des menus
+Afficher l’icône dans la zone de notification
+Ouvrir, synchroniser ou verrouiller GoVault depuis la barre des menus.
+Ouvrir, synchroniser ou verrouiller GoVault depuis la zone de notification.
+Lancer à la connexion
+Démarre GoVault automatiquement à l’ouverture de session.
+Masquer l’icône du Dock
+Garder GoVault uniquement dans la barre des menus.
+Activez d’abord l’icône de la barre des menus pour garder accès à GoVault.
+À propos
+(développement)
+Les mises à jour sont signées et installées automatiquement.
+Rechercher des mises à jour
+Redémarrer pour mettre à jour
+Agent SSH
+Activer l’agent SSH
+Sert les clés SSH du coffre déverrouillé. Les clés avec ressaisie du mot de passe principal ne sont pas servies.
+Autoriser la signature SSH ?
+Un client de l’agent SSH demande à signer avec cette clé du coffre. N’autorisez la signature que si vous attendiez cette demande.
+Refuser
+Autoriser une fois
+Suivre le verrouillage du coffre
+Si cette option est désactivée, chaque signature nécessite votre accord. Sinon, l’agent signe lorsque le coffre est déverrouillé et demande de le déverrouiller pour toute demande correspondant à une clé. Les clés publiques restent accessibles aux clients locaux de l’agent lorsque le coffre est verrouillé.
+Déverrouillez le coffre pour approuver cette demande de signature SSH
+Socket
+Copier SSH_AUTH_SOCK
+Un autre processus utilise déjà ce socket.
+Ce chemin existe et n’est pas un socket.
+Les sockets Unix ne sont pas pris en charge sur ce système.
+Ligne de commande
+Outil en ligne de commande gv
+Utilisez votre coffre dans Terminal et vos scripts avec des commandes Bitwarden CLI. L’installation crée un lien dans /usr/local/bin/gv.
+Cette copie de GoVault n’inclut pas la commande gv.
+Pour installer la commande gv pour tous les utilisateurs de ce Mac, utilisez la version signée de GoVault dans le dossier Applications.
+Installer
+Réparer
+Désinstaller
+GoVault souhaite modifier la commande gv dans /usr/local/bin.
+La commande gv a été modifiée entre-temps. Vérifiez son état et réessayez.
+Impossible de modifier la commande gv
+Touch ID indisponible sur ce Mac — jumelez un clavier Touch ID ou configurez-le dans Réglages Système.
+Après avoir déverrouillé GoVault une fois à chaque démarrage, utilisez votre code PIN Windows, votre visage ou votre empreinte.
+Fonctionne après avoir quitté et rouvert GoVault.
+Déverrouillez avec votre mot de passe maître pour reconfigurer Windows Hello.
+Windows Hello est indisponible. Vérifiez les options de connexion de Windows.
+Conserve une clé chiffrée dans le trousseau système pour un déverrouillage rapide.
+Protection matérielle : macOS ne libère la clé qu’après Touch ID.
+Demander automatiquement
+Ouvrir GoVault
+Rechercher des mises à jour…
+Synchroniser maintenant
+Verrouiller maintenant
+Quitter GoVault
+Édition
+Fenêtre
+Ce compte nécessite une connexion en deux étapes.
+Adresse e-mail ou mot de passe principal invalide.
+Serveur inaccessible. Vérifiez votre connexion et l’URL du serveur.
+GoVault ne peut pas ouvrir ce format de chiffrement. Mettez GoVault à jour ou utilisez le coffre web de Bitwarden.
+GoVault n’a pas pu vérifier les informations de sécurité du coffre. Reconnectez-vous ou vérifiez le compte dans le coffre web.
+Connexion réussie, mais impossible de charger le coffre. Vérifiez le réseau et reconnectez-vous avec un nouveau code.
+Connexion réussie, mais GoVault n’a pas pu enregistrer le compte. Vérifiez le stockage local et les autorisations, puis reconnectez-vous.
+Le serveur a redirigé vers une autre adresse ; GoVault ne suit pas les redirections.
+Le serveur n’a pas trouvé cet élément. Synchronisez et réessayez.
+Cet élément a été modifié sur un autre appareil. Synchronisez et réessayez.
+Ce serveur ne prend pas en charge l’archive. Vaultwarden 1.36 ou supérieur est requis.
+L’archive nécessite un abonnement Premium.
+Impossible de confirmer votre identifiant de compte auprès du serveur. Synchronisez et réessayez.
+Le serveur n’a pas confirmé la modification. GoVault a synchronisé pour afficher l’emplacement actuel.
+Les éléments de la corbeille ne peuvent pas être archivés. Restaurez l’élément d’abord.
+Le coffre est verrouillé. Déverrouillez-le et réessayez.
+Vous n’êtes pas connecté.
+Cet élément ne se trouve plus dans votre coffre.
+Ce dossier ne se trouve plus dans votre coffre.
+Cet élément est en lecture seule.
+GoVault ne peut pas lire les éléments de cette organisation. Synchronisez et réessayez.
+Cette pièce jointe ne figure plus dans l’élément.
+Votre organisation masque les secrets de cet élément.
+Le serveur a demandé un envoi de pièce jointe non pris en charge par GoVault.
+La connexion enregistrée correspond à un autre serveur que cette copie du coffre. Reconnectez-vous.
+Cette connexion correspond à un autre compte que le coffre sur cet appareil. Déconnectez-vous d’abord pour changer de compte.
+Ce compte SSO n’a pas encore de mot de passe principal. Définissez-en un d’abord dans le coffre web.
+Votre organisation exige la réinitialisation du mot de passe principal. Réinitialisez-le d’abord dans le coffre web.
+La connexion SSO avec Key Connector n’est pas encore prise en charge.
+La connexion SSO avec chiffrement d’appareil de confiance n’est pas encore prise en charge.
+Impossible de démarrer l’écoute locale SSO (les ports 8065–8070 sont utilisés).
+Impossible de vérifier le retour SSO. Essayez de vous reconnecter.
+Le compte a changé depuis la confirmation. Réessayez.
+Le serveur a enregistré la modification, mais la copie locale n’a pas pu être mise à jour. Synchronisez pour actualiser.
+Cet élément contient des données chiffrées que GoVault ne peut pas copier vers une nouvelle clé.
+Cet élément utilise un format que GoVault ne peut pas encore lire.
+L’élément a changé après votre examen de l’import. Examinez-le à nouveau.
+La mise à jour de cet élément protégé requiert votre mot de passe principal.
+GoVault ne peut pas encore enregistrer ce type d’élément.
+GoVault ne parvient pas à associer les éléments de la sauvegarde aux éléments existants.
+Une clé d’accès n’a pas pu être déchiffrée.
+Le mot de passe de sauvegarde est incorrect.
+La sauvegarde chiffrée serait trop volumineuse pour être réimportée dans GoVault.
+Trier les éléments
+Nom A–Z
+Nom Z–A
+Modifié, plus récents
+Modifié, plus anciens
+Serveur
+Auto-hébergé
+bitwarden.com (US)
+bitwarden.eu (EU)
+Apparence
+Afficher GoVault en clair ou en sombre, ou suivre le système.
+Système
+Clair
+Sombre
+Contient une clé d’accès
+Identifiants en double
+Vers un dossier…
+Mettre à la corbeille…
+Vous pouvez restaurer les éléments de la corbeille tant qu’ils ne sont pas supprimés définitivement.
+Cette action est irréversible. Les éléments sont supprimés de tous vos appareils.
+Déplacer
+Hors ligne. Reconnectez-vous pour modifier ces éléments.
+Éléments du coffre
+Doublons
+Le déplacement ne s’est pas terminé
+Carte expirée
+Mot de passe faible
+`)
 
-// textsJa are the messages without arguments in ja.
-var textsJa = i18n.NewTexts("表示・非表示のグローバルショートカットショートカットを記録修飾キーと他のキーを押す（Escでキャンセル）ショートカットの登録を待っています…使用中のショートカットです対応していないショートカットですキャンセル保存削除削除編集復元確認コピー取り消すしない—ログインセキュアメモカードIDSSH キー銀行口座運転免許証パスポート銀行口座運転免許証パスポート銀行名口座名義口座の種類口座番号ルーティング番号支店番号暗証番号SWIFT コードIBAN銀行の電話番号名ミドルネーム姓生年月日発行国発行州発行日有効期限発行機関免許の種類性別出生地国籍旅券の種類国民識別番号当座預金貯蓄預金譲渡性預金証書信用枠投資・証券口座マネーマーケット口座その他アイテムログインカードIDセキュアメモSSH キーGoVault にログインBitwarden または Vaultwarden サーバーに接続します。サーバー URLメールアドレスマスターパスワードマスターパスワード必須name@example.comこのサーバーは HTTPS を使用していません。マスターパスワードと保管庫のデータが暗号化されずに送信されるため、信頼できるネットワークでのみ使用してください。ログインロック解除に戻るエンドツーエンド暗号化。マスターパスワードがこのデバイスから外部に送信されることはありません。サーバー URL、メールアドレス、マスターパスワードを入力してください。SSO でサインインまたはSSO でサインインするにはサーバー URL が必要です。ブラウザーでサインインを完了してください開いたブラウザーウィンドウでシングルサインオンを完了してから、GoVault に戻ってください。ブラウザーを開けませんでした。既定のブラウザーを設定して、もう一度サインインしてください。ブラウザーをもう一度開くパスワードの表示を切り替え2段階認証メールで送信された認証コードを入力してください。認証アプリの 6 桁のコードを入力してください。YubiKey を挿入してタッチしてください。認証方法認証アプリメールYubiKeyDuoDuo（組織）FIDO U2Fパスキー / WebAuthn記憶済みデバイス認証コードこのデバイスを記憶するログインに戻るコードを送信コードを再送信パスワードが漏えいしても、2段階認証により保管庫を保護できます。認証コードを入力してください。認証コードが無効です。確認してもう一度お試しください。YubiKey にタッチしてコードを入力してください。YubiKey のコードではありません。YubiKey にタッチして新しいコードを入力してください。サーバーがこの YubiKey コードを受け入れませんでした。もう一度 YubiKey にタッチして新しいコードを入力してください。この YubiKey はアカウントに登録されていません。ウェブ保管庫の設定で追加した YubiKey を使用してください。認証コードをメールで送信しました。本人確認認証コードが無効または期限切れです。コードを確認するか、「コードを再送信」で新しいコードを取得してください。2段階認証が有効でないアカウントでは、新しいデバイスごとに Bitwarden がこのコードを求めます。GoVault はロックされていますロック解除またはマスターパスワードを使用アプリパスワードこの端末で GoVault を解除します。設定…変更…無効にする設定するにはマスターパスワードを入力してください。無効にするにはマスターパスワードを入力してください。6～128文字で、前後の空白を除いて6文字以上必要です。数字だけでも設定できます。アプリパスワードの確認入力内容が一致しません。アプリパスワードを入力してください。アプリパスワードが違います。5回失敗したため無効になりました。マスターパスワードを使用してください。解除できません。再試行するかマスターパスワードを使用してください。システムの資格情報ストアへのアクセスが必要です。またはアプリパスワードを使用アプリパスワードを使用GoVault を終了するまで有効です。再起動後も有効です。再起動後もアプリパスワードで解除する。短い PIN には推測攻撃に対するハードウェア保護がありません。ログアウトまたはアカウント切り替え…ログアウトまたはアカウント切り替えロックされた保管庫はこのデバイス上で暗号化されたまま保存されます。マスターパスワードを入力してください。生体認証GoVault のロックを解除GoVault のロックを解除保存された生体認証キーを使用できません。マスターパスワードでロック解除してください。生体認証キーが破損しています。マスターパスワードでロック解除してください。生体認証キーが無効です。マスターパスワードでロック解除してください。生体認証に失敗しました。マスターパスワードを入力してください。キーチェーンを利用できませんシステムキーチェーンにアクセスできません。生体認証ロック解除をオフにできませんでした生体認証ロック解除をオンにできませんでした保管庫をロックしました一定時間操作がなかったため自動ロックされました。GoVault からログアウトしますか？このデバイスに保存されている暗号化済み保管庫キャッシュと生体認証キーが削除されます。ログアウトログアウトしました戻る進む保管庫を検索検索をクリアオフライン今すぐ同期保管庫をロック新規アイテムすべてのアイテムお気に入りカテゴリーフォルダー新規フォルダーコレクションコレクションに割り当て所有者個人組織に移動コレクションのメンバーがパスワード、パスワード履歴、カスタムフィールド、パスキー、添付ファイルにアクセスできるようになる場合があります。移管したアイテムを個人保管庫に戻すことはできません。移動後、このコレクションのパスワードなどの機密情報が自分にも表示されなくなる場合があります。移管するにはマスターパスワードを入力してください。アイテムは保存されましたが、コレクションは更新されませんでした書き込み可能なコレクションを少なくとも 1 つ選択してください。このコレクションは読み取り専用です。このコレクションは利用できません。同期して再試行してください。この方法では所有者を変更できません。アイテムまたは添付ファイルに個別の暗号鍵がないため、添付ファイルごと移管できません。アイテムまたは所属コレクションが変更されました。同期して再試行してください。ツールジェネレーター保管庫の健全性アーカイブごみ箱設定インポートフォルダーなしコレクションフォルダーフォルダー操作フォルダー名を変更…フォルダーを削除ペインのサイズを変更同期中…同期待ちオフライン · キャッシュ済み保管庫セッション期限切れ同期済みたった今同期するには再ログインしてください。それまではオフラインで保管庫を利用できます。セッションの有効期限が切れました。キャッシュ済みの保管庫は引き続き閲覧できます。同期を再開するには再ログインしてください。ログイン情報を保存できませんでした。ロック後も同期できるよう、もう一度ログインしてください。再ログインごみ箱のアイテムは復元できます。ごみ箱を空にするすべてのアイテム内すべてのアイテムを検索結果なしごみ箱は空ですアイテムがありません削除したアイテムがここに表示されます。「新規アイテム」から最初のアイテムを追加してください。アイテム未選択リストからアイテムを選択すると詳細が表示されます。検索新規アイテムロックユーザー名をコピーパスワードをコピー認証コードをコピー公開鍵をコピー完全に削除…お気に入りに追加お気に入りから削除複製アーカイブアーカイブ解除ごみ箱に移動ユーザー名パスワード組織により非表示パスワードを表示パスワードをコピーユーザー名をコピー認証情報ウェブサイトウェブサイトを開くウェブサイトをコピーウェブサイトURI の一致判定既定ベースドメインホスト前方一致完全一致正規表現一致しない不明なモード名義人名名義人名をコピーカード番号カード番号を表示カード番号をコピー有効期限有効期限をコピーセキュリティコードブランドカード詳細氏名会社電話番号個人情報住所住所をコピー社会保障番号パスポート番号免許証番号身分証明書カスタムフィールドメモフィンガープリントフィンガープリントをコピー公開鍵公開鍵をコピー秘密鍵旧パスワード閲覧のみマスターパスワードの再要求ごみ箱内アーカイブ済み完全に削除アイテムを複製残り時間認証コードを表示認証コードをコピーCARD名義人有効期限パスワードをコピーしましたユーザー名をコピーしました認証コードをコピーしました公開鍵をコピーしましたウェブサイトをコピーしました名義人名をコピーしましたカード番号をコピーしました有効期限をコピーしましたセキュリティコードをコピーしました氏名をコピーしました会社をコピーしましたメールアドレスをコピーしました電話番号をコピーしました住所をコピーしました社会保障番号をコピーしましたパスポート番号をコピーしました免許証番号をコピーしましたフィンガープリントをコピーしました秘密鍵をコピーしました旧パスワードをコピーしました生成したパスワードをコピーしましたコピーに失敗しましたクリップボード履歴から非表示マスターパスワードの確認マスターパスワードの確認を利用できません。マスターパスワードが正しくありません。未保存の変更を破棄しますか？このアイテムの編集内容はまだ保存されていません。編集を続ける破棄名前を入力してください。オフライン時は保存できません。アイテムを保存しました保存に失敗しました別のデバイスでアイテムが変更されました前回の同期以降、このアイテムは別の場所で更新されました。変更を上書きしないよう最新バージョンを再読み込みしてください。最新を読み込むサーバーに保存されましたが、このデバイス上のコピーを更新できませんでした。今すぐ同期更新に失敗しましたお気に入りを更新しましたごみ箱への移動に失敗しましたごみ箱に移動しましたアーカイブに失敗しましたアーカイブ解除に失敗しましたアイテムをアーカイブしましたアーカイブを解除しました復元に失敗しましたアイテムを復元しました完全に削除しますか？削除に失敗しました完全に削除しましたごみ箱を空にしますか？ごみ箱を空にできませんでしたごみ箱を空にしましたパスキーはコピーされません複製にはログイン情報のみ含まれ、パスキーは含まれません。フォルダー名を変更フォルダー名フォルダー名を入力してください。フォルダーを保存しましたフォルダーを削除しますか？フォルダーの削除に失敗しましたフォルダーを削除しました同期を再開するには再ログインしてください。キャッシュ済みの保管庫を表示しています。同期に失敗しました保管庫を同期しました未保存の変更あり変更なしアイテム種類名前お気に入りマスターパスワードの再要求メモを追加パスワードを生成認証キーotpauth:// URI またはセットアップキーウェブサイトを削除ウェブサイトを追加名義人カード記載の氏名Visa、Mastercard、Amex…番号MMYYYYCVV名姓+81 90-1234-5678番地・建物名丸の内 1-1-1市区町村都道府県 / 郵便番号都道府県郵便番号国/地域Ed25519 鍵を生成テキスト非表示フィールド名値フィールドを削除フィールドを追加パスキー保存時に削除パスキーを削除パスキーを削除しますか？削除すると、このパスキーではログインできなくなります。このアイテムに保存済み添付ファイルファイルを添付添付ダウンロードに失敗しました添付ファイルを保存しましたファイルを開けませんでしたファイルが大きすぎます添付ファイルの上限は 100 MiB です。アップロードに失敗しましたファイルを添付しました添付ファイルを削除しますか？添付ファイルを削除しましたパスワードパスフレーズ弱い普通強い非常に強い再生成このパスワードを使用長さ文字種大文字小文字数字記号紛らわしい文字を除外l、1、I、O、0 を除外単語数オプション単語の区切り文字各単語の間に挿入先頭を大文字にするCorrect-Horse-Battery数字を含めるいずれかの単語の末尾に数字を追加ユーザー名を生成ランダムな単語プラス付きメールアドレスキャッチオールメール先頭を大文字にする末尾に4桁の数字を追加生成したアドレス宛てのメールはここに届きますドメインすべてのアドレス宛てのメールを受信する設定のものメールアドレスを入力してくださいキャッチオールのドメインを入力してくださいこのユーザー名を使用使い回し弱いパスワード期限切れ間近のカード安全でない HTTPこのカテゴリーに問題はありません。問題ありません使い回しや弱いパスワード、期限切れ間近のカード、安全でないウェブサイトはありません。使い回されたパスワード弱いパスワード安全でないウェブサイトこのデバイス上でのみチェックされます。サーバーには何も送信されません。よくあるパスワード連続文字や繰り返しが多い1 種類の文字のみ使用推測されやすいバックアップパスワードバックアップを保護このバックアップのエクスポート時に設定したパスワードを入力してください。暗号化バックアップ用のパスワードを設定してください。忘れると復元できません。バックアップパスワードパスワードを確認エクスポート復号パスワードが一致しません。エクスポートに失敗しました暗号化バックアップを保存しましたバックアップパスワードは安全に保管してください。忘れると復元できません。バックアップをインポートインポートインポートに失敗しましたバックアップパスワードを入力してください。バックアップパスワードが正しくありません。有効な Bitwarden CSV エクスポートファイルではありません。Bitwarden JSON エクスポートファイルではありません。このバックアップは元のアカウントに制限されています。パスワード保護ファイルとして再エクスポートしてください。新規作成コピーを作成既存を更新スキップ進行中のインポートはありません「設定」から「バックアップをインポート」を選ぶと内容を確認できます。インポートを確認新規をすべて選択競合をすべてスキップ競合をすべてコピー競合をすべて更新すべてスキップ個人保管庫組織既存のアイテムを更新するには JSON を使用してください更新不可：バックアップアイテムが不完全です更新不可：フィールドまたはウェブサイトを安全に照合できません既存のアイテムは読み取り専用です保護済み：更新にはマスターパスワードが必要ですGoVault はこの種類のアイテムをまだ保存できないためスキップされました。保管庫に同じ名前のアイテムが複数あるため一致させられません。新しいアイテムとして追加するには「新規作成」を選んでください。バックアップではアーカイブ済みですが、アーカイブ機能にはプレミアムプランが必要なため通常の保管庫に作成されます。フォルダーお気に入りパスワード再要求ユーザー名一般言語GoVault の表示言語。「システム設定に従う」はシステムの言語を使用します。システム設定に従うアカウントアカウントを追加…複数のアカウント別のアカウントにサインインし、サイドバーのアカウント名をクリックして切り替えます。アカウントを切り替えアカウントを切り替えられませんでした今すぐ同期鍵導出最終同期未同期ログアウトするとローカルの保管庫キャッシュが削除されます。セキュリティ自動ロック一定時間操作がない場合に保管庫をロックします。スリープまたは画面ロック時にロックMac がスリープするか画面がロックされたときに保管庫をロックします。バックアップ暗号化バックアップをエクスポート指定したパスワードで保護された Bitwarden 互換の JSON ファイル。エクスポート…バックアップをインポートBitwarden JSON または CSV エクスポート。変更前にすべてのアイテムを確認できます。インポート…プライバシーウェブサイトアイコンを表示Vaultwarden サーバーからサイトアイコンを取得します。アイコンキャッシュこのデバイスにダウンロードされたサイトアイコンを削除します。アイコンキャッシュを消去アイコンキャッシュを消去しましたアイコンキャッシュを消去できませんでしたクリップボードコピーしたシークレットを消去コピーした値がクリップボードに残っている場合に自動消去します。プライベートクリップボードクリップボード管理アプリに記録されないようマークします。有効メニューバートレイメニューバーアイコンを表示トレイアイコンを表示メニューバーから GoVault を開く・同期・ロックできます。トレイから GoVault を開く・同期・ロックできます。ログイン時に起動サインイン時に GoVault を自動で起動します。Dock アイコンを隠すGoVault をメニューバーのみに表示します。GoVault にアクセスできるよう、先にメニューバーアイコンをオンにしてください。このアプリについて(開発版)アップデートは署名され、自動的にインストールされます。アップデートを確認SSH エージェントSSH エージェントを有効にするロック解除中の保管庫から SSH キーを提供します。マスターパスワード再要求が設定されたキーは提供されません。SSH 署名を許可しますか？SSH エージェントのクライアントが保管庫のこの鍵で署名しようとしています。心当たりがある場合にのみ許可してください。拒否今回のみ許可保管庫のロックと連動オフの場合は署名のたびに確認します。オンの場合はロック解除中はそのまま署名し、ロック中に該当する鍵の要求があるとロック解除を求めます。ロック中もローカルのエージェントクライアントは公開鍵を取得できます。この SSH 署名要求を承認するにはロックを解除してくださいソケットSSH_AUTH_SOCK をコピー別のプロセスがこのソケットを使用中です。このパスは既に存在し、ソケットではありません。このシステムでは Unix ソケットがサポートされていません。コマンドラインgv コマンドラインツールターミナルやスクリプトから Bitwarden CLI コマンドで保管庫を利用できます。インストールすると /usr/local/bin/gv にリンクを作成します。この GoVault には gv コマンドが含まれていません。この Mac のすべてのユーザー向けに gv コマンドをインストールするには、「アプリケーション」フォルダにある署名済みの GoVault リリース版を使用してください。インストール修復アンインストールGoVault が /usr/local/bin の gv コマンドを変更しようとしています。gv コマンドの状態が途中で変更されました。状態を確認してやり直してください。gv コマンドを変更できませんでしたこの Mac では Touch ID を利用できません。Touch ID 対応キーボードをペアリングするか、「システム設定」で登録してください。GoVault の起動後に一度ロックを解除すると、Windows の PIN、顔認証、指紋認証を使えます。GoVault を終了して再度開いた後も使えます。マスターパスワードで解除して Windows Hello を再設定してください。Windows Hello を利用できません。Windows のサインイン オプションを確認してください。すばやくロック解除できるよう、ラップされたキーをシステムキーチェーンに保存します。ハードウェアレベルの保護：macOS は Touch ID 認証後にのみキーを解放します。自動で認証を求めるGoVault を開くアップデートを確認…今すぐ同期今すぐロックGoVault を終了編集ウインドウこのアカウントは2段階認証が必要です。メールアドレスまたはマスターパスワードが無効です。サーバーに接続できません。接続とサーバー URL を確認してください。この暗号化形式には対応していません。GoVault を更新するか、Bitwarden の Web 保管庫を使用してください。保管庫のセキュリティ情報を検証できませんでした。再度ログインするか、Web 保管庫でアカウントを確認してください。ログインに成功しましたが、保管庫を読み込めませんでした。接続を確認し、新しいコードで再度ログインしてください。ログインに成功しましたが、アカウントを保存できませんでした。空き容量とアクセス権限を確認し、再度ログインしてください。サーバーが別のアドレスにリダイレクトしました。GoVault はリダイレクトを追従しません。サーバー上でこのアイテムが見つかりませんでした。同期してからやり直してください。このアイテムは別のデバイスで変更されました。同期してからやり直してください。このサーバーはアーカイブに対応していません。Vaultwarden 1.36 以降が必要です。アーカイブにはプレミアムプランが必要です。サーバーでアカウント ID を確認できませんでした。同期してからやり直してください。サーバーが変更を確認できませんでした。現在の位置を表示するため同期しました。ごみ箱のアイテムはアーカイブできません。先に復元してください。保管庫がロックされています。ロック解除してからやり直してください。ログインしていません。このアイテムは保管庫にもう存在しません。このフォルダーは保管庫にもう存在しません。このアイテムは読み取り専用です。GoVault はこの組織のアイテムを読み取れません。同期してからやり直してください。この添付ファイルはアイテムにもう存在しません。組織によってこのアイテムのシークレットが非表示になっています。サーバーが GoVault 未対応の添付ファイルアップロード方式を要求しました。保存されたログイン情報は、この保管庫コピーとは異なるサーバーのものです。再ログインしてください。このログインはこのデバイス上の保管庫とは別のアカウントです。別のアカウントを使うには先にログアウトしてください。この SSO アカウントにはまだマスターパスワードが設定されていません。先にウェブ保管庫で設定してください。所属組織によりマスターパスワードのリセットが必要です。先にウェブ保管庫でリセットしてください。Key Connector を使用した SSO はまだサポートされていません。信頼済みデバイス暗号化を使用した SSO はまだサポートされていません。ローカルの SSO コールバック待受を開始できませんでした（ポート 8065–8070 が使用中です）。SSO コールバックを検証できませんでした。もう一度サインインしてください。確認後にアカウントが変更されました。やり直してください。サーバーには変更が保存されましたが、このデバイスのコピーを更新できませんでした。同期して更新してください。このアイテムには、GoVault が新しい鍵へコピーできない暗号化データが含まれています。このアイテムは GoVault がまだ読み取れない形式です。インポート確認後にアイテムが変更されました。もう一度確認してください。この保護されたアイテムを更新するにはマスターパスワードが必要です。GoVault はこの種類のアイテムをまだ保存できません。バックアップアイテムがどの既存アイテムに対応するか判別できません。パスキーを復号できませんでした。バックアップパスワードが正しくありません。暗号化バックアップが大きすぎるため、GoVault で再インポートできません。アイテムを並べ替え名前 A–Z名前 Z–A更新日（新しい順）更新日（古い順）サーバーセルフホストbitwarden.com (US)bitwarden.eu (EU)外観GoVault をライトまたはダークで表示するか、システム設定に従います。システムライトダークパスキーあり重複したログインフォルダーに移動…ごみ箱に移動…完全に削除するまで、ごみ箱からアイテムを復元できます。この操作は取り消せません。すべてのデバイスからアイテムが削除されます。移動オフラインです。アイテムを変更するには再接続してください。保管庫のアイテム重複移動が完了しませんでした有効期限切れのカード弱いパスワード",
-	[]uint16{
-		57, 30, 63, 54, 39, 48, 15, 6, 6, 6, 6, 6, 6, 9, 12, 9,
-		3, 12, 18, 9, 2, 10, 12, 15, 15, 12, 15, 15, 9, 12, 15, 12,
-		24, 12, 12, 15, 4, 21, 3, 18, 3, 12, 9, 9, 9, 12, 12, 15,
-		6, 9, 6, 15, 18, 12, 12, 21, 9, 21, 30, 9, 12, 12, 9, 2,
-		18, 10, 23, 65, 16, 21, 27, 27, 6, 16, 226, 12, 24, 141, 100, 22,
-		9, 69, 60, 128, 135, 36, 39, 13, 72, 66, 53, 12, 15, 9, 7, 3,
-		15, 8, 23, 24, 15, 33, 21, 18, 21, 94, 45, 81, 65, 118, 162, 147,
-		51, 12, 162, 132, 38, 15, 45, 24, 45, 9, 9, 15, 75, 78, 113, 33,
-		36, 54, 42, 106, 99, 72, 42, 33, 44, 30, 143, 54, 51, 99, 57, 12,
-		29, 29, 126, 111, 102, 93, 42, 63, 63, 63, 33, 72, 44, 126, 15, 27,
-		6, 6, 18, 18, 15, 15, 21, 18, 24, 15, 15, 15, 21, 18, 33, 9,
-		6, 15, 282, 138, 75, 93, 90, 54, 93, 54, 126, 114, 9, 21, 21, 15,
-		9, 6, 15, 21, 18, 15, 21, 30, 24, 30, 12, 12, 49, 27, 12, 12,
-		120, 183, 138, 15, 48, 24, 27, 33, 12, 21, 30, 57, 81, 21, 75, 6,
-		18, 9, 27, 27, 27, 21, 18, 24, 27, 6, 15, 21, 18, 15, 15, 24,
-		24, 27, 27, 12, 18, 27, 30, 18, 19, 6, 21, 9, 12, 12, 12, 15,
-		18, 12, 24, 15, 24, 27, 12, 24, 27, 12, 15, 6, 6, 12, 12, 6,
-		18, 18, 21, 15, 15, 27, 6, 27, 39, 9, 21, 9, 18, 12, 39, 12,
-		21, 15, 21, 12, 24, 27, 4, 9, 12, 39, 39, 39, 33, 42, 36, 39,
-		36, 51, 30, 30, 45, 36, 30, 42, 45, 39, 51, 33, 42, 51, 30, 42,
-		36, 63, 57, 42, 72, 18, 6, 36, 45, 33, 27, 57, 177, 21, 111, 15,
-		27, 36, 42, 30, 36, 42, 42, 36, 27, 33, 30, 27, 27, 33, 42, 30,
-		39, 84, 27, 18, 48, 36, 39, 45, 36, 63, 60, 27, 30, 24, 12, 12,
-		6, 6, 15, 39, 15, 24, 12, 48, 27, 27, 9, 24, 27, 6, 2, 4,
-		3, 3, 3, 16, 18, 15, 12, 27, 12, 12, 10, 20, 12, 9, 18, 3,
-		24, 24, 12, 18, 21, 36, 81, 33, 18, 21, 6, 39, 39, 39, 33, 48,
-		39, 33, 42, 39, 15, 18, 6, 6, 6, 15, 9, 30, 6, 9, 9, 9,
-		6, 6, 30, 27, 9, 15, 24, 24, 27, 21, 18, 48, 24, 21, 36, 30,
-		27, 31, 66, 12, 72, 48, 63, 30, 12, 21, 30, 20, 51, 21, 126, 33,
-		21, 33, 105, 27, 36, 29, 21, 33, 27, 108, 114, 33, 24, 18, 6, 39,
-		39, 48, 108, 36, 15, 36, 63, 63, 78, 69, 162, 12, 18, 15, 12, 45,
-		102, 24, 24, 30, 27, 24, 21, 15, 6, 75, 63, 90, 48, 69, 101, 183,
-		168, 15, 15, 24, 15, 6, 6, 104, 27, 15, 27, 24, 123, 30, 54, 15,
-		9, 12, 9, 87, 18, 15, 69, 51, 97, 18, 48, 86, 21, 36, 110, 18,
-		18, 39, 72, 27, 90, 36, 48, 60, 21, 42, 93, 39, 84, 6, 18, 9,
-		39, 30, 78, 69, 24, 60, 26, 56, 110, 27, 11, 81, 27, 22, 40, 155,
-		34, 169, 6, 18, 30, 303, 80, 12, 26, 60, 69, 81, 21, 33, 181, 67,
-		219, 18, 6, 24, 85, 111, 48, 168, 119, 59, 90, 113, 123, 103, 27, 17,
-		30, 15, 18, 17, 6, 15, 55, 75, 95, 140, 163, 165, 177, 122, 120, 114,
-		107, 63, 118, 114, 93, 99, 33, 60, 63, 48, 113, 69, 93, 102, 144, 168,
-		152, 141, 79, 98, 126, 106, 84, 159, 119, 72, 105, 99, 71, 99, 48, 63,
-		101, 27, 12, 12, 27, 24, 12, 18, 18, 17, 6, 95, 12, 9, 9, 18,
-		24, 27, 21, 81, 105, 6, 87, 24, 6, 36, 30, 21,
-	})
+// textsJa are the messages without arguments in ja, one a line.
+var textsJa = i18n.NewTextLines(`
+表示・非表示のグローバルショートカット
+ショートカットを記録
+修飾キーと他のキーを押す（Escでキャンセル）
+ショートカットの登録を待っています…
+使用中のショートカットです
+対応していないショートカットです
+キャンセル
+保存
+削除
+削除
+編集
+復元
+確認
+コピー
+取り消す
+しない
+—
+ログイン
+セキュアメモ
+カード
+ID
+SSH キー
+銀行口座
+運転免許証
+パスポート
+銀行口座
+運転免許証
+パスポート
+銀行名
+口座名義
+口座の種類
+口座番号
+ルーティング番号
+支店番号
+暗証番号
+SWIFT コード
+IBAN
+銀行の電話番号
+名
+ミドルネーム
+姓
+生年月日
+発行国
+発行州
+発行日
+有効期限
+発行機関
+免許の種類
+性別
+出生地
+国籍
+旅券の種類
+国民識別番号
+当座預金
+貯蓄預金
+譲渡性預金証書
+信用枠
+投資・証券口座
+マネーマーケット口座
+その他
+アイテム
+ログイン
+カード
+ID
+セキュアメモ
+SSH キー
+GoVault にログイン
+Bitwarden または Vaultwarden サーバーに接続します。
+サーバー URL
+メールアドレス
+マスターパスワード
+マスターパスワード
+必須
+name@example.com
+このサーバーは HTTPS を使用していません。マスターパスワードと保管庫のデータが暗号化されずに送信されるため、信頼できるネットワークでのみ使用してください。
+ログイン
+ロック解除に戻る
+エンドツーエンド暗号化。マスターパスワードがこのデバイスから外部に送信されることはありません。
+サーバー URL、メールアドレス、マスターパスワードを入力してください。
+SSO でサインイン
+または
+SSO でサインインするにはサーバー URL が必要です。
+ブラウザーでサインインを完了してください
+開いたブラウザーウィンドウでシングルサインオンを完了してから、GoVault に戻ってください。
+ブラウザーを開けませんでした。既定のブラウザーを設定して、もう一度サインインしてください。
+ブラウザーをもう一度開く
+パスワードの表示を切り替え
+2段階認証
+メールで送信された認証コードを入力してください。
+認証アプリの 6 桁のコードを入力してください。
+YubiKey を挿入してタッチしてください。
+認証方法
+認証アプリ
+メール
+YubiKey
+Duo
+Duo（組織）
+FIDO U2F
+パスキー / WebAuthn
+記憶済みデバイス
+認証コード
+このデバイスを記憶する
+ログインに戻る
+コードを送信
+コードを再送信
+パスワードが漏えいしても、2段階認証により保管庫を保護できます。
+認証コードを入力してください。
+認証コードが無効です。確認してもう一度お試しください。
+YubiKey にタッチしてコードを入力してください。
+YubiKey のコードではありません。YubiKey にタッチして新しいコードを入力してください。
+サーバーがこの YubiKey コードを受け入れませんでした。もう一度 YubiKey にタッチして新しいコードを入力してください。
+この YubiKey はアカウントに登録されていません。ウェブ保管庫の設定で追加した YubiKey を使用してください。
+認証コードをメールで送信しました。
+本人確認
+認証コードが無効または期限切れです。コードを確認するか、「コードを再送信」で新しいコードを取得してください。
+2段階認証が有効でないアカウントでは、新しいデバイスごとに Bitwarden がこのコードを求めます。
+GoVault はロックされています
+ロック解除
+またはマスターパスワードを使用
+アプリパスワード
+この端末で GoVault を解除します。
+設定…
+変更…
+無効にする
+設定するにはマスターパスワードを入力してください。
+無効にするにはマスターパスワードを入力してください。
+6～128文字で、前後の空白を除いて6文字以上必要です。数字だけでも設定できます。
+アプリパスワードの確認
+入力内容が一致しません。
+アプリパスワードを入力してください。
+アプリパスワードが違います。
+5回失敗したため無効になりました。マスターパスワードを使用してください。
+解除できません。再試行するかマスターパスワードを使用してください。
+システムの資格情報ストアへのアクセスが必要です。
+またはアプリパスワードを使用
+アプリパスワードを使用
+GoVault を終了するまで有効です。
+再起動後も有効です。
+再起動後もアプリパスワードで解除する。短い PIN には推測攻撃に対するハードウェア保護がありません。
+ログアウトまたはアカウント切り替え…
+ログアウトまたはアカウント切り替え
+ロックされた保管庫はこのデバイス上で暗号化されたまま保存されます。
+マスターパスワードを入力してください。
+生体認証
+GoVault のロックを解除
+GoVault のロックを解除
+保存された生体認証キーを使用できません。マスターパスワードでロック解除してください。
+生体認証キーが破損しています。マスターパスワードでロック解除してください。
+生体認証キーが無効です。マスターパスワードでロック解除してください。
+生体認証に失敗しました。マスターパスワードを入力してください。
+キーチェーンを利用できません
+システムキーチェーンにアクセスできません。
+生体認証ロック解除をオフにできませんでした
+生体認証ロック解除をオンにできませんでした
+保管庫をロックしました
+一定時間操作がなかったため自動ロックされました。
+GoVault からログアウトしますか？
+このデバイスに保存されている暗号化済み保管庫キャッシュと生体認証キーが削除されます。
+ログアウト
+ログアウトしました
+戻る
+進む
+保管庫を検索
+検索をクリア
+オフライン
+今すぐ同期
+保管庫をロック
+新規アイテム
+すべてのアイテム
+お気に入り
+カテゴリー
+フォルダー
+新規フォルダー
+コレクション
+コレクションに割り当て
+所有者
+個人
+組織に移動
+コレクションのメンバーがパスワード、パスワード履歴、カスタムフィールド、パスキー、添付ファイルにアクセスできるようになる場合があります。移管したアイテムを個人保管庫に戻すことはできません。
+移動後、このコレクションのパスワードなどの機密情報が自分にも表示されなくなる場合があります。
+移管するにはマスターパスワードを入力してください。
+アイテムは保存されましたが、コレクションは更新されませんでした
+書き込み可能なコレクションを少なくとも 1 つ選択してください。
+このコレクションは読み取り専用です。
+このコレクションは利用できません。同期して再試行してください。
+この方法では所有者を変更できません。
+アイテムまたは添付ファイルに個別の暗号鍵がないため、添付ファイルごと移管できません。
+アイテムまたは所属コレクションが変更されました。同期して再試行してください。
+ツール
+ジェネレーター
+保管庫の健全性
+アーカイブ
+ごみ箱
+設定
+インポート
+フォルダーなし
+コレクション
+フォルダー
+フォルダー操作
+フォルダー名を変更…
+フォルダーを削除
+ペインのサイズを変更
+同期中…
+同期待ち
+オフライン · キャッシュ済み保管庫
+セッション期限切れ
+同期済み
+たった今
+同期するには再ログインしてください。それまではオフラインで保管庫を利用できます。
+セッションの有効期限が切れました。キャッシュ済みの保管庫は引き続き閲覧できます。同期を再開するには再ログインしてください。
+ログイン情報を保存できませんでした。ロック後も同期できるよう、もう一度ログインしてください。
+再ログイン
+ごみ箱のアイテムは復元できます。
+ごみ箱を空にする
+すべてのアイテム内
+すべてのアイテムを検索
+結果なし
+ごみ箱は空です
+アイテムがありません
+削除したアイテムがここに表示されます。
+「新規アイテム」から最初のアイテムを追加してください。
+アイテム未選択
+リストからアイテムを選択すると詳細が表示されます。
+検索
+新規アイテム
+ロック
+ユーザー名をコピー
+パスワードをコピー
+認証コードをコピー
+公開鍵をコピー
+完全に削除…
+お気に入りに追加
+お気に入りから削除
+複製
+アーカイブ
+アーカイブ解除
+ごみ箱に移動
+ユーザー名
+パスワード
+組織により非表示
+パスワードを表示
+パスワードをコピー
+ユーザー名をコピー
+認証情報
+ウェブサイト
+ウェブサイトを開く
+ウェブサイトをコピー
+ウェブサイト
+URI の一致判定
+既定
+ベースドメイン
+ホスト
+前方一致
+完全一致
+正規表現
+一致しない
+不明なモード
+名義人名
+名義人名をコピー
+カード番号
+カード番号を表示
+カード番号をコピー
+有効期限
+有効期限をコピー
+セキュリティコード
+ブランド
+カード詳細
+氏名
+会社
+電話番号
+個人情報
+住所
+住所をコピー
+社会保障番号
+パスポート番号
+免許証番号
+身分証明書
+カスタムフィールド
+メモ
+フィンガープリント
+フィンガープリントをコピー
+公開鍵
+公開鍵をコピー
+秘密鍵
+旧パスワード
+閲覧のみ
+マスターパスワードの再要求
+ごみ箱内
+アーカイブ済み
+完全に削除
+アイテムを複製
+残り時間
+認証コードを表示
+認証コードをコピー
+CARD
+名義人
+有効期限
+パスワードをコピーしました
+ユーザー名をコピーしました
+認証コードをコピーしました
+公開鍵をコピーしました
+ウェブサイトをコピーしました
+名義人名をコピーしました
+カード番号をコピーしました
+有効期限をコピーしました
+セキュリティコードをコピーしました
+氏名をコピーしました
+会社をコピーしました
+メールアドレスをコピーしました
+電話番号をコピーしました
+住所をコピーしました
+社会保障番号をコピーしました
+パスポート番号をコピーしました
+免許証番号をコピーしました
+フィンガープリントをコピーしました
+秘密鍵をコピーしました
+旧パスワードをコピーしました
+生成したパスワードをコピーしました
+コピーに失敗しました
+クリップボード履歴から非表示
+マスターパスワードの確認
+マスターパスワードの確認を利用できません。
+マスターパスワードが正しくありません。
+未保存の変更を破棄しますか？
+このアイテムの編集内容はまだ保存されていません。
+編集を続ける
+破棄
+名前を入力してください。
+オフライン時は保存できません。
+アイテムを保存しました
+保存に失敗しました
+別のデバイスでアイテムが変更されました
+前回の同期以降、このアイテムは別の場所で更新されました。変更を上書きしないよう最新バージョンを再読み込みしてください。
+最新を読み込む
+サーバーに保存されましたが、このデバイス上のコピーを更新できませんでした。
+今すぐ同期
+更新に失敗しました
+お気に入りを更新しました
+ごみ箱への移動に失敗しました
+ごみ箱に移動しました
+アーカイブに失敗しました
+アーカイブ解除に失敗しました
+アイテムをアーカイブしました
+アーカイブを解除しました
+復元に失敗しました
+アイテムを復元しました
+完全に削除しますか？
+削除に失敗しました
+完全に削除しました
+ごみ箱を空にしますか？
+ごみ箱を空にできませんでした
+ごみ箱を空にしました
+パスキーはコピーされません
+複製にはログイン情報のみ含まれ、パスキーは含まれません。
+フォルダー名を変更
+フォルダー名
+フォルダー名を入力してください。
+フォルダーを保存しました
+フォルダーを削除しますか？
+フォルダーの削除に失敗しました
+フォルダーを削除しました
+同期を再開するには再ログインしてください。
+キャッシュ済みの保管庫を表示しています。
+同期に失敗しました
+保管庫を同期しました
+未保存の変更あり
+変更なし
+アイテム
+種類
+名前
+お気に入り
+マスターパスワードの再要求
+メモを追加
+パスワードを生成
+認証キー
+otpauth:// URI またはセットアップキー
+ウェブサイトを削除
+ウェブサイトを追加
+名義人
+カード記載の氏名
+Visa、Mastercard、Amex…
+番号
+MM
+YYYY
+CVV
+名
+姓
++81 90-1234-5678
+番地・建物名
+丸の内 1-1-1
+市区町村
+都道府県 / 郵便番号
+都道府県
+郵便番号
+国/地域
+Ed25519 鍵を生成
+テキスト
+非表示
+フィールド名
+値
+フィールドを削除
+フィールドを追加
+パスキー
+保存時に削除
+パスキーを削除
+パスキーを削除しますか？
+削除すると、このパスキーではログインできなくなります。
+このアイテムに保存済み
+添付ファイル
+ファイルを添付
+添付
+ダウンロードに失敗しました
+添付ファイルを保存しました
+ファイルを開けませんでした
+ファイルが大きすぎます
+添付ファイルの上限は 100 MiB です。
+アップロードに失敗しました
+ファイルを添付しました
+添付ファイルを削除しますか？
+添付ファイルを削除しました
+パスワード
+パスフレーズ
+弱い
+普通
+強い
+非常に強い
+再生成
+このパスワードを使用
+長さ
+文字種
+大文字
+小文字
+数字
+記号
+紛らわしい文字を除外
+l、1、I、O、0 を除外
+単語数
+オプション
+単語の区切り文字
+各単語の間に挿入
+先頭を大文字にする
+Correct-Horse-Battery
+数字を含める
+いずれかの単語の末尾に数字を追加
+ユーザー名を生成
+ランダムな単語
+プラス付きメールアドレス
+キャッチオールメール
+先頭を大文字にする
+末尾に4桁の数字を追加
+生成したアドレス宛てのメールはここに届きます
+ドメイン
+すべてのアドレス宛てのメールを受信する設定のもの
+メールアドレスを入力してください
+キャッチオールのドメインを入力してください
+このユーザー名を使用
+使い回し
+弱いパスワード
+期限切れ間近のカード
+安全でない HTTP
+このカテゴリーに問題はありません。
+問題ありません
+使い回しや弱いパスワード、期限切れ間近のカード、安全でないウェブサイトはありません。
+使い回されたパスワード
+弱いパスワード
+安全でないウェブサイト
+このデバイス上でのみチェックされます。サーバーには何も送信されません。
+よくあるパスワード
+連続文字や繰り返しが多い
+1 種類の文字のみ使用
+推測されやすい
+バックアップパスワード
+バックアップを保護
+このバックアップのエクスポート時に設定したパスワードを入力してください。
+暗号化バックアップ用のパスワードを設定してください。忘れると復元できません。
+バックアップパスワード
+パスワードを確認
+エクスポート
+復号
+パスワードが一致しません。
+エクスポートに失敗しました
+暗号化バックアップを保存しました
+バックアップパスワードは安全に保管してください。忘れると復元できません。
+バックアップをインポート
+インポート
+インポートに失敗しました
+バックアップパスワードを入力してください。
+バックアップパスワードが正しくありません。
+有効な Bitwarden CSV エクスポートファイルではありません。
+Bitwarden JSON エクスポートファイルではありません。
+このバックアップは元のアカウントに制限されています。パスワード保護ファイルとして再エクスポートしてください。
+新規作成
+コピーを作成
+既存を更新
+スキップ
+進行中のインポートはありません
+「設定」から「バックアップをインポート」を選ぶと内容を確認できます。
+インポートを確認
+新規をすべて選択
+競合をすべてスキップ
+競合をすべてコピー
+競合をすべて更新
+すべてスキップ
+個人保管庫
+組織
+既存のアイテムを更新するには JSON を使用してください
+更新不可：バックアップアイテムが不完全です
+更新不可：フィールドまたはウェブサイトを安全に照合できません
+既存のアイテムは読み取り専用です
+保護済み：更新にはマスターパスワードが必要です
+GoVault はこの種類のアイテムをまだ保存できないためスキップされました。
+保管庫に同じ名前のアイテムが複数あるため一致させられません。新しいアイテムとして追加するには「新規作成」を選んでください。
+バックアップではアーカイブ済みですが、アーカイブ機能にはプレミアムプランが必要なため通常の保管庫に作成されます。
+フォルダー
+お気に入り
+パスワード再要求
+ユーザー名
+一般
+言語
+GoVault の表示言語。「システム設定に従う」はシステムの言語を使用します。
+システム設定に従う
+アカウント
+アカウントを追加…
+複数のアカウント
+別のアカウントにサインインし、サイドバーのアカウント名をクリックして切り替えます。
+アカウントを切り替え
+アカウントを切り替えられませんでした
+今すぐ同期
+鍵導出
+最終同期
+未同期
+ログアウトするとローカルの保管庫キャッシュが削除されます。
+セキュリティ
+自動ロック
+一定時間操作がない場合に保管庫をロックします。
+スリープまたは画面ロック時にロック
+Mac がスリープするか画面がロックされたときに保管庫をロックします。
+バックアップ
+暗号化バックアップをエクスポート
+指定したパスワードで保護された Bitwarden 互換の JSON ファイル。
+エクスポート…
+バックアップをインポート
+Bitwarden JSON または CSV エクスポート。変更前にすべてのアイテムを確認できます。
+インポート…
+プライバシー
+ウェブサイトアイコンを表示
+Vaultwarden サーバーからサイトアイコンを取得します。
+アイコンキャッシュ
+このデバイスにダウンロードされたサイトアイコンを削除します。
+アイコンキャッシュを消去
+アイコンキャッシュを消去しました
+アイコンキャッシュを消去できませんでした
+クリップボード
+コピーしたシークレットを消去
+コピーした値がクリップボードに残っている場合に自動消去します。
+プライベートクリップボード
+クリップボード管理アプリに記録されないようマークします。
+有効
+メニューバー
+トレイ
+メニューバーアイコンを表示
+トレイアイコンを表示
+メニューバーから GoVault を開く・同期・ロックできます。
+トレイから GoVault を開く・同期・ロックできます。
+ログイン時に起動
+サインイン時に GoVault を自動で起動します。
+Dock アイコンを隠す
+GoVault をメニューバーのみに表示します。
+GoVault にアクセスできるよう、先にメニューバーアイコンをオンにしてください。
+このアプリについて
+(開発版)
+アップデートは署名され、自動的にインストールされます。
+アップデートを確認
+再起動してアップデート
+SSH エージェント
+SSH エージェントを有効にする
+ロック解除中の保管庫から SSH キーを提供します。マスターパスワード再要求が設定されたキーは提供されません。
+SSH 署名を許可しますか？
+SSH エージェントのクライアントが保管庫のこの鍵で署名しようとしています。心当たりがある場合にのみ許可してください。
+拒否
+今回のみ許可
+保管庫のロックと連動
+オフの場合は署名のたびに確認します。オンの場合はロック解除中はそのまま署名し、ロック中に該当する鍵の要求があるとロック解除を求めます。ロック中もローカルのエージェントクライアントは公開鍵を取得できます。
+この SSH 署名要求を承認するにはロックを解除してください
+ソケット
+SSH_AUTH_SOCK をコピー
+別のプロセスがこのソケットを使用中です。
+このパスは既に存在し、ソケットではありません。
+このシステムでは Unix ソケットがサポートされていません。
+コマンドライン
+gv コマンドラインツール
+ターミナルやスクリプトから Bitwarden CLI コマンドで保管庫を利用できます。インストールすると /usr/local/bin/gv にリンクを作成します。
+この GoVault には gv コマンドが含まれていません。
+この Mac のすべてのユーザー向けに gv コマンドをインストールするには、「アプリケーション」フォルダにある署名済みの GoVault リリース版を使用してください。
+インストール
+修復
+アンインストール
+GoVault が /usr/local/bin の gv コマンドを変更しようとしています。
+gv コマンドの状態が途中で変更されました。状態を確認してやり直してください。
+gv コマンドを変更できませんでした
+この Mac では Touch ID を利用できません。Touch ID 対応キーボードをペアリングするか、「システム設定」で登録してください。
+GoVault の起動後に一度ロックを解除すると、Windows の PIN、顔認証、指紋認証を使えます。
+GoVault を終了して再度開いた後も使えます。
+マスターパスワードで解除して Windows Hello を再設定してください。
+Windows Hello を利用できません。Windows のサインイン オプションを確認してください。
+すばやくロック解除できるよう、ラップされたキーをシステムキーチェーンに保存します。
+ハードウェアレベルの保護：macOS は Touch ID 認証後にのみキーを解放します。
+自動で認証を求める
+GoVault を開く
+アップデートを確認…
+今すぐ同期
+今すぐロック
+GoVault を終了
+編集
+ウインドウ
+このアカウントは2段階認証が必要です。
+メールアドレスまたはマスターパスワードが無効です。
+サーバーに接続できません。接続とサーバー URL を確認してください。
+この暗号化形式には対応していません。GoVault を更新するか、Bitwarden の Web 保管庫を使用してください。
+保管庫のセキュリティ情報を検証できませんでした。再度ログインするか、Web 保管庫でアカウントを確認してください。
+ログインに成功しましたが、保管庫を読み込めませんでした。接続を確認し、新しいコードで再度ログインしてください。
+ログインに成功しましたが、アカウントを保存できませんでした。空き容量とアクセス権限を確認し、再度ログインしてください。
+サーバーが別のアドレスにリダイレクトしました。GoVault はリダイレクトを追従しません。
+サーバー上でこのアイテムが見つかりませんでした。同期してからやり直してください。
+このアイテムは別のデバイスで変更されました。同期してからやり直してください。
+このサーバーはアーカイブに対応していません。Vaultwarden 1.36 以降が必要です。
+アーカイブにはプレミアムプランが必要です。
+サーバーでアカウント ID を確認できませんでした。同期してからやり直してください。
+サーバーが変更を確認できませんでした。現在の位置を表示するため同期しました。
+ごみ箱のアイテムはアーカイブできません。先に復元してください。
+保管庫がロックされています。ロック解除してからやり直してください。
+ログインしていません。
+このアイテムは保管庫にもう存在しません。
+このフォルダーは保管庫にもう存在しません。
+このアイテムは読み取り専用です。
+GoVault はこの組織のアイテムを読み取れません。同期してからやり直してください。
+この添付ファイルはアイテムにもう存在しません。
+組織によってこのアイテムのシークレットが非表示になっています。
+サーバーが GoVault 未対応の添付ファイルアップロード方式を要求しました。
+保存されたログイン情報は、この保管庫コピーとは異なるサーバーのものです。再ログインしてください。
+このログインはこのデバイス上の保管庫とは別のアカウントです。別のアカウントを使うには先にログアウトしてください。
+この SSO アカウントにはまだマスターパスワードが設定されていません。先にウェブ保管庫で設定してください。
+所属組織によりマスターパスワードのリセットが必要です。先にウェブ保管庫でリセットしてください。
+Key Connector を使用した SSO はまだサポートされていません。
+信頼済みデバイス暗号化を使用した SSO はまだサポートされていません。
+ローカルの SSO コールバック待受を開始できませんでした（ポート 8065–8070 が使用中です）。
+SSO コールバックを検証できませんでした。もう一度サインインしてください。
+確認後にアカウントが変更されました。やり直してください。
+サーバーには変更が保存されましたが、このデバイスのコピーを更新できませんでした。同期して更新してください。
+このアイテムには、GoVault が新しい鍵へコピーできない暗号化データが含まれています。
+このアイテムは GoVault がまだ読み取れない形式です。
+インポート確認後にアイテムが変更されました。もう一度確認してください。
+この保護されたアイテムを更新するにはマスターパスワードが必要です。
+GoVault はこの種類のアイテムをまだ保存できません。
+バックアップアイテムがどの既存アイテムに対応するか判別できません。
+パスキーを復号できませんでした。
+バックアップパスワードが正しくありません。
+暗号化バックアップが大きすぎるため、GoVault で再インポートできません。
+アイテムを並べ替え
+名前 A–Z
+名前 Z–A
+更新日（新しい順）
+更新日（古い順）
+サーバー
+セルフホスト
+bitwarden.com (US)
+bitwarden.eu (EU)
+外観
+GoVault をライトまたはダークで表示するか、システム設定に従います。
+システム
+ライト
+ダーク
+パスキーあり
+重複したログイン
+フォルダーに移動…
+ごみ箱に移動…
+完全に削除するまで、ごみ箱からアイテムを復元できます。
+この操作は取り消せません。すべてのデバイスからアイテムが削除されます。
+移動
+オフラインです。アイテムを変更するには再接続してください。
+保管庫のアイテム
+重複
+移動が完了しませんでした
+有効期限切れのカード
+弱いパスワード
+`)
 
-// textsKo are the messages without arguments in ko.
-var textsKo = i18n.NewTexts("표시 및 숨기기 전역 단축키단축키 기록조합 키를 누르세요 (Esc로 취소)단축키 등록을 기다리는 중…이미 사용 중인 단축키지원하지 않는 단축키취소저장삭제제거편집복원확인복사실행 취소안 함—로그인보안 메모카드신원SSH 키은행 계좌운전면허증여권은행 계좌운전면허증여권은행 이름예금주계좌 유형계좌 번호라우팅 번호지점 번호PINSWIFT 코드IBAN은행 전화번호이름중간 이름성생년월일발급 국가발급 주발급일만료일발급 기관면허 종류성별출생지국적여권 종류국가 식별 번호당좌 예금저축 예금양도성 예금 증서신용 한도투자 / 증권머니 마켓기타항목로그인카드신원보안 메모SSH 키GoVault 로그인Bitwarden 또는 Vaultwarden 서버에 연결합니다.서버 URL이메일마스터 비밀번호마스터 비밀번호필수name@example.com이 서버는 HTTPS를 사용하지 않습니다. 마스터 비밀번호와 보관함 데이터가 암호화되지 않은 상태로 전송되므로 신뢰할 수 있는 네트워크에서만 사용하세요.로그인잠금 해제로 돌아가기종단간 암호화. 마스터 비밀번호는 이 기기를 떠나지 않습니다.서버 URL, 이메일, 마스터 비밀번호를 모두 입력하세요.SSO로 로그인또는SSO로 로그인하려면 서버 URL이 필요합니다.브라우저에서 로그인을 완료하세요열린 브라우저 창에서 싱글 사인온을 완료한 뒤 GoVault로 돌아오세요.브라우저를 열 수 없습니다. 기본 브라우저를 설정한 후 다시 로그인하세요.브라우저 다시 열기비밀번호 표시 전환2단계 인증이메일로 전송된 인증 코드를 입력하세요.인증 앱의 6자리 코드를 입력하세요.YubiKey를 삽입하고 터치하세요.인증 방법인증 앱이메일YubiKeyDuoDuo(조직)FIDO U2F패스키 / WebAuthn기억된 기기인증 코드이 기기 기억로그인으로 돌아가기코드 전송코드 재전송비밀번호가 유출되더라도 2단계 인증으로 보관함을 안전하게 보호합니다.인증 코드를 입력하세요.인증 코드가 올바르지 않습니다. 확인 후 다시 시도하세요.YubiKey를 터치하여 코드를 입력하세요.YubiKey 코드가 아닙니다. YubiKey를 터치하여 새 코드를 입력하세요.서버가 이 YubiKey 코드를 거부했습니다. YubiKey를 다시 터치하여 새 코드를 입력하세요.이 YubiKey는 계정에 등록되어 있지 않습니다. 웹 보관함 설정에서 추가한 YubiKey를 사용하세요.이메일로 인증 코드를 보냈습니다.신원을 인증하세요인증 코드가 올바르지 않거나 만료되었습니다. 코드를 확인하거나 “코드 재전송”을 선택해 새 코드를 받으세요.2단계 인증을 사용하지 않는 계정의 경우 Bitwarden은 새 기기마다 이 코드를 요청합니다.GoVault 잠김잠금 해제또는 마스터 비밀번호 사용앱 비밀번호이 기기에서 GoVault의 잠금을 해제합니다.설정…변경…끄기설정하려면 마스터 비밀번호로 확인하세요.끄려면 마스터 비밀번호로 확인하세요.6~128자이며 앞뒤 공백을 제외하고 6자 이상이어야 합니다. 숫자만 사용해도 됩니다.앱 비밀번호 확인두 입력값이 일치해야 합니다.앱 비밀번호를 입력하세요.앱 비밀번호가 올바르지 않습니다.5회 실패하여 비활성화되었습니다. 마스터 비밀번호를 사용하세요.잠금을 해제할 수 없습니다. 다시 시도하거나 마스터 비밀번호를 사용하세요.시스템 자격 증명 저장소에 접근해야 합니다.또는 앱 비밀번호 사용앱 비밀번호 사용GoVault를 종료할 때까지만 유효합니다.다시 시작한 후에도 유효합니다.다시 시작한 후에도 앱 비밀번호로 잠금 해제. 짧은 PIN에는 추측 공격을 막는 하드웨어 보호 기능이 없습니다.로그아웃 또는 계정 전환…로그아웃 또는 계정 전환잠긴 보관함은 이 기기에 암호화된 상태로 보관됩니다.마스터 비밀번호를 입력하세요.생체 인식GoVault 잠금 해제GoVault 잠금 해제저장된 생체 인식 키를 사용할 수 없습니다. 마스터 비밀번호로 잠금을 해제하세요.생체 인식 키가 손상되었습니다. 마스터 비밀번호로 잠금을 해제하세요.생체 인식 키가 유효하지 않습니다. 마스터 비밀번호로 잠금을 해제하세요.생체 인식 인증에 실패했습니다. 마스터 비밀번호를 입력하세요.키체인을 사용할 수 없음시스템 키체인에 접근할 수 없습니다.생체 인식 잠금 해제를 끌 수 없습니다생체 인식 잠금 해제를 켤 수 없습니다보관함 잠김일정 시간 활동이 없어 자동으로 잠겼습니다.GoVault에서 로그아웃할까요?이 기기에 저장된 암호화된 보관함 캐시와 생체 인식 키가 제거됩니다.로그아웃로그아웃됨뒤로앞으로보관함 검색검색 지우기오프라인지금 동기화보관함 잠금새 항목모든 항목즐겨찾기카테고리폴더새 폴더컬렉션컬렉션에 할당소유자개인조직으로 이동컬렉션 구성원이 비밀번호, 비밀번호 기록, 사용자 지정 필드, 패스키 및 첨부 파일에 접근할 수 있게 될 수 있습니다. 이전한 항목은 개인 보관함으로 다시 옮길 수 없습니다.이동 후에는 이 컬렉션의 비밀번호와 기타 기밀 정보가 나에게도 숨겨질 수 있습니다.항목을 이전하려면 마스터 비밀번호를 입력하세요.항목은 저장되었지만 컬렉션은 업데이트되지 않았습니다쓰기 가능한 컬렉션을 하나 이상 선택하세요.이 컬렉션은 읽기 전용입니다.이 컬렉션은 더 이상 사용할 수 없습니다. 동기화 후 다시 시도하세요.이 방법으로는 소유자를 변경할 수 없습니다.항목 또는 첨부 파일에 별도의 암호화 키가 없어 첨부 파일과 함께 이전할 수 없습니다.항목 또는 소속 컬렉션이 변경되었습니다. 동기화 후 다시 시도하세요.도구생성기보관함 상태아카이브휴지통설정가져오기폴더 없음컬렉션폴더폴더 작업폴더 이름 변경…폴더 삭제창 크기 조절동기화 중…동기화 대기 중오프라인 · 캐시된 보관함세션 만료됨동기화됨방금동기화하려면 다시 로그인하세요. 그전까지 보관함을 오프라인으로 사용할 수 있습니다.세션이 만료되었습니다. 캐시된 보관함은 계속 볼 수 있습니다. 동기화를 재개하려면 다시 로그인하세요.로그인 정보를 저장할 수 없습니다. 잠금 후에도 동기화할 수 있도록 다시 로그인하세요.다시 로그인휴지통의 항목은 복원할 수 있습니다.휴지통 비우기모든 항목에서모든 항목 검색결과 없음휴지통이 비어 있음항목 없음삭제한 항목이 여기에 표시됩니다.“새 항목”을 선택해 첫 번째 항목을 추가하세요.선택된 항목 없음목록에서 항목을 선택하면 세부 정보가 표시됩니다.검색새 항목잠금사용자 이름 복사비밀번호 복사인증 코드 복사공개 키 복사영구 삭제…즐겨찾기에 추가즐겨찾기에서 제거복제보관보관 해제휴지통으로 이동사용자 이름비밀번호조직에서 숨김비밀번호 표시비밀번호 복사사용자 이름 복사자격 증명웹사이트웹사이트 열기웹사이트 복사웹사이트URI 일치 방식기본값기본 도메인호스트다음으로 시작정확히 일치정규 표현식일치하지 않음알 수 없는 방식카드 소유자 이름카드 소유자 이름 복사카드 번호카드 번호 표시카드 번호 복사만료일만료일 복사보안 코드브랜드카드 세부 정보이름회사전화번호개인 정보주소주소 복사주민등록번호여권 번호면허 번호신분증사용자 지정 필드메모지문지문 복사공개 키공개 키 복사비공개 키이전 비밀번호보기 전용마스터 비밀번호 재확인휴지통에 있음보관됨영구 삭제항목 복제남은 시간인증 코드 표시인증 코드 복사CARD카드 소유자만료일비밀번호 복사됨사용자 이름 복사됨인증 코드 복사됨공개 키 복사됨웹사이트 복사됨카드 소유자 이름 복사됨카드 번호 복사됨만료일 복사됨보안 코드 복사됨이름 복사됨회사 복사됨이메일 복사됨전화번호 복사됨주소 복사됨주민등록번호 복사됨여권 번호 복사됨면허 번호 복사됨지문 복사됨비공개 키 복사됨이전 비밀번호 복사됨생성된 비밀번호 복사됨복사 실패클립보드 기록에서 숨겨짐마스터 비밀번호 확인마스터 비밀번호 확인을 사용할 수 없습니다.마스터 비밀번호가 올바르지 않습니다.저장하지 않은 변경 사항을 버릴까요?이 항목에 대한 편집 내용이 아직 저장되지 않았습니다.계속 편집버리기이름을 입력하세요.오프라인 상태에서는 저장할 수 없습니다.항목 저장됨저장 실패다른 기기에서 항목이 변경됨마지막 동기화 이후 다른 곳에서 이 항목이 업데이트되었습니다. 변경 사항을 덮어쓰지 않도록 최신 버전을 다시 불러오세요.최신 버전 불러오기서버에 저장되었지만 이 기기의 사본을 업데이트하지 못했습니다.지금 동기화업데이트 실패즐겨찾기 업데이트됨휴지통으로 이동 실패휴지통으로 이동됨보관 실패보관 해제 실패항목이 보관됨항목 보관 해제됨복원 실패항목 복원됨영구 삭제할까요?삭제 실패영구 삭제됨휴지통을 비울까요?휴지통 비우기 실패휴지통 비워짐패스키는 복사되지 않습니다복제본에는 패스키를 제외한 로그인 정보만 포함됩니다.폴더 이름 변경폴더 이름폴더 이름을 입력하세요.폴더 저장됨폴더를 삭제할까요?폴더 삭제 실패폴더 삭제됨동기화를 재개하려면 다시 로그인하세요.캐시된 보관함을 표시하고 있습니다.동기화 실패보관함 동기화됨저장되지 않은 변경 사항변경 사항 없음항목유형이름즐겨찾기마스터 비밀번호 재확인메모 추가비밀번호 생성인증기otpauth:// URI 또는 설정 키웹사이트 제거웹사이트 추가카드 소유자카드에 표시된 이름Visa, Mastercard, Amex…번호MMYYYYCVV이름성+82 10-1234-5678도로명 주소세종대로 110시/군/구시/도 / 우편번호시/도우편번호국가/지역Ed25519 키 생성텍스트숨김필드 이름값필드 제거필드 추가패스키저장 시 제거됨패스키 제거패스키를 제거할까요?제거하면 더 이상 이 패스키로 로그인할 수 없습니다.이 항목에 저장됨첨부 파일파일 첨부첨부다운로드 실패첨부 파일 저장됨파일을 열 수 없습니다파일이 너무 큼첨부 파일은 최대 100 MiB까지 가능합니다.업로드 실패파일 첨부됨첨부 파일을 삭제할까요?첨부 파일 삭제됨비밀번호패스프레이즈약함보통강함매우 강함다시 생성이 비밀번호 사용길이문자대문자소문자숫자특수문자혼동하기 쉬운 문자 제외l, 1, I, O, 0 제외단어 수옵션단어 구분 기호각 단어 사이에 삽입첫 글자 대문자Correct-Horse-Battery숫자 포함단어 하나에 숫자 추가사용자 이름 생성무작위 단어플러스 주소 이메일캐치올 이메일첫 글자 대문자끝에 숫자 네 자리 추가생성된 주소로 보낸 메일이 이 주소로 전달됩니다도메인모든 주소의 메일을 받도록 설정된 도메인이메일 주소를 입력하세요캐치올 도메인을 입력하세요이 사용자 이름 사용중복 사용취약한 비밀번호만료 예정 카드안전하지 않은 HTTP이 카테고리에 문제가 없습니다.모두 안전함중복되거나 취약한 비밀번호, 만료 예정 카드 또는 안전하지 않은 웹사이트가 없습니다.중복 사용된 비밀번호취약한 비밀번호안전하지 않은 웹사이트이 기기에서만 검사됩니다. 서버로 아무것도 전송되지 않습니다.흔한 비밀번호주로 연속되거나 반복되는 문자한 가지 문자 유형만 사용추측하기 쉬움백업 비밀번호백업 보호이 백업을 내보낼 때 설정한 비밀번호를 입력하세요.암호화된 백업에 사용할 비밀번호를 입력하세요. 잊어버리면 복구할 수 없습니다.백업 비밀번호비밀번호 확인내보내기복호화비밀번호가 일치하지 않습니다.내보내기 실패암호화된 백업 저장됨백업 비밀번호를 안전하게 보관하세요. 잊어버리면 복구할 수 없습니다.백업 가져오기가져오기가져오기 실패백업 비밀번호를 입력하세요.백업 비밀번호가 올바르지 않습니다.올바른 Bitwarden CSV 내보내기 파일이 아닙니다.Bitwarden JSON 내보내기 파일이 아닙니다.이 백업은 원래 계정에 잠겨 있습니다. 비밀번호로 보호된 파일로 다시 내보내세요.새로 만들기사본 만들기기존 항목 업데이트건너뛰기진행 중인 가져오기 없음“설정”에서 “백업 가져오기”를 선택해 백업을 검토하세요.가져오기 검토새 항목 모두 선택모든 충돌 건너뛰기모든 충돌 사본 만들기모든 충돌 업데이트모두 건너뛰기개인 보관함조직기존 항목을 업데이트하려면 JSON을 사용하세요업데이트 불가: 백업 항목이 불완전함업데이트 불가: 필드나 웹사이트를 안전하게 일치시킬 수 없음기존 항목이 읽기 전용임보호됨: 업데이트 시 마스터 비밀번호 필요GoVault가 아직 이 유형의 항목을 저장할 수 없어 건너뛰었습니다.같은 이름의 항목이 여러 개 있어 자동으로 일치시킬 수 없습니다. 새 항목으로 추가하려면 “새로 만들기”를 선택하세요.백업에서 보관된 항목이지만 아카이브 기능은 프리미엄 멤버십이 필요하므로 보관함에 바로 생성됩니다.폴더즐겨찾기비밀번호 재확인사용자 이름일반언어GoVault에 표시되는 언어입니다. “시스템 기본값”은 시스템 언어를 따릅니다.시스템 기본값계정계정 추가…여러 계정다른 계정에 로그인하고 사이드바의 계정 이름을 클릭해 전환하세요.계정 전환계정을 전환할 수 없습니다지금 동기화키 파생마지막 동기화아직 동기화 안 됨로그아웃하면 로컬 보관함 캐시가 제거됩니다.보안자동 잠금일정 시간 활동이 없으면 보관함을 자동으로 잠급니다.잠자기 또는 화면 잠금 시 잠금Mac이 잠자기 상태가 되거나 화면이 잠길 때 보관함을 잠급니다.백업암호화된 백업 내보내기지정한 비밀번호로 보호되는 Bitwarden 호환 JSON 파일입니다.내보내기…백업 가져오기Bitwarden JSON 또는 CSV 내보내기. 변경 전에 모든 항목을 검토할 수 있습니다.가져오기…개인정보 보호웹사이트 아이콘 표시Vaultwarden 서버에서 사이트 아이콘을 가져옵니다.아이콘 캐시이 기기에 다운로드된 사이트 아이콘을 제거합니다.아이콘 캐시 지우기아이콘 캐시 지워짐아이콘 캐시를 지울 수 없습니다클립보드복사한 비밀 정보 지우기복사한 값이 클립보드에 그대로 남아 있으면 자동으로 지웁니다.비공개 클립보드클립보드 관리자가 기록하지 않도록 비밀 정보를 표시합니다.활성메뉴 막대트레이메뉴 막대 아이콘 표시트레이 아이콘 표시메뉴 막대에서 GoVault 열기, 동기화 또는 잠금을 실행합니다.트레이에서 GoVault 열기, 동기화 또는 잠금을 실행합니다.로그인 시 시작시스템에 로그인할 때 GoVault를 자동으로 실행합니다.Dock 아이콘 숨기기GoVault를 메뉴 막대에만 표시합니다.GoVault에 접근할 수 있도록 먼저 메뉴 막대 아이콘을 켜세요.정보(개발 버전)업데이트는 서명되어 자동으로 설치됩니다.업데이트 확인SSH 에이전트SSH 에이전트 활성화잠금 해제된 보관함에서 SSH 키를 제공합니다. 마스터 비밀번호 재확인이 설정된 키는 제공되지 않습니다.SSH 서명을 허용할까요?SSH 에이전트 클라이언트가 이 보관함 키로 서명을 요청했습니다. 예상한 요청인 경우에만 허용하세요.거부한 번만 허용보관함 잠금과 연동끄면 서명할 때마다 확인합니다. 켜면 잠금 해제 상태에서는 바로 서명하고, 잠금 상태에서 해당 키로 요청이 들어오면 잠금 해제를 요청합니다. 잠금 상태에서도 로컬 에이전트 클라이언트는 공개 키를 조회할 수 있습니다.이 SSH 서명 요청을 승인하려면 잠금을 해제하세요소켓SSH_AUTH_SOCK 복사다른 프로세스가 이미 이 소켓을 사용 중입니다.해당 경로가 이미 존재하며 소켓이 아닙니다.이 시스템에서는 Unix 소켓이 지원되지 않습니다.명령줄gv 명령줄 도구터미널과 스크립트에서 Bitwarden CLI 명령으로 보관함을 사용합니다. 설치하면 /usr/local/bin/gv에 링크가 추가됩니다.이 GoVault 사본에는 gv 명령이 포함되어 있지 않습니다.이 Mac의 모든 사용자를 위해 gv 명령을 설치하려면 응용 프로그램 폴더에 있는 서명된 GoVault 정식 버전을 사용하세요.설치복구제거GoVault가 /usr/local/bin의 gv 명령을 변경하려고 합니다.그 사이에 gv 명령이 변경되었습니다. 상태를 확인한 후 다시 시도하세요.gv 명령을 변경할 수 없습니다이 Mac에서 Touch ID를 사용할 수 없습니다. Touch ID 키보드를 페어링하거나 “시스템 설정”에서 등록하세요.GoVault를 시작할 때마다 처음 한 번 잠금을 해제하면 Windows PIN, 얼굴 또는 지문을 사용할 수 있습니다.GoVault를 종료한 후 다시 열어도 사용할 수 있습니다.마스터 비밀번호로 잠금을 해제하여 Windows Hello를 다시 설정하세요.Windows Hello를 사용할 수 없습니다. Windows 로그인 옵션을 확인하세요.빠른 잠금 해제를 위해 래핑된 키를 시스템 키체인에 보관합니다.하드웨어 수준 보호: macOS는 Touch ID 인증 후에만 키를 해제합니다.자동으로 요청GoVault 열기업데이트 확인…지금 동기화지금 잠금GoVault 종료편집윈도우이 계정은 2단계 인증이 필요합니다.이메일 또는 마스터 비밀번호가 올바르지 않습니다.서버에 연결할 수 없습니다. 네트워크 연결과 서버 URL을 확인하세요.이 암호화 형식을 열 수 없습니다. GoVault를 업데이트하거나 Bitwarden 웹 보관함을 사용하세요.보관함 보안 정보를 확인할 수 없습니다. 다시 로그인하거나 웹 보관함에서 계정을 확인하세요.로그인했지만 보관함을 불러오지 못했습니다. 연결을 확인한 후 새 코드로 다시 로그인하세요.로그인했지만 계정을 저장하지 못했습니다. 로컬 저장 공간과 권한을 확인한 후 다시 로그인하세요.서버가 다른 주소로 리디렉션했습니다. GoVault는 리디렉션을 따르지 않습니다.서버에서 이 항목을 찾을 수 없습니다. 동기화한 후 다시 시도하세요.다른 기기에서 이 항목이 변경되었습니다. 동기화한 후 다시 시도하세요.이 서버는 아카이브를 지원하지 않습니다. Vaultwarden 1.36 이상이 필요합니다.아카이브 기능은 프리미엄 멤버십이 필요합니다.서버에서 계정 ID를 확인할 수 없습니다. 동기화한 후 다시 시도하세요.서버가 변경 사항을 확인하지 못했습니다. 현재 위치를 표시하기 위해 다시 동기화했습니다.휴지통의 항목은 보관할 수 없습니다. 먼저 항목을 복원하세요.보관함이 잠겨 있습니다. 잠금을 해제한 후 다시 시도하세요.로그인되어 있지 않습니다.이 항목은 더 이상 보관함에 없습니다.이 폴더는 더 이상 보관함에 없습니다.이 항목은 읽기 전용입니다.GoVault가 이 조직의 항목을 읽을 수 없습니다. 동기화한 후 다시 시도하세요.이 첨부 파일은 더 이상 항목에 없습니다.조직에서 이 항목의 비밀 정보를 숨겼습니다.서버가 GoVault에서 지원하지 않는 첨부 파일 업로드 방식을 요청했습니다.저장된 로그인 정보가 이 보관함 사본과 다른 서버의 것입니다. 다시 로그인하세요.이 기기의 보관함과 다른 계정으로 로그인했습니다. 다른 계정을 사용하려면 먼저 로그아웃하세요.이 SSO 계정에는 아직 마스터 비밀번호가 설정되어 있지 않습니다. 먼저 웹 보관함에서 설정하세요.조직에서 마스터 비밀번호 재설정을 요구합니다. 먼저 웹 보관함에서 마스터 비밀번호를 재설정하세요.Key Connector를 사용하는 SSO는 아직 지원하지 않습니다.신뢰할 수 있는 기기 암호화를 사용하는 SSO는 아직 지원하지 않습니다.로컬 SSO 콜백 리스너를 시작할 수 없습니다(포트 8065–8070 사용 중).SSO 콜백을 확인할 수 없습니다. 다시 로그인해 보세요.확인 이후 계정이 변경되었습니다. 다시 시도하세요.서버에는 변경 사항이 저장되었지만 이 기기의 사본을 업데이트하지 못했습니다. 동기화하여 새로 고치세요.이 항목에는 GoVault가 새 키로 복사할 수 없는 암호화 데이터가 포함되어 있습니다.이 항목은 GoVault가 아직 읽을 수 없는 형식입니다.가져오기를 검토한 후 항목이 변경되었습니다. 다시 검토하세요.이 보호된 항목을 업데이트하려면 마스터 비밀번호가 필요합니다.GoVault는 아직 이 유형의 항목을 저장할 수 없습니다.백업 항목이 어떤 기존 항목에 해당하는지 판단할 수 없습니다.패스키를 복호화할 수 없습니다.백업 비밀번호가 올바르지 않습니다.암호화된 백업이 너무 커서 GoVault에서 다시 가져올 수 없습니다.항목 정렬이름 A–Z이름 Z–A수정일(최신순)수정일(오래된순)서버자체 호스팅bitwarden.com (US)bitwarden.eu (EU)화면 모드GoVault를 라이트 또는 다크 모드로 표시하거나 시스템 설정을 따릅니다.시스템라이트다크패스키 있음중복 로그인폴더로 이동…휴지통으로 이동…영구 삭제하기 전까지 휴지통에서 항목을 복원할 수 있습니다.이 작업은 되돌릴 수 없으며 모든 기기에서 항목이 삭제됩니다.이동오프라인 상태입니다. 항목을 변경하려면 다시 연결하세요.보관함 항목중복이동이 완료되지 않음만료된 카드취약한 비밀번호",
-	[]uint16{
-		37, 16, 42, 39, 30, 29, 6, 6, 6, 6, 6, 6, 6, 6, 13, 7,
-		3, 9, 13, 6, 6, 7, 13, 15, 6, 13, 15, 6, 13, 9, 13, 13,
-		16, 13, 3, 12, 4, 19, 6, 13, 3, 12, 13, 10, 9, 9, 13, 13,
-		6, 9, 6, 13, 20, 13, 13, 23, 13, 15, 13, 6, 6, 9, 6, 6,
-		13, 7, 17, 55, 10, 9, 22, 22, 6, 16, 207, 9, 29, 84, 72, 16,
-		6, 56, 47, 91, 101, 26, 26, 14, 56, 48, 40, 13, 10, 9, 7, 3,
-		11, 8, 20, 16, 13, 17, 28, 13, 16, 98, 33, 78, 50, 86, 113, 123,
-		46, 25, 152, 115, 14, 13, 36, 16, 54, 9, 9, 6, 58, 52, 110, 23,
-		40, 36, 46, 89, 103, 60, 30, 23, 50, 43, 146, 36, 33, 73, 42, 13,
-		21, 21, 111, 96, 100, 86, 33, 50, 51, 51, 16, 60, 36, 94, 12, 15,
-		6, 9, 16, 16, 12, 16, 16, 10, 13, 12, 12, 6, 10, 9, 19, 9,
-		6, 19, 231, 114, 68, 76, 60, 40, 93, 60, 116, 94, 6, 9, 16, 12,
-		9, 6, 12, 13, 9, 6, 13, 23, 13, 17, 16, 20, 35, 16, 12, 6,
-		118, 140, 118, 16, 50, 19, 19, 20, 13, 26, 13, 46, 67, 23, 69, 6,
-		10, 6, 23, 19, 20, 17, 16, 22, 25, 6, 6, 13, 22, 16, 12, 19,
-		19, 19, 23, 13, 12, 19, 19, 12, 17, 9, 16, 9, 19, 16, 16, 19,
-		21, 23, 30, 13, 20, 20, 9, 16, 13, 9, 20, 6, 6, 12, 13, 6,
-		13, 18, 13, 13, 9, 23, 6, 6, 13, 10, 17, 13, 19, 13, 32, 19,
-		9, 13, 13, 13, 20, 20, 4, 16, 9, 22, 26, 23, 20, 22, 33, 23,
-		19, 23, 16, 16, 19, 22, 16, 28, 23, 23, 16, 23, 29, 32, 13, 35,
-		29, 60, 52, 50, 74, 13, 9, 26, 56, 16, 13, 39, 167, 26, 88, 16,
-		19, 28, 29, 25, 13, 20, 19, 23, 13, 16, 23, 13, 16, 26, 26, 19,
-		38, 75, 20, 13, 33, 16, 26, 20, 16, 55, 49, 16, 22, 33, 20, 6,
-		6, 6, 12, 32, 13, 19, 9, 32, 19, 19, 16, 26, 25, 6, 2, 4,
-		3, 6, 3, 16, 16, 16, 11, 22, 7, 12, 13, 18, 9, 6, 13, 3,
-		13, 13, 9, 20, 16, 29, 71, 23, 13, 13, 6, 19, 23, 30, 20, 54,
-		16, 16, 33, 23, 12, 18, 6, 6, 6, 13, 13, 23, 6, 6, 9, 9,
-		6, 12, 33, 20, 10, 6, 20, 27, 20, 21, 13, 30, 23, 16, 26, 19,
-		20, 31, 66, 9, 56, 35, 38, 27, 13, 22, 20, 24, 43, 16, 117, 29,
-		22, 32, 86, 19, 42, 34, 19, 19, 13, 70, 109, 19, 19, 12, 9, 42,
-		19, 29, 96, 19, 12, 19, 39, 49, 60, 51, 111, 16, 16, 26, 12, 33,
-		84, 19, 24, 26, 30, 26, 19, 16, 6, 62, 50, 83, 33, 57, 85, 164,
-		140, 6, 12, 22, 16, 6, 6, 103, 19, 6, 16, 13, 92, 13, 36, 16,
-		10, 19, 24, 62, 6, 13, 73, 41, 84, 6, 32, 77, 15, 19, 98, 15,
-		19, 29, 64, 16, 69, 26, 26, 43, 12, 33, 86, 22, 82, 6, 13, 9,
-		30, 26, 79, 75, 20, 70, 24, 47, 79, 6, 15, 58, 19, 16, 26, 140,
-		30, 136, 6, 17, 26, 296, 66, 6, 20, 64, 60, 64, 9, 19, 149, 71,
-		155, 6, 6, 6, 68, 97, 39, 140, 133, 69, 89, 89, 87, 86, 19, 14,
-		22, 16, 13, 14, 6, 9, 48, 69, 91, 122, 127, 126, 133, 103, 92, 97,
-		100, 65, 94, 123, 84, 81, 36, 51, 51, 37, 100, 55, 60, 97, 111, 132,
-		131, 138, 70, 94, 89, 72, 70, 145, 109, 66, 86, 88, 69, 84, 43, 49,
-		85, 13, 12, 12, 20, 23, 6, 16, 18, 17, 13, 94, 9, 9, 6, 16,
-		16, 19, 25, 83, 84, 6, 79, 16, 6, 29, 16, 22,
-	})
+// textsKo are the messages without arguments in ko, one a line.
+var textsKo = i18n.NewTextLines(`
+표시 및 숨기기 전역 단축키
+단축키 기록
+조합 키를 누르세요 (Esc로 취소)
+단축키 등록을 기다리는 중…
+이미 사용 중인 단축키
+지원하지 않는 단축키
+취소
+저장
+삭제
+제거
+편집
+복원
+확인
+복사
+실행 취소
+안 함
+—
+로그인
+보안 메모
+카드
+신원
+SSH 키
+은행 계좌
+운전면허증
+여권
+은행 계좌
+운전면허증
+여권
+은행 이름
+예금주
+계좌 유형
+계좌 번호
+라우팅 번호
+지점 번호
+PIN
+SWIFT 코드
+IBAN
+은행 전화번호
+이름
+중간 이름
+성
+생년월일
+발급 국가
+발급 주
+발급일
+만료일
+발급 기관
+면허 종류
+성별
+출생지
+국적
+여권 종류
+국가 식별 번호
+당좌 예금
+저축 예금
+양도성 예금 증서
+신용 한도
+투자 / 증권
+머니 마켓
+기타
+항목
+로그인
+카드
+신원
+보안 메모
+SSH 키
+GoVault 로그인
+Bitwarden 또는 Vaultwarden 서버에 연결합니다.
+서버 URL
+이메일
+마스터 비밀번호
+마스터 비밀번호
+필수
+name@example.com
+이 서버는 HTTPS를 사용하지 않습니다. 마스터 비밀번호와 보관함 데이터가 암호화되지 않은 상태로 전송되므로 신뢰할 수 있는 네트워크에서만 사용하세요.
+로그인
+잠금 해제로 돌아가기
+종단간 암호화. 마스터 비밀번호는 이 기기를 떠나지 않습니다.
+서버 URL, 이메일, 마스터 비밀번호를 모두 입력하세요.
+SSO로 로그인
+또는
+SSO로 로그인하려면 서버 URL이 필요합니다.
+브라우저에서 로그인을 완료하세요
+열린 브라우저 창에서 싱글 사인온을 완료한 뒤 GoVault로 돌아오세요.
+브라우저를 열 수 없습니다. 기본 브라우저를 설정한 후 다시 로그인하세요.
+브라우저 다시 열기
+비밀번호 표시 전환
+2단계 인증
+이메일로 전송된 인증 코드를 입력하세요.
+인증 앱의 6자리 코드를 입력하세요.
+YubiKey를 삽입하고 터치하세요.
+인증 방법
+인증 앱
+이메일
+YubiKey
+Duo
+Duo(조직)
+FIDO U2F
+패스키 / WebAuthn
+기억된 기기
+인증 코드
+이 기기 기억
+로그인으로 돌아가기
+코드 전송
+코드 재전송
+비밀번호가 유출되더라도 2단계 인증으로 보관함을 안전하게 보호합니다.
+인증 코드를 입력하세요.
+인증 코드가 올바르지 않습니다. 확인 후 다시 시도하세요.
+YubiKey를 터치하여 코드를 입력하세요.
+YubiKey 코드가 아닙니다. YubiKey를 터치하여 새 코드를 입력하세요.
+서버가 이 YubiKey 코드를 거부했습니다. YubiKey를 다시 터치하여 새 코드를 입력하세요.
+이 YubiKey는 계정에 등록되어 있지 않습니다. 웹 보관함 설정에서 추가한 YubiKey를 사용하세요.
+이메일로 인증 코드를 보냈습니다.
+신원을 인증하세요
+인증 코드가 올바르지 않거나 만료되었습니다. 코드를 확인하거나 “코드 재전송”을 선택해 새 코드를 받으세요.
+2단계 인증을 사용하지 않는 계정의 경우 Bitwarden은 새 기기마다 이 코드를 요청합니다.
+GoVault 잠김
+잠금 해제
+또는 마스터 비밀번호 사용
+앱 비밀번호
+이 기기에서 GoVault의 잠금을 해제합니다.
+설정…
+변경…
+끄기
+설정하려면 마스터 비밀번호로 확인하세요.
+끄려면 마스터 비밀번호로 확인하세요.
+6~128자이며 앞뒤 공백을 제외하고 6자 이상이어야 합니다. 숫자만 사용해도 됩니다.
+앱 비밀번호 확인
+두 입력값이 일치해야 합니다.
+앱 비밀번호를 입력하세요.
+앱 비밀번호가 올바르지 않습니다.
+5회 실패하여 비활성화되었습니다. 마스터 비밀번호를 사용하세요.
+잠금을 해제할 수 없습니다. 다시 시도하거나 마스터 비밀번호를 사용하세요.
+시스템 자격 증명 저장소에 접근해야 합니다.
+또는 앱 비밀번호 사용
+앱 비밀번호 사용
+GoVault를 종료할 때까지만 유효합니다.
+다시 시작한 후에도 유효합니다.
+다시 시작한 후에도 앱 비밀번호로 잠금 해제. 짧은 PIN에는 추측 공격을 막는 하드웨어 보호 기능이 없습니다.
+로그아웃 또는 계정 전환…
+로그아웃 또는 계정 전환
+잠긴 보관함은 이 기기에 암호화된 상태로 보관됩니다.
+마스터 비밀번호를 입력하세요.
+생체 인식
+GoVault 잠금 해제
+GoVault 잠금 해제
+저장된 생체 인식 키를 사용할 수 없습니다. 마스터 비밀번호로 잠금을 해제하세요.
+생체 인식 키가 손상되었습니다. 마스터 비밀번호로 잠금을 해제하세요.
+생체 인식 키가 유효하지 않습니다. 마스터 비밀번호로 잠금을 해제하세요.
+생체 인식 인증에 실패했습니다. 마스터 비밀번호를 입력하세요.
+키체인을 사용할 수 없음
+시스템 키체인에 접근할 수 없습니다.
+생체 인식 잠금 해제를 끌 수 없습니다
+생체 인식 잠금 해제를 켤 수 없습니다
+보관함 잠김
+일정 시간 활동이 없어 자동으로 잠겼습니다.
+GoVault에서 로그아웃할까요?
+이 기기에 저장된 암호화된 보관함 캐시와 생체 인식 키가 제거됩니다.
+로그아웃
+로그아웃됨
+뒤로
+앞으로
+보관함 검색
+검색 지우기
+오프라인
+지금 동기화
+보관함 잠금
+새 항목
+모든 항목
+즐겨찾기
+카테고리
+폴더
+새 폴더
+컬렉션
+컬렉션에 할당
+소유자
+개인
+조직으로 이동
+컬렉션 구성원이 비밀번호, 비밀번호 기록, 사용자 지정 필드, 패스키 및 첨부 파일에 접근할 수 있게 될 수 있습니다. 이전한 항목은 개인 보관함으로 다시 옮길 수 없습니다.
+이동 후에는 이 컬렉션의 비밀번호와 기타 기밀 정보가 나에게도 숨겨질 수 있습니다.
+항목을 이전하려면 마스터 비밀번호를 입력하세요.
+항목은 저장되었지만 컬렉션은 업데이트되지 않았습니다
+쓰기 가능한 컬렉션을 하나 이상 선택하세요.
+이 컬렉션은 읽기 전용입니다.
+이 컬렉션은 더 이상 사용할 수 없습니다. 동기화 후 다시 시도하세요.
+이 방법으로는 소유자를 변경할 수 없습니다.
+항목 또는 첨부 파일에 별도의 암호화 키가 없어 첨부 파일과 함께 이전할 수 없습니다.
+항목 또는 소속 컬렉션이 변경되었습니다. 동기화 후 다시 시도하세요.
+도구
+생성기
+보관함 상태
+아카이브
+휴지통
+설정
+가져오기
+폴더 없음
+컬렉션
+폴더
+폴더 작업
+폴더 이름 변경…
+폴더 삭제
+창 크기 조절
+동기화 중…
+동기화 대기 중
+오프라인 · 캐시된 보관함
+세션 만료됨
+동기화됨
+방금
+동기화하려면 다시 로그인하세요. 그전까지 보관함을 오프라인으로 사용할 수 있습니다.
+세션이 만료되었습니다. 캐시된 보관함은 계속 볼 수 있습니다. 동기화를 재개하려면 다시 로그인하세요.
+로그인 정보를 저장할 수 없습니다. 잠금 후에도 동기화할 수 있도록 다시 로그인하세요.
+다시 로그인
+휴지통의 항목은 복원할 수 있습니다.
+휴지통 비우기
+모든 항목에서
+모든 항목 검색
+결과 없음
+휴지통이 비어 있음
+항목 없음
+삭제한 항목이 여기에 표시됩니다.
+“새 항목”을 선택해 첫 번째 항목을 추가하세요.
+선택된 항목 없음
+목록에서 항목을 선택하면 세부 정보가 표시됩니다.
+검색
+새 항목
+잠금
+사용자 이름 복사
+비밀번호 복사
+인증 코드 복사
+공개 키 복사
+영구 삭제…
+즐겨찾기에 추가
+즐겨찾기에서 제거
+복제
+보관
+보관 해제
+휴지통으로 이동
+사용자 이름
+비밀번호
+조직에서 숨김
+비밀번호 표시
+비밀번호 복사
+사용자 이름 복사
+자격 증명
+웹사이트
+웹사이트 열기
+웹사이트 복사
+웹사이트
+URI 일치 방식
+기본값
+기본 도메인
+호스트
+다음으로 시작
+정확히 일치
+정규 표현식
+일치하지 않음
+알 수 없는 방식
+카드 소유자 이름
+카드 소유자 이름 복사
+카드 번호
+카드 번호 표시
+카드 번호 복사
+만료일
+만료일 복사
+보안 코드
+브랜드
+카드 세부 정보
+이름
+회사
+전화번호
+개인 정보
+주소
+주소 복사
+주민등록번호
+여권 번호
+면허 번호
+신분증
+사용자 지정 필드
+메모
+지문
+지문 복사
+공개 키
+공개 키 복사
+비공개 키
+이전 비밀번호
+보기 전용
+마스터 비밀번호 재확인
+휴지통에 있음
+보관됨
+영구 삭제
+항목 복제
+남은 시간
+인증 코드 표시
+인증 코드 복사
+CARD
+카드 소유자
+만료일
+비밀번호 복사됨
+사용자 이름 복사됨
+인증 코드 복사됨
+공개 키 복사됨
+웹사이트 복사됨
+카드 소유자 이름 복사됨
+카드 번호 복사됨
+만료일 복사됨
+보안 코드 복사됨
+이름 복사됨
+회사 복사됨
+이메일 복사됨
+전화번호 복사됨
+주소 복사됨
+주민등록번호 복사됨
+여권 번호 복사됨
+면허 번호 복사됨
+지문 복사됨
+비공개 키 복사됨
+이전 비밀번호 복사됨
+생성된 비밀번호 복사됨
+복사 실패
+클립보드 기록에서 숨겨짐
+마스터 비밀번호 확인
+마스터 비밀번호 확인을 사용할 수 없습니다.
+마스터 비밀번호가 올바르지 않습니다.
+저장하지 않은 변경 사항을 버릴까요?
+이 항목에 대한 편집 내용이 아직 저장되지 않았습니다.
+계속 편집
+버리기
+이름을 입력하세요.
+오프라인 상태에서는 저장할 수 없습니다.
+항목 저장됨
+저장 실패
+다른 기기에서 항목이 변경됨
+마지막 동기화 이후 다른 곳에서 이 항목이 업데이트되었습니다. 변경 사항을 덮어쓰지 않도록 최신 버전을 다시 불러오세요.
+최신 버전 불러오기
+서버에 저장되었지만 이 기기의 사본을 업데이트하지 못했습니다.
+지금 동기화
+업데이트 실패
+즐겨찾기 업데이트됨
+휴지통으로 이동 실패
+휴지통으로 이동됨
+보관 실패
+보관 해제 실패
+항목이 보관됨
+항목 보관 해제됨
+복원 실패
+항목 복원됨
+영구 삭제할까요?
+삭제 실패
+영구 삭제됨
+휴지통을 비울까요?
+휴지통 비우기 실패
+휴지통 비워짐
+패스키는 복사되지 않습니다
+복제본에는 패스키를 제외한 로그인 정보만 포함됩니다.
+폴더 이름 변경
+폴더 이름
+폴더 이름을 입력하세요.
+폴더 저장됨
+폴더를 삭제할까요?
+폴더 삭제 실패
+폴더 삭제됨
+동기화를 재개하려면 다시 로그인하세요.
+캐시된 보관함을 표시하고 있습니다.
+동기화 실패
+보관함 동기화됨
+저장되지 않은 변경 사항
+변경 사항 없음
+항목
+유형
+이름
+즐겨찾기
+마스터 비밀번호 재확인
+메모 추가
+비밀번호 생성
+인증기
+otpauth:// URI 또는 설정 키
+웹사이트 제거
+웹사이트 추가
+카드 소유자
+카드에 표시된 이름
+Visa, Mastercard, Amex…
+번호
+MM
+YYYY
+CVV
+이름
+성
++82 10-1234-5678
+도로명 주소
+세종대로 110
+시/군/구
+시/도 / 우편번호
+시/도
+우편번호
+국가/지역
+Ed25519 키 생성
+텍스트
+숨김
+필드 이름
+값
+필드 제거
+필드 추가
+패스키
+저장 시 제거됨
+패스키 제거
+패스키를 제거할까요?
+제거하면 더 이상 이 패스키로 로그인할 수 없습니다.
+이 항목에 저장됨
+첨부 파일
+파일 첨부
+첨부
+다운로드 실패
+첨부 파일 저장됨
+파일을 열 수 없습니다
+파일이 너무 큼
+첨부 파일은 최대 100 MiB까지 가능합니다.
+업로드 실패
+파일 첨부됨
+첨부 파일을 삭제할까요?
+첨부 파일 삭제됨
+비밀번호
+패스프레이즈
+약함
+보통
+강함
+매우 강함
+다시 생성
+이 비밀번호 사용
+길이
+문자
+대문자
+소문자
+숫자
+특수문자
+혼동하기 쉬운 문자 제외
+l, 1, I, O, 0 제외
+단어 수
+옵션
+단어 구분 기호
+각 단어 사이에 삽입
+첫 글자 대문자
+Correct-Horse-Battery
+숫자 포함
+단어 하나에 숫자 추가
+사용자 이름 생성
+무작위 단어
+플러스 주소 이메일
+캐치올 이메일
+첫 글자 대문자
+끝에 숫자 네 자리 추가
+생성된 주소로 보낸 메일이 이 주소로 전달됩니다
+도메인
+모든 주소의 메일을 받도록 설정된 도메인
+이메일 주소를 입력하세요
+캐치올 도메인을 입력하세요
+이 사용자 이름 사용
+중복 사용
+취약한 비밀번호
+만료 예정 카드
+안전하지 않은 HTTP
+이 카테고리에 문제가 없습니다.
+모두 안전함
+중복되거나 취약한 비밀번호, 만료 예정 카드 또는 안전하지 않은 웹사이트가 없습니다.
+중복 사용된 비밀번호
+취약한 비밀번호
+안전하지 않은 웹사이트
+이 기기에서만 검사됩니다. 서버로 아무것도 전송되지 않습니다.
+흔한 비밀번호
+주로 연속되거나 반복되는 문자
+한 가지 문자 유형만 사용
+추측하기 쉬움
+백업 비밀번호
+백업 보호
+이 백업을 내보낼 때 설정한 비밀번호를 입력하세요.
+암호화된 백업에 사용할 비밀번호를 입력하세요. 잊어버리면 복구할 수 없습니다.
+백업 비밀번호
+비밀번호 확인
+내보내기
+복호화
+비밀번호가 일치하지 않습니다.
+내보내기 실패
+암호화된 백업 저장됨
+백업 비밀번호를 안전하게 보관하세요. 잊어버리면 복구할 수 없습니다.
+백업 가져오기
+가져오기
+가져오기 실패
+백업 비밀번호를 입력하세요.
+백업 비밀번호가 올바르지 않습니다.
+올바른 Bitwarden CSV 내보내기 파일이 아닙니다.
+Bitwarden JSON 내보내기 파일이 아닙니다.
+이 백업은 원래 계정에 잠겨 있습니다. 비밀번호로 보호된 파일로 다시 내보내세요.
+새로 만들기
+사본 만들기
+기존 항목 업데이트
+건너뛰기
+진행 중인 가져오기 없음
+“설정”에서 “백업 가져오기”를 선택해 백업을 검토하세요.
+가져오기 검토
+새 항목 모두 선택
+모든 충돌 건너뛰기
+모든 충돌 사본 만들기
+모든 충돌 업데이트
+모두 건너뛰기
+개인 보관함
+조직
+기존 항목을 업데이트하려면 JSON을 사용하세요
+업데이트 불가: 백업 항목이 불완전함
+업데이트 불가: 필드나 웹사이트를 안전하게 일치시킬 수 없음
+기존 항목이 읽기 전용임
+보호됨: 업데이트 시 마스터 비밀번호 필요
+GoVault가 아직 이 유형의 항목을 저장할 수 없어 건너뛰었습니다.
+같은 이름의 항목이 여러 개 있어 자동으로 일치시킬 수 없습니다. 새 항목으로 추가하려면 “새로 만들기”를 선택하세요.
+백업에서 보관된 항목이지만 아카이브 기능은 프리미엄 멤버십이 필요하므로 보관함에 바로 생성됩니다.
+폴더
+즐겨찾기
+비밀번호 재확인
+사용자 이름
+일반
+언어
+GoVault에 표시되는 언어입니다. “시스템 기본값”은 시스템 언어를 따릅니다.
+시스템 기본값
+계정
+계정 추가…
+여러 계정
+다른 계정에 로그인하고 사이드바의 계정 이름을 클릭해 전환하세요.
+계정 전환
+계정을 전환할 수 없습니다
+지금 동기화
+키 파생
+마지막 동기화
+아직 동기화 안 됨
+로그아웃하면 로컬 보관함 캐시가 제거됩니다.
+보안
+자동 잠금
+일정 시간 활동이 없으면 보관함을 자동으로 잠급니다.
+잠자기 또는 화면 잠금 시 잠금
+Mac이 잠자기 상태가 되거나 화면이 잠길 때 보관함을 잠급니다.
+백업
+암호화된 백업 내보내기
+지정한 비밀번호로 보호되는 Bitwarden 호환 JSON 파일입니다.
+내보내기…
+백업 가져오기
+Bitwarden JSON 또는 CSV 내보내기. 변경 전에 모든 항목을 검토할 수 있습니다.
+가져오기…
+개인정보 보호
+웹사이트 아이콘 표시
+Vaultwarden 서버에서 사이트 아이콘을 가져옵니다.
+아이콘 캐시
+이 기기에 다운로드된 사이트 아이콘을 제거합니다.
+아이콘 캐시 지우기
+아이콘 캐시 지워짐
+아이콘 캐시를 지울 수 없습니다
+클립보드
+복사한 비밀 정보 지우기
+복사한 값이 클립보드에 그대로 남아 있으면 자동으로 지웁니다.
+비공개 클립보드
+클립보드 관리자가 기록하지 않도록 비밀 정보를 표시합니다.
+활성
+메뉴 막대
+트레이
+메뉴 막대 아이콘 표시
+트레이 아이콘 표시
+메뉴 막대에서 GoVault 열기, 동기화 또는 잠금을 실행합니다.
+트레이에서 GoVault 열기, 동기화 또는 잠금을 실행합니다.
+로그인 시 시작
+시스템에 로그인할 때 GoVault를 자동으로 실행합니다.
+Dock 아이콘 숨기기
+GoVault를 메뉴 막대에만 표시합니다.
+GoVault에 접근할 수 있도록 먼저 메뉴 막대 아이콘을 켜세요.
+정보
+(개발 버전)
+업데이트는 서명되어 자동으로 설치됩니다.
+업데이트 확인
+재시동하여 업데이트
+SSH 에이전트
+SSH 에이전트 활성화
+잠금 해제된 보관함에서 SSH 키를 제공합니다. 마스터 비밀번호 재확인이 설정된 키는 제공되지 않습니다.
+SSH 서명을 허용할까요?
+SSH 에이전트 클라이언트가 이 보관함 키로 서명을 요청했습니다. 예상한 요청인 경우에만 허용하세요.
+거부
+한 번만 허용
+보관함 잠금과 연동
+끄면 서명할 때마다 확인합니다. 켜면 잠금 해제 상태에서는 바로 서명하고, 잠금 상태에서 해당 키로 요청이 들어오면 잠금 해제를 요청합니다. 잠금 상태에서도 로컬 에이전트 클라이언트는 공개 키를 조회할 수 있습니다.
+이 SSH 서명 요청을 승인하려면 잠금을 해제하세요
+소켓
+SSH_AUTH_SOCK 복사
+다른 프로세스가 이미 이 소켓을 사용 중입니다.
+해당 경로가 이미 존재하며 소켓이 아닙니다.
+이 시스템에서는 Unix 소켓이 지원되지 않습니다.
+명령줄
+gv 명령줄 도구
+터미널과 스크립트에서 Bitwarden CLI 명령으로 보관함을 사용합니다. 설치하면 /usr/local/bin/gv에 링크가 추가됩니다.
+이 GoVault 사본에는 gv 명령이 포함되어 있지 않습니다.
+이 Mac의 모든 사용자를 위해 gv 명령을 설치하려면 응용 프로그램 폴더에 있는 서명된 GoVault 정식 버전을 사용하세요.
+설치
+복구
+제거
+GoVault가 /usr/local/bin의 gv 명령을 변경하려고 합니다.
+그 사이에 gv 명령이 변경되었습니다. 상태를 확인한 후 다시 시도하세요.
+gv 명령을 변경할 수 없습니다
+이 Mac에서 Touch ID를 사용할 수 없습니다. Touch ID 키보드를 페어링하거나 “시스템 설정”에서 등록하세요.
+GoVault를 시작할 때마다 처음 한 번 잠금을 해제하면 Windows PIN, 얼굴 또는 지문을 사용할 수 있습니다.
+GoVault를 종료한 후 다시 열어도 사용할 수 있습니다.
+마스터 비밀번호로 잠금을 해제하여 Windows Hello를 다시 설정하세요.
+Windows Hello를 사용할 수 없습니다. Windows 로그인 옵션을 확인하세요.
+빠른 잠금 해제를 위해 래핑된 키를 시스템 키체인에 보관합니다.
+하드웨어 수준 보호: macOS는 Touch ID 인증 후에만 키를 해제합니다.
+자동으로 요청
+GoVault 열기
+업데이트 확인…
+지금 동기화
+지금 잠금
+GoVault 종료
+편집
+윈도우
+이 계정은 2단계 인증이 필요합니다.
+이메일 또는 마스터 비밀번호가 올바르지 않습니다.
+서버에 연결할 수 없습니다. 네트워크 연결과 서버 URL을 확인하세요.
+이 암호화 형식을 열 수 없습니다. GoVault를 업데이트하거나 Bitwarden 웹 보관함을 사용하세요.
+보관함 보안 정보를 확인할 수 없습니다. 다시 로그인하거나 웹 보관함에서 계정을 확인하세요.
+로그인했지만 보관함을 불러오지 못했습니다. 연결을 확인한 후 새 코드로 다시 로그인하세요.
+로그인했지만 계정을 저장하지 못했습니다. 로컬 저장 공간과 권한을 확인한 후 다시 로그인하세요.
+서버가 다른 주소로 리디렉션했습니다. GoVault는 리디렉션을 따르지 않습니다.
+서버에서 이 항목을 찾을 수 없습니다. 동기화한 후 다시 시도하세요.
+다른 기기에서 이 항목이 변경되었습니다. 동기화한 후 다시 시도하세요.
+이 서버는 아카이브를 지원하지 않습니다. Vaultwarden 1.36 이상이 필요합니다.
+아카이브 기능은 프리미엄 멤버십이 필요합니다.
+서버에서 계정 ID를 확인할 수 없습니다. 동기화한 후 다시 시도하세요.
+서버가 변경 사항을 확인하지 못했습니다. 현재 위치를 표시하기 위해 다시 동기화했습니다.
+휴지통의 항목은 보관할 수 없습니다. 먼저 항목을 복원하세요.
+보관함이 잠겨 있습니다. 잠금을 해제한 후 다시 시도하세요.
+로그인되어 있지 않습니다.
+이 항목은 더 이상 보관함에 없습니다.
+이 폴더는 더 이상 보관함에 없습니다.
+이 항목은 읽기 전용입니다.
+GoVault가 이 조직의 항목을 읽을 수 없습니다. 동기화한 후 다시 시도하세요.
+이 첨부 파일은 더 이상 항목에 없습니다.
+조직에서 이 항목의 비밀 정보를 숨겼습니다.
+서버가 GoVault에서 지원하지 않는 첨부 파일 업로드 방식을 요청했습니다.
+저장된 로그인 정보가 이 보관함 사본과 다른 서버의 것입니다. 다시 로그인하세요.
+이 기기의 보관함과 다른 계정으로 로그인했습니다. 다른 계정을 사용하려면 먼저 로그아웃하세요.
+이 SSO 계정에는 아직 마스터 비밀번호가 설정되어 있지 않습니다. 먼저 웹 보관함에서 설정하세요.
+조직에서 마스터 비밀번호 재설정을 요구합니다. 먼저 웹 보관함에서 마스터 비밀번호를 재설정하세요.
+Key Connector를 사용하는 SSO는 아직 지원하지 않습니다.
+신뢰할 수 있는 기기 암호화를 사용하는 SSO는 아직 지원하지 않습니다.
+로컬 SSO 콜백 리스너를 시작할 수 없습니다(포트 8065–8070 사용 중).
+SSO 콜백을 확인할 수 없습니다. 다시 로그인해 보세요.
+확인 이후 계정이 변경되었습니다. 다시 시도하세요.
+서버에는 변경 사항이 저장되었지만 이 기기의 사본을 업데이트하지 못했습니다. 동기화하여 새로 고치세요.
+이 항목에는 GoVault가 새 키로 복사할 수 없는 암호화 데이터가 포함되어 있습니다.
+이 항목은 GoVault가 아직 읽을 수 없는 형식입니다.
+가져오기를 검토한 후 항목이 변경되었습니다. 다시 검토하세요.
+이 보호된 항목을 업데이트하려면 마스터 비밀번호가 필요합니다.
+GoVault는 아직 이 유형의 항목을 저장할 수 없습니다.
+백업 항목이 어떤 기존 항목에 해당하는지 판단할 수 없습니다.
+패스키를 복호화할 수 없습니다.
+백업 비밀번호가 올바르지 않습니다.
+암호화된 백업이 너무 커서 GoVault에서 다시 가져올 수 없습니다.
+항목 정렬
+이름 A–Z
+이름 Z–A
+수정일(최신순)
+수정일(오래된순)
+서버
+자체 호스팅
+bitwarden.com (US)
+bitwarden.eu (EU)
+화면 모드
+GoVault를 라이트 또는 다크 모드로 표시하거나 시스템 설정을 따릅니다.
+시스템
+라이트
+다크
+패스키 있음
+중복 로그인
+폴더로 이동…
+휴지통으로 이동…
+영구 삭제하기 전까지 휴지통에서 항목을 복원할 수 있습니다.
+이 작업은 되돌릴 수 없으며 모든 기기에서 항목이 삭제됩니다.
+이동
+오프라인 상태입니다. 항목을 변경하려면 다시 연결하세요.
+보관함 항목
+중복
+이동이 완료되지 않음
+만료된 카드
+취약한 비밀번호
+`)
 
-// textsPtBR are the messages without arguments in pt-BR.
-var textsPtBR = i18n.NewTexts("Atalho global para mostrar ou ocultarGravar atalhoPressione uma combinação (Esc para cancelar)Aguardando o registro do atalho…Atalho já em usoAtalho não compatívelCancelarSalvarExcluirRemoverEditarRestaurarVerificarCopiarDesfazerNunca—CredencialAnotação seguraCartãoIdentidadeChave SSHConta bancáriaCarteira de motoristaPassaporteContas bancáriasCarteiras de motoristaPassaportesNome do bancoTitular da contaTipo de contaNúmero da contaNúmero de roteamentoNúmero da agênciaPINCódigo SWIFTIBANTelefone do bancoNomeNome do meioSobrenomeData de nascimentoPaís emissorEstado emissorData de emissãoData de validadeÓrgão emissorCategoria da habilitaçãoSexoLocal de nascimentoNacionalidadeTipo de passaporteNúmero de identificação nacionalConta correntePoupançaCertificado de depósitoLinha de créditoInvestimento / corretagemMercado monetárioOutroItemCredenciaisCartõesIdentidadesAnotações segurasChaves SSHEntrar no GoVaultConecte-se ao seu servidor Bitwarden ou Vaultwarden.URL do servidorE-mailSenha principalSenha principalObrigatórionome@exemplo.com.brEste servidor não usa HTTPS. Sua senha principal e os dados do cofre serão enviados sem criptografia; use-o apenas em uma rede confiável.EntrarVoltar ao desbloqueioCriptografia de ponta a ponta. Sua senha principal nunca sai deste dispositivo.URL do servidor, e-mail e senha principal são obrigatórios.Entrar com SSOouA URL do servidor é obrigatória para entrar com SSO.Conclua o login no navegadorConclua o login único na janela do navegador aberta e retorne ao GoVault.Não foi possível abrir o navegador. Defina um navegador padrão e tente entrar novamente.Abrir navegador novamenteMostrar ou ocultar senhaVerificação em duas etapasDigite o código enviado para seu e-mail.Digite o código de 6 dígitos do seu aplicativo autenticador.Insira sua YubiKey e toque nela.Método de verificaçãoAplicativo autenticadorE-mailYubiKeyDuoDuo (Organização)FIDO U2FChave de acesso / WebAuthnDispositivo lembradoCódigo de verificaçãoLembrar este dispositivoVoltar ao loginEnviar códigoReenviar códigoA autenticação em duas etapas mantém seu cofre seguro mesmo se sua senha vazar.Digite o código de verificação.Código de verificação inválido. Verifique e tente novamente.Toque na sua YubiKey para inserir o código.Esse código não é de uma YubiKey. Toque na sua YubiKey para inserir um novo.O servidor não aceitou este código da YubiKey. Toque novamente na sua YubiKey para inserir um novo.Esta YubiKey não está registrada na sua conta. Use uma YubiKey adicionada nas configurações web do seu cofre.Um código de verificação foi enviado para seu e-mail.Verifique sua identidadeCódigo de verificação inválido ou expirado. Verifique o código ou escolha “Reenviar código” para obter um novo.O Bitwarden solicita este código em cada novo dispositivo para contas sem autenticação em duas etapas.O GoVault está bloqueadoDesbloquearou use sua senha principalSenha do aplicativoDesbloqueie o GoVault neste dispositivo.Configurar…Alterar…DesativarConfirme a configuração com sua senha mestra.Confirme a desativação com sua senha mestra.Use de 6 a 128 caracteres, pelo menos 6 sem contar os espaços nas extremidades. É possível usar apenas dígitos.Confirmar senha do aplicativoAs duas entradas devem ser iguais.Digite a senha do aplicativo.Senha do aplicativo incorreta.Desativada após cinco tentativas incorretas. Use sua senha mestra.Desbloqueio indisponível. Tente novamente ou use sua senha mestra.É necessário acessar o armazenamento de credenciais do sistema.ou use a senha do aplicativoUsar senha do aplicativoSomente até fechar o GoVault.Disponível mesmo após reiniciar.Desbloquear com a senha do aplicativo após reiniciar. Um PIN curto não tem proteção por hardware contra tentativas de adivinhação.Sair ou trocar de conta…Sair ou trocar de contaCofres bloqueados permanecem criptografados neste dispositivo.Digite sua senha principal.BiometriaDesbloquear o GoVaultdesbloquear o GoVaultChave biométrica salva indisponível. Desbloqueie com sua senha principal.Chave biométrica corrompida. Desbloqueie com sua senha principal.Chave biométrica inválida. Desbloqueie com sua senha principal.Falha na autenticação biométrica. Digite sua senha principal.Chaves indisponíveisNão foi possível acessar as chaves do sistema.Não foi possível desativar o desbloqueio biométricoNão foi possível ativar o desbloqueio biométricoCofre bloqueadoBloqueado automaticamente por inatividade.Sair do GoVault?O cache local criptografado do cofre e a chave biométrica salva serão removidos deste dispositivo.SairDesconectadoVoltarAvançarPesquisar no cofreLimpar pesquisaOfflineSincronizar agoraBloquear cofreNovo itemTodos os itensFavoritosCategoriasPastasNova pastaConjuntosAtribuir a um conjuntoProprietárioPessoalMover para a organizaçãoOs membros do conjunto poderão ter acesso às senhas, ao histórico de senhas, aos campos personalizados, às chaves de acesso e aos anexos. Você não poderá mover os itens transferidos de volta para o cofre pessoal.Após a transferência, este conjunto poderá ocultar de você as senhas e outros dados sigilosos.Digite sua senha mestra para fazer a transferência.Item salvo, mas os conjuntos não foram atualizadosSelecione pelo menos um conjunto com permissão de gravação.Este conjunto é somente leitura.Este conjunto não está mais disponível. Sincronize e tente novamente.Não é possível alterar o proprietário dessa forma.O item ou um anexo não tem uma chave de criptografia própria. Não é possível transferir o item com os anexos.O item ou seus conjuntos foram alterados. Sincronize e tente novamente.FerramentasGeradorSaúde do cofreArquivoLixeiraConfiguraçõesImportarSem pastaConjuntoPastaAções da pastaRenomear pasta…Excluir pastaRedimensionar painelSincronizando…Sync pendenteOffline · cofre em cacheSessão expiradaSincronizadoagora mesmoEntre novamente para sincronizar. Até lá, seu cofre continua disponível offline.Sessão expirada — seu cofre em cache continua legível. Entre novamente para retomar a sincronização.Não foi possível salvar seu login. Entre novamente para que o GoVault possa sincronizar após o bloqueio.Entrar novamenteItens na lixeira podem ser restaurados.Esvaziar lixeiraEm Todos os itensPesquisar em tudoSem resultadosA lixeira está vaziaNenhum itemItens excluídos aparecem aqui.Escolha “Novo item” para adicionar sua primeira entrada.Nenhum item selecionadoEscolha um item da lista para ver seus detalhes.PesquisarNovo itemBloquearCopiar usuárioCopiar senhaCopiar código de verificaçãoCopiar chave públicaExcluir permanentemente…Adicionar aos favoritosRemover dos favoritosClonarArquivarDesarquivarMover para a lixeiraNome de usuárioSenhaOculto pela sua organizaçãoMostrar senhaCopiar senhaCopiar usuárioCredenciaisSiteAbrir siteCopiar siteSitesCorrespondência de URIPadrãoDomínio baseHostComeça comExataExpressão regularNuncaModo desconhecidoNome do titularCopiar titularNúmero do cartãoMostrar número do cartãoCopiar número do cartãoVencimentoCopiar vencimentoCódigo de segurançaBandeiraDetalhes do cartãoNome completoEmpresaTelefonePessoalEndereçoCopiar endereçoNúmero de CPFNúmero do passaporteNúmero da CNHDocumentosCampos personalizadosAnotaçõesImpressão digitalCopiar impressão digitalChave públicaCopiar chave públicaChave privadasenha antigaSomente leituraPedir senhaNa lixeiraArquivadoExcluir permanentementeClonar itemTempo restanteMostrar código de verificaçãoCopiar código de verificaçãoCARTÃOTITULARVALIDADESenha copiadaNome de usuário copiadoCódigo de verificação copiadoChave pública copiadaSite copiadoTitular copiadoNúmero do cartão copiadoVencimento copiadoCódigo de segurança copiadoNome completo copiadoEmpresa copiadaE-mail copiadoTelefone copiadoEndereço copiadoNúmero de CPF copiadoNúmero do passaporte copiadoNúmero da CNH copiadoImpressão digital copiadaChave privada copiadaSenha antiga copiadaSenha gerada copiadaFalha ao copiarOculto do histórico da área de transferênciaVerificação de senha principalA verificação de senha principal não está disponível.Senha principal incorreta.Descartar alterações não salvas?Suas edições neste item ainda não foram salvas.Continuar editandoDescartarO nome é obrigatório.Não é possível salvar offline.Item salvoFalha ao salvarItem alterado em outro dispositivoEste item foi atualizado em outro lugar desde a última sincronização. Recarregue a versão mais recente para não sobrescrever alterações.Recarregar versãoSalvo no servidor, mas a cópia neste dispositivo não pôde ser atualizada.SincronizarFalha ao atualizarFavorito atualizadoFalha ao mover para a lixeiraMovido para a lixeiraFalha ao arquivarFalha ao desarquivarItem arquivadoItem desarquivadoFalha ao restaurarItem restauradoExcluir permanentemente?Falha ao excluirExcluído permanentementeEsvaziar a lixeira?Falha ao esvaziar a lixeiraLixeira esvaziadaChaves de acesso não são copiadasA cópia contém os dados de login sem a chave de acesso.Renomear pastaNome da pastaO nome da pasta é obrigatório.Pasta salvaExcluir pasta?Falha ao excluir pastaPasta excluídaEntre novamente para retomar a sincronização.Exibindo cofre em cache.Falha na sincronizaçãoCofre sincronizadoAlterações não salvasSem alteraçõesItemTipoNomeFavoritoResolicitar senha principalAdicionar uma anotaçãoGerar senhaAutenticadorURI otpauth:// ou chave de configuraçãoRemover siteAdicionar siteTitularNome no cartãoVisa, Mastercard, Amex…NúmeroMMAAAACVVNomeSobrenome+55 11 91234-5678EndereçoAv. Paulista, 1000CidadeEstado / CEPEstadoCEPPaísGerar chave Ed25519TextoOcultoNome do campoValorRemover campoAdicionar campoChave de acessoRemovida ao salvarRemover chave de acessoRemover chave de acesso?Você não poderá mais entrar com esta chave de acesso.Armazenada neste itemAnexosAnexar arquivoAnexarFalha no downloadAnexo salvoNão foi possível abrir o arquivoArquivo muito grandeOs anexos têm limite de 100 MiB.Falha no envioArquivo anexadoExcluir anexo?Anexo excluídoSenhaFrase secretaFracaRazoávelForteMuito forteRegerarUsar senhaComprimentoCaracteresMaiúsculasMinúsculasNúmerosSímbolosEvitar caracteres ambíguosExclui l, 1, I, O e 0PalavrasOpçõesSeparador de palavrasColocado entre cada palavraInicial maiúsculaCorrect-Horse-BatteryIncluir um númeroAdiciona um dígito a uma palavraGerar nome de usuárioPalavra aleatóriaE-mail com sinal de +E-mail pega-tudoInicial maiúsculaAdiciona quatro dígitosE-mails enviados ao endereço gerado chegam aquiDomínioConfigurado para aceitar e-mails de qualquer endereçoDigite um endereço de e-mailDigite seu domínio pega-tudoUsar nome de usuárioReutilizadasFracasCartões vencendoHTTP inseguroNenhum problema nesta categoria.Tudo certoNenhuma senha reutilizada ou fraca, cartão vencendo ou site inseguro.Senhas reutilizadasSenhas fracasSites insegurosVerificado apenas neste dispositivo. Nada é enviado a servidores.Senha comumMaioria em sequência ou caracteres repetidosUsa apenas um tipo de caractereFácil de adivinharSenha do backupProteger seu backupDigite a senha usada para exportar este backup.Escolha uma senha para o backup criptografado. Ela não pode ser recuperada se você esquecer.Senha do backupConfirmar senhaExportarDescriptografarAs senhas não coincidem.Falha ao exportarBackup criptografado salvoGuarde a senha do backup em segurança; ela não pode ser recuperada.Importar backupImportarFalha ao importarDigite a senha do backup.Senha do backup incorreta.Este arquivo não é uma exportação CSV válida do Bitwarden.Este não é um arquivo JSON exportado do Bitwarden.Este backup está vinculado à sua conta. Exporte-o novamente como arquivo protegido por senha.CriarCriar cópiaAtualizar existenteIgnorarNenhuma importação em andamentoEscolha “Importar backup” em Configurações para revisar um backup.Revisar importaçãoSelecionar novosIgnorar conflitosCopiar conflitosAtualizar conflitosIgnorar tudoseu cofre pessoaluma organizaçãouse JSON para atualizar itens existentesnão pode atualizar: o item do backup está incompletonão pode atualizar: seus campos ou sites não podem ser combinados com segurançao item existente é somente leituraprotegido: atualizar solicita sua senha principalO GoVault ainda não pode salvar este tipo de item, portanto foi ignorado.Vários itens do cofre têm este nome, sem correspondência segura. Escolha “Criar” para adicioná-lo como novo item.Arquivado no backup; será criado no seu cofre porque o Arquivo exige assinatura Premium.PastaFavoritoPedir senhaUsuárioGeralIdiomaIdioma exibido pelo GoVault. “Padrão do sistema” segue o idioma do sistema.Padrão do sistemaContaAdicionar conta…Várias contasEntre em outra conta e alterne entre elas clicando no nome da conta na barra lateral.Trocar de contaNão foi possível trocar de contaSincronizar agoraDerivação de chaveÚltima sincronizaçãoAinda não sincronizadoSair remove o cache local do cofre.SegurançaBloqueio automáticoBloqueia o cofre após um período de inatividade.Bloquear ao repousar ou bloquear telaBloqueia o cofre quando seu Mac entra em repouso ou a tela é bloqueada.BackupExportar backup criptografadoArquivo JSON compatível com Bitwarden protegido por uma senha de sua escolha.Exportar…Importar backupExportações do Bitwarden em JSON ou CSV. Revise cada item antes de alterar qualquer coisa.Importar…PrivacidadeMostrar ícones de sitesObtém ícones de sites do seu servidor Vaultwarden.Cache de íconesRemove ícones de sites baixados deste dispositivo.Limpar cache de íconesCache de ícones limpoNão foi possível limpar o cache de íconesÁrea de transferênciaLimpar segredos copiadosLimpa a área de transferência se ainda contiver o valor copiado.Área de transferência privadaMarca segredos para que gerenciadores de área de transferência os ignorem.AtivoBarra de menusBandejaMostrar ícone na barra de menusMostrar ícone na bandejaAbra, sincronize ou bloqueie o GoVault pela barra de menus.Abra, sincronize ou bloqueie o GoVault pela bandeja do sistema.Iniciar no loginInicia o GoVault automaticamente ao iniciar sessão.Ocultar ícone no DockManter o GoVault apenas na barra de menus.Ative primeiro o ícone da barra de menus para manter o GoVault acessível.Sobre(desenvolvimento)As atualizações são assinadas e instaladas automaticamente.Verificar atualizaçõesAgente SSHAtivar agente SSHFornece chaves SSH do cofre desbloqueado. Chaves com resolicitação de senha principal não são fornecidas.Permitir assinatura SSH?Um cliente do agente SSH está pedindo para assinar com esta chave do cofre. Permita somente se esperava esta solicitação.NegarPermitir uma vezSeguir o bloqueio do cofreQuando desativado, pede autorização antes de cada assinatura. Quando ativado, assina com o cofre desbloqueado e pede para desbloqueá-lo se uma solicitação corresponder a uma chave. As chaves públicas continuam disponíveis para clientes locais do agente enquanto o cofre está bloqueado.Desbloqueie o cofre para aprovar esta solicitação de assinatura SSHSocketCopiar SSH_AUTH_SOCKOutro processo já está usando este socket.O caminho do socket existe e não é um socket.Sockets Unix não são suportados neste sistema.Linha de comandoFerramenta de linha de comando gvUse seu cofre no Terminal e em scripts com comandos do Bitwarden CLI. A instalação cria um link em /usr/local/bin/gv.Esta cópia do GoVault não inclui o comando gv.Para instalar o comando gv para todos os usuários deste Mac, use a versão assinada do GoVault na pasta Aplicativos.InstalarRepararDesinstalarO GoVault deseja alterar o comando gv em /usr/local/bin.O comando gv foi alterado nesse meio-tempo. Verifique o status e tente novamente.Não foi possível alterar o comando gvTouch ID indisponível neste Mac — emparelhe um teclado com Touch ID ou configure nos Ajustes do Sistema.Depois de desbloquear o GoVault uma vez a cada inicialização, use seu PIN do Windows, rosto ou impressão digital.Funciona após fechar e reabrir o GoVault.Desbloqueie com sua senha mestra para configurar o Windows Hello novamente.O Windows Hello está indisponível. Verifique as opções de entrada do Windows.Mantém uma chave protegida nas chaves do sistema para desbloqueio rápido.Proteção por hardware: o macOS libera a chave somente após Touch ID.Solicitar automaticamenteAbrir GoVaultVerificar atualizações…Sincronizar agoraBloquear agoraEncerrar GoVaultEditarJanelaEsta conta exige autenticação em duas etapas.E-mail ou senha principal inválidos.Servidor inacessível. Verifique sua conexão e a URL do servidor.O GoVault não consegue abrir este formato de criptografia. Atualize o GoVault ou use o cofre web do Bitwarden.O GoVault não conseguiu verificar as informações de segurança do cofre. Entre novamente ou confira a conta no cofre web.Login efetuado, mas não foi possível carregar o cofre. Confira a conexão e entre novamente com um novo código.Login efetuado, mas o GoVault não conseguiu salvar a conta. Confira o armazenamento e as permissões locais e entre novamente.O servidor redirecionou para outro endereço; o GoVault não segue redirecionamentos.O servidor não encontrou este item. Sincronize e tente novamente.Este item foi alterado em outro dispositivo. Sincronize e tente novamente.Este servidor não suporta Arquivo. Requer Vaultwarden 1.36 ou posterior.O Arquivo exige uma assinatura Premium.Não foi possível confirmar seu ID de conta com o servidor. Sincronize e tente novamente.O servidor não confirmou a alteração. O GoVault sincronizou para mostrar onde o item está.Itens na lixeira não podem ser arquivados. Restaure o item primeiro.O cofre está bloqueado. Desbloqueie e tente novamente.Você não está conectado.Este item não está mais no seu cofre.Esta pasta não está mais no seu cofre.Este item é somente leitura.O GoVault não consegue ler os itens desta organização. Sincronize e tente novamente.Este anexo não está mais no item.Sua organização oculta os segredos deste item.O servidor solicitou um envio de anexo não suportado pelo GoVault.O login salvo pertence a um servidor diferente desta cópia do cofre. Entre novamente.Este login é de uma conta diferente da do cofre neste dispositivo. Para trocar de conta, saia primeiro.Esta conta SSO ainda não tem uma senha principal. Defina uma primeiro no cofre web.Sua organização exige a redefinição da senha principal. Redefina-a primeiro no cofre web.SSO com Key Connector ainda não é compatível.SSO com criptografia de dispositivo confiável ainda não é compatível.Não foi possível iniciar o retorno local de SSO (as portas 8065–8070 estão em uso).Não foi possível verificar o retorno do SSO. Tente entrar novamente.A conta mudou desde a confirmação. Tente novamente.O servidor tem a alteração, mas a cópia neste dispositivo não pôde ser atualizada. Sincronize para atualizar.Este item contém dados criptografados que o GoVault não pode copiar para uma nova chave.Este item está em um formato que o GoVault ainda não consegue ler.O item mudou depois que você revisou a importação. Revise novamente.Atualizar este item protegido exige sua senha principal.O GoVault ainda não pode salvar este tipo de item.O GoVault não consegue identificar a quais itens existentes correspondem os itens do backup.Não foi possível descriptografar uma chave de acesso.A senha do backup está incorreta.O backup criptografado seria grande demais para o GoVault reimportar.Ordenar itensNome A–ZNome Z–AModificado, mais recentesModificado, mais antigosServidorAuto-hospedadobitwarden.com (US)bitwarden.eu (EU)AparênciaMostra o GoVault em modo claro ou escuro, ou segue o sistema.SistemaClaroEscuroTem chave de acessoCredenciais duplicadasMover para pasta…Mover para a lixeira…Você pode restaurar itens da lixeira até excluí-los permanentemente.Isso não pode ser desfeito. Os itens serão removidos de todos os dispositivos.MoverOffline. Reconecte-se para alterar estes itens.Itens do cofreDuplicadosA movimentação não terminouCartão vencidoSenha fraca",
-	[]uint16{
-		37, 13, 46, 34, 17, 23, 8, 6, 7, 7, 6, 9, 9, 6, 8, 5,
-		3, 10, 17, 7, 10, 9, 15, 21, 10, 17, 22, 11, 13, 16, 13, 16,
-		21, 19, 3, 13, 4, 17, 4, 12, 9, 18, 13, 14, 16, 16, 15, 26,
-		4, 19, 13, 18, 35, 14, 9, 24, 17, 25, 18, 5, 4, 11, 8, 11,
-		19, 10, 17, 52, 15, 6, 15, 15, 12, 19, 140, 6, 21, 79, 61, 14,
-		2, 54, 28, 74, 91, 25, 24, 28, 41, 62, 32, 24, 23, 6, 7, 3,
-		19, 8, 26, 20, 24, 24, 15, 14, 16, 82, 34, 64, 44, 79, 101, 113,
-		56, 24, 121, 105, 25, 11, 26, 19, 40, 13, 10, 9, 47, 46, 115, 29,
-		34, 29, 30, 67, 67, 65, 28, 24, 30, 34, 136, 26, 23, 62, 27, 9,
-		21, 21, 75, 66, 65, 64, 21, 48, 54, 51, 15, 42, 16, 100, 4, 12,
-		6, 8, 18, 15, 7, 17, 14, 9, 14, 9, 10, 6, 10, 9, 22, 13,
-		7, 26, 219, 98, 52, 51, 62, 33, 72, 54, 114, 71, 11, 7, 15, 7,
-		7, 15, 8, 9, 8, 5, 16, 17, 13, 20, 16, 13, 25, 16, 12, 11,
-		83, 106, 107, 16, 39, 16, 17, 17, 14, 21, 11, 31, 60, 23, 48, 9,
-		9, 8, 15, 12, 31, 21, 26, 23, 21, 6, 8, 11, 20, 16, 5, 29,
-		13, 12, 15, 11, 4, 10, 11, 5, 23, 7, 13, 4, 11, 5, 18, 5,
-		17, 15, 14, 18, 26, 25, 10, 17, 21, 8, 19, 13, 7, 8, 7, 9,
-		16, 14, 21, 14, 10, 21, 11, 18, 25, 14, 21, 13, 12, 15, 11, 10,
-		9, 23, 11, 14, 32, 31, 7, 7, 8, 13, 24, 32, 22, 12, 15, 26,
-		18, 29, 21, 15, 14, 16, 17, 22, 29, 22, 26, 21, 20, 20, 15, 47,
-		32, 58, 26, 35, 50, 18, 9, 23, 33, 10, 15, 34, 143, 18, 76, 11,
-		18, 19, 29, 21, 17, 20, 14, 17, 18, 15, 24, 16, 25, 19, 27, 17,
-		35, 57, 14, 13, 32, 11, 14, 22, 15, 47, 24, 24, 18, 24, 16, 4,
-		4, 4, 8, 27, 24, 11, 12, 41, 12, 14, 7, 15, 25, 7, 2, 4,
-		3, 4, 9, 17, 9, 18, 6, 12, 6, 3, 5, 19, 5, 6, 13, 5,
-		13, 15, 15, 18, 23, 24, 56, 21, 6, 14, 6, 17, 11, 34, 20, 33,
-		14, 15, 14, 15, 5, 13, 5, 9, 5, 11, 7, 10, 11, 10, 11, 11,
-		8, 9, 27, 21, 8, 8, 21, 27, 18, 21, 18, 33, 22, 18, 21, 16,
-		18, 24, 48, 8, 54, 29, 29, 21, 12, 6, 17, 13, 32, 10, 70, 19,
-		13, 15, 66, 11, 45, 31, 19, 15, 19, 47, 94, 15, 15, 8, 15, 25,
-		17, 26, 69, 15, 8, 17, 25, 26, 63, 52, 95, 5, 12, 19, 7, 33,
-		72, 20, 16, 17, 16, 19, 12, 17, 17, 40, 54, 82, 35, 49, 74, 121,
-		89, 5, 8, 11, 8, 5, 6, 80, 18, 5, 18, 14, 85, 15, 34, 17,
-		20, 23, 23, 35, 10, 20, 50, 37, 72, 6, 29, 78, 11, 15, 92, 11,
-		11, 24, 52, 16, 51, 23, 22, 44, 23, 24, 66, 31, 76, 5, 14, 7,
-		32, 25, 59, 63, 16, 52, 22, 42, 75, 5, 17, 62, 24, 10, 17, 109,
-		24, 124, 5, 16, 26, 293, 69, 6, 20, 44, 47, 48, 16, 33, 119, 48,
-		117, 8, 7, 11, 56, 81, 39, 107, 116, 42, 75, 81, 75, 71, 25, 13,
-		27, 17, 14, 16, 6, 6, 47, 37, 66, 111, 124, 114, 127, 85, 66, 74,
-		73, 39, 90, 94, 69, 55, 27, 39, 40, 29, 87, 35, 48, 67, 86, 104,
-		84, 93, 48, 73, 88, 70, 53, 114, 90, 68, 71, 56, 51, 93, 55, 34,
-		69, 13, 10, 10, 25, 24, 8, 14, 18, 17, 10, 61, 7, 5, 6, 19,
-		22, 19, 23, 71, 80, 5, 47, 14, 10, 30, 15, 11,
-	})
+// textsPtBR are the messages without arguments in pt-BR, one a line.
+var textsPtBR = i18n.NewTextLines(`
+Atalho global para mostrar ou ocultar
+Gravar atalho
+Pressione uma combinação (Esc para cancelar)
+Aguardando o registro do atalho…
+Atalho já em uso
+Atalho não compatível
+Cancelar
+Salvar
+Excluir
+Remover
+Editar
+Restaurar
+Verificar
+Copiar
+Desfazer
+Nunca
+—
+Credencial
+Anotação segura
+Cartão
+Identidade
+Chave SSH
+Conta bancária
+Carteira de motorista
+Passaporte
+Contas bancárias
+Carteiras de motorista
+Passaportes
+Nome do banco
+Titular da conta
+Tipo de conta
+Número da conta
+Número de roteamento
+Número da agência
+PIN
+Código SWIFT
+IBAN
+Telefone do banco
+Nome
+Nome do meio
+Sobrenome
+Data de nascimento
+País emissor
+Estado emissor
+Data de emissão
+Data de validade
+Órgão emissor
+Categoria da habilitação
+Sexo
+Local de nascimento
+Nacionalidade
+Tipo de passaporte
+Número de identificação nacional
+Conta corrente
+Poupança
+Certificado de depósito
+Linha de crédito
+Investimento / corretagem
+Mercado monetário
+Outro
+Item
+Credenciais
+Cartões
+Identidades
+Anotações seguras
+Chaves SSH
+Entrar no GoVault
+Conecte-se ao seu servidor Bitwarden ou Vaultwarden.
+URL do servidor
+E-mail
+Senha principal
+Senha principal
+Obrigatório
+nome@exemplo.com.br
+Este servidor não usa HTTPS. Sua senha principal e os dados do cofre serão enviados sem criptografia; use-o apenas em uma rede confiável.
+Entrar
+Voltar ao desbloqueio
+Criptografia de ponta a ponta. Sua senha principal nunca sai deste dispositivo.
+URL do servidor, e-mail e senha principal são obrigatórios.
+Entrar com SSO
+ou
+A URL do servidor é obrigatória para entrar com SSO.
+Conclua o login no navegador
+Conclua o login único na janela do navegador aberta e retorne ao GoVault.
+Não foi possível abrir o navegador. Defina um navegador padrão e tente entrar novamente.
+Abrir navegador novamente
+Mostrar ou ocultar senha
+Verificação em duas etapas
+Digite o código enviado para seu e-mail.
+Digite o código de 6 dígitos do seu aplicativo autenticador.
+Insira sua YubiKey e toque nela.
+Método de verificação
+Aplicativo autenticador
+E-mail
+YubiKey
+Duo
+Duo (Organização)
+FIDO U2F
+Chave de acesso / WebAuthn
+Dispositivo lembrado
+Código de verificação
+Lembrar este dispositivo
+Voltar ao login
+Enviar código
+Reenviar código
+A autenticação em duas etapas mantém seu cofre seguro mesmo se sua senha vazar.
+Digite o código de verificação.
+Código de verificação inválido. Verifique e tente novamente.
+Toque na sua YubiKey para inserir o código.
+Esse código não é de uma YubiKey. Toque na sua YubiKey para inserir um novo.
+O servidor não aceitou este código da YubiKey. Toque novamente na sua YubiKey para inserir um novo.
+Esta YubiKey não está registrada na sua conta. Use uma YubiKey adicionada nas configurações web do seu cofre.
+Um código de verificação foi enviado para seu e-mail.
+Verifique sua identidade
+Código de verificação inválido ou expirado. Verifique o código ou escolha “Reenviar código” para obter um novo.
+O Bitwarden solicita este código em cada novo dispositivo para contas sem autenticação em duas etapas.
+O GoVault está bloqueado
+Desbloquear
+ou use sua senha principal
+Senha do aplicativo
+Desbloqueie o GoVault neste dispositivo.
+Configurar…
+Alterar…
+Desativar
+Confirme a configuração com sua senha mestra.
+Confirme a desativação com sua senha mestra.
+Use de 6 a 128 caracteres, pelo menos 6 sem contar os espaços nas extremidades. É possível usar apenas dígitos.
+Confirmar senha do aplicativo
+As duas entradas devem ser iguais.
+Digite a senha do aplicativo.
+Senha do aplicativo incorreta.
+Desativada após cinco tentativas incorretas. Use sua senha mestra.
+Desbloqueio indisponível. Tente novamente ou use sua senha mestra.
+É necessário acessar o armazenamento de credenciais do sistema.
+ou use a senha do aplicativo
+Usar senha do aplicativo
+Somente até fechar o GoVault.
+Disponível mesmo após reiniciar.
+Desbloquear com a senha do aplicativo após reiniciar. Um PIN curto não tem proteção por hardware contra tentativas de adivinhação.
+Sair ou trocar de conta…
+Sair ou trocar de conta
+Cofres bloqueados permanecem criptografados neste dispositivo.
+Digite sua senha principal.
+Biometria
+Desbloquear o GoVault
+desbloquear o GoVault
+Chave biométrica salva indisponível. Desbloqueie com sua senha principal.
+Chave biométrica corrompida. Desbloqueie com sua senha principal.
+Chave biométrica inválida. Desbloqueie com sua senha principal.
+Falha na autenticação biométrica. Digite sua senha principal.
+Chaves indisponíveis
+Não foi possível acessar as chaves do sistema.
+Não foi possível desativar o desbloqueio biométrico
+Não foi possível ativar o desbloqueio biométrico
+Cofre bloqueado
+Bloqueado automaticamente por inatividade.
+Sair do GoVault?
+O cache local criptografado do cofre e a chave biométrica salva serão removidos deste dispositivo.
+Sair
+Desconectado
+Voltar
+Avançar
+Pesquisar no cofre
+Limpar pesquisa
+Offline
+Sincronizar agora
+Bloquear cofre
+Novo item
+Todos os itens
+Favoritos
+Categorias
+Pastas
+Nova pasta
+Conjuntos
+Atribuir a um conjunto
+Proprietário
+Pessoal
+Mover para a organização
+Os membros do conjunto poderão ter acesso às senhas, ao histórico de senhas, aos campos personalizados, às chaves de acesso e aos anexos. Você não poderá mover os itens transferidos de volta para o cofre pessoal.
+Após a transferência, este conjunto poderá ocultar de você as senhas e outros dados sigilosos.
+Digite sua senha mestra para fazer a transferência.
+Item salvo, mas os conjuntos não foram atualizados
+Selecione pelo menos um conjunto com permissão de gravação.
+Este conjunto é somente leitura.
+Este conjunto não está mais disponível. Sincronize e tente novamente.
+Não é possível alterar o proprietário dessa forma.
+O item ou um anexo não tem uma chave de criptografia própria. Não é possível transferir o item com os anexos.
+O item ou seus conjuntos foram alterados. Sincronize e tente novamente.
+Ferramentas
+Gerador
+Saúde do cofre
+Arquivo
+Lixeira
+Configurações
+Importar
+Sem pasta
+Conjunto
+Pasta
+Ações da pasta
+Renomear pasta…
+Excluir pasta
+Redimensionar painel
+Sincronizando…
+Sync pendente
+Offline · cofre em cache
+Sessão expirada
+Sincronizado
+agora mesmo
+Entre novamente para sincronizar. Até lá, seu cofre continua disponível offline.
+Sessão expirada — seu cofre em cache continua legível. Entre novamente para retomar a sincronização.
+Não foi possível salvar seu login. Entre novamente para que o GoVault possa sincronizar após o bloqueio.
+Entrar novamente
+Itens na lixeira podem ser restaurados.
+Esvaziar lixeira
+Em Todos os itens
+Pesquisar em tudo
+Sem resultados
+A lixeira está vazia
+Nenhum item
+Itens excluídos aparecem aqui.
+Escolha “Novo item” para adicionar sua primeira entrada.
+Nenhum item selecionado
+Escolha um item da lista para ver seus detalhes.
+Pesquisar
+Novo item
+Bloquear
+Copiar usuário
+Copiar senha
+Copiar código de verificação
+Copiar chave pública
+Excluir permanentemente…
+Adicionar aos favoritos
+Remover dos favoritos
+Clonar
+Arquivar
+Desarquivar
+Mover para a lixeira
+Nome de usuário
+Senha
+Oculto pela sua organização
+Mostrar senha
+Copiar senha
+Copiar usuário
+Credenciais
+Site
+Abrir site
+Copiar site
+Sites
+Correspondência de URI
+Padrão
+Domínio base
+Host
+Começa com
+Exata
+Expressão regular
+Nunca
+Modo desconhecido
+Nome do titular
+Copiar titular
+Número do cartão
+Mostrar número do cartão
+Copiar número do cartão
+Vencimento
+Copiar vencimento
+Código de segurança
+Bandeira
+Detalhes do cartão
+Nome completo
+Empresa
+Telefone
+Pessoal
+Endereço
+Copiar endereço
+Número de CPF
+Número do passaporte
+Número da CNH
+Documentos
+Campos personalizados
+Anotações
+Impressão digital
+Copiar impressão digital
+Chave pública
+Copiar chave pública
+Chave privada
+senha antiga
+Somente leitura
+Pedir senha
+Na lixeira
+Arquivado
+Excluir permanentemente
+Clonar item
+Tempo restante
+Mostrar código de verificação
+Copiar código de verificação
+CARTÃO
+TITULAR
+VALIDADE
+Senha copiada
+Nome de usuário copiado
+Código de verificação copiado
+Chave pública copiada
+Site copiado
+Titular copiado
+Número do cartão copiado
+Vencimento copiado
+Código de segurança copiado
+Nome completo copiado
+Empresa copiada
+E-mail copiado
+Telefone copiado
+Endereço copiado
+Número de CPF copiado
+Número do passaporte copiado
+Número da CNH copiado
+Impressão digital copiada
+Chave privada copiada
+Senha antiga copiada
+Senha gerada copiada
+Falha ao copiar
+Oculto do histórico da área de transferência
+Verificação de senha principal
+A verificação de senha principal não está disponível.
+Senha principal incorreta.
+Descartar alterações não salvas?
+Suas edições neste item ainda não foram salvas.
+Continuar editando
+Descartar
+O nome é obrigatório.
+Não é possível salvar offline.
+Item salvo
+Falha ao salvar
+Item alterado em outro dispositivo
+Este item foi atualizado em outro lugar desde a última sincronização. Recarregue a versão mais recente para não sobrescrever alterações.
+Recarregar versão
+Salvo no servidor, mas a cópia neste dispositivo não pôde ser atualizada.
+Sincronizar
+Falha ao atualizar
+Favorito atualizado
+Falha ao mover para a lixeira
+Movido para a lixeira
+Falha ao arquivar
+Falha ao desarquivar
+Item arquivado
+Item desarquivado
+Falha ao restaurar
+Item restaurado
+Excluir permanentemente?
+Falha ao excluir
+Excluído permanentemente
+Esvaziar a lixeira?
+Falha ao esvaziar a lixeira
+Lixeira esvaziada
+Chaves de acesso não são copiadas
+A cópia contém os dados de login sem a chave de acesso.
+Renomear pasta
+Nome da pasta
+O nome da pasta é obrigatório.
+Pasta salva
+Excluir pasta?
+Falha ao excluir pasta
+Pasta excluída
+Entre novamente para retomar a sincronização.
+Exibindo cofre em cache.
+Falha na sincronização
+Cofre sincronizado
+Alterações não salvas
+Sem alterações
+Item
+Tipo
+Nome
+Favorito
+Resolicitar senha principal
+Adicionar uma anotação
+Gerar senha
+Autenticador
+URI otpauth:// ou chave de configuração
+Remover site
+Adicionar site
+Titular
+Nome no cartão
+Visa, Mastercard, Amex…
+Número
+MM
+AAAA
+CVV
+Nome
+Sobrenome
++55 11 91234-5678
+Endereço
+Av. Paulista, 1000
+Cidade
+Estado / CEP
+Estado
+CEP
+País
+Gerar chave Ed25519
+Texto
+Oculto
+Nome do campo
+Valor
+Remover campo
+Adicionar campo
+Chave de acesso
+Removida ao salvar
+Remover chave de acesso
+Remover chave de acesso?
+Você não poderá mais entrar com esta chave de acesso.
+Armazenada neste item
+Anexos
+Anexar arquivo
+Anexar
+Falha no download
+Anexo salvo
+Não foi possível abrir o arquivo
+Arquivo muito grande
+Os anexos têm limite de 100 MiB.
+Falha no envio
+Arquivo anexado
+Excluir anexo?
+Anexo excluído
+Senha
+Frase secreta
+Fraca
+Razoável
+Forte
+Muito forte
+Regerar
+Usar senha
+Comprimento
+Caracteres
+Maiúsculas
+Minúsculas
+Números
+Símbolos
+Evitar caracteres ambíguos
+Exclui l, 1, I, O e 0
+Palavras
+Opções
+Separador de palavras
+Colocado entre cada palavra
+Inicial maiúscula
+Correct-Horse-Battery
+Incluir um número
+Adiciona um dígito a uma palavra
+Gerar nome de usuário
+Palavra aleatória
+E-mail com sinal de +
+E-mail pega-tudo
+Inicial maiúscula
+Adiciona quatro dígitos
+E-mails enviados ao endereço gerado chegam aqui
+Domínio
+Configurado para aceitar e-mails de qualquer endereço
+Digite um endereço de e-mail
+Digite seu domínio pega-tudo
+Usar nome de usuário
+Reutilizadas
+Fracas
+Cartões vencendo
+HTTP inseguro
+Nenhum problema nesta categoria.
+Tudo certo
+Nenhuma senha reutilizada ou fraca, cartão vencendo ou site inseguro.
+Senhas reutilizadas
+Senhas fracas
+Sites inseguros
+Verificado apenas neste dispositivo. Nada é enviado a servidores.
+Senha comum
+Maioria em sequência ou caracteres repetidos
+Usa apenas um tipo de caractere
+Fácil de adivinhar
+Senha do backup
+Proteger seu backup
+Digite a senha usada para exportar este backup.
+Escolha uma senha para o backup criptografado. Ela não pode ser recuperada se você esquecer.
+Senha do backup
+Confirmar senha
+Exportar
+Descriptografar
+As senhas não coincidem.
+Falha ao exportar
+Backup criptografado salvo
+Guarde a senha do backup em segurança; ela não pode ser recuperada.
+Importar backup
+Importar
+Falha ao importar
+Digite a senha do backup.
+Senha do backup incorreta.
+Este arquivo não é uma exportação CSV válida do Bitwarden.
+Este não é um arquivo JSON exportado do Bitwarden.
+Este backup está vinculado à sua conta. Exporte-o novamente como arquivo protegido por senha.
+Criar
+Criar cópia
+Atualizar existente
+Ignorar
+Nenhuma importação em andamento
+Escolha “Importar backup” em Configurações para revisar um backup.
+Revisar importação
+Selecionar novos
+Ignorar conflitos
+Copiar conflitos
+Atualizar conflitos
+Ignorar tudo
+seu cofre pessoal
+uma organização
+use JSON para atualizar itens existentes
+não pode atualizar: o item do backup está incompleto
+não pode atualizar: seus campos ou sites não podem ser combinados com segurança
+o item existente é somente leitura
+protegido: atualizar solicita sua senha principal
+O GoVault ainda não pode salvar este tipo de item, portanto foi ignorado.
+Vários itens do cofre têm este nome, sem correspondência segura. Escolha “Criar” para adicioná-lo como novo item.
+Arquivado no backup; será criado no seu cofre porque o Arquivo exige assinatura Premium.
+Pasta
+Favorito
+Pedir senha
+Usuário
+Geral
+Idioma
+Idioma exibido pelo GoVault. “Padrão do sistema” segue o idioma do sistema.
+Padrão do sistema
+Conta
+Adicionar conta…
+Várias contas
+Entre em outra conta e alterne entre elas clicando no nome da conta na barra lateral.
+Trocar de conta
+Não foi possível trocar de conta
+Sincronizar agora
+Derivação de chave
+Última sincronização
+Ainda não sincronizado
+Sair remove o cache local do cofre.
+Segurança
+Bloqueio automático
+Bloqueia o cofre após um período de inatividade.
+Bloquear ao repousar ou bloquear tela
+Bloqueia o cofre quando seu Mac entra em repouso ou a tela é bloqueada.
+Backup
+Exportar backup criptografado
+Arquivo JSON compatível com Bitwarden protegido por uma senha de sua escolha.
+Exportar…
+Importar backup
+Exportações do Bitwarden em JSON ou CSV. Revise cada item antes de alterar qualquer coisa.
+Importar…
+Privacidade
+Mostrar ícones de sites
+Obtém ícones de sites do seu servidor Vaultwarden.
+Cache de ícones
+Remove ícones de sites baixados deste dispositivo.
+Limpar cache de ícones
+Cache de ícones limpo
+Não foi possível limpar o cache de ícones
+Área de transferência
+Limpar segredos copiados
+Limpa a área de transferência se ainda contiver o valor copiado.
+Área de transferência privada
+Marca segredos para que gerenciadores de área de transferência os ignorem.
+Ativo
+Barra de menus
+Bandeja
+Mostrar ícone na barra de menus
+Mostrar ícone na bandeja
+Abra, sincronize ou bloqueie o GoVault pela barra de menus.
+Abra, sincronize ou bloqueie o GoVault pela bandeja do sistema.
+Iniciar no login
+Inicia o GoVault automaticamente ao iniciar sessão.
+Ocultar ícone no Dock
+Manter o GoVault apenas na barra de menus.
+Ative primeiro o ícone da barra de menus para manter o GoVault acessível.
+Sobre
+(desenvolvimento)
+As atualizações são assinadas e instaladas automaticamente.
+Verificar atualizações
+Reiniciar para atualizar
+Agente SSH
+Ativar agente SSH
+Fornece chaves SSH do cofre desbloqueado. Chaves com resolicitação de senha principal não são fornecidas.
+Permitir assinatura SSH?
+Um cliente do agente SSH está pedindo para assinar com esta chave do cofre. Permita somente se esperava esta solicitação.
+Negar
+Permitir uma vez
+Seguir o bloqueio do cofre
+Quando desativado, pede autorização antes de cada assinatura. Quando ativado, assina com o cofre desbloqueado e pede para desbloqueá-lo se uma solicitação corresponder a uma chave. As chaves públicas continuam disponíveis para clientes locais do agente enquanto o cofre está bloqueado.
+Desbloqueie o cofre para aprovar esta solicitação de assinatura SSH
+Socket
+Copiar SSH_AUTH_SOCK
+Outro processo já está usando este socket.
+O caminho do socket existe e não é um socket.
+Sockets Unix não são suportados neste sistema.
+Linha de comando
+Ferramenta de linha de comando gv
+Use seu cofre no Terminal e em scripts com comandos do Bitwarden CLI. A instalação cria um link em /usr/local/bin/gv.
+Esta cópia do GoVault não inclui o comando gv.
+Para instalar o comando gv para todos os usuários deste Mac, use a versão assinada do GoVault na pasta Aplicativos.
+Instalar
+Reparar
+Desinstalar
+O GoVault deseja alterar o comando gv em /usr/local/bin.
+O comando gv foi alterado nesse meio-tempo. Verifique o status e tente novamente.
+Não foi possível alterar o comando gv
+Touch ID indisponível neste Mac — emparelhe um teclado com Touch ID ou configure nos Ajustes do Sistema.
+Depois de desbloquear o GoVault uma vez a cada inicialização, use seu PIN do Windows, rosto ou impressão digital.
+Funciona após fechar e reabrir o GoVault.
+Desbloqueie com sua senha mestra para configurar o Windows Hello novamente.
+O Windows Hello está indisponível. Verifique as opções de entrada do Windows.
+Mantém uma chave protegida nas chaves do sistema para desbloqueio rápido.
+Proteção por hardware: o macOS libera a chave somente após Touch ID.
+Solicitar automaticamente
+Abrir GoVault
+Verificar atualizações…
+Sincronizar agora
+Bloquear agora
+Encerrar GoVault
+Editar
+Janela
+Esta conta exige autenticação em duas etapas.
+E-mail ou senha principal inválidos.
+Servidor inacessível. Verifique sua conexão e a URL do servidor.
+O GoVault não consegue abrir este formato de criptografia. Atualize o GoVault ou use o cofre web do Bitwarden.
+O GoVault não conseguiu verificar as informações de segurança do cofre. Entre novamente ou confira a conta no cofre web.
+Login efetuado, mas não foi possível carregar o cofre. Confira a conexão e entre novamente com um novo código.
+Login efetuado, mas o GoVault não conseguiu salvar a conta. Confira o armazenamento e as permissões locais e entre novamente.
+O servidor redirecionou para outro endereço; o GoVault não segue redirecionamentos.
+O servidor não encontrou este item. Sincronize e tente novamente.
+Este item foi alterado em outro dispositivo. Sincronize e tente novamente.
+Este servidor não suporta Arquivo. Requer Vaultwarden 1.36 ou posterior.
+O Arquivo exige uma assinatura Premium.
+Não foi possível confirmar seu ID de conta com o servidor. Sincronize e tente novamente.
+O servidor não confirmou a alteração. O GoVault sincronizou para mostrar onde o item está.
+Itens na lixeira não podem ser arquivados. Restaure o item primeiro.
+O cofre está bloqueado. Desbloqueie e tente novamente.
+Você não está conectado.
+Este item não está mais no seu cofre.
+Esta pasta não está mais no seu cofre.
+Este item é somente leitura.
+O GoVault não consegue ler os itens desta organização. Sincronize e tente novamente.
+Este anexo não está mais no item.
+Sua organização oculta os segredos deste item.
+O servidor solicitou um envio de anexo não suportado pelo GoVault.
+O login salvo pertence a um servidor diferente desta cópia do cofre. Entre novamente.
+Este login é de uma conta diferente da do cofre neste dispositivo. Para trocar de conta, saia primeiro.
+Esta conta SSO ainda não tem uma senha principal. Defina uma primeiro no cofre web.
+Sua organização exige a redefinição da senha principal. Redefina-a primeiro no cofre web.
+SSO com Key Connector ainda não é compatível.
+SSO com criptografia de dispositivo confiável ainda não é compatível.
+Não foi possível iniciar o retorno local de SSO (as portas 8065–8070 estão em uso).
+Não foi possível verificar o retorno do SSO. Tente entrar novamente.
+A conta mudou desde a confirmação. Tente novamente.
+O servidor tem a alteração, mas a cópia neste dispositivo não pôde ser atualizada. Sincronize para atualizar.
+Este item contém dados criptografados que o GoVault não pode copiar para uma nova chave.
+Este item está em um formato que o GoVault ainda não consegue ler.
+O item mudou depois que você revisou a importação. Revise novamente.
+Atualizar este item protegido exige sua senha principal.
+O GoVault ainda não pode salvar este tipo de item.
+O GoVault não consegue identificar a quais itens existentes correspondem os itens do backup.
+Não foi possível descriptografar uma chave de acesso.
+A senha do backup está incorreta.
+O backup criptografado seria grande demais para o GoVault reimportar.
+Ordenar itens
+Nome A–Z
+Nome Z–A
+Modificado, mais recentes
+Modificado, mais antigos
+Servidor
+Auto-hospedado
+bitwarden.com (US)
+bitwarden.eu (EU)
+Aparência
+Mostra o GoVault em modo claro ou escuro, ou segue o sistema.
+Sistema
+Claro
+Escuro
+Tem chave de acesso
+Credenciais duplicadas
+Mover para pasta…
+Mover para a lixeira…
+Você pode restaurar itens da lixeira até excluí-los permanentemente.
+Isso não pode ser desfeito. Os itens serão removidos de todos os dispositivos.
+Mover
+Offline. Reconecte-se para alterar estes itens.
+Itens do cofre
+Duplicados
+A movimentação não terminou
+Cartão vencido
+Senha fraca
+`)
 
-// textsRu are the messages without arguments in ru.
-var textsRu = i18n.NewTexts("Глобальное сочетание для показа и скрытия окнаЗаписать сочетаниеНажмите сочетание клавиш (Esc для отмены)Ожидание регистрации сочетания клавиш…Сочетание уже используетсяСочетание не поддерживаетсяОтменаСохранитьУдалитьУбратьИзменитьВосстановитьПодтвердитьКопироватьОтменитьНикогда—ЛогинЗащищённая заметкаКартаЛичные данныеКлюч SSHБанковский счётВодительское удостоверениеПаспортБанковские счетаВодительские удостоверенияПаспортаНазвание банкаВладелец счётаТип счётаНомер счётаМаршрутный номерНомер отделенияПИН-кодКод SWIFTIBANТелефон банкаИмяВторое имяФамилияДата рожденияСтрана выдачиРегион выдачиДата выдачиСрок действияКем выданКатегория правПолМесто рожденияГражданствоТип паспортаНациональный идентификационный номерТекущий счётСберегательный счётДепозитный сертификатКредитная линияИнвестиционный / брокерский счётСчёт денежного рынкаДругойЭлементЛогиныКартыЛичные данныеЗаметкиКлючи SSHВход в GoVaultПодключитесь к серверу Bitwarden или Vaultwarden.URL сервераЭл. почтаМастер-парольМастер-парольОбязательноname@example.comЭтот сервер не использует HTTPS. Мастер-пароль и данные хранилища передаются без шифрования; используйте его только в доверенной сети.ВойтиНазад к разблокировкеСквозное шифрование. Мастер-пароль никогда не покидает это устройство.Укажите URL сервера, эл. почту и мастер-пароль.Войти через SSOилиДля входа через SSO укажите URL сервера.Завершите вход в браузереПройдите единый вход в открывшемся окне браузера, затем вернитесь в GoVault.Не удалось открыть браузер. Назначьте браузер по умолчанию и попробуйте войти снова.Открыть браузер сноваПоказать или скрыть парольДвухэтапная проверкаВведите код, отправленный на вашу эл. почту.Введите 6-значный код из приложения-аутентификатора.Вставьте YubiKey и прикоснитесь к нему.Способ проверкиПриложение-аутентификаторЭл. почтаYubiKeyDuoDuo (организация)FIDO U2FPasskey / WebAuthnЗапомненное устройствоКод подтвержденияЗапомнить устройствоНазад ко входуОтправить кодОтправить повторноДвухэтапная аутентификация защитит хранилище, даже если пароль утечёт.Введите код подтверждения.Неверный код подтверждения. Проверьте код и повторите попытку.Прикоснитесь к YubiKey, чтобы ввести код.Это не код YubiKey. Прикоснитесь к YubiKey, чтобы ввести новый код.Сервер не принял этот код YubiKey. Прикоснитесь к YubiKey ещё раз, чтобы ввести новый код.Этот YubiKey не зарегистрирован в вашем аккаунте. Используйте YubiKey, добавленный в веб-настройках хранилища.Код подтверждения отправлен на вашу эл. почту.Подтвердите вашу личностьНеверный или просроченный код подтверждения. Проверьте код или нажмите «Отправить повторно».Bitwarden запрашивает этот код на каждом новом устройстве для аккаунтов без двухэтапной аутентификации.GoVault заблокированРазблокироватьили используйте мастер-парольПароль приложенияРазблокируйте GoVault на этом устройстве.Настроить…Изменить…ОтключитьДля настройки введите мастер-пароль.Для отключения введите мастер-пароль.От 6 до 128 символов, не менее 6 без учёта пробелов по краям. Можно использовать только цифры.Подтвердите пароль приложенияВведённые значения должны совпадать.Введите пароль приложения.Неверный пароль приложения.После пяти ошибок пароль приложения отключён. Введите мастер-пароль.Разблокировка недоступна. Повторите попытку или введите мастер-пароль.Требуется доступ к системному хранилищу учётных данных.или используйте пароль приложенияИспользовать пароль приложенияТолько до выхода из GoVault.Доступен и после перезапуска.Разблокировать паролем приложения после перезапуска. У короткого PIN-кода нет аппаратной защиты от подбора.Выйти или сменить аккаунт…Выйти или сменить аккаунтЗаблокированное хранилище остаётся зашифрованным на этом устройстве.Введите мастер-пароль.БиометрияРазблокировать GoVaultразблокировать GoVaultСохранённый биометрический ключ недоступен. Разблокируйте мастер-паролем.Биометрический ключ повреждён. Разблокируйте мастер-паролем.Неверный биометрический ключ. Разблокируйте мастер-паролем.Биометрическая проверка не удалась. Введите мастер-пароль.Связка ключей недоступнаНет доступа к системной связке ключей.Не удалось отключить биометрическую разблокировкуНе удалось включить биометрическую разблокировкуХранилище заблокированоАвтоматически заблокировано из-за бездействия.Выйти из GoVault?Локальный зашифрованный кэш хранилища и сохранённый биометрический ключ будут удалены с этого устройства.ВыйтиВыход выполненНазадВперёдПоиск в хранилищеОчистить поискОфлайнСинхронизироватьЗаблокировать хранилищеНовыйВсе элементыИзбранноеКатегорииПапкиНовая папкаКоллекцииНазначить коллекциюВладелецЛичноеПереместить в организациюУчастники коллекции могут получить доступ к паролям, истории паролей, пользовательским полям, ключам доступа и вложениям. Вернуть переданные элементы в личное хранилище нельзя.После переноса пароли и другие секретные данные в этой коллекции могут быть скрыты и от вас.Для передачи введите мастер-пароль.Элемент сохранён, но коллекции не обновленыВыберите хотя бы одну коллекцию с правом записи.Эта коллекция доступна только для чтения.Коллекция больше не доступна. Выполните синхронизацию и повторите попытку.Так изменить владельца нельзя.У элемента или вложения нет отдельного ключа шифрования. Передать элемент с вложениями нельзя.Элемент или его коллекции изменились. Выполните синхронизацию и повторите попытку.ИнструментыГенераторОтчётыАрхивКорзинаНастройкиИмпортБез папкиКоллекцияПапкаДействия с папкойПереименовать папку…Удалить папкуИзменить размер панелиСинхронизация…Ожидает синхр.Офлайн · локальный кэшСессия истеклаСинхронизированотолько чтоВойдите снова для синхронизации. Пока хранилище доступно офлайн.Сессия истекла — кэшированное хранилище доступно для чтения. Войдите снова для синхронизации.Не удалось сохранить вход. Войдите снова, чтобы GoVault мог синхронизироваться после блокировки.Войти сноваЭлементы из корзины можно восстановить.Очистить корзинуВо всех элементахИскать вездеНичего не найденоКорзина пустаНет элементовУдалённые элементы появляются здесь.Нажмите «Новый», чтобы добавить первую запись.Элемент не выбранВыберите элемент в списке, чтобы увидеть подробности.ПоискНовыйБлокировкаКопировать имя пользователяКопировать парольКопировать код подтвержденияКопировать публичный ключУдалить окончательно…В избранноеУбрать из избранногоКлонироватьАрхивироватьРазархивироватьВ корзинуИмя пользователяПарольСкрыто вашей организациейПоказать парольКопировать парольКопировать имя пользователяУчётные данныеВеб-сайтОткрыть сайтКопировать сайтВеб-сайтыСопоставление URIПо умолчаниюБазовый доменХостНачинается сТочное совпадениеРегулярное выражениеНикогдаНеизвестный режимВладелец картыКопировать владельцаНомер картыПоказать номер картыКопировать номер картыСрок действияКопировать срок действияКод безопасностиПлатёжная системаДанные картыПолное имяКомпанияТелефонЛичноеАдресКопировать адресНомер соц. страхованияНомер паспортаВодительское удостоверениеДокументыПользовательские поляЗаметкиОтпечатокКопировать отпечатокПубличный ключКопировать публичный ключПриватный ключстарый парольТолько чтениеЗапрос пароляВ корзинеВ архивеУдалить окончательноКлонировать элементОсталось времениПоказать код подтвержденияКопировать код подтвержденияКАРТАВЛАДЕЛЕЦСРОКПароль скопированИмя пользователя скопированоКод подтверждения скопированПубличный ключ скопированВеб-сайт скопированВладелец скопированНомер карты скопированСрок действия скопированКод безопасности скопированИмя скопированоКомпания скопированаЭл. почта скопированаТелефон скопированАдрес скопированНомер соц. страхования скопированНомер паспорта скопированНомер прав скопированОтпечаток скопированПриватный ключ скопированСтарый пароль скопированСгенерированный пароль скопированОшибка копированияСкрыто из истории буфера обменаПроверка мастер-пароляПроверка мастер-пароля недоступна.Неверный мастер-пароль.Отменить несохранённые изменения?Ваши правки этого элемента не сохранены.ПродолжитьОтброситьУкажите название.Нельзя сохранить в офлайн-режиме.Элемент сохранёнОшибка сохраненияЭлемент изменён на другом устройствеЭтот элемент был обновлён в другом месте после последней синхронизации. Загрузите последнюю версию, чтобы не перезаписать изменения.Загрузить новуюСохранено на сервере, но локальную копию обновить не удалось.СинхронизироватьОшибка обновленияИзбранное обновленоНе удалось переместить в корзинуПеремещено в корзинуОшибка архивированияОшибка разархивированияЭлемент архивированЭлемент разархивированОшибка восстановленияЭлемент восстановленУдалить окончательно?Ошибка удаленияУдалено окончательноОчистить корзину?Не удалось очистить корзинуКорзина очищенаPasskey не копируютсяКопия содержит данные входа без ключа Passkey.Переименовать папкуНазвание папкиУкажите название папки.Папка сохраненаУдалить папку?Не удалось удалить папкуПапка удаленаВойдите снова, чтобы возобновить синхронизацию.Показано кэшированное хранилище.Ошибка синхронизацииХранилище синхронизированоНесохранённые измененияБез измененийЭлементТипНазваниеИзбранноеПовторный запрос мастер-пароляДобавить заметкуСгенерировать парольАутентификаторURI otpauth:// или ключ настройкиУдалить сайтДобавить сайтВладелецИмя на картеVisa, Mastercard, Мир…НомерММГГГГCVVИмяФамилия+7 912 345-67-89Улицаул. Тверская, д. 12ГородРегион / ИндексРегионПочтовый индексСтранаСоздать ключ Ed25519ТекстСкрытоеИмя поляЗначениеУдалить полеДобавить полеPasskeyБудет удалён при сохраненииУдалить PasskeyУдалить Passkey?Вы больше не сможете входить с помощью этого Passkey.Хранится в этом элементеВложенияПрикрепить файлПрикрепитьОшибка скачиванияВложение сохраненоНе удалось открыть файлФайл слишком большойМаксимальный размер вложения — 100 MiB.Ошибка загрузкиФайл прикреплёнУдалить вложение?Вложение удаленоПарольПарольная фразаСлабыйСреднийНадёжныйОчень надёжныйОбновитьИспользовать парольДлинаСимволыЗаглавныеСтрочныеЦифрыСпецсимволыИсключить похожие символыИсключает l, 1, I, O и 0СловаПараметрыРазделитель словВставляется между словамиС заглавной буквыCorrect-Horse-BatteryДобавить цифруДобавляет цифру к одному словуСгенерировать имя пользователяСлучайное словоАдрес с плюсомАдрес catch-allС заглавной буквыДобавляет четыре цифрыПисьма на созданный адрес придут сюдаДоменПринимает почту на любой адресВведите адрес эл. почтыВведите домен catch-allИспользовать имяПовторыСлабыеИстекающие картыНебезопасный HTTPВ этой категории проблем нет.Всё в порядкеНет повторяющихся или слабых паролей, истекающих карт и небезопасных сайтов.Повторяющиеся паролиСлабые паролиНебезопасные сайтыПроверяется только на этом устройстве. Данные не отправляются на сервер.Распространённый парольВ основном последовательность или повторыТолько один тип символовЛегко угадатьПароль резервной копииЗащита резервной копииВведите пароль, с которым была экспортирована эта копия.Задайте пароль для зашифрованной копии. При утере его невозможно восстановить.Пароль копииПодтвердите парольЭкспортРасшифроватьПароли не совпадают.Ошибка экспортаЗашифрованная копия сохраненаХраните пароль от копии в надёжном месте — восстановить его нельзя.Импорт резервной копииИмпортОшибка импортаВведите пароль резервной копии.Неверный пароль резервной копии.Это не корректный файл экспорта Bitwarden в формате CSV.Это не файл экспорта JSON Bitwarden.Копия привязана к аккаунту. Экспортируйте её заново с защитой паролем.СоздатьСоздать копиюОбновитьПропуститьИмпорт не выполняетсяВыберите «Импорт резервной копии» в Настройках, чтобы просмотреть файл.Просмотр импортаВыбрать все новыеПропустить конфликтыКопировать конфликтыОбновить конфликтыПропустить вселичном хранилищеорганизациидля обновления существующих элементов используйте JSONнельзя обновить: элемент в копии неполныйнельзя обновить: поля или сайты не удаётся безопасно сопоставитьсуществующий элемент только для чтениязащищено: для обновления нужен мастер-парольGoVault пока не поддерживает сохранение таких элементов, поэтому он пропущен.Найдено несколько элементов с таким названием. Выберите «Создать», чтобы добавить как новый.В копии архивирован; будет создан в хранилище, так как для архива нужен Premium.ПапкаИзбранноеЗапрос пароляИмя пользователяОсновныеЯзыкЯзык интерфейса GoVault. «Системный» следует языку системы.СистемныйАккаунтДобавить аккаунт…Несколько аккаунтовВойдите в другой аккаунт и переключайтесь между ними, нажимая на имя аккаунта на боковой панели.Сменить аккаунтНе удалось сменить аккаунтСинхронизироватьФормирование ключаПоследняя синхронизацияЕщё не синхронизированоВыход удаляет локальный кэш хранилища.БезопасностьАвтоблокировкаБлокировать хранилище после периода бездействия.Блокировать при сне или блокировке экранаБлокировать хранилище, когда Mac засыпает или экран блокируется.Резервное копированиеЭкспорт зашифрованной копииJSON-файл в формате Bitwarden, защищённый вашим паролем.Экспорт…Импорт резервной копииЭкспорты Bitwarden в JSON или CSV. Просмотр всех элементов перед изменениями.Импорт…КонфиденциальностьПоказывать значки сайтовЗагружать значки сайтов с вашего сервера Vaultwarden.Кэш значковУдалить загруженные значки сайтов с этого устройства.Очистить кэшКэш значков очищенНе удалось очистить кэш значковБуфер обменаОчищать скопированные секретыОчищает буфер обмена, если в нём всё ещё хранится скопированное значение.Приватный буфер обменаПомечает секреты, чтобы менеджеры буфера обмена пропускали их.АктивноСтрока менюТрейЗначок в строке менюЗначок в трееОткрывать, синхронизировать и блокировать GoVault из строки меню.Открывать, синхронизировать и блокировать GoVault из трея.Запускать при входеАвтоматически запускать GoVault при входе в систему.Скрыть значок в DockПоказывать GoVault только в строке меню.Сначала включите значок в строке меню, чтобы сохранить доступ к GoVault.О приложении(разработка)Обновления подписаны и устанавливаются автоматически.Проверить обновленияSSH-агентВключить SSH-агентПредоставлять ключи SSH из разблокированного хранилища. Ключи с запросом мастер-пароля не предоставляются.Разрешить подпись SSH?Клиент агента SSH запрашивает подпись этим ключом из хранилища. Разрешайте подпись только в том случае, если ожидали этот запрос.ОтклонитьРазрешить один разУчитывать блокировку хранилищаЕсли параметр отключён, каждая подпись требует подтверждения. Если включён, агент подписывает без запроса при разблокированном хранилище, а после блокировки просит разблокировать его для запроса с подходящим ключом. Открытые ключи доступны локальным клиентам агента даже при заблокированном хранилище.Разблокируйте хранилище, чтобы подтвердить этот запрос подписи SSHСокетКопировать SSH_AUTH_SOCKЭтот сокет уже используется другим процессом.Путь существует и не является сокетом.Unix-сокеты не поддерживаются в этой системе.Командная строкаУтилита командной строки gvРаботайте с хранилищем из Терминала и скриптов командами Bitwarden CLI. Установка создаст ссылку /usr/local/bin/gv.Эта копия GoVault не включает команду gv.Чтобы установить команду gv для всех пользователей этого Mac, используйте подписанный релиз GoVault в папке «Программы».УстановитьИсправитьУдалитьGoVault хочет изменить команду gv в /usr/local/bin.Команда gv тем временем изменилась. Проверьте её состояние и повторите попытку.Не удалось изменить команду gvTouch ID недоступен на этом Mac — подключите клавиатуру с Touch ID или настройте его в Системных настройках.После первой разблокировки GoVault при каждом запуске можно использовать ПИН-код Windows, лицо или отпечаток пальца.Работает после перезапуска GoVault.Разблокируйте хранилище мастер-паролем, чтобы снова настроить Windows Hello.Windows Hello недоступен. Проверьте параметры входа в Windows.Хранит защищённый ключ в системной связке ключей для быстрой разблокировки.Аппаратная защита: macOS выдаёт ключ только после проверки Touch ID.Запрашивать автоматическиОткрыть GoVaultПроверить обновления…СинхронизироватьЗаблокироватьЗавершить GoVaultПравкаОкноДля этого аккаунта требуется двухэтапная аутентификация.Неверная эл. почта или мастер-пароль.Сервер недоступен. Проверьте подключение и URL сервера.GoVault не поддерживает этот формат шифрования. Обновите GoVault или откройте веб-хранилище Bitwarden.Не удалось проверить данные безопасности хранилища. Войдите снова или проверьте учётную запись в веб-хранилище.Вход выполнен, но загрузить хранилище не удалось. Проверьте подключение и войдите снова с новым кодом.Вход выполнен, но сохранить учётную запись не удалось. Проверьте свободное место и права доступа, затем войдите снова.Сервер перенаправил на другой адрес; GoVault не переходит по перенаправлениям.Сервер не нашёл этот элемент. Синхронизируйте и повторите попытку.Этот элемент был изменён на другом устройстве. Синхронизируйте и повторите попытку.Этот сервер не поддерживает архив. Требуется Vaultwarden 1.36 или новее.Для архива требуется подписка Premium.Не удалось подтвердить ID аккаунта на сервере. Синхронизируйте и повторите попытку.Сервер не подтвердил изменение. GoVault выполнил синхронизацию для обновления состояния.Элементы в корзине нельзя архивировать. Сначала восстановите элемент.Хранилище заблокировано. Разблокируйте его и повторите попытку.Вы не вошли в аккаунт.Этого элемента больше нет в вашем хранилище.Этой папки больше нет в вашем хранилище.Этот элемент доступен только для чтения.GoVault не может прочитать элементы этой организации. Синхронизируйте и повторите попытку.Этого вложения больше нет в элементе.Ваша организация скрывает секреты этого элемента.Сервер запросил неподдерживаемый способ загрузки вложения.Сохранённый вход относится к другому серверу. Войдите снова.Этот вход относится к другому аккаунту. Чтобы сменить аккаунт, сначала выйдите.Для этого аккаунта SSO ещё не задан мастер-пароль. Сначала задайте его в веб-хранилище.Ваша организация требует сбросить мастер-пароль. Сначала сбросьте его в веб-хранилище.Вход через SSO с Key Connector пока не поддерживается.Вход через SSO с шифрованием доверенных устройств пока не поддерживается.Не удалось запустить локальный обработчик SSO (порты 8065–8070 заняты).Не удалось проверить ответ SSO. Попробуйте войти снова.Аккаунт изменился после подтверждения. Повторите попытку.Сервер сохранил изменение, но локальную копию обновить не удалось. Синхронизируйте для обновления.Этот элемент содержит зашифрованные данные, которые GoVault не может перенести под новый ключ.Этот элемент имеет формат, который GoVault пока не поддерживает.Элемент изменился после просмотра импорта. Просмотрите снова.Для обновления этого защищённого элемента требуется мастер-пароль.GoVault пока не может сохранять элементы этого типа.GoVault не может определить, каким существующим элементам соответствуют элементы копии.Не удалось расшифровать Passkey.Неверный пароль резервной копии.Зашифрованная копия слишком велика для повторного импорта в GoVault.Сортировать элементыНазвание А–ЯНазвание Я–АИзменено, сначала новыеИзменено, сначала старыеСерверСвой серверbitwarden.com (US)bitwarden.eu (EU)ОформлениеСветлое или тёмное оформление GoVault, либо как в системе.СистемнаяСветлаяТёмнаяЕсть PasskeyДубликаты логиновВ папку…В корзину…Элементы можно восстановить из корзины, пока они не удалены окончательно.Это действие нельзя отменить. Элементы будут удалены со всех устройств.ПереместитьОфлайн. Подключитесь снова, чтобы изменить эти элементы.Элементы хранилищаДубликатыПеремещение не завершеноСрок действия карты истёкСлабый пароль",
-	[]uint16{
-		86, 35, 72, 74, 50, 52, 12, 18, 14, 12, 16, 24, 22, 20, 16, 14,
-		3, 10, 35, 10, 25, 12, 29, 51, 14, 31, 51, 16, 27, 27, 17, 21,
-		31, 29, 13, 12, 4, 25, 6, 19, 14, 25, 25, 25, 21, 25, 17, 27,
-		6, 27, 22, 23, 70, 23, 37, 41, 29, 60, 38, 12, 14, 12, 10, 25,
-		14, 14, 19, 72, 18, 16, 25, 25, 22, 16, 242, 10, 40, 130, 81, 25,
-		6, 67, 47, 133, 155, 40, 49, 39, 79, 96, 65, 29, 49, 16, 7, 3,
-		28, 8, 18, 43, 33, 39, 26, 25, 35, 131, 49, 115, 68, 107, 149, 190,
-		84, 48, 172, 184, 32, 28, 55, 33, 70, 21, 19, 18, 67, 69, 164, 56,
-		68, 49, 51, 126, 131, 103, 63, 58, 44, 54, 196, 50, 47, 129, 41, 18,
-		36, 36, 138, 113, 111, 108, 46, 70, 94, 92, 45, 87, 24, 197, 10, 27,
-		10, 12, 32, 27, 12, 32, 45, 10, 23, 18, 18, 10, 21, 18, 37, 16,
-		12, 48, 326, 168, 65, 80, 88, 76, 138, 56, 174, 153, 22, 18, 12, 10,
-		14, 18, 12, 17, 18, 10, 32, 40, 25, 42, 29, 26, 41, 27, 32, 19,
-		119, 174, 171, 21, 73, 31, 32, 23, 32, 25, 25, 68, 85, 32, 98, 10,
-		10, 20, 52, 33, 54, 48, 42, 21, 38, 22, 24, 30, 17, 31, 12, 48,
-		29, 33, 52, 27, 15, 23, 29, 17, 30, 23, 25, 8, 23, 33, 39, 14,
-		33, 27, 39, 21, 38, 42, 25, 46, 31, 33, 23, 19, 16, 14, 12, 10,
-		31, 41, 27, 51, 18, 41, 14, 18, 39, 27, 48, 27, 25, 25, 25, 17,
-		15, 39, 37, 31, 50, 54, 10, 16, 8, 33, 54, 54, 48, 36, 37, 42,
-		46, 52, 29, 39, 39, 35, 31, 62, 48, 40, 39, 48, 46, 64, 35, 58,
-		42, 64, 43, 63, 74, 20, 18, 32, 61, 31, 33, 68, 245, 29, 112, 32,
-		33, 37, 60, 38, 39, 45, 37, 43, 41, 39, 40, 29, 39, 32, 51, 29,
-		33, 78, 37, 27, 43, 29, 26, 45, 25, 88, 61, 39, 51, 45, 25, 14,
-		6, 16, 18, 57, 31, 39, 28, 49, 23, 25, 16, 22, 27, 10, 4, 8,
-		3, 6, 14, 16, 10, 30, 10, 27, 12, 29, 12, 31, 10, 14, 15, 16,
-		23, 25, 7, 51, 22, 23, 90, 45, 16, 29, 20, 33, 35, 43, 38, 67,
-		29, 29, 32, 31, 12, 29, 12, 14, 16, 27, 16, 37, 10, 14, 18, 16,
-		10, 22, 48, 34, 10, 18, 31, 48, 32, 21, 27, 56, 58, 29, 26, 20,
-		32, 42, 69, 10, 56, 42, 35, 31, 14, 12, 31, 29, 53, 24, 141, 39,
-		25, 35, 133, 45, 78, 45, 25, 42, 42, 103, 145, 23, 35, 14, 24, 37,
-		29, 56, 124, 42, 12, 27, 58, 60, 91, 53, 129, 14, 25, 16, 20, 40,
-		132, 31, 32, 39, 39, 35, 27, 31, 22, 99, 76, 119, 72, 82, 136, 170,
-		138, 10, 18, 25, 31, 16, 8, 103, 18, 14, 34, 37, 176, 29, 49, 32,
-		35, 45, 44, 71, 24, 28, 91, 77, 116, 41, 52, 90, 17, 42, 126, 15,
-		36, 46, 88, 21, 99, 23, 34, 58, 23, 56, 134, 42, 115, 14, 21, 8,
-		37, 24, 114, 101, 36, 90, 33, 67, 125, 23, 22, 101, 39, 14, 31, 195,
-		38, 234, 18, 34, 58, 560, 121, 10, 34, 84, 70, 79, 31, 49, 186, 66,
-		211, 20, 18, 14, 72, 144, 54, 182, 201, 59, 130, 96, 140, 113, 49, 22,
-		42, 32, 26, 26, 12, 8, 106, 67, 99, 167, 206, 187, 216, 138, 122, 154,
-		118, 64, 152, 158, 129, 118, 39, 81, 73, 74, 161, 68, 92, 110, 111, 145,
-		155, 159, 84, 133, 121, 98, 107, 182, 167, 111, 114, 124, 89, 156, 53, 60,
-		120, 39, 24, 24, 43, 45, 12, 21, 18, 17, 20, 99, 18, 14, 12, 16,
-		33, 16, 20, 135, 131, 22, 103, 35, 18, 46, 47, 25,
-	})
+// textsRu are the messages without arguments in ru, one a line.
+var textsRu = i18n.NewTextLines(`
+Глобальное сочетание для показа и скрытия окна
+Записать сочетание
+Нажмите сочетание клавиш (Esc для отмены)
+Ожидание регистрации сочетания клавиш…
+Сочетание уже используется
+Сочетание не поддерживается
+Отмена
+Сохранить
+Удалить
+Убрать
+Изменить
+Восстановить
+Подтвердить
+Копировать
+Отменить
+Никогда
+—
+Логин
+Защищённая заметка
+Карта
+Личные данные
+Ключ SSH
+Банковский счёт
+Водительское удостоверение
+Паспорт
+Банковские счета
+Водительские удостоверения
+Паспорта
+Название банка
+Владелец счёта
+Тип счёта
+Номер счёта
+Маршрутный номер
+Номер отделения
+ПИН-код
+Код SWIFT
+IBAN
+Телефон банка
+Имя
+Второе имя
+Фамилия
+Дата рождения
+Страна выдачи
+Регион выдачи
+Дата выдачи
+Срок действия
+Кем выдан
+Категория прав
+Пол
+Место рождения
+Гражданство
+Тип паспорта
+Национальный идентификационный номер
+Текущий счёт
+Сберегательный счёт
+Депозитный сертификат
+Кредитная линия
+Инвестиционный / брокерский счёт
+Счёт денежного рынка
+Другой
+Элемент
+Логины
+Карты
+Личные данные
+Заметки
+Ключи SSH
+Вход в GoVault
+Подключитесь к серверу Bitwarden или Vaultwarden.
+URL сервера
+Эл. почта
+Мастер-пароль
+Мастер-пароль
+Обязательно
+name@example.com
+Этот сервер не использует HTTPS. Мастер-пароль и данные хранилища передаются без шифрования; используйте его только в доверенной сети.
+Войти
+Назад к разблокировке
+Сквозное шифрование. Мастер-пароль никогда не покидает это устройство.
+Укажите URL сервера, эл. почту и мастер-пароль.
+Войти через SSO
+или
+Для входа через SSO укажите URL сервера.
+Завершите вход в браузере
+Пройдите единый вход в открывшемся окне браузера, затем вернитесь в GoVault.
+Не удалось открыть браузер. Назначьте браузер по умолчанию и попробуйте войти снова.
+Открыть браузер снова
+Показать или скрыть пароль
+Двухэтапная проверка
+Введите код, отправленный на вашу эл. почту.
+Введите 6-значный код из приложения-аутентификатора.
+Вставьте YubiKey и прикоснитесь к нему.
+Способ проверки
+Приложение-аутентификатор
+Эл. почта
+YubiKey
+Duo
+Duo (организация)
+FIDO U2F
+Passkey / WebAuthn
+Запомненное устройство
+Код подтверждения
+Запомнить устройство
+Назад ко входу
+Отправить код
+Отправить повторно
+Двухэтапная аутентификация защитит хранилище, даже если пароль утечёт.
+Введите код подтверждения.
+Неверный код подтверждения. Проверьте код и повторите попытку.
+Прикоснитесь к YubiKey, чтобы ввести код.
+Это не код YubiKey. Прикоснитесь к YubiKey, чтобы ввести новый код.
+Сервер не принял этот код YubiKey. Прикоснитесь к YubiKey ещё раз, чтобы ввести новый код.
+Этот YubiKey не зарегистрирован в вашем аккаунте. Используйте YubiKey, добавленный в веб-настройках хранилища.
+Код подтверждения отправлен на вашу эл. почту.
+Подтвердите вашу личность
+Неверный или просроченный код подтверждения. Проверьте код или нажмите «Отправить повторно».
+Bitwarden запрашивает этот код на каждом новом устройстве для аккаунтов без двухэтапной аутентификации.
+GoVault заблокирован
+Разблокировать
+или используйте мастер-пароль
+Пароль приложения
+Разблокируйте GoVault на этом устройстве.
+Настроить…
+Изменить…
+Отключить
+Для настройки введите мастер-пароль.
+Для отключения введите мастер-пароль.
+От 6 до 128 символов, не менее 6 без учёта пробелов по краям. Можно использовать только цифры.
+Подтвердите пароль приложения
+Введённые значения должны совпадать.
+Введите пароль приложения.
+Неверный пароль приложения.
+После пяти ошибок пароль приложения отключён. Введите мастер-пароль.
+Разблокировка недоступна. Повторите попытку или введите мастер-пароль.
+Требуется доступ к системному хранилищу учётных данных.
+или используйте пароль приложения
+Использовать пароль приложения
+Только до выхода из GoVault.
+Доступен и после перезапуска.
+Разблокировать паролем приложения после перезапуска. У короткого PIN-кода нет аппаратной защиты от подбора.
+Выйти или сменить аккаунт…
+Выйти или сменить аккаунт
+Заблокированное хранилище остаётся зашифрованным на этом устройстве.
+Введите мастер-пароль.
+Биометрия
+Разблокировать GoVault
+разблокировать GoVault
+Сохранённый биометрический ключ недоступен. Разблокируйте мастер-паролем.
+Биометрический ключ повреждён. Разблокируйте мастер-паролем.
+Неверный биометрический ключ. Разблокируйте мастер-паролем.
+Биометрическая проверка не удалась. Введите мастер-пароль.
+Связка ключей недоступна
+Нет доступа к системной связке ключей.
+Не удалось отключить биометрическую разблокировку
+Не удалось включить биометрическую разблокировку
+Хранилище заблокировано
+Автоматически заблокировано из-за бездействия.
+Выйти из GoVault?
+Локальный зашифрованный кэш хранилища и сохранённый биометрический ключ будут удалены с этого устройства.
+Выйти
+Выход выполнен
+Назад
+Вперёд
+Поиск в хранилище
+Очистить поиск
+Офлайн
+Синхронизировать
+Заблокировать хранилище
+Новый
+Все элементы
+Избранное
+Категории
+Папки
+Новая папка
+Коллекции
+Назначить коллекцию
+Владелец
+Личное
+Переместить в организацию
+Участники коллекции могут получить доступ к паролям, истории паролей, пользовательским полям, ключам доступа и вложениям. Вернуть переданные элементы в личное хранилище нельзя.
+После переноса пароли и другие секретные данные в этой коллекции могут быть скрыты и от вас.
+Для передачи введите мастер-пароль.
+Элемент сохранён, но коллекции не обновлены
+Выберите хотя бы одну коллекцию с правом записи.
+Эта коллекция доступна только для чтения.
+Коллекция больше не доступна. Выполните синхронизацию и повторите попытку.
+Так изменить владельца нельзя.
+У элемента или вложения нет отдельного ключа шифрования. Передать элемент с вложениями нельзя.
+Элемент или его коллекции изменились. Выполните синхронизацию и повторите попытку.
+Инструменты
+Генератор
+Отчёты
+Архив
+Корзина
+Настройки
+Импорт
+Без папки
+Коллекция
+Папка
+Действия с папкой
+Переименовать папку…
+Удалить папку
+Изменить размер панели
+Синхронизация…
+Ожидает синхр.
+Офлайн · локальный кэш
+Сессия истекла
+Синхронизировано
+только что
+Войдите снова для синхронизации. Пока хранилище доступно офлайн.
+Сессия истекла — кэшированное хранилище доступно для чтения. Войдите снова для синхронизации.
+Не удалось сохранить вход. Войдите снова, чтобы GoVault мог синхронизироваться после блокировки.
+Войти снова
+Элементы из корзины можно восстановить.
+Очистить корзину
+Во всех элементах
+Искать везде
+Ничего не найдено
+Корзина пуста
+Нет элементов
+Удалённые элементы появляются здесь.
+Нажмите «Новый», чтобы добавить первую запись.
+Элемент не выбран
+Выберите элемент в списке, чтобы увидеть подробности.
+Поиск
+Новый
+Блокировка
+Копировать имя пользователя
+Копировать пароль
+Копировать код подтверждения
+Копировать публичный ключ
+Удалить окончательно…
+В избранное
+Убрать из избранного
+Клонировать
+Архивировать
+Разархивировать
+В корзину
+Имя пользователя
+Пароль
+Скрыто вашей организацией
+Показать пароль
+Копировать пароль
+Копировать имя пользователя
+Учётные данные
+Веб-сайт
+Открыть сайт
+Копировать сайт
+Веб-сайты
+Сопоставление URI
+По умолчанию
+Базовый домен
+Хост
+Начинается с
+Точное совпадение
+Регулярное выражение
+Никогда
+Неизвестный режим
+Владелец карты
+Копировать владельца
+Номер карты
+Показать номер карты
+Копировать номер карты
+Срок действия
+Копировать срок действия
+Код безопасности
+Платёжная система
+Данные карты
+Полное имя
+Компания
+Телефон
+Личное
+Адрес
+Копировать адрес
+Номер соц. страхования
+Номер паспорта
+Водительское удостоверение
+Документы
+Пользовательские поля
+Заметки
+Отпечаток
+Копировать отпечаток
+Публичный ключ
+Копировать публичный ключ
+Приватный ключ
+старый пароль
+Только чтение
+Запрос пароля
+В корзине
+В архиве
+Удалить окончательно
+Клонировать элемент
+Осталось времени
+Показать код подтверждения
+Копировать код подтверждения
+КАРТА
+ВЛАДЕЛЕЦ
+СРОК
+Пароль скопирован
+Имя пользователя скопировано
+Код подтверждения скопирован
+Публичный ключ скопирован
+Веб-сайт скопирован
+Владелец скопирован
+Номер карты скопирован
+Срок действия скопирован
+Код безопасности скопирован
+Имя скопировано
+Компания скопирована
+Эл. почта скопирована
+Телефон скопирован
+Адрес скопирован
+Номер соц. страхования скопирован
+Номер паспорта скопирован
+Номер прав скопирован
+Отпечаток скопирован
+Приватный ключ скопирован
+Старый пароль скопирован
+Сгенерированный пароль скопирован
+Ошибка копирования
+Скрыто из истории буфера обмена
+Проверка мастер-пароля
+Проверка мастер-пароля недоступна.
+Неверный мастер-пароль.
+Отменить несохранённые изменения?
+Ваши правки этого элемента не сохранены.
+Продолжить
+Отбросить
+Укажите название.
+Нельзя сохранить в офлайн-режиме.
+Элемент сохранён
+Ошибка сохранения
+Элемент изменён на другом устройстве
+Этот элемент был обновлён в другом месте после последней синхронизации. Загрузите последнюю версию, чтобы не перезаписать изменения.
+Загрузить новую
+Сохранено на сервере, но локальную копию обновить не удалось.
+Синхронизировать
+Ошибка обновления
+Избранное обновлено
+Не удалось переместить в корзину
+Перемещено в корзину
+Ошибка архивирования
+Ошибка разархивирования
+Элемент архивирован
+Элемент разархивирован
+Ошибка восстановления
+Элемент восстановлен
+Удалить окончательно?
+Ошибка удаления
+Удалено окончательно
+Очистить корзину?
+Не удалось очистить корзину
+Корзина очищена
+Passkey не копируются
+Копия содержит данные входа без ключа Passkey.
+Переименовать папку
+Название папки
+Укажите название папки.
+Папка сохранена
+Удалить папку?
+Не удалось удалить папку
+Папка удалена
+Войдите снова, чтобы возобновить синхронизацию.
+Показано кэшированное хранилище.
+Ошибка синхронизации
+Хранилище синхронизировано
+Несохранённые изменения
+Без изменений
+Элемент
+Тип
+Название
+Избранное
+Повторный запрос мастер-пароля
+Добавить заметку
+Сгенерировать пароль
+Аутентификатор
+URI otpauth:// или ключ настройки
+Удалить сайт
+Добавить сайт
+Владелец
+Имя на карте
+Visa, Mastercard, Мир…
+Номер
+ММ
+ГГГГ
+CVV
+Имя
+Фамилия
++7 912 345-67-89
+Улица
+ул. Тверская, д. 12
+Город
+Регион / Индекс
+Регион
+Почтовый индекс
+Страна
+Создать ключ Ed25519
+Текст
+Скрытое
+Имя поля
+Значение
+Удалить поле
+Добавить поле
+Passkey
+Будет удалён при сохранении
+Удалить Passkey
+Удалить Passkey?
+Вы больше не сможете входить с помощью этого Passkey.
+Хранится в этом элементе
+Вложения
+Прикрепить файл
+Прикрепить
+Ошибка скачивания
+Вложение сохранено
+Не удалось открыть файл
+Файл слишком большой
+Максимальный размер вложения — 100 MiB.
+Ошибка загрузки
+Файл прикреплён
+Удалить вложение?
+Вложение удалено
+Пароль
+Парольная фраза
+Слабый
+Средний
+Надёжный
+Очень надёжный
+Обновить
+Использовать пароль
+Длина
+Символы
+Заглавные
+Строчные
+Цифры
+Спецсимволы
+Исключить похожие символы
+Исключает l, 1, I, O и 0
+Слова
+Параметры
+Разделитель слов
+Вставляется между словами
+С заглавной буквы
+Correct-Horse-Battery
+Добавить цифру
+Добавляет цифру к одному слову
+Сгенерировать имя пользователя
+Случайное слово
+Адрес с плюсом
+Адрес catch-all
+С заглавной буквы
+Добавляет четыре цифры
+Письма на созданный адрес придут сюда
+Домен
+Принимает почту на любой адрес
+Введите адрес эл. почты
+Введите домен catch-all
+Использовать имя
+Повторы
+Слабые
+Истекающие карты
+Небезопасный HTTP
+В этой категории проблем нет.
+Всё в порядке
+Нет повторяющихся или слабых паролей, истекающих карт и небезопасных сайтов.
+Повторяющиеся пароли
+Слабые пароли
+Небезопасные сайты
+Проверяется только на этом устройстве. Данные не отправляются на сервер.
+Распространённый пароль
+В основном последовательность или повторы
+Только один тип символов
+Легко угадать
+Пароль резервной копии
+Защита резервной копии
+Введите пароль, с которым была экспортирована эта копия.
+Задайте пароль для зашифрованной копии. При утере его невозможно восстановить.
+Пароль копии
+Подтвердите пароль
+Экспорт
+Расшифровать
+Пароли не совпадают.
+Ошибка экспорта
+Зашифрованная копия сохранена
+Храните пароль от копии в надёжном месте — восстановить его нельзя.
+Импорт резервной копии
+Импорт
+Ошибка импорта
+Введите пароль резервной копии.
+Неверный пароль резервной копии.
+Это не корректный файл экспорта Bitwarden в формате CSV.
+Это не файл экспорта JSON Bitwarden.
+Копия привязана к аккаунту. Экспортируйте её заново с защитой паролем.
+Создать
+Создать копию
+Обновить
+Пропустить
+Импорт не выполняется
+Выберите «Импорт резервной копии» в Настройках, чтобы просмотреть файл.
+Просмотр импорта
+Выбрать все новые
+Пропустить конфликты
+Копировать конфликты
+Обновить конфликты
+Пропустить все
+личном хранилище
+организации
+для обновления существующих элементов используйте JSON
+нельзя обновить: элемент в копии неполный
+нельзя обновить: поля или сайты не удаётся безопасно сопоставить
+существующий элемент только для чтения
+защищено: для обновления нужен мастер-пароль
+GoVault пока не поддерживает сохранение таких элементов, поэтому он пропущен.
+Найдено несколько элементов с таким названием. Выберите «Создать», чтобы добавить как новый.
+В копии архивирован; будет создан в хранилище, так как для архива нужен Premium.
+Папка
+Избранное
+Запрос пароля
+Имя пользователя
+Основные
+Язык
+Язык интерфейса GoVault. «Системный» следует языку системы.
+Системный
+Аккаунт
+Добавить аккаунт…
+Несколько аккаунтов
+Войдите в другой аккаунт и переключайтесь между ними, нажимая на имя аккаунта на боковой панели.
+Сменить аккаунт
+Не удалось сменить аккаунт
+Синхронизировать
+Формирование ключа
+Последняя синхронизация
+Ещё не синхронизировано
+Выход удаляет локальный кэш хранилища.
+Безопасность
+Автоблокировка
+Блокировать хранилище после периода бездействия.
+Блокировать при сне или блокировке экрана
+Блокировать хранилище, когда Mac засыпает или экран блокируется.
+Резервное копирование
+Экспорт зашифрованной копии
+JSON-файл в формате Bitwarden, защищённый вашим паролем.
+Экспорт…
+Импорт резервной копии
+Экспорты Bitwarden в JSON или CSV. Просмотр всех элементов перед изменениями.
+Импорт…
+Конфиденциальность
+Показывать значки сайтов
+Загружать значки сайтов с вашего сервера Vaultwarden.
+Кэш значков
+Удалить загруженные значки сайтов с этого устройства.
+Очистить кэш
+Кэш значков очищен
+Не удалось очистить кэш значков
+Буфер обмена
+Очищать скопированные секреты
+Очищает буфер обмена, если в нём всё ещё хранится скопированное значение.
+Приватный буфер обмена
+Помечает секреты, чтобы менеджеры буфера обмена пропускали их.
+Активно
+Строка меню
+Трей
+Значок в строке меню
+Значок в трее
+Открывать, синхронизировать и блокировать GoVault из строки меню.
+Открывать, синхронизировать и блокировать GoVault из трея.
+Запускать при входе
+Автоматически запускать GoVault при входе в систему.
+Скрыть значок в Dock
+Показывать GoVault только в строке меню.
+Сначала включите значок в строке меню, чтобы сохранить доступ к GoVault.
+О приложении
+(разработка)
+Обновления подписаны и устанавливаются автоматически.
+Проверить обновления
+Перезапустить для обновления
+SSH-агент
+Включить SSH-агент
+Предоставлять ключи SSH из разблокированного хранилища. Ключи с запросом мастер-пароля не предоставляются.
+Разрешить подпись SSH?
+Клиент агента SSH запрашивает подпись этим ключом из хранилища. Разрешайте подпись только в том случае, если ожидали этот запрос.
+Отклонить
+Разрешить один раз
+Учитывать блокировку хранилища
+Если параметр отключён, каждая подпись требует подтверждения. Если включён, агент подписывает без запроса при разблокированном хранилище, а после блокировки просит разблокировать его для запроса с подходящим ключом. Открытые ключи доступны локальным клиентам агента даже при заблокированном хранилище.
+Разблокируйте хранилище, чтобы подтвердить этот запрос подписи SSH
+Сокет
+Копировать SSH_AUTH_SOCK
+Этот сокет уже используется другим процессом.
+Путь существует и не является сокетом.
+Unix-сокеты не поддерживаются в этой системе.
+Командная строка
+Утилита командной строки gv
+Работайте с хранилищем из Терминала и скриптов командами Bitwarden CLI. Установка создаст ссылку /usr/local/bin/gv.
+Эта копия GoVault не включает команду gv.
+Чтобы установить команду gv для всех пользователей этого Mac, используйте подписанный релиз GoVault в папке «Программы».
+Установить
+Исправить
+Удалить
+GoVault хочет изменить команду gv в /usr/local/bin.
+Команда gv тем временем изменилась. Проверьте её состояние и повторите попытку.
+Не удалось изменить команду gv
+Touch ID недоступен на этом Mac — подключите клавиатуру с Touch ID или настройте его в Системных настройках.
+После первой разблокировки GoVault при каждом запуске можно использовать ПИН-код Windows, лицо или отпечаток пальца.
+Работает после перезапуска GoVault.
+Разблокируйте хранилище мастер-паролем, чтобы снова настроить Windows Hello.
+Windows Hello недоступен. Проверьте параметры входа в Windows.
+Хранит защищённый ключ в системной связке ключей для быстрой разблокировки.
+Аппаратная защита: macOS выдаёт ключ только после проверки Touch ID.
+Запрашивать автоматически
+Открыть GoVault
+Проверить обновления…
+Синхронизировать
+Заблокировать
+Завершить GoVault
+Правка
+Окно
+Для этого аккаунта требуется двухэтапная аутентификация.
+Неверная эл. почта или мастер-пароль.
+Сервер недоступен. Проверьте подключение и URL сервера.
+GoVault не поддерживает этот формат шифрования. Обновите GoVault или откройте веб-хранилище Bitwarden.
+Не удалось проверить данные безопасности хранилища. Войдите снова или проверьте учётную запись в веб-хранилище.
+Вход выполнен, но загрузить хранилище не удалось. Проверьте подключение и войдите снова с новым кодом.
+Вход выполнен, но сохранить учётную запись не удалось. Проверьте свободное место и права доступа, затем войдите снова.
+Сервер перенаправил на другой адрес; GoVault не переходит по перенаправлениям.
+Сервер не нашёл этот элемент. Синхронизируйте и повторите попытку.
+Этот элемент был изменён на другом устройстве. Синхронизируйте и повторите попытку.
+Этот сервер не поддерживает архив. Требуется Vaultwarden 1.36 или новее.
+Для архива требуется подписка Premium.
+Не удалось подтвердить ID аккаунта на сервере. Синхронизируйте и повторите попытку.
+Сервер не подтвердил изменение. GoVault выполнил синхронизацию для обновления состояния.
+Элементы в корзине нельзя архивировать. Сначала восстановите элемент.
+Хранилище заблокировано. Разблокируйте его и повторите попытку.
+Вы не вошли в аккаунт.
+Этого элемента больше нет в вашем хранилище.
+Этой папки больше нет в вашем хранилище.
+Этот элемент доступен только для чтения.
+GoVault не может прочитать элементы этой организации. Синхронизируйте и повторите попытку.
+Этого вложения больше нет в элементе.
+Ваша организация скрывает секреты этого элемента.
+Сервер запросил неподдерживаемый способ загрузки вложения.
+Сохранённый вход относится к другому серверу. Войдите снова.
+Этот вход относится к другому аккаунту. Чтобы сменить аккаунт, сначала выйдите.
+Для этого аккаунта SSO ещё не задан мастер-пароль. Сначала задайте его в веб-хранилище.
+Ваша организация требует сбросить мастер-пароль. Сначала сбросьте его в веб-хранилище.
+Вход через SSO с Key Connector пока не поддерживается.
+Вход через SSO с шифрованием доверенных устройств пока не поддерживается.
+Не удалось запустить локальный обработчик SSO (порты 8065–8070 заняты).
+Не удалось проверить ответ SSO. Попробуйте войти снова.
+Аккаунт изменился после подтверждения. Повторите попытку.
+Сервер сохранил изменение, но локальную копию обновить не удалось. Синхронизируйте для обновления.
+Этот элемент содержит зашифрованные данные, которые GoVault не может перенести под новый ключ.
+Этот элемент имеет формат, который GoVault пока не поддерживает.
+Элемент изменился после просмотра импорта. Просмотрите снова.
+Для обновления этого защищённого элемента требуется мастер-пароль.
+GoVault пока не может сохранять элементы этого типа.
+GoVault не может определить, каким существующим элементам соответствуют элементы копии.
+Не удалось расшифровать Passkey.
+Неверный пароль резервной копии.
+Зашифрованная копия слишком велика для повторного импорта в GoVault.
+Сортировать элементы
+Название А–Я
+Название Я–А
+Изменено, сначала новые
+Изменено, сначала старые
+Сервер
+Свой сервер
+bitwarden.com (US)
+bitwarden.eu (EU)
+Оформление
+Светлое или тёмное оформление GoVault, либо как в системе.
+Системная
+Светлая
+Тёмная
+Есть Passkey
+Дубликаты логинов
+В папку…
+В корзину…
+Элементы можно восстановить из корзины, пока они не удалены окончательно.
+Это действие нельзя отменить. Элементы будут удалены со всех устройств.
+Переместить
+Офлайн. Подключитесь снова, чтобы изменить эти элементы.
+Элементы хранилища
+Дубликаты
+Перемещение не завершено
+Срок действия карты истёк
+Слабый пароль
+`)
 
-// textsZhHans are the messages without arguments in zh-Hans.
-var textsZhHans = i18n.NewTexts("显示或隐藏窗口的全局快捷键录制快捷键按下组合键（Esc 取消）正在等待注册快捷键…快捷键已被占用不支持此快捷键取消保存删除移除编辑恢复验证复制撤销从不—登录安全笔记支付卡身份SSH 密钥银行账户驾驶证护照银行账户驾驶证护照银行名称账户持有人账户类型账号银行路由号码分行号码PIN 码SWIFT 代码国际银行账号 (IBAN)银行电话名中间名姓出生日期签发国家签发州或省签发日期到期日期签发机关准驾车型性别出生地国籍护照类型身份证号码支票账户储蓄账户定期存单信用额度投资／经纪账户货币市场账户其他项目登录支付卡身份安全笔记SSH 密钥登录 GoVault连接到你的 Bitwarden 或 Vaultwarden 服务器。服务器 URL电子邮箱主密码主密码必填name@example.com此服务器未使用 HTTPS。你的主密码和密码库数据将以明文发送，请仅在受信任的网络中使用。登录返回解锁端到端加密。你的主密码绝不会离开此设备。请填写服务器 URL、电子邮箱和主密码。使用 SSO 登录或使用 SSO 登录需要填写服务器 URL。请在浏览器中完成登录在已打开的浏览器窗口中完成单点登录，然后返回 GoVault。无法打开浏览器。请设置默认浏览器，然后重新登录。重新打开浏览器切换密码显示两步验证请输入发送至你电子邮箱的验证码。请输入验证器应用中的 6 位验证码。插入你的 YubiKey 并轻触。验证方式验证器应用电子邮箱YubiKeyDuoDuo（组织）FIDO U2F通行密钥 / WebAuthn已记住的设备验证码记住此设备返回登录发送验证码重新发送验证码即使密码泄露，两步登录也能保护你的密码库安全。请输入验证码。验证码无效，请检查后重试。请轻触你的 YubiKey 以输入验证码。这不是来自 YubiKey 的验证码。请轻触你的 YubiKey 以输入新的验证码。服务器未接受此 YubiKey 验证码。请再次轻触你的 YubiKey 以输入新的验证码。此 YubiKey 未注册到你的账户。请使用你在网页端密码库设置中添加的 YubiKey。验证码已发送至你的电子邮箱。验证你的身份验证码无效或已过期。请检查验证码，或选择“重新发送验证码”获取新的验证码。对于未开启两步登录的账户，Bitwarden 会在每次使用新设备时要求输入此验证码。GoVault 已锁定解锁或使用主密码应用专属密码在此设备上解锁 GoVault。设置…更改…关闭输入主密码以确认在此设备上设置应用专属密码。输入主密码以确认关闭此设备上的应用专属密码解锁。使用 6 至 128 个字符，去除首尾空白后至少 6 个字符。可以只用数字。确认应用专属密码两次输入必须一致。请输入应用专属密码。应用专属密码错误。已连续失败五次，应用专属密码已停用。请使用主密码。应用专属密码解锁暂时不可用。请重试，或使用主密码。本地解锁需要访问系统凭据库。或使用应用专属密码使用应用专属密码仅在退出 GoVault 前有效。重启 GoVault 后仍有效。重启 GoVault 后仍可用应用专属密码解锁。短 PIN 没有硬件防猜测保护。退出登录或切换账户…退出登录或切换账户锁定的密码库在此设备上保持静态加密。请输入主密码。生物识别解锁 GoVault解锁 GoVault已保存的生物识别密钥不可用，请使用主密码解锁。生物识别密钥已损坏，请使用主密码解锁。生物识别密钥无效，请使用主密码解锁。生物识别验证失败，请输入主密码。钥匙串不可用无法访问系统钥匙串。无法关闭生物识别解锁无法开启生物识别解锁密码库已锁定因长时间无操作已自动锁定。要退出登录 GoVault 吗？此设备上缓存的加密密码库和已保存的生物识别密钥将被移除。退出登录已退出登录返回前进搜索密码库清除搜索离线立即同步锁定密码库新建项目所有项目收藏夹类别文件夹新建文件夹集合分配到集合所有者个人移至组织集合成员可能会获得访问密码、密码历史记录、自定义字段、通行密钥和附件的权限。转移后，项目将无法移回你的个人密码库。移动后，此集合中的密码和其他机密信息可能对你隐藏。请输入主密码以转移项目。项目已保存，但集合未更新请至少选择一个可写集合。此集合为只读。此集合已不可用。请同步后重试。无法通过此方式更改所有者。此项目或某个附件缺少独立的加密密钥，无法连同附件一起转移。项目或其所属集合已更改。请同步后重试。工具生成器密码库健康归档回收站设置导入无文件夹集合文件夹文件夹操作重命名文件夹…删除文件夹调整面板大小正在同步…等待同步离线 · 缓存的密码库会话已过期已同步刚刚请重新登录以进行同步。在此之前，你的密码库可离线使用。会话已过期——你仍可查看缓存的密码库。请重新登录以恢复同步。无法保存登录凭据。请重新登录，以便 GoVault 在锁定后仍能同步。重新登录回收站中的项目可以恢复。清空回收站在所有项目中搜索所有项目无结果回收站为空没有项目你删除的项目会显示在这里。选择“新建项目”以添加你的第一个项目。未选择项目从列表中选择一个项目以查看详情。搜索新建项目锁定复制用户名复制密码复制验证码复制公钥永久删除…添加到收藏夹从收藏夹移除克隆归档取消归档移到回收站用户名密码已由你的组织隐藏显示密码复制密码复制用户名凭据网站打开网站复制网站网站URI 匹配方式默认基础域名主机开头匹配完全匹配正则表达式从不匹配未知模式持卡人姓名复制持卡人姓名卡号显示卡号复制卡号有效期复制有效期安全码品牌支付卡详情姓名公司电话个人信息地址复制地址社会保障号码护照号码驾驶证号码证件自定义字段备注指纹复制指纹公钥复制公钥私钥旧密码仅限查看主密码二次验证在回收站中已归档永久删除克隆项目剩余时间显示验证码复制验证码支付卡持卡人有效期已复制密码已复制用户名已复制验证码已复制公钥已复制网站已复制持卡人姓名已复制卡号已复制有效期已复制安全码已复制姓名已复制公司已复制电子邮箱已复制电话已复制地址已复制社会保障号码已复制护照号码已复制驾驶证号码已复制指纹已复制私钥已复制旧密码已复制生成的密码复制失败已从剪贴板历史中隐藏主密码验证主密码验证不可用。主密码不正确。要放弃未保存的更改吗？你对此项目的编辑尚未保存。继续编辑放弃名称不能为空。离线时无法保存。项目已保存保存失败项目已在其他设备上更改自上次同步以来，此项目已在其他位置更新。请重新加载最新版本以避免覆盖更改。重新加载最新已保存到服务器，但无法更新此设备上的副本。立即同步更新失败收藏已更新移到回收站失败已移到回收站归档失败取消归档失败项目已归档项目已取消归档恢复失败项目已恢复要永久删除吗？删除失败已永久删除要清空回收站吗？清空回收站失败回收站已清空通行密钥不会被复制副本仅包含登录信息，不包含通行密钥。重命名文件夹文件夹名称文件夹名称不能为空。文件夹已保存要删除文件夹吗？删除文件夹失败文件夹已删除请重新登录以恢复同步。正在显示缓存的密码库。同步失败密码库已同步有未保存的更改无更改项目类型名称收藏主密码二次验证添加备注生成密码验证器otpauth:// URI 或设置密钥移除网站添加网站持卡人卡面姓名Visa、Mastercard、Amex…卡号MMYYYYCVV名字姓氏+86 138 0013 8000街道地址长安街 1 号城市省/州 / 邮编省/州邮政编码国家/地区生成 Ed25519 密钥文本隐藏字段名称值移除字段添加字段通行密钥保存时移除移除通行密钥要移除通行密钥吗？移除后，你将无法再使用此通行密钥登录。存储在此项目中附件添加附件添加下载失败附件已保存无法打开文件文件过大附件大小上限为 100 MiB。上传失败已添加附件要删除附件吗？附件已删除密码密码短语弱一般强极强重新生成使用此密码长度字符大写字母小写字母数字符号避免易混淆字符排除 l、1、I、O 和 0单词数选项单词分隔符放在每个单词之间单词首字母大写Correct-Horse-Battery包含数字在其中一个单词后附加数字生成用户名随机单词加号别名邮箱全收邮箱首字母大写末尾附加四位数字发往生成地址的邮件会送达此邮箱域名已设置为接收任意地址的邮件请输入电子邮箱地址请输入全收邮箱的域名使用此用户名重复使用弱密码即将过期的支付卡不安全的 HTTP此类别中没有问题。一切正常没有重复使用或较弱的密码、即将过期的支付卡或不安全的网站。重复使用的密码弱密码不安全的网站仅在此设备上检查，不会向服务器发送任何数据。常见密码主要为连续或重复字符仅使用一种字符类型容易被猜到备份密码保护你的备份请输入导出此备份时设置的密码。请为加密备份设置密码。如果忘记，将无法恢复。备份密码确认密码导出解密两次输入的密码不一致。导出失败加密备份已保存请妥善保管备份密码，忘记后无法恢复。导入备份导入导入失败请输入备份密码。备份密码不正确。这不是有效的 Bitwarden CSV 导出文件。这不是 Bitwarden JSON 导出文件。此备份已绑定到原账户。请将其重新导出为受密码保护的文件。新建创建副本更新现有项目跳过当前没有正在进行的导入在“设置”中选择“导入备份”以预览备份内容。预览导入全选新增跳过全部冲突全部创建副本更新全部冲突全部跳过你的个人密码库某个组织请使用 JSON 更新现有项目无法更新：备份项目不完整无法更新：其字段或网站无法安全匹配现有项目为只读受保护：更新需要输入主密码GoVault 暂无法保存此类型的项目，因此已跳过。密码库中有多个同名项目，无法自动匹配。请选择“新建”以作为新项目添加。备份中为已归档项目；由于归档需要高级会员，将直接创建到你的密码库中。文件夹收藏二次验证用户名通用语言GoVault 显示的语言。“跟随系统”将使用系统的语言设置。跟随系统账户添加账户…多个账户登录另一个账户，然后点击侧边栏中的账户名称进行切换。切换账户无法切换账户立即同步密钥派生上次同步尚未同步退出登录会移除本地密码库缓存。安全性自动锁定一段时间无操作后自动锁定密码库。睡眠或锁屏时锁定当 Mac 进入睡眠或锁定屏幕时锁定密码库。备份导出加密备份由你设置密码保护的 Bitwarden 兼容 JSON 文件。导出…导入备份支持 Bitwarden JSON 或 CSV 格式。在应用更改前可逐项预览。导入…隐私显示网站图标从你的 Vaultwarden 服务器获取网站图标。图标缓存移除此设备上已下载的网站图标。清除图标缓存图标缓存已清除无法清除图标缓存剪贴板清除已复制的机密信息如果剪贴板中仍保留已复制的内容，则在超时后清除。私密剪贴板标记机密信息，使剪贴板管理器跳过记录。已启用菜单栏系统托盘显示菜单栏图标显示托盘图标从菜单栏打开、同步或锁定 GoVault。从系统托盘打开、同步或锁定 GoVault。登录时启动登录系统时自动启动 GoVault。隐藏 Dock 图标仅在菜单栏中保留 GoVault。请先开启菜单栏图标，以确保可以访问 GoVault。关于(开发版)更新经过签名并会自动安装。检查更新SSH 代理启用 SSH 代理从已解锁的密码库提供 SSH 密钥。启用了主密码二次验证的密钥不会被提供。允许 SSH 签名？有客户端通过 SSH 代理请求使用此密码库密钥签名。请仅在预期有此请求时允许。拒绝仅允许一次跟随密码库锁定关闭时每次签名都需要审批。开启后，密码库未锁定时直接签名，锁定后只有匹配到密钥的请求才会要求解锁。锁定期间本地代理客户端仍可读取公钥。解锁以批准本次 SSH 签名请求套接字复制 SSH_AUTH_SOCK另一个进程已占用此套接字。该路径已存在，且不是套接字文件。此系统不支持 Unix 套接字。命令行gv 命令行工具在“终端”和脚本中使用 Bitwarden CLI 命令访问密码库。安装后会在 /usr/local/bin/gv 创建链接。此 GoVault 副本不包含 gv 命令。要为此 Mac 的所有用户安装 gv 命令，请使用“应用程序”文件夹中经过签名的 GoVault 正式版。安装修复卸载GoVault 想要更改 /usr/local/bin 中的 gv 命令。gv 命令在此期间已更改。请检查其状态后重试。无法更改 gv 命令此 Mac 上 Touch ID 不可用——请配对带有 Touch ID 的键盘或在“系统设置”中注册指纹。每次启动 GoVault 并解锁一次后，即可使用 Windows PIN、人脸或指纹解锁。退出并重新打开 GoVault 后仍可使用。使用主密码解锁以重新设置 Windows Hello。Windows Hello 不可用。请检查 Windows 登录选项。在系统钥匙串中保存封装密钥以实现快速解锁。硬件级保护：macOS 仅在通过 Touch ID 验证后释放密钥。自动提示打开 GoVault检查更新…立即同步立即锁定退出 GoVault编辑窗口此账户需要两步登录。电子邮箱或主密码无效。无法连接服务器，请检查网络连接和服务器 URL。GoVault 无法打开此加密格式。请更新 GoVault 或使用 Bitwarden 网页密码库。无法验证密码库的安全信息。请重新登录或在网页密码库中检查账户。登录成功，但无法加载密码库。请检查网络连接，使用新验证码重新登录。登录成功，但无法保存账户。请检查本地存储空间和权限，然后重新登录。服务器重定向到了其他地址，GoVault 不会跟随重定向。服务器找不到此项目。请同步后重试。此项目已在其他设备上更改。请同步后重试。此服务器不支持归档功能，需要 Vaultwarden 1.36 或更高版本。归档功能需要高级会员。无法向服务器确认你的账户 ID。请同步后重试。服务器未确认此更改。GoVault 已重新同步以显示项目的当前位置。回收站中的项目无法归档，请先恢复该项目。密码库已锁定，请解锁后重试。你尚未登录。此项目已不在你的密码库中。此文件夹已不在你的密码库中。此项目为只读。GoVault 无法读取此组织的项目。请同步后重试。此附件已不在该项目中。你的组织隐藏了此项目的机密信息。服务器要求使用 GoVault 不支持的附件上传方式。已保存的登录凭据属于与当前密码库副本不同的服务器，请重新登录。当前登录的账户与此设备上的密码库不匹配。如需切换账户，请先退出登录。此 SSO 账户尚未设置主密码。请先在网页端密码库中设置主密码。您的组织要求重置主密码。请先在网页端密码库中重置主密码。暂不支持搭配 Key Connector 使用 SSO。暂不支持搭配受信任设备加密使用 SSO。无法启动本地 SSO 回调监听（端口 8065–8070 均被占用）。无法验证 SSO 回调状态，请重新尝试登录。自确认以来账户已更改，请重试。服务器已保存更改，但无法更新此设备上的副本。请同步以刷新。此项目包含加密数据，GoVault 无法将其复制到新密钥下。此项目使用了 GoVault 暂无法读取的格式。此项目在你预览导入后发生了更改，请重新预览。更新此受保护的项目需要输入主密码。GoVault 暂无法保存此类型的项目。GoVault 无法确定备份项目对应哪些现有项目。无法解密通行密钥。备份密码不正确。加密备份体积过大，GoVault 将无法重新导入。排序项目名称 A–Z名称 Z–A修改时间，最新优先修改时间，最早优先服务器自托管bitwarden.com (US)bitwarden.eu (EU)外观以浅色或深色显示 GoVault，或跟随系统。跟随系统浅色深色包含通行密钥重复登录移到文件夹…移到回收站…在永久删除前，你可以随时从回收站恢复项目。此操作无法撤销，这些项目将从所有设备上移除。移动离线。请重新连接以更改这些项目。密码库项目重复项移动未完成卡片已过期弱密码",
-	[]uint16{
-		39, 15, 31, 30, 21, 21, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6,
-		3, 6, 12, 9, 6, 10, 12, 9, 6, 12, 9, 6, 12, 15, 12, 6,
-		18, 12, 7, 12, 25, 12, 3, 9, 3, 12, 12, 15, 12, 12, 12, 12,
-		6, 9, 6, 12, 15, 12, 12, 12, 12, 21, 18, 6, 6, 6, 9, 6,
-		12, 10, 14, 54, 13, 12, 9, 9, 6, 16, 123, 6, 12, 60, 52, 17,
-		3, 45, 30, 77, 72, 21, 18, 12, 48, 48, 33, 12, 15, 12, 7, 3,
-		15, 8, 23, 18, 9, 15, 12, 15, 21, 69, 21, 39, 45, 90, 99, 101,
-		42, 18, 111, 106, 17, 6, 18, 18, 32, 9, 9, 6, 66, 72, 92, 24,
-		27, 30, 27, 75, 75, 42, 27, 24, 33, 30, 92, 30, 27, 54, 21, 12,
-		14, 14, 69, 57, 54, 48, 18, 30, 30, 30, 18, 39, 30, 84, 12, 15,
-		6, 6, 15, 12, 6, 12, 15, 12, 12, 9, 6, 9, 15, 6, 15, 9,
-		6, 12, 171, 75, 36, 36, 36, 21, 45, 39, 87, 57, 6, 9, 15, 6,
-		9, 6, 6, 12, 6, 9, 15, 21, 15, 18, 15, 12, 28, 15, 9, 6,
-		81, 90, 87, 12, 36, 15, 18, 18, 9, 15, 12, 39, 57, 15, 48, 6,
-		12, 6, 15, 12, 15, 12, 15, 18, 18, 6, 6, 12, 15, 9, 6, 24,
-		12, 12, 15, 6, 6, 12, 12, 6, 16, 6, 12, 6, 12, 12, 15, 12,
-		12, 15, 21, 6, 12, 12, 9, 15, 9, 6, 15, 6, 6, 6, 12, 6,
-		12, 18, 12, 15, 6, 15, 6, 6, 12, 6, 12, 6, 9, 12, 21, 15,
-		9, 12, 12, 12, 15, 15, 9, 9, 9, 15, 18, 18, 15, 15, 24, 15,
-		18, 18, 15, 15, 21, 15, 15, 27, 21, 24, 15, 15, 18, 24, 12, 30,
-		15, 27, 21, 33, 39, 12, 6, 21, 24, 15, 12, 33, 111, 18, 63, 12,
-		12, 15, 21, 18, 12, 18, 15, 21, 12, 15, 21, 12, 15, 24, 21, 18,
-		27, 54, 18, 15, 30, 18, 24, 21, 18, 33, 33, 12, 18, 21, 9, 6,
-		6, 6, 6, 21, 12, 12, 9, 30, 12, 12, 9, 12, 27, 6, 2, 4,
-		3, 6, 6, 17, 12, 15, 6, 16, 7, 12, 13, 21, 6, 6, 12, 3,
-		12, 12, 12, 15, 18, 27, 57, 21, 6, 12, 6, 12, 15, 18, 12, 32,
-		12, 15, 21, 15, 6, 12, 3, 6, 3, 6, 12, 15, 6, 6, 12, 12,
-		6, 6, 21, 26, 9, 6, 15, 24, 21, 21, 12, 36, 15, 12, 18, 12,
-		15, 24, 45, 6, 39, 27, 30, 18, 12, 9, 24, 17, 27, 12, 87, 21,
-		9, 18, 66, 12, 30, 27, 15, 12, 18, 45, 66, 12, 12, 6, 6, 33,
-		12, 21, 54, 12, 6, 12, 24, 24, 48, 40, 84, 6, 12, 18, 6, 33,
-		66, 12, 12, 18, 18, 18, 12, 21, 12, 33, 36, 51, 21, 39, 62, 105,
-		102, 9, 6, 12, 9, 6, 6, 77, 12, 6, 15, 12, 78, 12, 18, 12,
-		12, 12, 12, 45, 9, 12, 48, 24, 56, 6, 18, 59, 9, 12, 75, 9,
-		6, 18, 52, 12, 45, 18, 21, 24, 9, 30, 72, 15, 57, 9, 9, 12,
-		21, 18, 47, 50, 15, 38, 18, 35, 62, 6, 11, 39, 12, 10, 17, 101,
-		20, 107, 6, 15, 21, 201, 38, 9, 20, 39, 48, 36, 9, 18, 121, 40,
-		123, 6, 6, 6, 55, 63, 22, 112, 93, 48, 53, 59, 63, 70, 12, 14,
-		15, 12, 12, 14, 6, 6, 30, 33, 64, 94, 93, 99, 99, 71, 51, 60,
-		78, 33, 63, 86, 60, 42, 18, 39, 42, 21, 62, 33, 48, 63, 93, 102,
-		86, 84, 46, 52, 75, 56, 45, 87, 74, 54, 66, 51, 44, 59, 27, 24,
-		59, 12, 12, 12, 27, 27, 9, 9, 18, 17, 6, 53, 12, 6, 6, 18,
-		12, 18, 18, 63, 66, 6, 48, 15, 9, 15, 15, 9,
-	})
+// textsZhHans are the messages without arguments in zh-Hans, one a line.
+var textsZhHans = i18n.NewTextLines(`
+显示或隐藏窗口的全局快捷键
+录制快捷键
+按下组合键（Esc 取消）
+正在等待注册快捷键…
+快捷键已被占用
+不支持此快捷键
+取消
+保存
+删除
+移除
+编辑
+恢复
+验证
+复制
+撤销
+从不
+—
+登录
+安全笔记
+支付卡
+身份
+SSH 密钥
+银行账户
+驾驶证
+护照
+银行账户
+驾驶证
+护照
+银行名称
+账户持有人
+账户类型
+账号
+银行路由号码
+分行号码
+PIN 码
+SWIFT 代码
+国际银行账号 (IBAN)
+银行电话
+名
+中间名
+姓
+出生日期
+签发国家
+签发州或省
+签发日期
+到期日期
+签发机关
+准驾车型
+性别
+出生地
+国籍
+护照类型
+身份证号码
+支票账户
+储蓄账户
+定期存单
+信用额度
+投资／经纪账户
+货币市场账户
+其他
+项目
+登录
+支付卡
+身份
+安全笔记
+SSH 密钥
+登录 GoVault
+连接到你的 Bitwarden 或 Vaultwarden 服务器。
+服务器 URL
+电子邮箱
+主密码
+主密码
+必填
+name@example.com
+此服务器未使用 HTTPS。你的主密码和密码库数据将以明文发送，请仅在受信任的网络中使用。
+登录
+返回解锁
+端到端加密。你的主密码绝不会离开此设备。
+请填写服务器 URL、电子邮箱和主密码。
+使用 SSO 登录
+或
+使用 SSO 登录需要填写服务器 URL。
+请在浏览器中完成登录
+在已打开的浏览器窗口中完成单点登录，然后返回 GoVault。
+无法打开浏览器。请设置默认浏览器，然后重新登录。
+重新打开浏览器
+切换密码显示
+两步验证
+请输入发送至你电子邮箱的验证码。
+请输入验证器应用中的 6 位验证码。
+插入你的 YubiKey 并轻触。
+验证方式
+验证器应用
+电子邮箱
+YubiKey
+Duo
+Duo（组织）
+FIDO U2F
+通行密钥 / WebAuthn
+已记住的设备
+验证码
+记住此设备
+返回登录
+发送验证码
+重新发送验证码
+即使密码泄露，两步登录也能保护你的密码库安全。
+请输入验证码。
+验证码无效，请检查后重试。
+请轻触你的 YubiKey 以输入验证码。
+这不是来自 YubiKey 的验证码。请轻触你的 YubiKey 以输入新的验证码。
+服务器未接受此 YubiKey 验证码。请再次轻触你的 YubiKey 以输入新的验证码。
+此 YubiKey 未注册到你的账户。请使用你在网页端密码库设置中添加的 YubiKey。
+验证码已发送至你的电子邮箱。
+验证你的身份
+验证码无效或已过期。请检查验证码，或选择“重新发送验证码”获取新的验证码。
+对于未开启两步登录的账户，Bitwarden 会在每次使用新设备时要求输入此验证码。
+GoVault 已锁定
+解锁
+或使用主密码
+应用专属密码
+在此设备上解锁 GoVault。
+设置…
+更改…
+关闭
+输入主密码以确认在此设备上设置应用专属密码。
+输入主密码以确认关闭此设备上的应用专属密码解锁。
+使用 6 至 128 个字符，去除首尾空白后至少 6 个字符。可以只用数字。
+确认应用专属密码
+两次输入必须一致。
+请输入应用专属密码。
+应用专属密码错误。
+已连续失败五次，应用专属密码已停用。请使用主密码。
+应用专属密码解锁暂时不可用。请重试，或使用主密码。
+本地解锁需要访问系统凭据库。
+或使用应用专属密码
+使用应用专属密码
+仅在退出 GoVault 前有效。
+重启 GoVault 后仍有效。
+重启 GoVault 后仍可用应用专属密码解锁。短 PIN 没有硬件防猜测保护。
+退出登录或切换账户…
+退出登录或切换账户
+锁定的密码库在此设备上保持静态加密。
+请输入主密码。
+生物识别
+解锁 GoVault
+解锁 GoVault
+已保存的生物识别密钥不可用，请使用主密码解锁。
+生物识别密钥已损坏，请使用主密码解锁。
+生物识别密钥无效，请使用主密码解锁。
+生物识别验证失败，请输入主密码。
+钥匙串不可用
+无法访问系统钥匙串。
+无法关闭生物识别解锁
+无法开启生物识别解锁
+密码库已锁定
+因长时间无操作已自动锁定。
+要退出登录 GoVault 吗？
+此设备上缓存的加密密码库和已保存的生物识别密钥将被移除。
+退出登录
+已退出登录
+返回
+前进
+搜索密码库
+清除搜索
+离线
+立即同步
+锁定密码库
+新建项目
+所有项目
+收藏夹
+类别
+文件夹
+新建文件夹
+集合
+分配到集合
+所有者
+个人
+移至组织
+集合成员可能会获得访问密码、密码历史记录、自定义字段、通行密钥和附件的权限。转移后，项目将无法移回你的个人密码库。
+移动后，此集合中的密码和其他机密信息可能对你隐藏。
+请输入主密码以转移项目。
+项目已保存，但集合未更新
+请至少选择一个可写集合。
+此集合为只读。
+此集合已不可用。请同步后重试。
+无法通过此方式更改所有者。
+此项目或某个附件缺少独立的加密密钥，无法连同附件一起转移。
+项目或其所属集合已更改。请同步后重试。
+工具
+生成器
+密码库健康
+归档
+回收站
+设置
+导入
+无文件夹
+集合
+文件夹
+文件夹操作
+重命名文件夹…
+删除文件夹
+调整面板大小
+正在同步…
+等待同步
+离线 · 缓存的密码库
+会话已过期
+已同步
+刚刚
+请重新登录以进行同步。在此之前，你的密码库可离线使用。
+会话已过期——你仍可查看缓存的密码库。请重新登录以恢复同步。
+无法保存登录凭据。请重新登录，以便 GoVault 在锁定后仍能同步。
+重新登录
+回收站中的项目可以恢复。
+清空回收站
+在所有项目中
+搜索所有项目
+无结果
+回收站为空
+没有项目
+你删除的项目会显示在这里。
+选择“新建项目”以添加你的第一个项目。
+未选择项目
+从列表中选择一个项目以查看详情。
+搜索
+新建项目
+锁定
+复制用户名
+复制密码
+复制验证码
+复制公钥
+永久删除…
+添加到收藏夹
+从收藏夹移除
+克隆
+归档
+取消归档
+移到回收站
+用户名
+密码
+已由你的组织隐藏
+显示密码
+复制密码
+复制用户名
+凭据
+网站
+打开网站
+复制网站
+网站
+URI 匹配方式
+默认
+基础域名
+主机
+开头匹配
+完全匹配
+正则表达式
+从不匹配
+未知模式
+持卡人姓名
+复制持卡人姓名
+卡号
+显示卡号
+复制卡号
+有效期
+复制有效期
+安全码
+品牌
+支付卡详情
+姓名
+公司
+电话
+个人信息
+地址
+复制地址
+社会保障号码
+护照号码
+驾驶证号码
+证件
+自定义字段
+备注
+指纹
+复制指纹
+公钥
+复制公钥
+私钥
+旧密码
+仅限查看
+主密码二次验证
+在回收站中
+已归档
+永久删除
+克隆项目
+剩余时间
+显示验证码
+复制验证码
+支付卡
+持卡人
+有效期
+已复制密码
+已复制用户名
+已复制验证码
+已复制公钥
+已复制网站
+已复制持卡人姓名
+已复制卡号
+已复制有效期
+已复制安全码
+已复制姓名
+已复制公司
+已复制电子邮箱
+已复制电话
+已复制地址
+已复制社会保障号码
+已复制护照号码
+已复制驾驶证号码
+已复制指纹
+已复制私钥
+已复制旧密码
+已复制生成的密码
+复制失败
+已从剪贴板历史中隐藏
+主密码验证
+主密码验证不可用。
+主密码不正确。
+要放弃未保存的更改吗？
+你对此项目的编辑尚未保存。
+继续编辑
+放弃
+名称不能为空。
+离线时无法保存。
+项目已保存
+保存失败
+项目已在其他设备上更改
+自上次同步以来，此项目已在其他位置更新。请重新加载最新版本以避免覆盖更改。
+重新加载最新
+已保存到服务器，但无法更新此设备上的副本。
+立即同步
+更新失败
+收藏已更新
+移到回收站失败
+已移到回收站
+归档失败
+取消归档失败
+项目已归档
+项目已取消归档
+恢复失败
+项目已恢复
+要永久删除吗？
+删除失败
+已永久删除
+要清空回收站吗？
+清空回收站失败
+回收站已清空
+通行密钥不会被复制
+副本仅包含登录信息，不包含通行密钥。
+重命名文件夹
+文件夹名称
+文件夹名称不能为空。
+文件夹已保存
+要删除文件夹吗？
+删除文件夹失败
+文件夹已删除
+请重新登录以恢复同步。
+正在显示缓存的密码库。
+同步失败
+密码库已同步
+有未保存的更改
+无更改
+项目
+类型
+名称
+收藏
+主密码二次验证
+添加备注
+生成密码
+验证器
+otpauth:// URI 或设置密钥
+移除网站
+添加网站
+持卡人
+卡面姓名
+Visa、Mastercard、Amex…
+卡号
+MM
+YYYY
+CVV
+名字
+姓氏
++86 138 0013 8000
+街道地址
+长安街 1 号
+城市
+省/州 / 邮编
+省/州
+邮政编码
+国家/地区
+生成 Ed25519 密钥
+文本
+隐藏
+字段名称
+值
+移除字段
+添加字段
+通行密钥
+保存时移除
+移除通行密钥
+要移除通行密钥吗？
+移除后，你将无法再使用此通行密钥登录。
+存储在此项目中
+附件
+添加附件
+添加
+下载失败
+附件已保存
+无法打开文件
+文件过大
+附件大小上限为 100 MiB。
+上传失败
+已添加附件
+要删除附件吗？
+附件已删除
+密码
+密码短语
+弱
+一般
+强
+极强
+重新生成
+使用此密码
+长度
+字符
+大写字母
+小写字母
+数字
+符号
+避免易混淆字符
+排除 l、1、I、O 和 0
+单词数
+选项
+单词分隔符
+放在每个单词之间
+单词首字母大写
+Correct-Horse-Battery
+包含数字
+在其中一个单词后附加数字
+生成用户名
+随机单词
+加号别名邮箱
+全收邮箱
+首字母大写
+末尾附加四位数字
+发往生成地址的邮件会送达此邮箱
+域名
+已设置为接收任意地址的邮件
+请输入电子邮箱地址
+请输入全收邮箱的域名
+使用此用户名
+重复使用
+弱密码
+即将过期的支付卡
+不安全的 HTTP
+此类别中没有问题。
+一切正常
+没有重复使用或较弱的密码、即将过期的支付卡或不安全的网站。
+重复使用的密码
+弱密码
+不安全的网站
+仅在此设备上检查，不会向服务器发送任何数据。
+常见密码
+主要为连续或重复字符
+仅使用一种字符类型
+容易被猜到
+备份密码
+保护你的备份
+请输入导出此备份时设置的密码。
+请为加密备份设置密码。如果忘记，将无法恢复。
+备份密码
+确认密码
+导出
+解密
+两次输入的密码不一致。
+导出失败
+加密备份已保存
+请妥善保管备份密码，忘记后无法恢复。
+导入备份
+导入
+导入失败
+请输入备份密码。
+备份密码不正确。
+这不是有效的 Bitwarden CSV 导出文件。
+这不是 Bitwarden JSON 导出文件。
+此备份已绑定到原账户。请将其重新导出为受密码保护的文件。
+新建
+创建副本
+更新现有项目
+跳过
+当前没有正在进行的导入
+在“设置”中选择“导入备份”以预览备份内容。
+预览导入
+全选新增
+跳过全部冲突
+全部创建副本
+更新全部冲突
+全部跳过
+你的个人密码库
+某个组织
+请使用 JSON 更新现有项目
+无法更新：备份项目不完整
+无法更新：其字段或网站无法安全匹配
+现有项目为只读
+受保护：更新需要输入主密码
+GoVault 暂无法保存此类型的项目，因此已跳过。
+密码库中有多个同名项目，无法自动匹配。请选择“新建”以作为新项目添加。
+备份中为已归档项目；由于归档需要高级会员，将直接创建到你的密码库中。
+文件夹
+收藏
+二次验证
+用户名
+通用
+语言
+GoVault 显示的语言。“跟随系统”将使用系统的语言设置。
+跟随系统
+账户
+添加账户…
+多个账户
+登录另一个账户，然后点击侧边栏中的账户名称进行切换。
+切换账户
+无法切换账户
+立即同步
+密钥派生
+上次同步
+尚未同步
+退出登录会移除本地密码库缓存。
+安全性
+自动锁定
+一段时间无操作后自动锁定密码库。
+睡眠或锁屏时锁定
+当 Mac 进入睡眠或锁定屏幕时锁定密码库。
+备份
+导出加密备份
+由你设置密码保护的 Bitwarden 兼容 JSON 文件。
+导出…
+导入备份
+支持 Bitwarden JSON 或 CSV 格式。在应用更改前可逐项预览。
+导入…
+隐私
+显示网站图标
+从你的 Vaultwarden 服务器获取网站图标。
+图标缓存
+移除此设备上已下载的网站图标。
+清除图标缓存
+图标缓存已清除
+无法清除图标缓存
+剪贴板
+清除已复制的机密信息
+如果剪贴板中仍保留已复制的内容，则在超时后清除。
+私密剪贴板
+标记机密信息，使剪贴板管理器跳过记录。
+已启用
+菜单栏
+系统托盘
+显示菜单栏图标
+显示托盘图标
+从菜单栏打开、同步或锁定 GoVault。
+从系统托盘打开、同步或锁定 GoVault。
+登录时启动
+登录系统时自动启动 GoVault。
+隐藏 Dock 图标
+仅在菜单栏中保留 GoVault。
+请先开启菜单栏图标，以确保可以访问 GoVault。
+关于
+(开发版)
+更新经过签名并会自动安装。
+检查更新
+重启以更新
+SSH 代理
+启用 SSH 代理
+从已解锁的密码库提供 SSH 密钥。启用了主密码二次验证的密钥不会被提供。
+允许 SSH 签名？
+有客户端通过 SSH 代理请求使用此密码库密钥签名。请仅在预期有此请求时允许。
+拒绝
+仅允许一次
+跟随密码库锁定
+关闭时每次签名都需要审批。开启后，密码库未锁定时直接签名，锁定后只有匹配到密钥的请求才会要求解锁。锁定期间本地代理客户端仍可读取公钥。
+解锁以批准本次 SSH 签名请求
+套接字
+复制 SSH_AUTH_SOCK
+另一个进程已占用此套接字。
+该路径已存在，且不是套接字文件。
+此系统不支持 Unix 套接字。
+命令行
+gv 命令行工具
+在“终端”和脚本中使用 Bitwarden CLI 命令访问密码库。安装后会在 /usr/local/bin/gv 创建链接。
+此 GoVault 副本不包含 gv 命令。
+要为此 Mac 的所有用户安装 gv 命令，请使用“应用程序”文件夹中经过签名的 GoVault 正式版。
+安装
+修复
+卸载
+GoVault 想要更改 /usr/local/bin 中的 gv 命令。
+gv 命令在此期间已更改。请检查其状态后重试。
+无法更改 gv 命令
+此 Mac 上 Touch ID 不可用——请配对带有 Touch ID 的键盘或在“系统设置”中注册指纹。
+每次启动 GoVault 并解锁一次后，即可使用 Windows PIN、人脸或指纹解锁。
+退出并重新打开 GoVault 后仍可使用。
+使用主密码解锁以重新设置 Windows Hello。
+Windows Hello 不可用。请检查 Windows 登录选项。
+在系统钥匙串中保存封装密钥以实现快速解锁。
+硬件级保护：macOS 仅在通过 Touch ID 验证后释放密钥。
+自动提示
+打开 GoVault
+检查更新…
+立即同步
+立即锁定
+退出 GoVault
+编辑
+窗口
+此账户需要两步登录。
+电子邮箱或主密码无效。
+无法连接服务器，请检查网络连接和服务器 URL。
+GoVault 无法打开此加密格式。请更新 GoVault 或使用 Bitwarden 网页密码库。
+无法验证密码库的安全信息。请重新登录或在网页密码库中检查账户。
+登录成功，但无法加载密码库。请检查网络连接，使用新验证码重新登录。
+登录成功，但无法保存账户。请检查本地存储空间和权限，然后重新登录。
+服务器重定向到了其他地址，GoVault 不会跟随重定向。
+服务器找不到此项目。请同步后重试。
+此项目已在其他设备上更改。请同步后重试。
+此服务器不支持归档功能，需要 Vaultwarden 1.36 或更高版本。
+归档功能需要高级会员。
+无法向服务器确认你的账户 ID。请同步后重试。
+服务器未确认此更改。GoVault 已重新同步以显示项目的当前位置。
+回收站中的项目无法归档，请先恢复该项目。
+密码库已锁定，请解锁后重试。
+你尚未登录。
+此项目已不在你的密码库中。
+此文件夹已不在你的密码库中。
+此项目为只读。
+GoVault 无法读取此组织的项目。请同步后重试。
+此附件已不在该项目中。
+你的组织隐藏了此项目的机密信息。
+服务器要求使用 GoVault 不支持的附件上传方式。
+已保存的登录凭据属于与当前密码库副本不同的服务器，请重新登录。
+当前登录的账户与此设备上的密码库不匹配。如需切换账户，请先退出登录。
+此 SSO 账户尚未设置主密码。请先在网页端密码库中设置主密码。
+您的组织要求重置主密码。请先在网页端密码库中重置主密码。
+暂不支持搭配 Key Connector 使用 SSO。
+暂不支持搭配受信任设备加密使用 SSO。
+无法启动本地 SSO 回调监听（端口 8065–8070 均被占用）。
+无法验证 SSO 回调状态，请重新尝试登录。
+自确认以来账户已更改，请重试。
+服务器已保存更改，但无法更新此设备上的副本。请同步以刷新。
+此项目包含加密数据，GoVault 无法将其复制到新密钥下。
+此项目使用了 GoVault 暂无法读取的格式。
+此项目在你预览导入后发生了更改，请重新预览。
+更新此受保护的项目需要输入主密码。
+GoVault 暂无法保存此类型的项目。
+GoVault 无法确定备份项目对应哪些现有项目。
+无法解密通行密钥。
+备份密码不正确。
+加密备份体积过大，GoVault 将无法重新导入。
+排序项目
+名称 A–Z
+名称 Z–A
+修改时间，最新优先
+修改时间，最早优先
+服务器
+自托管
+bitwarden.com (US)
+bitwarden.eu (EU)
+外观
+以浅色或深色显示 GoVault，或跟随系统。
+跟随系统
+浅色
+深色
+包含通行密钥
+重复登录
+移到文件夹…
+移到回收站…
+在永久删除前，你可以随时从回收站恢复项目。
+此操作无法撤销，这些项目将从所有设备上移除。
+移动
+离线。请重新连接以更改这些项目。
+密码库项目
+重复项
+移动未完成
+卡片已过期
+弱密码
+`)
 
-// textsZhHant are the messages without arguments in zh-Hant.
-var textsZhHant = i18n.NewTexts("顯示或隱藏視窗的全域快速鍵錄製快速鍵按下組合鍵（Esc 取消）正在等待註冊快速鍵…快速鍵已被占用不支援此快速鍵取消儲存刪除移除編輯還原驗證複製復原永不—登入安全筆記付款卡身分SSH 金鑰銀行帳戶駕照護照銀行帳戶駕照護照銀行名稱戶名帳戶類型帳號銀行路由號碼分行號碼PIN 碼SWIFT 代碼國際銀行帳號 (IBAN)銀行電話名中間名姓出生日期核發國家核發州或省核發日期到期日期核發機關駕照類別性別出生地國籍護照類型身分證字號支票帳戶儲蓄帳戶定期存單信用額度投資／證券帳戶貨幣市場帳戶其他項目登入付款卡身分安全筆記SSH 金鑰登入 GoVault連線至您的 Bitwarden 或 Vaultwarden 伺服器。伺服器 URL電子郵件主密碼主密碼必填name@example.com此伺服器未使用 HTTPS。您的主密碼與密碼庫資料將以明文傳送，請僅在受信任的網路中使用。登入返回解鎖端對端加密。您的主密碼絕不會離開此裝置。請填寫伺服器 URL、電子郵件與主密碼。使用 SSO 登入或使用 SSO 登入需要填寫伺服器 URL。請在瀏覽器中完成登入在已開啟的瀏覽器視窗中完成單一登入，然後返回 GoVault。無法開啟瀏覽器。請設定預設瀏覽器，然後重新登入。重新開啟瀏覽器切換密碼顯示兩步驟驗證請輸入傳送至您電子郵件的驗證碼。請輸入驗證器應用程式中的 6 位數驗證碼。插入您的 YubiKey 並輕觸。驗證方式驗證器應用程式電子郵件YubiKeyDuoDuo（組織）FIDO U2F密碼金鑰 / WebAuthn已記住的裝置驗證碼記住此裝置返回登入傳送驗證碼重新傳送驗證碼即使密碼外洩，兩步驟登入也能保護您的密碼庫安全。請輸入驗證碼。驗證碼無效，請檢查後重試。請輕觸您的 YubiKey 以輸入驗證碼。這不是來自 YubiKey 的驗證碼。請輕觸您的 YubiKey 以輸入新的驗證碼。伺服器未接受此 YubiKey 驗證碼。請再次輕觸您的 YubiKey 以輸入新的驗證碼。此 YubiKey 未註冊至您的帳戶。請使用您在網頁版密碼庫設定中新增的 YubiKey。驗證碼已傳送至您的電子郵件。驗證您的身分驗證碼無效或已逾期。請檢查驗證碼，或選擇「重新傳送驗證碼」以取得新的驗證碼。對於未啟用兩步驟登入的帳戶，Bitwarden 會在每次使用新裝置時要求輸入此驗證碼。GoVault 已鎖定解鎖或使用主密碼應用程式專用密碼在此裝置上解鎖 GoVault。設定…變更…關閉輸入主密碼以確認在此裝置上設定應用程式專用密碼。輸入主密碼以確認關閉此裝置上的應用程式專用密碼解鎖。使用 6 至 128 個字元，去除前後空白後至少 6 個字元。可以只用數字。確認應用程式專用密碼兩次輸入必須相同。請輸入應用程式專用密碼。應用程式專用密碼不正確。已連續失敗五次，應用程式密碼已停用。請使用主密碼。應用程式專用密碼解鎖暫時無法使用。請重試，或使用主密碼。本機解鎖需要存取系統憑證庫。或使用應用程式專用密碼使用應用程式專用密碼僅在結束 GoVault 前有效。重新啟動 GoVault 後仍有效。重新啟動 GoVault 後仍可用應用程式密碼解鎖。短 PIN 沒有硬體防猜測保護。登出或切換帳戶…登出或切換帳戶鎖定的密碼庫在此裝置上保持靜態加密。請輸入主密碼。生物辨識解鎖 GoVault解鎖 GoVault已儲存的生物辨識金鑰無法使用，請使用主密碼解鎖。生物辨識金鑰已損毀，請使用主密碼解鎖。生物辨識金鑰無效，請使用主密碼解鎖。生物辨識驗證失敗，請輸入主密碼。鑰匙圈無法使用無法存取系統鑰匙圈。無法關閉生物辨識解鎖無法開啟生物辨識解鎖密碼庫已鎖定因長時間無操作已自動鎖定。要登出 GoVault 嗎？此裝置上快取的加密密碼庫與已儲存的生物辨識金鑰將被移除。登出已登出返回前進搜尋密碼庫清除搜尋離線立即同步鎖定密碼庫新增項目所有項目我的最愛類別資料夾新增資料夾分類指派至分類擁有者個人移至組織分類成員可能可以存取密碼、密碼歷程記錄、自訂欄位、通行密鑰和附件。轉移後，您將無法將項目移回個人密碼庫。移動後，此分類中的密碼和其他機密資訊可能會對您隱藏。請輸入主密碼以轉移項目。項目已儲存，但分類未更新請至少選取一個可寫入的分類。此分類為唯讀。此分類已無法使用。請同步後再試一次。無法以此方式變更擁有者。此項目或某個附件缺少獨立的加密金鑰，無法連同附件一起轉移。項目或其所屬分類已變更。請同步後再試一次。工具產生器密碼庫健康封存垃圾桶設定匯入無資料夾分類資料夾資料夾動作重新命名資料夾…刪除資料夾調整窗格大小正在同步…等待同步離線 · 快取密碼庫工作階段已逾期已同步剛才請重新登入以進行同步。在此之前，您的密碼庫可離線使用。工作階段已逾期——您仍可檢視快取的密碼庫。請重新登入以恢復同步。無法儲存登入憑證。請重新登入，以便 GoVault 在鎖定後仍能同步。重新登入垃圾桶中的項目可以還原。清空垃圾桶在所有項目中搜尋所有項目無結果垃圾桶是空的沒有項目您刪除的項目會顯示在這裡。選擇「新增項目」來建立您的第一個項目。未選擇項目從清單中選擇項目以檢視詳細資訊。搜尋新增項目鎖定複製使用者名稱複製密碼複製驗證碼複製公開金鑰永久刪除…加入我的最愛從我的最愛移除複製副本封存取消封存移到垃圾桶使用者名稱密碼已由您的組織隱藏顯示密碼複製密碼複製使用者名稱憑證網站開啟網站複製網站網站URI 比對方式預設基礎網域主機開頭相符完全相符正規表示式永不相符未知模式持卡人姓名複製持卡人姓名卡號顯示卡號複製卡號有效期限複製有效期限安全代碼品牌付款卡詳細資訊姓名公司電話個人資訊地址複製地址社會保險號碼護照號碼駕照號碼證件自訂欄位備註指紋複製指紋公開金鑰複製公開金鑰私密金鑰舊密碼僅供檢視重新詢問主密碼在垃圾桶中已封存永久刪除複製項目副本剩餘時間顯示驗證碼複製驗證碼付款卡持卡人有效期限已複製密碼已複製使用者名稱已複製驗證碼已複製公開金鑰已複製網站已複製持卡人姓名已複製卡號已複製有效期限已複製安全代碼已複製姓名已複製公司已複製電子郵件已複製電話已複製地址已複製社會保險號碼已複製護照號碼已複製駕照號碼已複製指紋已複製私密金鑰已複製舊密碼已複製產生的密碼複製失敗已從剪貼簿記錄中隱藏主密碼驗證主密碼驗證無法使用。主密碼不正確。要捨棄未儲存的變更嗎？您對此項目的編輯尚未儲存。繼續編輯捨棄名稱不能為空白。離線時無法儲存。項目已儲存儲存失敗項目已在其他裝置上變更自上次同步以來，此項目已在其他位置更新。請重新載入最新版本以避免覆蓋變更。重新載入最新已儲存至伺服器，但無法更新此裝置上的副本。立即同步更新失敗我的最愛已更新移到垃圾桶失敗已移到垃圾桶封存失敗取消封存失敗項目已封存項目已取消封存還原失敗項目已還原要永久刪除嗎？刪除失敗已永久刪除要清空垃圾桶嗎？清空垃圾桶失敗垃圾桶已清空密碼金鑰不會被複製副本僅包含登入資訊，不包含密碼金鑰。重新命名資料夾資料夾名稱資料夾名稱不能為空白。資料夾已儲存要刪除資料夾嗎？刪除資料夾失敗資料夾已刪除請重新登入以恢復同步。正在顯示快取的密碼庫。同步失敗密碼庫已同步有未儲存的變更無變更項目類型名稱我的最愛重新詢問主密碼新增備註產生密碼驗證器otpauth:// URI 或設定金鑰移除網站新增網站持卡人卡面姓名Visa、Mastercard、Amex…卡號MMYYYYCVV名字姓氏+886 912 345 678街道地址忠孝東路一段 1 號城市縣市 / 郵遞區號縣市郵遞區號國家/地區產生 Ed25519 金鑰文字隱藏欄位名稱值移除欄位新增欄位密碼金鑰儲存時移除移除密碼金鑰要移除密碼金鑰嗎？移除後，您將無法再使用此密碼金鑰登入。儲存在此項目中附件附加檔案附加下載失敗附件已儲存無法開啟檔案檔案過大附件大小上限為 100 MiB。上傳失敗已附加檔案要刪除附件嗎？附件已刪除密碼密碼短語弱普通強極強重新產生使用此密碼長度字元大寫字母小寫字母數字符號避免易混淆字元排除 l、1、I、O 與 0單字數選項單字分隔符放在每個單字之間單字首字母大寫Correct-Horse-Battery包含數字在其中一個單字後加上數字產生使用者名稱隨機單字加號別名電子郵件全收電子郵件首字母大寫在結尾加上四位數字寄到產生地址的郵件會送達此信箱網域已設定為接收任何地址的郵件請輸入電子郵件地址請輸入全收信箱的網域使用此使用者名稱重複使用弱密碼即將到期的付款卡不安全的 HTTP此類別中沒有問題。一切正常沒有重複使用或較弱的密碼、即將到期的付款卡或不安全的網站。重複使用的密碼弱密碼不安全的網站僅在此裝置上檢查，不會向伺服器傳送任何資料。常見密碼主要為連續或重複字元僅使用一種字元類型容易被猜到備份密碼保護您的備份請輸入匯出此備份時設定的密碼。請為加密備份設定密碼。若忘記將無法復原。備份密碼確認密碼匯出解密兩次輸入的密碼不相符。匯出失敗加密備份已儲存請妥善保管備份密碼，忘記後無法復原。匯入備份匯入匯入失敗請輸入備份密碼。備份密碼不正確。這不是有效的 Bitwarden CSV 匯出檔案。這不是 Bitwarden JSON 匯出檔案。此備份已綁定至原帳戶。請將其重新匯出為受密碼保護的檔案。新增建立副本更新現有項目略過目前沒有正在進行的匯入在「設定」中選擇「匯入備份」以檢視備份內容。檢視匯入全選新增略過全部衝突全部建立副本更新全部衝突全部略過您的個人密碼庫某個組織請使用 JSON 更新現有項目無法更新：備份項目不完整無法更新：其欄位或網站無法安全比對現有項目為唯讀受保護：更新需要輸入主密碼GoVault 目前無法儲存此類型的項目，因此已略過。密碼庫中有多個同名項目，無法自動比對。請選擇「新增」以作為新項目加入。備份中為已封存項目；由於封存需要進階會員，將直接建立至您的密碼庫中。資料夾我的最愛重新詢問主密碼使用者名稱一般語言GoVault 顯示的語言。「系統預設」將跟隨系統的語言設定。系統預設帳戶新增帳戶…多個帳戶登入另一個帳戶，然後按一下側邊欄中的帳戶名稱即可切換。切換帳戶無法切換帳戶立即同步金鑰衍生上次同步尚未同步登出會移除本機密碼庫快取。安全性自動鎖定一段時間無操作後自動鎖定密碼庫。睡眠或鎖定螢幕時鎖定當 Mac 進入睡眠或鎖定螢幕時鎖定密碼庫。備份匯出加密備份由您設定密碼保護的 Bitwarden 相容 JSON 檔案。匯出…匯入備份支援 Bitwarden JSON 或 CSV 格式。在套用變更前可逐項檢視。匯入…隱私權顯示網站圖示從您的 Vaultwarden 伺服器擷取網站圖示。圖示快取移除此裝置上已下載的網站圖示。清除圖示快取圖示快取已清除無法清除圖示快取剪貼簿清除已複製的機密資訊若剪貼簿中仍保留已複製的值，則在逾時後清除。私密剪貼簿標記機密資訊，使剪貼簿管理員略過記錄。已啟用選單列系統匣顯示選單列圖示顯示系統匣圖示從選單列開啟、同步或鎖定 GoVault。從系統匣開啟、同步或鎖定 GoVault。登入時啟動登入系統時自動啟動 GoVault。隱藏 Dock 圖示僅在選單列中保留 GoVault。請先開啟選單列圖示，以確保仍可存取 GoVault。關於(開發版)更新經過簽章並會自動安裝。檢查更新SSH 代理程式啟用 SSH 代理程式從已解鎖的密碼庫提供 SSH 金鑰。已啟用重新詢問主密碼的金鑰不會提供。允許 SSH 簽章？有用戶端透過 SSH 代理程式要求使用此密碼庫金鑰簽章。請只在預期有此要求時允許。拒絕僅允許一次跟隨密碼庫鎖定關閉時每次簽章都需核准。開啟後，密碼庫未鎖定時直接簽章，鎖定後只有符合金鑰的要求才會提示解鎖。鎖定期間本機代理程式用戶端仍可讀取公開金鑰。解鎖以核准本次 SSH 簽章要求通訊端複製 SSH_AUTH_SOCK另一個程序已使用此通訊端。該路徑已存在，且不是通訊端檔案。此系統不支援 Unix 通訊端。命令列gv 命令列工具在「終端機」與指令碼中使用 Bitwarden CLI 指令存取密碼庫。安裝會在 /usr/local/bin/gv 建立連結。此 GoVault 副本不包含 gv 指令。若要為此 Mac 的所有使用者安裝 gv 指令，請使用「應用程式」資料夾中經過簽章的 GoVault 正式版。安裝修復解除安裝GoVault 想要變更 /usr/local/bin 中的 gv 指令。gv 指令在此期間已變更。請檢視其狀態後重試。無法變更 gv 指令此 Mac 上無法使用 Touch ID——請配對具備 Touch ID 的鍵盤或在「系統設定」中註冊指紋。每次啟動 GoVault 並解鎖一次後，即可使用 Windows PIN、人臉或指紋解鎖。結束並重新開啟 GoVault 後仍可使用。請以主密碼解鎖以重新設定 Windows Hello。無法使用 Windows Hello。請檢查 Windows 登入選項。在系統鑰匙圈中保存封裝金鑰以快速解鎖。硬體級保護：macOS 僅在通過 Touch ID 驗證後釋放金鑰。自動提示開啟 GoVault檢查更新…立即同步立即鎖定結束 GoVault編輯視窗此帳戶需要兩步驟登入。電子郵件或主密碼無效。無法連線至伺服器，請檢查網路連線與伺服器 URL。GoVault 無法開啟此加密格式。請更新 GoVault 或使用 Bitwarden 網頁版密碼庫。無法驗證密碼庫的安全資訊。請重新登入或在網頁版密碼庫中檢查帳號。登入成功，但無法載入密碼庫。請檢查網路連線，使用新驗證碼重新登入。登入成功，但無法儲存帳號。請檢查本機儲存空間和權限，然後重新登入。伺服器重新導向至其他位址，GoVault 不會跟隨重新導向。伺服器找不到此項目。請同步後重試。此項目已在其他裝置上變更。請同步後重試。此伺服器不支援封存功能，需要 Vaultwarden 1.36 或更新版本。封存功能需要進階會員。無法向伺服器確認您的帳戶 ID。請同步後重試。伺服器未確認此變更。GoVault 已重新同步以顯示項目的目前位置。垃圾桶中的項目無法封存，請先還原該項目。密碼庫已鎖定，請解鎖後重試。您尚未登入。此項目已不在您的密碼庫中。此資料夾已不在您的密碼庫中。此項目為唯讀。GoVault 無法讀取此組織的項目。請同步後重試。此附件已不在該項目中。您的組織隱藏了此項目的機密資訊。伺服器要求使用 GoVault 不支援的附件上傳方式。已儲存的登入憑證屬於與目前密碼庫副本不同的伺服器，請重新登入。目前登入的帳戶與此裝置上的密碼庫不符。若要切換帳戶，請先登出。此 SSO 帳戶尚未設定主密碼。請先在網頁端密碼庫中設定主密碼。您的組織要求重設主密碼。請先在網頁端密碼庫中重設主密碼。暫不支援搭配 Key Connector 使用 SSO。暫不支援搭配受信任裝置加密使用 SSO。無法啟動本機 SSO 回呼監聽（連接埠 8065–8070 均被佔用）。無法驗證 SSO 回呼狀態，請重新嘗試登入。自確認以來帳戶已變更，請重試。伺服器已儲存變更，但無法更新此裝置上的副本。請同步以重新整理。此項目包含加密資料，GoVault 無法將其複製至新金鑰下。此項目使用了 GoVault 目前無法讀取的格式。此項目在您檢視匯入後發生了變更，請重新檢視。更新此受保護的項目需要輸入主密碼。GoVault 目前無法儲存此類型的項目。GoVault 無法判斷備份項目對應哪些現有項目。無法解密密碼金鑰。備份密碼不正確。加密備份體積過大，GoVault 將無法重新匯入。排序項目名稱 A–Z名稱 Z–A修改時間，最新優先修改時間，最舊優先伺服器自架伺服器bitwarden.com (US)bitwarden.eu (EU)外觀以淺色或深色顯示 GoVault，或跟隨系統設定。系統淺色深色包含密碼金鑰重複登入移至資料夾…移到垃圾桶…在永久刪除前，您可以隨時從垃圾桶還原項目。此動作無法復原，這些項目將從所有裝置上移除。移動離線。請重新連線以變更這些項目。密碼庫項目重複項目移動未完成卡片已過期弱密碼",
-	[]uint16{
-		39, 15, 31, 30, 21, 21, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6,
-		3, 6, 12, 9, 6, 10, 12, 6, 6, 12, 6, 6, 12, 6, 12, 6,
-		18, 12, 7, 12, 25, 12, 3, 9, 3, 12, 12, 15, 12, 12, 12, 12,
-		6, 9, 6, 12, 15, 12, 12, 12, 12, 21, 18, 6, 6, 6, 9, 6,
-		12, 10, 14, 54, 13, 12, 9, 9, 6, 16, 123, 6, 12, 60, 52, 17,
-		3, 45, 30, 77, 72, 21, 18, 15, 48, 57, 33, 12, 21, 12, 7, 3,
-		15, 8, 23, 18, 9, 15, 12, 15, 21, 72, 21, 39, 45, 90, 99, 101,
-		42, 18, 114, 109, 17, 6, 18, 24, 32, 9, 9, 6, 72, 78, 92, 30,
-		27, 36, 36, 75, 84, 42, 33, 30, 33, 36, 98, 24, 21, 54, 21, 12,
-		14, 14, 72, 57, 54, 48, 21, 30, 30, 30, 18, 39, 24, 84, 6, 9,
-		6, 6, 15, 12, 6, 12, 15, 12, 12, 12, 6, 9, 15, 6, 15, 9,
-		6, 12, 156, 78, 36, 36, 42, 21, 54, 36, 87, 63, 6, 9, 15, 6,
-		9, 6, 6, 12, 6, 9, 15, 24, 15, 18, 15, 12, 25, 21, 9, 6,
-		81, 96, 87, 12, 36, 15, 18, 18, 9, 18, 12, 39, 57, 15, 48, 6,
-		12, 6, 21, 12, 15, 18, 15, 18, 21, 12, 6, 12, 15, 15, 6, 24,
-		12, 12, 21, 6, 6, 12, 12, 6, 16, 6, 12, 6, 12, 12, 15, 12,
-		12, 15, 21, 6, 12, 12, 12, 18, 12, 6, 21, 6, 6, 6, 12, 6,
-		12, 18, 12, 12, 6, 12, 6, 6, 12, 12, 18, 12, 9, 12, 21, 15,
-		9, 12, 18, 12, 15, 15, 9, 9, 12, 15, 24, 18, 21, 15, 24, 15,
-		21, 21, 15, 15, 21, 15, 15, 27, 21, 21, 15, 21, 18, 24, 12, 30,
-		15, 30, 21, 33, 39, 12, 6, 24, 24, 15, 12, 33, 111, 18, 63, 12,
-		12, 21, 21, 18, 12, 18, 15, 21, 12, 15, 21, 12, 15, 24, 21, 18,
-		27, 54, 21, 15, 33, 18, 24, 21, 18, 33, 33, 12, 18, 21, 9, 6,
-		6, 6, 12, 21, 12, 12, 9, 30, 12, 12, 9, 12, 27, 6, 2, 4,
-		3, 6, 6, 16, 12, 24, 6, 21, 6, 12, 13, 21, 6, 6, 12, 3,
-		12, 12, 12, 15, 18, 27, 57, 21, 6, 12, 6, 12, 15, 18, 12, 32,
-		12, 15, 21, 15, 6, 12, 3, 6, 3, 6, 12, 15, 6, 6, 12, 12,
-		6, 6, 21, 26, 9, 6, 15, 24, 21, 21, 12, 36, 21, 12, 24, 18,
-		15, 27, 45, 6, 39, 27, 30, 24, 12, 9, 24, 17, 27, 12, 87, 21,
-		9, 18, 66, 12, 30, 27, 15, 12, 18, 45, 60, 12, 12, 6, 6, 33,
-		12, 21, 54, 12, 6, 12, 24, 24, 48, 40, 84, 6, 12, 18, 6, 33,
-		66, 12, 12, 18, 18, 18, 12, 21, 12, 33, 36, 51, 21, 39, 65, 105,
-		102, 9, 12, 21, 15, 6, 6, 77, 12, 6, 15, 12, 81, 12, 18, 12,
-		12, 12, 12, 39, 9, 12, 48, 30, 56, 6, 18, 59, 9, 12, 75, 9,
-		9, 18, 52, 12, 45, 18, 21, 24, 9, 30, 66, 15, 57, 9, 9, 9,
-		21, 21, 47, 47, 15, 38, 18, 35, 62, 6, 11, 39, 12, 16, 23, 98,
-		20, 113, 6, 15, 21, 207, 38, 9, 20, 39, 48, 36, 9, 18, 124, 40,
-		129, 6, 6, 12, 55, 63, 22, 114, 93, 48, 53, 62, 57, 70, 12, 14,
-		15, 12, 12, 14, 6, 6, 33, 33, 67, 97, 96, 99, 99, 74, 51, 60,
-		78, 33, 63, 86, 60, 42, 18, 39, 42, 21, 62, 33, 48, 63, 93, 93,
-		86, 84, 46, 52, 78, 56, 45, 93, 74, 57, 66, 51, 47, 59, 27, 24,
-		59, 12, 12, 12, 27, 27, 9, 15, 18, 17, 6, 59, 6, 6, 6, 18,
-		12, 18, 18, 63, 66, 6, 48, 15, 12, 15, 15, 9,
-	})
+// textsZhHant are the messages without arguments in zh-Hant, one a line.
+var textsZhHant = i18n.NewTextLines(`
+顯示或隱藏視窗的全域快速鍵
+錄製快速鍵
+按下組合鍵（Esc 取消）
+正在等待註冊快速鍵…
+快速鍵已被占用
+不支援此快速鍵
+取消
+儲存
+刪除
+移除
+編輯
+還原
+驗證
+複製
+復原
+永不
+—
+登入
+安全筆記
+付款卡
+身分
+SSH 金鑰
+銀行帳戶
+駕照
+護照
+銀行帳戶
+駕照
+護照
+銀行名稱
+戶名
+帳戶類型
+帳號
+銀行路由號碼
+分行號碼
+PIN 碼
+SWIFT 代碼
+國際銀行帳號 (IBAN)
+銀行電話
+名
+中間名
+姓
+出生日期
+核發國家
+核發州或省
+核發日期
+到期日期
+核發機關
+駕照類別
+性別
+出生地
+國籍
+護照類型
+身分證字號
+支票帳戶
+儲蓄帳戶
+定期存單
+信用額度
+投資／證券帳戶
+貨幣市場帳戶
+其他
+項目
+登入
+付款卡
+身分
+安全筆記
+SSH 金鑰
+登入 GoVault
+連線至您的 Bitwarden 或 Vaultwarden 伺服器。
+伺服器 URL
+電子郵件
+主密碼
+主密碼
+必填
+name@example.com
+此伺服器未使用 HTTPS。您的主密碼與密碼庫資料將以明文傳送，請僅在受信任的網路中使用。
+登入
+返回解鎖
+端對端加密。您的主密碼絕不會離開此裝置。
+請填寫伺服器 URL、電子郵件與主密碼。
+使用 SSO 登入
+或
+使用 SSO 登入需要填寫伺服器 URL。
+請在瀏覽器中完成登入
+在已開啟的瀏覽器視窗中完成單一登入，然後返回 GoVault。
+無法開啟瀏覽器。請設定預設瀏覽器，然後重新登入。
+重新開啟瀏覽器
+切換密碼顯示
+兩步驟驗證
+請輸入傳送至您電子郵件的驗證碼。
+請輸入驗證器應用程式中的 6 位數驗證碼。
+插入您的 YubiKey 並輕觸。
+驗證方式
+驗證器應用程式
+電子郵件
+YubiKey
+Duo
+Duo（組織）
+FIDO U2F
+密碼金鑰 / WebAuthn
+已記住的裝置
+驗證碼
+記住此裝置
+返回登入
+傳送驗證碼
+重新傳送驗證碼
+即使密碼外洩，兩步驟登入也能保護您的密碼庫安全。
+請輸入驗證碼。
+驗證碼無效，請檢查後重試。
+請輕觸您的 YubiKey 以輸入驗證碼。
+這不是來自 YubiKey 的驗證碼。請輕觸您的 YubiKey 以輸入新的驗證碼。
+伺服器未接受此 YubiKey 驗證碼。請再次輕觸您的 YubiKey 以輸入新的驗證碼。
+此 YubiKey 未註冊至您的帳戶。請使用您在網頁版密碼庫設定中新增的 YubiKey。
+驗證碼已傳送至您的電子郵件。
+驗證您的身分
+驗證碼無效或已逾期。請檢查驗證碼，或選擇「重新傳送驗證碼」以取得新的驗證碼。
+對於未啟用兩步驟登入的帳戶，Bitwarden 會在每次使用新裝置時要求輸入此驗證碼。
+GoVault 已鎖定
+解鎖
+或使用主密碼
+應用程式專用密碼
+在此裝置上解鎖 GoVault。
+設定…
+變更…
+關閉
+輸入主密碼以確認在此裝置上設定應用程式專用密碼。
+輸入主密碼以確認關閉此裝置上的應用程式專用密碼解鎖。
+使用 6 至 128 個字元，去除前後空白後至少 6 個字元。可以只用數字。
+確認應用程式專用密碼
+兩次輸入必須相同。
+請輸入應用程式專用密碼。
+應用程式專用密碼不正確。
+已連續失敗五次，應用程式密碼已停用。請使用主密碼。
+應用程式專用密碼解鎖暫時無法使用。請重試，或使用主密碼。
+本機解鎖需要存取系統憑證庫。
+或使用應用程式專用密碼
+使用應用程式專用密碼
+僅在結束 GoVault 前有效。
+重新啟動 GoVault 後仍有效。
+重新啟動 GoVault 後仍可用應用程式密碼解鎖。短 PIN 沒有硬體防猜測保護。
+登出或切換帳戶…
+登出或切換帳戶
+鎖定的密碼庫在此裝置上保持靜態加密。
+請輸入主密碼。
+生物辨識
+解鎖 GoVault
+解鎖 GoVault
+已儲存的生物辨識金鑰無法使用，請使用主密碼解鎖。
+生物辨識金鑰已損毀，請使用主密碼解鎖。
+生物辨識金鑰無效，請使用主密碼解鎖。
+生物辨識驗證失敗，請輸入主密碼。
+鑰匙圈無法使用
+無法存取系統鑰匙圈。
+無法關閉生物辨識解鎖
+無法開啟生物辨識解鎖
+密碼庫已鎖定
+因長時間無操作已自動鎖定。
+要登出 GoVault 嗎？
+此裝置上快取的加密密碼庫與已儲存的生物辨識金鑰將被移除。
+登出
+已登出
+返回
+前進
+搜尋密碼庫
+清除搜尋
+離線
+立即同步
+鎖定密碼庫
+新增項目
+所有項目
+我的最愛
+類別
+資料夾
+新增資料夾
+分類
+指派至分類
+擁有者
+個人
+移至組織
+分類成員可能可以存取密碼、密碼歷程記錄、自訂欄位、通行密鑰和附件。轉移後，您將無法將項目移回個人密碼庫。
+移動後，此分類中的密碼和其他機密資訊可能會對您隱藏。
+請輸入主密碼以轉移項目。
+項目已儲存，但分類未更新
+請至少選取一個可寫入的分類。
+此分類為唯讀。
+此分類已無法使用。請同步後再試一次。
+無法以此方式變更擁有者。
+此項目或某個附件缺少獨立的加密金鑰，無法連同附件一起轉移。
+項目或其所屬分類已變更。請同步後再試一次。
+工具
+產生器
+密碼庫健康
+封存
+垃圾桶
+設定
+匯入
+無資料夾
+分類
+資料夾
+資料夾動作
+重新命名資料夾…
+刪除資料夾
+調整窗格大小
+正在同步…
+等待同步
+離線 · 快取密碼庫
+工作階段已逾期
+已同步
+剛才
+請重新登入以進行同步。在此之前，您的密碼庫可離線使用。
+工作階段已逾期——您仍可檢視快取的密碼庫。請重新登入以恢復同步。
+無法儲存登入憑證。請重新登入，以便 GoVault 在鎖定後仍能同步。
+重新登入
+垃圾桶中的項目可以還原。
+清空垃圾桶
+在所有項目中
+搜尋所有項目
+無結果
+垃圾桶是空的
+沒有項目
+您刪除的項目會顯示在這裡。
+選擇「新增項目」來建立您的第一個項目。
+未選擇項目
+從清單中選擇項目以檢視詳細資訊。
+搜尋
+新增項目
+鎖定
+複製使用者名稱
+複製密碼
+複製驗證碼
+複製公開金鑰
+永久刪除…
+加入我的最愛
+從我的最愛移除
+複製副本
+封存
+取消封存
+移到垃圾桶
+使用者名稱
+密碼
+已由您的組織隱藏
+顯示密碼
+複製密碼
+複製使用者名稱
+憑證
+網站
+開啟網站
+複製網站
+網站
+URI 比對方式
+預設
+基礎網域
+主機
+開頭相符
+完全相符
+正規表示式
+永不相符
+未知模式
+持卡人姓名
+複製持卡人姓名
+卡號
+顯示卡號
+複製卡號
+有效期限
+複製有效期限
+安全代碼
+品牌
+付款卡詳細資訊
+姓名
+公司
+電話
+個人資訊
+地址
+複製地址
+社會保險號碼
+護照號碼
+駕照號碼
+證件
+自訂欄位
+備註
+指紋
+複製指紋
+公開金鑰
+複製公開金鑰
+私密金鑰
+舊密碼
+僅供檢視
+重新詢問主密碼
+在垃圾桶中
+已封存
+永久刪除
+複製項目副本
+剩餘時間
+顯示驗證碼
+複製驗證碼
+付款卡
+持卡人
+有效期限
+已複製密碼
+已複製使用者名稱
+已複製驗證碼
+已複製公開金鑰
+已複製網站
+已複製持卡人姓名
+已複製卡號
+已複製有效期限
+已複製安全代碼
+已複製姓名
+已複製公司
+已複製電子郵件
+已複製電話
+已複製地址
+已複製社會保險號碼
+已複製護照號碼
+已複製駕照號碼
+已複製指紋
+已複製私密金鑰
+已複製舊密碼
+已複製產生的密碼
+複製失敗
+已從剪貼簿記錄中隱藏
+主密碼驗證
+主密碼驗證無法使用。
+主密碼不正確。
+要捨棄未儲存的變更嗎？
+您對此項目的編輯尚未儲存。
+繼續編輯
+捨棄
+名稱不能為空白。
+離線時無法儲存。
+項目已儲存
+儲存失敗
+項目已在其他裝置上變更
+自上次同步以來，此項目已在其他位置更新。請重新載入最新版本以避免覆蓋變更。
+重新載入最新
+已儲存至伺服器，但無法更新此裝置上的副本。
+立即同步
+更新失敗
+我的最愛已更新
+移到垃圾桶失敗
+已移到垃圾桶
+封存失敗
+取消封存失敗
+項目已封存
+項目已取消封存
+還原失敗
+項目已還原
+要永久刪除嗎？
+刪除失敗
+已永久刪除
+要清空垃圾桶嗎？
+清空垃圾桶失敗
+垃圾桶已清空
+密碼金鑰不會被複製
+副本僅包含登入資訊，不包含密碼金鑰。
+重新命名資料夾
+資料夾名稱
+資料夾名稱不能為空白。
+資料夾已儲存
+要刪除資料夾嗎？
+刪除資料夾失敗
+資料夾已刪除
+請重新登入以恢復同步。
+正在顯示快取的密碼庫。
+同步失敗
+密碼庫已同步
+有未儲存的變更
+無變更
+項目
+類型
+名稱
+我的最愛
+重新詢問主密碼
+新增備註
+產生密碼
+驗證器
+otpauth:// URI 或設定金鑰
+移除網站
+新增網站
+持卡人
+卡面姓名
+Visa、Mastercard、Amex…
+卡號
+MM
+YYYY
+CVV
+名字
+姓氏
++886 912 345 678
+街道地址
+忠孝東路一段 1 號
+城市
+縣市 / 郵遞區號
+縣市
+郵遞區號
+國家/地區
+產生 Ed25519 金鑰
+文字
+隱藏
+欄位名稱
+值
+移除欄位
+新增欄位
+密碼金鑰
+儲存時移除
+移除密碼金鑰
+要移除密碼金鑰嗎？
+移除後，您將無法再使用此密碼金鑰登入。
+儲存在此項目中
+附件
+附加檔案
+附加
+下載失敗
+附件已儲存
+無法開啟檔案
+檔案過大
+附件大小上限為 100 MiB。
+上傳失敗
+已附加檔案
+要刪除附件嗎？
+附件已刪除
+密碼
+密碼短語
+弱
+普通
+強
+極強
+重新產生
+使用此密碼
+長度
+字元
+大寫字母
+小寫字母
+數字
+符號
+避免易混淆字元
+排除 l、1、I、O 與 0
+單字數
+選項
+單字分隔符
+放在每個單字之間
+單字首字母大寫
+Correct-Horse-Battery
+包含數字
+在其中一個單字後加上數字
+產生使用者名稱
+隨機單字
+加號別名電子郵件
+全收電子郵件
+首字母大寫
+在結尾加上四位數字
+寄到產生地址的郵件會送達此信箱
+網域
+已設定為接收任何地址的郵件
+請輸入電子郵件地址
+請輸入全收信箱的網域
+使用此使用者名稱
+重複使用
+弱密碼
+即將到期的付款卡
+不安全的 HTTP
+此類別中沒有問題。
+一切正常
+沒有重複使用或較弱的密碼、即將到期的付款卡或不安全的網站。
+重複使用的密碼
+弱密碼
+不安全的網站
+僅在此裝置上檢查，不會向伺服器傳送任何資料。
+常見密碼
+主要為連續或重複字元
+僅使用一種字元類型
+容易被猜到
+備份密碼
+保護您的備份
+請輸入匯出此備份時設定的密碼。
+請為加密備份設定密碼。若忘記將無法復原。
+備份密碼
+確認密碼
+匯出
+解密
+兩次輸入的密碼不相符。
+匯出失敗
+加密備份已儲存
+請妥善保管備份密碼，忘記後無法復原。
+匯入備份
+匯入
+匯入失敗
+請輸入備份密碼。
+備份密碼不正確。
+這不是有效的 Bitwarden CSV 匯出檔案。
+這不是 Bitwarden JSON 匯出檔案。
+此備份已綁定至原帳戶。請將其重新匯出為受密碼保護的檔案。
+新增
+建立副本
+更新現有項目
+略過
+目前沒有正在進行的匯入
+在「設定」中選擇「匯入備份」以檢視備份內容。
+檢視匯入
+全選新增
+略過全部衝突
+全部建立副本
+更新全部衝突
+全部略過
+您的個人密碼庫
+某個組織
+請使用 JSON 更新現有項目
+無法更新：備份項目不完整
+無法更新：其欄位或網站無法安全比對
+現有項目為唯讀
+受保護：更新需要輸入主密碼
+GoVault 目前無法儲存此類型的項目，因此已略過。
+密碼庫中有多個同名項目，無法自動比對。請選擇「新增」以作為新項目加入。
+備份中為已封存項目；由於封存需要進階會員，將直接建立至您的密碼庫中。
+資料夾
+我的最愛
+重新詢問主密碼
+使用者名稱
+一般
+語言
+GoVault 顯示的語言。「系統預設」將跟隨系統的語言設定。
+系統預設
+帳戶
+新增帳戶…
+多個帳戶
+登入另一個帳戶，然後按一下側邊欄中的帳戶名稱即可切換。
+切換帳戶
+無法切換帳戶
+立即同步
+金鑰衍生
+上次同步
+尚未同步
+登出會移除本機密碼庫快取。
+安全性
+自動鎖定
+一段時間無操作後自動鎖定密碼庫。
+睡眠或鎖定螢幕時鎖定
+當 Mac 進入睡眠或鎖定螢幕時鎖定密碼庫。
+備份
+匯出加密備份
+由您設定密碼保護的 Bitwarden 相容 JSON 檔案。
+匯出…
+匯入備份
+支援 Bitwarden JSON 或 CSV 格式。在套用變更前可逐項檢視。
+匯入…
+隱私權
+顯示網站圖示
+從您的 Vaultwarden 伺服器擷取網站圖示。
+圖示快取
+移除此裝置上已下載的網站圖示。
+清除圖示快取
+圖示快取已清除
+無法清除圖示快取
+剪貼簿
+清除已複製的機密資訊
+若剪貼簿中仍保留已複製的值，則在逾時後清除。
+私密剪貼簿
+標記機密資訊，使剪貼簿管理員略過記錄。
+已啟用
+選單列
+系統匣
+顯示選單列圖示
+顯示系統匣圖示
+從選單列開啟、同步或鎖定 GoVault。
+從系統匣開啟、同步或鎖定 GoVault。
+登入時啟動
+登入系統時自動啟動 GoVault。
+隱藏 Dock 圖示
+僅在選單列中保留 GoVault。
+請先開啟選單列圖示，以確保仍可存取 GoVault。
+關於
+(開發版)
+更新經過簽章並會自動安裝。
+檢查更新
+重新啟動以更新
+SSH 代理程式
+啟用 SSH 代理程式
+從已解鎖的密碼庫提供 SSH 金鑰。已啟用重新詢問主密碼的金鑰不會提供。
+允許 SSH 簽章？
+有用戶端透過 SSH 代理程式要求使用此密碼庫金鑰簽章。請只在預期有此要求時允許。
+拒絕
+僅允許一次
+跟隨密碼庫鎖定
+關閉時每次簽章都需核准。開啟後，密碼庫未鎖定時直接簽章，鎖定後只有符合金鑰的要求才會提示解鎖。鎖定期間本機代理程式用戶端仍可讀取公開金鑰。
+解鎖以核准本次 SSH 簽章要求
+通訊端
+複製 SSH_AUTH_SOCK
+另一個程序已使用此通訊端。
+該路徑已存在，且不是通訊端檔案。
+此系統不支援 Unix 通訊端。
+命令列
+gv 命令列工具
+在「終端機」與指令碼中使用 Bitwarden CLI 指令存取密碼庫。安裝會在 /usr/local/bin/gv 建立連結。
+此 GoVault 副本不包含 gv 指令。
+若要為此 Mac 的所有使用者安裝 gv 指令，請使用「應用程式」資料夾中經過簽章的 GoVault 正式版。
+安裝
+修復
+解除安裝
+GoVault 想要變更 /usr/local/bin 中的 gv 指令。
+gv 指令在此期間已變更。請檢視其狀態後重試。
+無法變更 gv 指令
+此 Mac 上無法使用 Touch ID——請配對具備 Touch ID 的鍵盤或在「系統設定」中註冊指紋。
+每次啟動 GoVault 並解鎖一次後，即可使用 Windows PIN、人臉或指紋解鎖。
+結束並重新開啟 GoVault 後仍可使用。
+請以主密碼解鎖以重新設定 Windows Hello。
+無法使用 Windows Hello。請檢查 Windows 登入選項。
+在系統鑰匙圈中保存封裝金鑰以快速解鎖。
+硬體級保護：macOS 僅在通過 Touch ID 驗證後釋放金鑰。
+自動提示
+開啟 GoVault
+檢查更新…
+立即同步
+立即鎖定
+結束 GoVault
+編輯
+視窗
+此帳戶需要兩步驟登入。
+電子郵件或主密碼無效。
+無法連線至伺服器，請檢查網路連線與伺服器 URL。
+GoVault 無法開啟此加密格式。請更新 GoVault 或使用 Bitwarden 網頁版密碼庫。
+無法驗證密碼庫的安全資訊。請重新登入或在網頁版密碼庫中檢查帳號。
+登入成功，但無法載入密碼庫。請檢查網路連線，使用新驗證碼重新登入。
+登入成功，但無法儲存帳號。請檢查本機儲存空間和權限，然後重新登入。
+伺服器重新導向至其他位址，GoVault 不會跟隨重新導向。
+伺服器找不到此項目。請同步後重試。
+此項目已在其他裝置上變更。請同步後重試。
+此伺服器不支援封存功能，需要 Vaultwarden 1.36 或更新版本。
+封存功能需要進階會員。
+無法向伺服器確認您的帳戶 ID。請同步後重試。
+伺服器未確認此變更。GoVault 已重新同步以顯示項目的目前位置。
+垃圾桶中的項目無法封存，請先還原該項目。
+密碼庫已鎖定，請解鎖後重試。
+您尚未登入。
+此項目已不在您的密碼庫中。
+此資料夾已不在您的密碼庫中。
+此項目為唯讀。
+GoVault 無法讀取此組織的項目。請同步後重試。
+此附件已不在該項目中。
+您的組織隱藏了此項目的機密資訊。
+伺服器要求使用 GoVault 不支援的附件上傳方式。
+已儲存的登入憑證屬於與目前密碼庫副本不同的伺服器，請重新登入。
+目前登入的帳戶與此裝置上的密碼庫不符。若要切換帳戶，請先登出。
+此 SSO 帳戶尚未設定主密碼。請先在網頁端密碼庫中設定主密碼。
+您的組織要求重設主密碼。請先在網頁端密碼庫中重設主密碼。
+暫不支援搭配 Key Connector 使用 SSO。
+暫不支援搭配受信任裝置加密使用 SSO。
+無法啟動本機 SSO 回呼監聽（連接埠 8065–8070 均被佔用）。
+無法驗證 SSO 回呼狀態，請重新嘗試登入。
+自確認以來帳戶已變更，請重試。
+伺服器已儲存變更，但無法更新此裝置上的副本。請同步以重新整理。
+此項目包含加密資料，GoVault 無法將其複製至新金鑰下。
+此項目使用了 GoVault 目前無法讀取的格式。
+此項目在您檢視匯入後發生了變更，請重新檢視。
+更新此受保護的項目需要輸入主密碼。
+GoVault 目前無法儲存此類型的項目。
+GoVault 無法判斷備份項目對應哪些現有項目。
+無法解密密碼金鑰。
+備份密碼不正確。
+加密備份體積過大，GoVault 將無法重新匯入。
+排序項目
+名稱 A–Z
+名稱 Z–A
+修改時間，最新優先
+修改時間，最舊優先
+伺服器
+自架伺服器
+bitwarden.com (US)
+bitwarden.eu (EU)
+外觀
+以淺色或深色顯示 GoVault，或跟隨系統設定。
+系統
+淺色
+深色
+包含密碼金鑰
+重複登入
+移至資料夾…
+移到垃圾桶…
+在永久刪除前，您可以隨時從垃圾桶還原項目。
+此動作無法復原，這些項目將從所有裝置上移除。
+移動
+離線。請重新連線以變更這些項目。
+密碼庫項目
+重複項目
+移動未完成
+卡片已過期
+弱密碼
+`)
 
 // texts returns the messages without arguments in lang, nil for a
 // language the catalog lacks.
@@ -18677,6 +25455,13 @@ func CheckForUpdates(cx *core.Scope) string { return textFor(cx, textCheckForUpd
 
 // CheckForUpdates is the package's CheckForUpdates in the language of msgs.
 func (msgs Messages) CheckForUpdates() string { return msgs.text(textCheckForUpdates) }
+
+// RestartToUpdate says "Restart to update"
+// in the language the app shows under cx.
+func RestartToUpdate(cx *core.Scope) string { return textFor(cx, textRestartToUpdate) }
+
+// RestartToUpdate is the package's RestartToUpdate in the language of msgs.
+func (msgs Messages) RestartToUpdate() string { return msgs.text(textRestartToUpdate) }
 
 // SshAgent says "SSH Agent"
 // in the language the app shows under cx.
