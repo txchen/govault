@@ -10,6 +10,41 @@ import (
 	"testing"
 )
 
+func TestTokenFactorRejection(t *testing.T) {
+	for _, tc := range []struct {
+		msg      string
+		provider TwoFactorProvider
+		rejected bool
+	}{
+		{"Token is invalid or has expired", TwoFactorEmail, true},
+		{"Email token not initiated", TwoFactorEmail, true},
+		{"Maximum attempts exceeded. Please request a new email token.", TwoFactorEmail, true},
+		{"Token is invalid or has expired", TwoFactorAuthenticator, false},
+		{"Invalid code cannot retrieve sso auth", TwoFactorAuthenticator, false},
+		{"invalid_grant", TwoFactorEmail, false},
+		{"Username or password is incorrect", TwoFactorEmail, false},
+	} {
+		t.Run(tc.msg, func(t *testing.T) {
+			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				w.WriteHeader(http.StatusBadRequest)
+				json.NewEncoder(w).Encode(map[string]string{"error": "invalid_grant", "error_description": tc.msg})
+			}))
+			defer srv.Close()
+			c, err := NewClient(ClientConfig{ServerURL: srv.URL, DeviceID: "test", HTTPClient: srv.Client()})
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, factor := range []*TwoFactorLogin{nil, {Provider: tc.provider, Token: "123456"}} {
+				_, err := c.LoginPassword(t.Context(), "test@example.com", "hash", factor)
+				var rejection *APIError
+				if !errors.As(err, &rejection) || rejection.FactorRejected != (factor != nil && tc.rejected) || Accepted(err) {
+					t.Fatal("wrong token error classification")
+				}
+			}
+		})
+	}
+}
+
 func TestClient_TwoFactorLoginFlow(t *testing.T) {
 	var emailReq map[string]string
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

@@ -786,6 +786,10 @@ windowMenu: Janela
 errorTwoFactorRequired: Esta conta exige autenticação em duas etapas.
 errorUnauthorized: E-mail ou senha principal inválidos.
 errorOffline: Servidor inacessível. Verifique sua conexão e a URL do servidor.
+errorEncryptionFormat: O GoVault não consegue abrir este formato de criptografia. Atualize o GoVault ou use o cofre web do Bitwarden.
+errorAccountSecurity: O GoVault não conseguiu verificar as informações de segurança do cofre. Entre novamente ou confira a conta no cofre web.
+errorLoginLoad: Login efetuado, mas não foi possível carregar o cofre. Confira a conexão e entre novamente com um novo código.
+errorLoginStorage: Login efetuado, mas o GoVault não conseguiu salvar a conta. Confira o armazenamento e as permissões locais e entre novamente.
 errorRedirect: O servidor redirecionou para outro endereço; o GoVault não segue redirecionamentos.
 errorNotFound: O servidor não encontrou este item. Sincronize e tente novamente.
 errorRevisionConflict: Este item foi alterado em outro dispositivo. Sincronize e tente novamente.

@@ -56,14 +56,14 @@ func (s *helloStore) unlock(id, reason string) (raw []byte, err error) {
 	if err != nil {
 		return nil, err
 	}
-	e, err := readHello(s.envelope(a), helloEnvelopeSize)
+	e, err := readHello(s.envelope(a), maxHelloEnvelope)
 	if err != nil {
 		return nil, err
 	}
 	if _, err = a.keyName(e); err != nil {
 		return nil, errHelloUnwrap
 	}
-	if e[4] != 3 {
+	if !validHelloEnvelope(e) {
 		return nil, errors.New("Windows Hello re-enrollment required")
 	}
 	return s.decrypt(a, e, reason)
@@ -94,11 +94,13 @@ func (s *helloStore) revoke(id string) (err error) {
 	}
 	candidates := map[string]func() error{}
 	add := func(a helloAccount, e []byte) error {
-		_, err := a.keyName(e)
+		name, err := a.keyName(e)
 		if err != nil {
 			return err
 		}
-		candidates[string(e[:helloHeaderSize])] = func() error { return s.remove(a, e) }
+		// V3 and V4 use the same Passport key name. A V3-style
+		// receipt and its V4 envelope must not schedule two deletions.
+		candidates[name] = func() error { return s.remove(a, e) }
 		return nil
 	}
 	receipt := s.receipt(id)
@@ -136,7 +138,7 @@ func (s *helloStore) revoke(id string) (err error) {
 		return err
 	}
 	for a := range accounts {
-		e, err := readHello(s.envelope(a), helloEnvelopeSize)
+		e, err := readHello(s.envelope(a), maxHelloEnvelope)
 		if errors.Is(err, os.ErrNotExist) {
 			continue
 		}
@@ -198,6 +200,13 @@ func (s *helloStore) enroll(id string, raw []byte, reason string, commit func(fu
 	e, err := a.candidate()
 	if err != nil {
 		return err
+	}
+	if len(raw) > 64 {
+		if len(raw) > maxHelloEnvelope-helloPayloadOffset-16 {
+			return errHelloUnwrap
+		}
+		e = append(e, make([]byte, len(raw)-64)...)
+		e[4] = 4
 	}
 	step = "create-key"
 	if err = s.create(a, e, raw, reason); err != nil {

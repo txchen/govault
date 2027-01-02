@@ -176,13 +176,13 @@ func (o *op) organizationPayload(c *Cipher, orgID string, key *crypto.SymmetricK
 		return nil, err
 	}
 	defer itemKey.Zero()
-	raw := itemKey.Bytes()
-	wrapped, err := crypto.EncryptBytes(raw[:], key)
-	crypto.ZeroBytes(raw[:])
+	if c.UnknownBlobFields {
+		return nil, ErrSealedField
+	}
+	cipherKey, err := crypto.WrapKey(itemKey, key)
 	if err != nil {
 		return nil, err
 	}
-	cipherKey := wrapped.String()
 	c.Key, c.OrganizationID, c.CollectionIDs = &cipherKey, &orgID, nil
 	payload, err := encryptCipherFields(c, itemKey)
 	if err != nil {
@@ -192,6 +192,9 @@ func (o *op) organizationPayload(c *Cipher, orgID string, key *crypto.SymmetricK
 		payload.Attachments = make(map[string]string)
 		payload.Attachments2 = make(map[string]api.AttachmentPayload)
 		for _, a := range attachments {
+			if a.Key == nil || *a.Key == "" {
+				return nil, ErrShareAttachmentKeyMissing
+			}
 			payload.Attachments[a.ID] = a.FileName
 			payload.Attachments2[a.ID] = api.AttachmentPayload{FileName: a.FileName, Key: *a.Key, LastKnownRevisionDate: c.RevisionDate}
 		}
@@ -209,6 +212,7 @@ func (o *op) organizationPayload(c *Cipher, orgID string, key *crypto.SymmetricK
 		return nil, ErrAccountIDUnknown
 	}
 	payload.EncryptedFor = &userID
+	payload.EncryptedByKeyID = new(key.ID())
 	return payload, nil
 }
 

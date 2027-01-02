@@ -278,6 +278,33 @@ func errorText(cx *core.Scope, err error) string {
 	if err == nil {
 		return ""
 	}
+	var post *api.PostTokenError
+	if errors.Is(err, crypto.ErrUnsupportedFormat) || errors.Is(err, crypto.ErrUnsupportedEncType) {
+		return locales.ErrorEncryptionFormat(cx)
+	}
+	if errors.Is(err, crypto.ErrAccountState) {
+		return locales.ErrorAccountSecurity(cx)
+	}
+	if errors.As(err, &post) {
+		switch {
+		case errors.Is(err, state.ErrSSOForcePasswordReset):
+			return locales.ErrorSSOForcePasswordReset(cx)
+		case errors.Is(err, state.ErrSSOMasterPasswordRequired):
+			return locales.ErrorSSOMasterPasswordRequired(cx)
+		case errors.Is(err, state.ErrSSOKeyConnectorUnsupported):
+			return locales.ErrorSSOKeyConnectorUnsupported(cx)
+		case errors.Is(err, state.ErrSSOTrustedDeviceUnsupported):
+			return locales.ErrorSSOTrustedDeviceUnsupported(cx)
+		case errors.Is(err, state.ErrDifferentAccount):
+			return locales.ErrorDifferentAccount(cx)
+		case post.Stage == api.PersistStage:
+			return locales.ErrorLoginStorage(cx)
+		case post.Stage == api.SyncStage || post.Stage == api.ResponseStage:
+			return locales.ErrorLoginLoad(cx)
+		default:
+			return locales.ErrorAccountSecurity(cx)
+		}
+	}
 	var apiErr *api.APIError
 	switch {
 	case errors.Is(err, api.ErrTwoFactorRequired):

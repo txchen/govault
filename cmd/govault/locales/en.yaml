@@ -1201,6 +1201,10 @@ windowMenu:
 errorTwoFactorRequired: Two-step login is required for this account.
 errorUnauthorized: Invalid email or master password.
 errorOffline: Server unreachable. Check your connection and server URL.
+errorEncryptionFormat: GoVault cannot open this encryption format. Update GoVault or use the Bitwarden web vault.
+errorAccountSecurity: GoVault could not verify the vault’s security information. Sign in again or check the account in the web vault.
+errorLoginLoad: Sign-in succeeded, but the vault could not be loaded. Check your connection and sign in again with a new code.
+errorLoginStorage: Sign-in succeeded, but GoVault could not save the account. Check local storage and permissions, then sign in again.
 errorRedirect: The server redirected to another address, which GoVault does not follow.
 errorNotFound: The server could not find this item. Sync and try again.
 errorRevisionConflict: This item changed on another device. Sync and try again.

@@ -15,10 +15,42 @@ import (
 
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/nsgotest"
+	"github.com/txchen/govault/internal/fakeserver"
 	"github.com/txchen/govault/internal/vaultcore/state"
+	"github.com/txchen/govault/internal/vaultcore/store"
 )
 
 var testPNG = []byte("\x89PNG\r\n\x1a\nfake-icon")
+
+func TestKeyedV1WebsiteDetailsAndIcons(t *testing.T) {
+	srv := fakeserver.New()
+	defer srv.Close()
+	cases := map[string]string{fakeserver.ItemEmpty: "legacy-personal.test", fakeserver.ItemOrgShared: "legacy-team.test"}
+	for id, host := range cases {
+		srv.SetLegacyLoginURI(id, "https://"+host)
+	}
+	svc, err := state.NewService(state.ServiceConfig{Store: store.NewFileStore(t.TempDir()), HTTPClient: srv.Client(), DeviceID: "test"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := svc.Login(t.Context(), state.LoginRequest{ServerURL: srv.URL(), Email: fakeserver.Email, MasterPassword: []byte(fakeserver.Password)}); err != nil {
+		t.Fatal(err)
+	}
+	defer svc.Lock()
+	for id, host := range cases {
+		t.Run(host, func(t *testing.T) {
+			c, err := svc.GetCipher(id)
+			if err != nil || IconDomain(cipherURIs(c)) != host {
+				t.Fatal("missing website icon domain", err)
+			}
+			app := nsgotest.Start(t, func(cx *core.Scope) core.Node {
+				m := NewAppModel(cx, newMockVaultService(state.StatusUnlocked), PlatformHooks{})
+				return detailContent(cx, m, c)
+			}, nsgotest.Size(820, 900))
+			app.Find("text:https://" + host)
+		})
+	}
+}
 
 func TestIconDomain(t *testing.T) {
 	cases := map[string]string{

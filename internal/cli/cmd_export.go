@@ -125,6 +125,9 @@ func exportComplete(v *profile.Vault) error {
 		return fmt.Errorf("The export would be incomplete: %d item(s) GoVault cannot read (%s). Export them with another Bitwarden client.", n, strings.Join(v.Unreadable, ", "))
 	}
 	for _, c := range exported(v) {
+		if c.UnknownBlobFields {
+			return state.ErrSealedField
+		}
 		if c.Login == nil {
 			continue
 		}
@@ -275,7 +278,7 @@ func exportCSV(v *profile.Vault) []byte {
 }
 
 // accountItemOrder is the key order of bw's account-key export items.
-var accountItemOrder = []string{"name", "notes", "key", "fields", "login", "secureNote", "card", "identity", "sshKey", "bankAccount", "driversLicense", "passport", "passwordHistory", "creationDate", "revisionDate", "deletedDate", "archivedDate"}
+var accountItemOrder = []string{"name", "notes", "key", "data", "encryptedByKeyId", "encryptedFor", "fields", "login", "secureNote", "card", "identity", "sshKey", "bankAccount", "driversLicense", "passport", "passwordHistory", "creationDate", "revisionDate", "deletedDate", "archivedDate"}
 
 // exportAccount writes the encrypted items and folders as the server keeps
 // them, readable only with this account's key.
@@ -306,6 +309,9 @@ func (a *app) exportAccount(v *profile.Vault) ([]byte, error) {
 		o := obj{}.set("type", int(c.Type)).set("favorite", c.Favorite).set("reprompt", c.Reprompt).set("id", c.ID).
 			set("collectionIds", nil).set("organizationId", nil).set("folderId", nullable(c.FolderID))
 		for _, k := range accountItemOrder {
+			if !c.HasSealedData() && (k == "data" || k == "encryptedFor" || k == "encryptedByKeyId") {
+				continue
+			}
 			if val, ok := m[k]; ok && string(val) != "null" {
 				o = o.set(k, val)
 			}

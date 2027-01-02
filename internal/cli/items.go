@@ -159,6 +159,12 @@ func loginJSON(l *state.Login, hide bool) obj {
 	} else {
 		o = o.opt("password", l.Password).opt("totp", l.TOTP)
 	}
+	if l.AutofillOnPageLoad != nil {
+		o = o.set("autofillOnPageLoad", *l.AutofillOnPageLoad)
+	}
+	if l.HTTPAuthenticationEnabled {
+		o = o.set("httpAuthenticationEnabled", true)
+	}
 	return o.set("passwordRevisionDate", jsTimePtr(l.PasswordRevisionDate))
 }
 

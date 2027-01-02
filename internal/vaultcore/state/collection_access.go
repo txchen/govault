@@ -143,6 +143,9 @@ func (c *Cipher) hasCipherBody() bool {
 }
 
 func (c *Cipher) checkShare() error {
+	if c.UnknownBlobFields {
+		return ErrSealedField
+	}
 	if c.Key != nil && *c.Key != "" {
 		for _, a := range c.Attachments {
 			if a.Key == nil || *a.Key == "" {

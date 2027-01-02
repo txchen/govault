@@ -1,6 +1,8 @@
 package state
 
 import (
+	"crypto/sha256"
+	"encoding/base64"
 	"encoding/json"
 	"maps"
 	"slices"
@@ -12,34 +14,18 @@ import (
 )
 
 func decryptCipher(enc *api.EncryptedCipher, userKey *crypto.SymmetricKey) (*Cipher, error) {
-	if len(enc.Data) > 0 && enc.Name == "" {
+	blob, err := parseBlob(enc.Data)
+	if err != nil || blob == nil && len(enc.Data) > 0 && string(enc.Data) != "null" && enc.Name == "" {
 		return nil, ErrUnsupportedCipherFormat
 	}
-
 	activeKey := userKey
 	if enc.Key != nil && *enc.Key != "" {
-		rawKey, err := decryptBytesFromString(*enc.Key, userKey)
+		activeKey, err = crypto.UnwrapKey(*enc.Key, userKey)
 		if err != nil {
 			return nil, err
 		}
-		cipherKey, err := crypto.SymmetricKeyFromBytes(rawKey)
-		crypto.ZeroBytes(rawKey)
-		if err != nil {
-			return nil, err
-		}
-		defer cipherKey.Zero()
-		activeKey = cipherKey
+		defer activeKey.Zero()
 	}
-
-	name, err := decryptRequired(enc.Name, activeKey)
-	if err != nil {
-		return nil, err
-	}
-	notes, err := decryptOptional(enc.Notes, activeKey)
-	if err != nil {
-		return nil, err
-	}
-
 	c := &Cipher{
 		ID:               enc.ID,
 		Type:             enc.Type,
@@ -48,8 +34,6 @@ func decryptCipher(enc *api.EncryptedCipher, userKey *crypto.SymmetricKey) (*Cip
 		Favorite:         enc.Favorite,
 		Reprompt:         enc.Reprompt,
 		Key:              cloneStringPtr(enc.Key),
-		Name:             name,
-		Notes:            notes,
 		RevisionDate:     cloneTimePtr(enc.RevisionDate),
 		CreationDate:     cloneTimePtr(enc.CreationDate),
 		DeletedDate:      cloneTimePtr(enc.DeletedDate),
@@ -64,59 +48,94 @@ func decryptCipher(enc *api.EncryptedCipher, userKey *crypto.SymmetricKey) (*Cip
 		SealedKeyID:      sealedKeyID(activeKey),
 	}
 
-	if err := decryptRecord(c, enc, activeKey); err != nil {
-		c.ReadOnly = true
-		return c, err
-	}
-	if enc.Login != nil {
-		login, err := decryptLogin(enc.Login, activeKey)
+	if blob != nil {
+		if activeKey == userKey {
+			return nil, ErrUnsupportedCipherFormat
+		}
+		root, err := blob.open(activeKey)
 		if err != nil {
 			return nil, err
 		}
-		c.Login = login
-	}
-	if enc.SecureNote != nil {
-		c.SecureNote = &SecureNote{Type: enc.SecureNote.Type, Extra: cloneExtra(enc.SecureNote.Extra), Shape: cloneShape(enc.SecureNote.Shape)}
-	}
-	if enc.Card != nil {
-		card, err := decryptCard(enc.Card, activeKey)
+		if err := new(blobCodec).apply(root, c); err != nil {
+			return nil, err
+		}
+	} else {
+		if userKey.IsXAES() && enc.Name == "" {
+			return nil, ErrUnsupportedCipherFormat
+		}
+		c.Name, err = decryptRequired(enc.Name, activeKey)
 		if err != nil {
 			return nil, err
 		}
-		c.Card = card
-	}
-	if enc.Identity != nil {
-		ident, err := decryptIdentity(enc.Identity, activeKey)
+		c.Notes, err = decryptOptional(enc.Notes, activeKey)
 		if err != nil {
 			return nil, err
 		}
-		c.Identity = ident
-	}
-	if enc.SSHKey != nil {
-		key, err := decryptSSHKey(enc.SSHKey, activeKey)
-		if err != nil {
-			return nil, err
+		if err := decryptRecord(c, enc, activeKey); err != nil {
+			c.ReadOnly = true
+			return c, err
 		}
-		c.SSHKey = key
-	}
-	if len(enc.Fields) > 0 {
-		c.Fields = make([]CustomField, len(enc.Fields))
-		for i, f := range enc.Fields {
-			fn, err := decryptOptional(f.Name, activeKey)
+		if enc.Login != nil {
+			login, err := decryptLogin(enc.Login, activeKey)
 			if err != nil {
 				return nil, err
 			}
-			fv, err := decryptOptional(f.Value, activeKey)
+			// Only personal V2 field ciphers require checksums. A supplied
+			// checksum must always authenticate, including on historical V1 rows.
+			requireChecksum := userKey.IsXAES() && sameOrg(enc.OrganizationID, nil)
+			login.URIs = slices.DeleteFunc(login.URIs, func(u LoginURI) bool {
+				if u.Checksum == nil {
+					return requireChecksum
+				}
+				sum := sha256.Sum256([]byte(u.URI))
+				v, err := crypto.DecryptString(*u.Checksum, activeKey)
+				return err != nil || v != base64.StdEncoding.EncodeToString(sum[:])
+			})
+			c.Login = login
+		}
+		if enc.SecureNote != nil {
+			c.SecureNote = &SecureNote{Type: enc.SecureNote.Type, Extra: cloneExtra(enc.SecureNote.Extra), Shape: cloneShape(enc.SecureNote.Shape)}
+		}
+		if enc.Card != nil {
+			card, err := decryptCard(enc.Card, activeKey)
 			if err != nil {
 				return nil, err
 			}
-			c.Fields[i] = CustomField{
-				Name:     fn,
-				Value:    fv,
-				Type:     f.Type,
-				LinkedID: cloneIntPtr(f.LinkedID),
-				Extra:    cloneExtra(f.Extra),
-				Shape:    cloneShape(f.Shape),
+			c.Card = card
+		}
+		if enc.Identity != nil {
+			ident, err := decryptIdentity(enc.Identity, activeKey)
+			if err != nil {
+				return nil, err
+			}
+			c.Identity = ident
+		}
+		if enc.SSHKey != nil {
+			key, err := decryptSSHKey(enc.SSHKey, activeKey)
+			if err != nil {
+				return nil, err
+			}
+			c.SSHKey = key
+		}
+		if len(enc.Fields) > 0 {
+			c.Fields = make([]CustomField, len(enc.Fields))
+			for i, f := range enc.Fields {
+				fn, err := decryptOptional(f.Name, activeKey)
+				if err != nil {
+					return nil, err
+				}
+				fv, err := decryptOptional(f.Value, activeKey)
+				if err != nil {
+					return nil, err
+				}
+				c.Fields[i] = CustomField{
+					Name:     fn,
+					Value:    fv,
+					Type:     f.Type,
+					LinkedID: cloneIntPtr(f.LinkedID),
+					Extra:    cloneExtra(f.Extra),
+					Shape:    cloneShape(f.Shape),
+				}
 			}
 		}
 	}
@@ -138,7 +157,7 @@ func decryptCipher(enc *api.EncryptedCipher, userKey *crypto.SymmetricKey) (*Cip
 			}
 		}
 	}
-	if len(enc.PasswordHistory) > 0 {
+	if blob == nil && len(enc.PasswordHistory) > 0 {
 		c.PasswordHistory = make([]PasswordHistoryEntry, len(enc.PasswordHistory))
 		for i, h := range enc.PasswordHistory {
 			pw, err := decryptRequired(h.Password, activeKey)
@@ -211,14 +230,10 @@ func encryptCipherPayload(c *Cipher, userKey *crypto.SymmetricKey) (*api.CipherP
 	if !c.ValidRecordBody() {
 		return nil, ErrInvalidCipherBody
 	}
+	blob := userKey.IsXAES() && sameOrg(c.OrganizationID, nil)
 	activeKey := userKey
-	if c.Key != nil && *c.Key != "" {
-		rawKey, err := decryptBytesFromString(*c.Key, userKey)
-		if err != nil {
-			return nil, err
-		}
-		cipherKey, err := crypto.SymmetricKeyFromBytes(rawKey)
-		crypto.ZeroBytes(rawKey)
+	if (!blob || c.ID != "") && c.Key != nil && *c.Key != "" {
+		cipherKey, err := crypto.UnwrapKey(*c.Key, userKey)
 		if err != nil {
 			return nil, err
 		}
@@ -226,6 +241,12 @@ func encryptCipherPayload(c *Cipher, userKey *crypto.SymmetricKey) (*api.CipherP
 		activeKey = cipherKey
 	}
 
+	if blob {
+		return encryptBlob(c, userKey, activeKey)
+	}
+	if c.UnknownBlobFields {
+		return nil, ErrSealedField
+	}
 	return encryptCipherFields(c, activeKey)
 }
 
@@ -398,6 +419,12 @@ func decryptLogin(enc *api.EncryptedLogin, key *crypto.SymmetricKey) (*Login, er
 		Extra:                cloneExtra(enc.Extra),
 		Shape:                cloneShape(enc.Shape),
 	}
+	if v := l.Extra["autofillOnPageLoad"]; v != nil {
+		_ = json.Unmarshal(v, &l.AutofillOnPageLoad)
+	}
+	if v := l.Extra["httpAuthenticationEnabled"]; v != nil {
+		_ = json.Unmarshal(v, &l.HTTPAuthenticationEnabled)
+	}
 	// Vaultwarden mirrors uris[0].uri in the legacy login.uri field.
 	if len(enc.URIs) > 0 && enc.URIs[0].URI != nil {
 		var mirror string
@@ -503,6 +530,18 @@ func encryptLogin(l *Login, key *crypto.SymmetricKey, sl *sealer) (*api.Encrypte
 		PasswordRevisionDate: cloneTimePtr(l.PasswordRevisionDate),
 		Extra:                sl.keep(l.Extra),
 		Shape:                cloneShape(l.Shape),
+	}
+	writeHTTP := l.HTTPAuthenticationEnabled || string(l.Extra["httpAuthenticationEnabled"]) == "true"
+	if l.AutofillOnPageLoad != nil || writeHTTP {
+		if out.Extra == nil {
+			out.Extra = map[string]json.RawMessage{}
+		}
+		if l.AutofillOnPageLoad != nil {
+			out.Extra["autofillOnPageLoad"], _ = json.Marshal(*l.AutofillOnPageLoad)
+		}
+		if writeHTTP {
+			out.Extra["httpAuthenticationEnabled"], _ = json.Marshal(l.HTTPAuthenticationEnabled)
+		}
 	}
 	for _, f := range l.Fido2Credentials {
 		switch {
@@ -697,6 +736,9 @@ func cloneCipher(c *Cipher) *Cipher {
 	cp.CollectionIDs = append([]string(nil), c.CollectionIDs...)
 	if c.Login != nil {
 		l := *c.Login
+		if l.AutofillOnPageLoad != nil {
+			l.AutofillOnPageLoad = new(*l.AutofillOnPageLoad)
+		}
 		l.PasswordRevisionDate = cloneTimePtr(c.Login.PasswordRevisionDate)
 		l.Extra = cloneExtra(c.Login.Extra)
 		l.Shape = cloneShape(c.Login.Shape)

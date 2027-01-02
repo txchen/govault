@@ -17,8 +17,10 @@ var (
 )
 
 type APIError struct {
-	StatusCode int
-	Message    string
+	// FactorRejected is set only by the token endpoint for an attempted factor.
+	FactorRejected bool
+	StatusCode     int
+	Message        string
 	// Code is the OAuth error code of an identity error, such as
 	// "invalid_client".
 	Code string

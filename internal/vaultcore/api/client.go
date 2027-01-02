@@ -215,14 +215,42 @@ func setTwoFactor(form url.Values, tf *TwoFactorLogin) {
 	}
 }
 
+func isFactorRejection(provider, message string) bool {
+	msg := strings.ToLower(strings.TrimSpace(message))
+	// Vaultwarden also uses generic token language for email OTPs. Do
+	// not mistake an expired SSO grant for a rejected authenticator code.
+	if provider == strconv.Itoa(int(TwoFactorEmail)) {
+		switch strings.TrimSuffix(msg, ".") {
+		case "token is invalid or has expired", "email token not initiated", "maximum attempts exceeded. please request a new email token":
+			return true
+		}
+	}
+	for _, term := range []string{"totp", "yubikey", "two-factor", "two factor", "two-step", "verification code", "authenticator code"} {
+		if strings.Contains(msg, term) {
+			return true
+		}
+	}
+	return false
+}
+
 func (c *Client) postToken(ctx context.Context, form url.Values, headers map[string]string) (*TokenResponse, error) {
 	raw, err := c.do(ctx, http.MethodPost, "/identity/connect/token", "application/x-www-form-urlencoded", "", headers, []byte(form.Encode()))
 	if err != nil {
+		var rejection *APIError
+		if !Accepted(err) && form.Get("twoFactorToken") != "" && errors.As(err, &rejection) && rejection.StatusCode == http.StatusBadRequest {
+			rejection.FactorRejected = isFactorRejection(form.Get("twoFactorProvider"), rejection.Message)
+		}
 		return nil, err
+	}
+	if !validMetadata(raw) {
+		return nil, AfterToken(ResponseStage, ErrInvalidAccessToken)
 	}
 	var resp TokenResponse
 	if err := json.Unmarshal(raw, &resp); err != nil {
-		return nil, err
+		return nil, AfterToken(ResponseStage, err)
+	}
+	if strings.TrimSpace(resp.AccessToken) == "" {
+		return nil, AfterToken(ResponseStage, ErrInvalidAccessToken)
 	}
 	return &resp, nil
 }
@@ -508,8 +536,19 @@ func (c *Client) do(
 	}
 	defer resp.Body.Close()
 
-	raw, err := io.ReadAll(resp.Body)
+	var reader io.Reader = resp.Body
+	const tokenLimit = 1 << 20
+	if path == "/identity/connect/token" {
+		reader = io.LimitReader(reader, tokenLimit+1)
+	}
+	raw, err := io.ReadAll(reader)
+	if path == "/identity/connect/token" && len(raw) > tokenLimit {
+		err = ErrInvalidAccessToken
+	}
 	if err != nil {
+		if path == "/identity/connect/token" && resp.StatusCode/100 == 2 {
+			return nil, AfterToken(ResponseStage, err)
+		}
 		return nil, err
 	}
 	if resp.StatusCode >= 200 && resp.StatusCode < 300 {

@@ -5,6 +5,7 @@ go 1.27.5
 require (
 	github.com/coder/websocket v1.8.15
 	github.com/ebitengine/purego v0.11.3
+	github.com/fxamacker/cbor/v2 v2.9.0
 	github.com/godbus/dbus/v5 v5.2.4
 	github.com/nsgo-dev/nsgo v0.7.0
 	github.com/vmihailenco/msgpack/v5 v5.4.1
@@ -33,6 +34,7 @@ require (
 	github.com/sergi/go-diff v1.4.5 // indirect
 	github.com/stretchr/testify v1.12.1 // indirect
 	github.com/vmihailenco/tagparser/v2 v2.0.0 // indirect
+	github.com/x448/float16 v0.8.4 // indirect
 	github.com/yosida95/uritemplate/v3 v3.0.2 // indirect
 	github.com/yuin/goldmark v1.8.7 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect

@@ -9,12 +9,26 @@ import (
 	"encoding/binary"
 	"encoding/hex"
 	"errors"
+	"github.com/txchen/govault/internal/vaultcore/crypto"
 )
 
 const helloHeaderSize = 53
 const helloNonceOffset = helloHeaderSize + 256
 const helloPayloadOffset = helloNonceOffset + 12
 const helloEnvelopeSize = helloPayloadOffset + 64 + 16
+
+const maxHelloEnvelope = helloPayloadOffset + crypto.MaxSerializedKey + 16
+
+func validHelloEnvelope(e []byte) bool {
+	return len(e) == helloEnvelopeSize && e[4] == 3 || len(e) > helloEnvelopeSize && len(e) <= maxHelloEnvelope && e[4] == 4
+}
+
+func helloAD(e []byte) []byte {
+	if e[4] == 3 {
+		return e[:helloNonceOffset]
+	}
+	return binary.BigEndian.AppendUint32(e[:helloNonceOffset:helloNonceOffset], uint32(len(e)))
+}
 
 type helloAccount [sha256.Size]byte
 
@@ -51,7 +65,7 @@ func (a helloAccount) keyName(e []byte) (string, error) {
 	if len(e) < helloHeaderSize || string(e[:4]) != "GVWH" || !bytes.Equal(e[5:37], a[:]) {
 		return "", errors.New("invalid Windows Hello enrollment")
 	}
-	if e[4] == 3 && len(e) == helloEnvelopeSize {
+	if validHelloEnvelope(e) {
 		return hex.EncodeToString(a[:8]) + "-" + hex.EncodeToString(e[37:45]), nil
 	}
 	if (e[4] != 1 && e[4] != 2) || len(e) != helloNonceOffset {
@@ -63,7 +77,7 @@ func (a helloAccount) keyName(e []byte) (string, error) {
 var errHelloUnwrap = errors.New("Windows Hello unwrap failed")
 
 func sealHello(e, kek, raw []byte) error {
-	if len(e) != helloEnvelopeSize || len(kek) != 32 || len(raw) != 64 {
+	if !validHelloEnvelope(e) || len(kek) != 32 || len(raw) != len(e)-helloPayloadOffset-16 {
 		return errors.New("invalid Windows Hello seal input")
 	}
 	block, err := aes.NewCipher(kek)
@@ -78,11 +92,11 @@ func sealHello(e, kek, raw []byte) error {
 	if _, err = rand.Read(nonce); err != nil {
 		return err
 	}
-	g.Seal(e[helloPayloadOffset:helloPayloadOffset], nonce, raw, e[:helloNonceOffset])
+	g.Seal(e[helloPayloadOffset:helloPayloadOffset], nonce, raw, helloAD(e))
 	return nil
 }
 func openHello(e, kek []byte) ([]byte, error) {
-	if len(e) != helloEnvelopeSize || len(kek) != 32 {
+	if !validHelloEnvelope(e) || len(kek) != 32 {
 		return nil, errHelloUnwrap
 	}
 	block, err := aes.NewCipher(kek)
@@ -93,7 +107,7 @@ func openHello(e, kek []byte) ([]byte, error) {
 	if err != nil {
 		return nil, errHelloUnwrap
 	}
-	raw, err := g.Open(nil, e[helloNonceOffset:helloPayloadOffset], e[helloPayloadOffset:], e[:helloNonceOffset])
+	raw, err := g.Open(nil, e[helloNonceOffset:helloPayloadOffset], e[helloPayloadOffset:], helloAD(e))
 	if err != nil {
 		return nil, errHelloUnwrap
 	}

@@ -4,6 +4,7 @@ import (
 	"crypto/aes"
 	"crypto/sha256"
 	"encoding/base64"
+	"errors"
 	"fmt"
 	"strconv"
 	"strings"
@@ -19,6 +20,7 @@ const (
 
 	EncRsa2048OaepSha256HmacSha256B64 EncType = 5
 	EncRsa2048OaepSha1HmacSha256B64   EncType = 6
+	EncCOSE                           EncType = 7
 )
 
 type EncString struct {
@@ -26,6 +28,7 @@ type EncString struct {
 	IV   []byte
 	CT   []byte
 	MAC  []byte
+	COSE []byte
 }
 
 func ParseEncString(s string) (*EncString, error) {
@@ -41,6 +44,18 @@ func ParseEncString(s string) (*EncString, error) {
 	encType := EncType(typeNum)
 
 	switch encType {
+	case EncCOSE:
+		if typeStr != "7" || len(body) > 1<<20 {
+			return nil, ErrInvalidEncString
+		}
+		b, err := base64.StdEncoding.Strict().DecodeString(body)
+		if err != nil {
+			return nil, ErrInvalidEncString
+		}
+		if _, err := parseEncrypt0(b); err != nil {
+			return nil, err
+		}
+		return &EncString{Type: encType, COSE: b}, nil
 	case EncAesCbc256B64:
 		parts := strings.Split(body, "|")
 		if len(parts) != 2 || parts[0] == "" || parts[1] == "" {
@@ -112,6 +127,8 @@ func (e *EncString) String() string {
 		return ""
 	}
 	switch e.Type {
+	case EncCOSE:
+		return "7." + base64.StdEncoding.EncodeToString(e.COSE)
 	case EncAesCbc256B64:
 		return strconv.Itoa(int(e.Type)) + "." +
 			base64.StdEncoding.EncodeToString(e.IV) + "|" +
@@ -155,7 +172,8 @@ const encAesCbc128HmacSha256B64 EncType = 1
 // ClassifyEncString tells whether s is an EncString. For every type
 // ParseEncString knows, s is an EncString exactly when ParseEncString
 // accepts it; type 1 uses the same structure as type 2. Any other numeric
-// type with a base64 body is MaybeEncString.
+// type with a base64 body, or a COSE envelope with an unsupported
+// algorithm, is MaybeEncString.
 func ClassifyEncString(s string) EncStringKind {
 	typeStr, body, ok := strings.Cut(s, ".")
 	if !ok || typeStr == "" || len(typeStr) > 3 {
@@ -168,6 +186,13 @@ func ClassifyEncString(s string) EncStringKind {
 	}
 	t, _ := strconv.Atoi(typeStr)
 	switch EncType(t) {
+	case EncCOSE:
+		if _, err := ParseEncString(s); err == nil {
+			return IsEncString
+		} else if errors.Is(err, ErrUnsupportedFormat) {
+			return MaybeEncString
+		}
+		return NotEncString
 	case EncAesCbc256B64, EncAesCbc256HmacSha256B64, EncRsa2048OaepSha256B64, EncRsa2048OaepSha1B64,
 		EncRsa2048OaepSha256HmacSha256B64, EncRsa2048OaepSha1HmacSha256B64:
 		if _, err := ParseEncString(s); err == nil {

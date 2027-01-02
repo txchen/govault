@@ -7,9 +7,13 @@ import (
 	"crypto/rand"
 	"crypto/sha256"
 	"fmt"
+	"unicode/utf8"
 )
 
 func EncryptBytes(plaintext []byte, key *SymmetricKey) (*EncString, error) {
+	if key.IsXAES() {
+		return sealCOSE(plaintext, key, uint64(42))
+	}
 	iv := make([]byte, aes.BlockSize)
 	if _, err := rand.Read(iv); err != nil {
 		return nil, err
@@ -18,7 +22,7 @@ func EncryptBytes(plaintext []byte, key *SymmetricKey) (*EncString, error) {
 }
 
 func EncryptBytesWithIV(plaintext, iv []byte, key *SymmetricKey) (*EncString, error) {
-	if key == nil {
+	if !key.isLegacy() {
 		return nil, ErrInvalidKeyLength
 	}
 	if len(iv) != aes.BlockSize {
@@ -51,6 +55,18 @@ func EncryptBytesWithIV(plaintext, iv []byte, key *SymmetricKey) (*EncString, er
 func EncryptString(plaintext string, key *SymmetricKey) (string, error) {
 	pt := []byte(plaintext)
 	defer ZeroBytes(pt)
+	if key.IsXAES() {
+		if !utf8.Valid(pt) {
+			return "", ErrInvalidEncString
+		}
+		padded := pkcs7Pad(pt, 32)
+		defer clear(padded)
+		enc, err := sealCOSE(padded, key, textContent)
+		if err != nil {
+			return "", err
+		}
+		return enc.String(), nil
+	}
 	enc, err := EncryptBytes(pt, key)
 	if err != nil {
 		return "", err
@@ -62,7 +78,10 @@ func DecryptBytes(enc *EncString, key *SymmetricKey) ([]byte, error) {
 	if enc == nil {
 		return nil, ErrInvalidEncString
 	}
-	if key == nil {
+	if enc.Type == EncCOSE {
+		return openCOSE(enc.COSE, key, uint64(42))
+	}
+	if !key.isLegacy() {
 		return nil, ErrInvalidKeyLength
 	}
 	if enc.Type != EncAesCbc256HmacSha256B64 {
@@ -91,6 +110,18 @@ func DecryptString(encStr string, key *SymmetricKey) (string, error) {
 	enc, err := ParseEncString(encStr)
 	if err != nil {
 		return "", err
+	}
+	if enc.Type == EncCOSE {
+		raw, err := openCOSE(enc.COSE, key, textContent)
+		if err != nil {
+			return "", err
+		}
+		defer clear(raw)
+		pt, err := pkcs7Unpad(raw, 32)
+		if err != nil || !utf8.Valid(pt) {
+			return "", ErrInvalidPadding
+		}
+		return string(pt), nil
 	}
 	pt, err := DecryptBytes(enc, key)
 	if err != nil {
@@ -134,6 +165,9 @@ func DecryptUserKey(protectedKey string, masterKey [32]byte) (*SymmetricKey, err
 			return nil, err
 		}
 		defer ZeroBytes(raw)
+		if len(raw) != 64 {
+			return nil, ErrInvalidKeyLength
+		}
 		return SymmetricKeyFromBytes(raw)
 
 	default:

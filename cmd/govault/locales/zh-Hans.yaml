@@ -786,6 +786,10 @@ windowMenu: 窗口
 errorTwoFactorRequired: 此账户需要两步登录。
 errorUnauthorized: 电子邮箱或主密码无效。
 errorOffline: 无法连接服务器，请检查网络连接和服务器 URL。
+errorEncryptionFormat: GoVault 无法打开此加密格式。请更新 GoVault 或使用 Bitwarden 网页密码库。
+errorAccountSecurity: 无法验证密码库的安全信息。请重新登录或在网页密码库中检查账户。
+errorLoginLoad: 登录成功，但无法加载密码库。请检查网络连接，使用新验证码重新登录。
+errorLoginStorage: 登录成功，但无法保存账户。请检查本地存储空间和权限，然后重新登录。
 errorRedirect: 服务器重定向到了其他地址，GoVault 不会跟随重定向。
 errorNotFound: 服务器找不到此项目。请同步后重试。
 errorRevisionConflict: 此项目已在其他设备上更改。请同步后重试。

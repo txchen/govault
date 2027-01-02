@@ -786,6 +786,10 @@ windowMenu: ウインドウ
 errorTwoFactorRequired: このアカウントは2段階認証が必要です。
 errorUnauthorized: メールアドレスまたはマスターパスワードが無効です。
 errorOffline: サーバーに接続できません。接続とサーバー URL を確認してください。
+errorEncryptionFormat: この暗号化形式には対応していません。GoVault を更新するか、Bitwarden の Web 保管庫を使用してください。
+errorAccountSecurity: 保管庫のセキュリティ情報を検証できませんでした。再度ログインするか、Web 保管庫でアカウントを確認してください。
+errorLoginLoad: ログインに成功しましたが、保管庫を読み込めませんでした。接続を確認し、新しいコードで再度ログインしてください。
+errorLoginStorage: ログインに成功しましたが、アカウントを保存できませんでした。空き容量とアクセス権限を確認し、再度ログインしてください。
 errorRedirect: サーバーが別のアドレスにリダイレクトしました。GoVault はリダイレクトを追従しません。
 errorNotFound: サーバー上でこのアイテムが見つかりませんでした。同期してからやり直してください。
 errorRevisionConflict: このアイテムは別のデバイスで変更されました。同期してからやり直してください。

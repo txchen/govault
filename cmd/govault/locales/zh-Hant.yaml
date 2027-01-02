@@ -786,6 +786,10 @@ windowMenu: 視窗
 errorTwoFactorRequired: 此帳戶需要兩步驟登入。
 errorUnauthorized: 電子郵件或主密碼無效。
 errorOffline: 無法連線至伺服器，請檢查網路連線與伺服器 URL。
+errorEncryptionFormat: GoVault 無法開啟此加密格式。請更新 GoVault 或使用 Bitwarden 網頁版密碼庫。
+errorAccountSecurity: 無法驗證密碼庫的安全資訊。請重新登入或在網頁版密碼庫中檢查帳號。
+errorLoginLoad: 登入成功，但無法載入密碼庫。請檢查網路連線，使用新驗證碼重新登入。
+errorLoginStorage: 登入成功，但無法儲存帳號。請檢查本機儲存空間和權限，然後重新登入。
 errorRedirect: 伺服器重新導向至其他位址，GoVault 不會跟隨重新導向。
 errorNotFound: 伺服器找不到此項目。請同步後重試。
 errorRevisionConflict: 此項目已在其他裝置上變更。請同步後重試。

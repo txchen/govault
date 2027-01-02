@@ -12,7 +12,7 @@ import (
 	"github.com/txchen/govault/internal/vaultcore/store"
 )
 
-func (s *Service) Login(ctx context.Context, req LoginRequest) error {
+func (s *Service) Login(ctx context.Context, req LoginRequest) (result error) {
 	gen := s.attemptFrom(ctx)
 	serverURL, email := req.ServerURL, req.Email
 	// Sign In Again goes only to the server this account last signed in to,
@@ -49,107 +49,82 @@ func (s *Service) Login(ctx context.Context, req LoginRequest) error {
 		return err
 	}
 
-	userKey, err := crypto.DecryptUserKey(tok.Key, masterKey)
-	if err != nil {
-		return err
+	stage := api.SyncStage
+	defer func() { result = api.AfterToken(stage, result) }()
+	if tok.ForcePasswordReset {
+		return api.AfterToken(api.MetadataStage, ErrSSOForcePasswordReset)
 	}
-
-	// The revision is read before the vault, so a change made in between
-	// makes the snapshot look older, never newer, than it is.
 	revDate, _ := client.RevisionDate(ctx, tok.AccessToken)
-	syncResp, rawSync, err := client.Sync(ctx, tok.AccessToken)
+	resp, raw, err := client.Sync(ctx, tok.AccessToken)
 	if err != nil {
-		userKey.Zero()
 		return err
 	}
-
-	data, err := decryptSyncResponse(syncResp, userKey)
+	stage = api.IdentityStage
+	accountID := resp.Profile.ID
+	if accountID == "" {
+		accountID = crypto.NormalizeEmail(email)
+	}
+	if want := req.SameAccount; want != nil && (want.ID != accountID || serverOrigin(want.ServerURL) != serverOrigin(serverURL)) {
+		return ErrDifferentAccount
+	}
+	if resp.Profile.Email != "" && crypto.NormalizeEmail(resp.Profile.Email) != crypto.NormalizeEmail(email) {
+		return ErrDifferentAccount
+	}
+	if strings.Count(tok.AccessToken, ".") == 2 {
+		sub, err := api.TokenSubject(tok.AccessToken)
+		if err != nil || sub != accountID {
+			return ErrDifferentAccount
+		}
+	}
+	stage = api.MetadataStage
+	snap := &store.Snapshot{
+		SchemaVersion: store.CurrentSchemaVersion, AccountID: accountID,
+		ServerURL: strings.TrimRight(strings.TrimSpace(serverURL), "/"), Email: crypto.NormalizeEmail(email),
+		KDF: kdfCfg, RevisionDate: revDate, LastSyncAt: time.Now().UTC(), RawSyncJSON: raw,
+	}
+	if err := ResolveUnlock(snap, resp, tok); err != nil {
+		return err
+	}
+	if snap.KDF != kdfCfg || snap.EffectiveKDFSalt() != snap.Email {
+		clear(masterKey[:])
+		masterKey, err = crypto.DeriveKeyFromPassword(req.MasterPassword, snap.EffectiveKDFSalt(), snap.KDF)
+		if err != nil {
+			return err
+		}
+	}
+	stage = api.UnwrapStage
+	userKey, err := crypto.DecryptUserKey(snap.ProtectedKey, masterKey)
+	if err != nil {
+		return err
+	}
+	stage = api.AccountStage
+	data, err := decryptSyncResponse(resp, userKey)
 	if err != nil {
 		userKey.Zero()
+		if !errors.Is(err, crypto.ErrAccountState) && !errors.Is(err, crypto.ErrUnsupportedFormat) {
+			stage = api.DecryptStage
+		}
 		return err
 	}
 	committed := false
 	defer func() {
 		if !committed {
 			data.zero()
+			userKey.Zero()
 		}
 	}()
-
-	accountID := syncResp.Profile.ID
-	if accountID == "" {
-		accountID = crypto.NormalizeEmail(email)
-	}
-	if want := req.SameAccount; want != nil && (want.ID != accountID || serverOrigin(want.ServerURL) != serverOrigin(serverURL)) {
-		userKey.Zero()
-		return ErrDifferentAccount
-	}
-	snap := &store.Snapshot{
-		SchemaVersion: store.CurrentSchemaVersion,
-		AccountID:     accountID,
-		ServerURL:     strings.TrimRight(strings.TrimSpace(serverURL), "/"),
-		Email:         crypto.NormalizeEmail(email),
-		KDF:           kdfCfg,
-		ProtectedKey:  tok.Key,
-		RevisionDate:  revDate,
-		LastSyncAt:    time.Now().UTC(),
-		RawSyncJSON:   rawSync,
-	}
+	stage = api.PersistStage
 	if err := s.waitForLogoutCleanup(ctx, gen); err != nil {
-		userKey.Zero()
 		return err
 	}
-	if err := s.saveLoginSnapshot(snap, gen); err != nil {
-		userKey.Zero()
+	if err := ctx.Err(); err != nil {
 		return err
 	}
-	if s.cfg.Secrets != nil && tok.RefreshToken != "" {
-		// secretMu orders this write with logout's deletion: a logout that
-		// began first wins, and one that comes later deletes the token.
-		s.secretMu.Lock()
-		if s.attemptGen() != gen {
-			s.secretMu.Unlock()
-			userKey.Zero()
-			return ErrLocked
-		}
-		err := s.saveRefreshToken(accountID, snap.ServerURL, tok.RefreshToken)
-		if err == nil {
-			err = s.saveSignInRecord(accountID, snap.ServerURL)
-		}
-		s.secretMu.Unlock()
-		if err != nil {
-			userKey.Zero()
-			return err
-		}
+	if _, err = s.commitLoginDurable(gen, client, accountID, serverURL, email, snap, tok, userKey, data); err != nil {
+		return err
 	}
-	if s.cfg.Secrets != nil && tok.TwoFactorToken != "" {
-		_ = s.cfg.Secrets.Set(rememberKey, tok.TwoFactorToken)
-	}
-
-	s.mu.Lock()
-	if s.sessionGen != gen {
-		s.mu.Unlock()
-		userKey.Zero()
-		return ErrLocked
-	}
-	s.stopRealtimeLocked()
-	s.startSessionLocked()
-	if s.userKey != nil {
-		s.userKey.Zero()
-	}
-	s.accountID = accountID
-	s.snapshot = snap
-	s.apiClient = client
-	s.accessToken = tok.AccessToken
-	s.localOnly = false
-	s.credsUnsaved = false
-	s.userKey = userKey
-	s.applyDataLocked(data)
 	committed = true
-	s.status = StatusUnlocked
-	gen = s.sessionGen
-	s.mu.Unlock()
-
-	s.notifyStatus(StatusUnlocked, gen)
+	s.notifyStatus(StatusUnlocked, gen+1)
 	s.notifyUpdated()
 	return nil
 }
@@ -158,7 +133,7 @@ func (s *Service) Login(ctx context.Context, req LoginRequest) error {
 // signed-in session and saves the encrypted vault snapshot. Because SSO
 // does not supply the master password, the vault enters StatusLocked so
 // the caller can unlock it with UnlockWithPassword.
-func (s *Service) LoginSSO(ctx context.Context, req SSOLoginRequest) error {
+func (s *Service) LoginSSO(ctx context.Context, req SSOLoginRequest) (result error) {
 	gen := s.attemptFrom(ctx)
 	serverURL := req.ServerURL
 	if want := req.SameAccount; want != nil {
@@ -197,20 +172,25 @@ func (s *Service) LoginSSO(ctx context.Context, req SSOLoginRequest) error {
 		return err
 	}
 
+	stage := api.MetadataStage
+	defer func() { result = api.AfterToken(stage, result) }()
 	if err := checkSSODecryptionSupport(tok); err != nil {
 		return err
 	}
+	stage = api.IdentityStage
 	sub, err := api.TokenSubject(tok.AccessToken)
 	if err != nil {
 		return err
 	}
 
+	stage = api.SyncStage
 	revDate, _ := client.RevisionDate(ctx, tok.AccessToken)
 	syncResp, rawSync, err := client.Sync(ctx, tok.AccessToken)
 	if err != nil {
 		return err
 	}
 
+	stage = api.IdentityStage
 	if syncResp.Profile.ID != "" && syncResp.Profile.ID != sub {
 		return ErrDifferentAccount
 	}
@@ -229,38 +209,21 @@ func (s *Service) LoginSSO(ctx context.Context, req SSOLoginRequest) error {
 		return ErrDifferentAccount
 	}
 
-	protectedKey := tok.MasterPasswordProtectedKey()
-	if protectedKey == "" {
-		protectedKey = syncResp.Profile.Key
-	}
-	if protectedKey == "" {
-		return ErrSSOMasterPasswordRequired
-	}
-
-	kdfCfg := tok.MasterPasswordKDF()
-	if kdfCfg.Iterations == 0 {
-		kdfCfg = crypto.KDFConfig{Type: crypto.KDFType(syncResp.Profile.KDF), Iterations: uint32(syncResp.Profile.KDFIters)}
-		if syncResp.Profile.KDFMemory != nil {
-			kdfCfg.MemoryMB = uint32(*syncResp.Profile.KDFMemory)
-		}
-		if syncResp.Profile.KDFParallel != nil {
-			kdfCfg.Parallelism = uint32(*syncResp.Profile.KDFParallel)
-		}
-	}
-
+	stage = api.MetadataStage
 	snap := &store.Snapshot{
 		SchemaVersion: store.CurrentSchemaVersion,
 		AccountID:     accountID,
 		ServerURL:     strings.TrimRight(strings.TrimSpace(serverURL), "/"),
 		Email:         email,
-		KDFSalt:       tok.MasterPasswordSalt(),
-		KDF:           kdfCfg,
-		ProtectedKey:  protectedKey,
 		RevisionDate:  revDate,
 		LastSyncAt:    time.Now().UTC(),
 		RawSyncJSON:   rawSync,
 	}
 
+	if err := ResolveUnlock(snap, syncResp, tok); err != nil {
+		return err
+	}
+	stage = api.PersistStage
 	// Serialize durable writes with persistMu and secretMu so revocation or
 	// a failing secret store cannot leave a half-written account on disk.
 	if err := s.waitForLogoutCleanup(ctx, gen); err != nil {
@@ -282,6 +245,10 @@ func (s *Service) LoginSSO(ctx context.Context, req SSOLoginRequest) error {
 }
 
 func (s *Service) commitSSODurable(gen uint64, client *api.Client, accountID, serverURL, email string, snap *store.Snapshot, tok *api.TokenResponse) (LockStatus, error) {
+	return s.commitLoginDurable(gen, client, accountID, serverURL, email, snap, tok, nil, nil)
+}
+
+func (s *Service) commitLoginDurable(gen uint64, client *api.Client, accountID, serverURL, email string, snap *store.Snapshot, tok *api.TokenResponse, key *crypto.SymmetricKey, data *vaultData) (LockStatus, error) {
 	s.persistMu.Lock()
 	defer s.persistMu.Unlock()
 	s.secretMu.Lock()
@@ -306,7 +273,7 @@ func (s *Service) commitSSODurable(gen uint64, client *api.Client, accountID, se
 
 	var prevRefresh, prevSignIn string
 	var hadRefresh, hadSignIn bool
-	if s.cfg.Secrets != nil && tok.RefreshToken != "" {
+	if s.cfg.Secrets != nil {
 		var err error
 		if prevRefresh, hadRefresh, err = s.cfg.Secrets.Get(refreshTokenKeyPrefix + accountID); err != nil {
 			return StatusLoggedOut, err
@@ -316,7 +283,7 @@ func (s *Service) commitSSODurable(gen uint64, client *api.Client, accountID, se
 		}
 	}
 	restoreSecrets := func() error {
-		if s.cfg.Secrets == nil || tok.RefreshToken == "" {
+		if s.cfg.Secrets == nil {
 			return nil
 		}
 		var rErr, sErr error
@@ -333,6 +300,21 @@ func (s *Service) commitSSODurable(gen uint64, client *api.Client, accountID, se
 		return errors.Join(rErr, sErr)
 	}
 
+	// The trusted record, unlike the editable snapshot, can remember a
+	// verified minimum across locks and subsequent sign-ins (including SSO).
+	var previous signInRecord
+	if hadSignIn {
+		_ = json.Unmarshal([]byte(prevSignIn), &previous)
+	}
+	minimum := previous.MinimumVersion
+	if minimum > 2 {
+		return StatusLoggedOut, crypto.ErrUnsupportedFormat
+	}
+	if key.IsXAES() {
+		minimum = 2
+	} else if key != nil && minimum >= 2 {
+		return StatusLoggedOut, crypto.ErrAccountState
+	}
 	if hadPrevSnap && prevSnap.ProtectedKey != snap.ProtectedKey && s.cfg.Secrets != nil {
 		if err := s.cfg.Secrets.Delete(userKeyPrefix + accountID); err != nil {
 			return StatusLoggedOut, err
@@ -344,11 +326,13 @@ func (s *Service) commitSSODurable(gen uint64, client *api.Client, accountID, se
 	if err := s.cfg.Store.SaveSnapshot(snap); err != nil {
 		return StatusLoggedOut, err
 	}
-	if s.cfg.Secrets != nil && tok.RefreshToken != "" {
-		if err := s.saveRefreshToken(accountID, snap.ServerURL, tok.RefreshToken); err != nil {
-			return StatusLoggedOut, errors.Join(err, restoreSnap())
+	if s.cfg.Secrets != nil && (tok.RefreshToken != "" || minimum >= 2) {
+		if tok.RefreshToken != "" {
+			if err := s.saveRefreshToken(accountID, snap.ServerURL, tok.RefreshToken); err != nil {
+				return StatusLoggedOut, errors.Join(err, restoreSecrets(), restoreSnap())
+			}
 		}
-		if err := s.saveSignInRecord(accountID, snap.ServerURL); err != nil {
+		if err := s.saveSignInRecord(accountID, snap.ServerURL, minimum); err != nil {
 			return StatusLoggedOut, errors.Join(err, restoreSecrets(), restoreSnap())
 		}
 	}
@@ -360,7 +344,11 @@ func (s *Service) commitSSODurable(gen uint64, client *api.Client, accountID, se
 	}
 	prevStatus := s.status
 	s.stopRealtimeLocked()
-	s.endSessionLocked()
+	if key == nil {
+		s.endSessionLocked()
+	} else {
+		s.startSessionLocked()
+	}
 	if s.userKey != nil {
 		s.userKey.Zero()
 		s.userKey = nil
@@ -372,6 +360,12 @@ func (s *Service) commitSSODurable(gen uint64, client *api.Client, accountID, se
 	s.localOnly = false
 	s.credsUnsaved = false
 	s.status = StatusLocked
+	if key != nil {
+		s.status = StatusUnlocked
+		s.accessToken = tok.AccessToken
+		s.userKey = key
+		s.applyDataLocked(data)
+	}
 	s.mu.Unlock()
 
 	if s.cfg.Secrets != nil && tok.TwoFactorToken != "" && email != "" {
@@ -521,12 +515,13 @@ const signInRecordPrefix = "signin:"
 // signInRecord is where an account signed in, kept apart from its refresh
 // token so it survives token problems.
 type signInRecord struct {
-	ServerURL string `json:"server"`
-	AccountID string `json:"account"`
+	MinimumVersion int    `json:"minimumVersion,omitempty"`
+	ServerURL      string `json:"server"`
+	AccountID      string `json:"account"`
 }
 
-func (s *Service) saveSignInRecord(accountID, serverURL string) error {
-	raw, err := json.Marshal(signInRecord{ServerURL: serverURL, AccountID: accountID})
+func (s *Service) saveSignInRecord(accountID, serverURL string, minimum int) error {
+	raw, err := json.Marshal(signInRecord{ServerURL: serverURL, AccountID: accountID, MinimumVersion: minimum})
 	if err != nil {
 		return err
 	}

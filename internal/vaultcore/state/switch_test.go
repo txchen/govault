@@ -2,11 +2,13 @@ package state
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"os"
 	"path/filepath"
 	"testing"
 
+	"github.com/txchen/govault/internal/vaultcore/api"
 	"github.com/txchen/govault/internal/vaultcore/store"
 )
 
@@ -31,6 +33,15 @@ func TestService_SwitchAccountKeepsEveryVault(t *testing.T) {
 	other := *snap
 	other.KDFSalt = snap.EffectiveKDFSalt()
 	other.AccountID, other.Email = "acct-2", "bob@example.com"
+	var otherVault api.SyncResponse
+	if err := json.Unmarshal(other.RawSyncJSON, &otherVault); err != nil {
+		t.Fatal(err)
+	}
+	otherVault.Profile.ID, otherVault.Profile.Email = other.AccountID, other.Email
+	other.RawSyncJSON, err = json.Marshal(otherVault)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if err := fileStore.SaveSnapshot(&other); err != nil {
 		t.Fatalf("SaveSnapshot: %v", err)
 	}

@@ -54,6 +54,25 @@ func reopenTeamVault(t *testing.T, s *Service) {
 	}
 }
 
+func TestKeyedV1LoginURIsWithoutChecksums(t *testing.T) {
+	cases := map[string]string{fakeserver.ItemEmpty: "https://legacy-personal.test", shared: "https://legacy-team.test"}
+	s, _ := teamVault(t, func(srv *fakeserver.Server) {
+		for id, website := range cases {
+			srv.SetLegacyLoginURI(id, website)
+		}
+	})
+	for id, website := range cases {
+		c, err := s.GetCipher(id)
+		if err != nil || c.Key == nil || c.Login == nil || len(c.Login.URIs) != 1 || c.Login.URIs[0].URI != website || c.Login.URIs[0].Checksum != nil {
+			t.Fatal("missing keyed V1 website", err)
+		}
+		hits := s.Search(website, SearchFilter{})
+		if len(hits) != 1 || hits[0].ID != id || !slices.Equal(hits[0].URIs, []string{website}) {
+			t.Fatal("website missing from search or icon summary")
+		}
+	}
+}
+
 func TestOrganizationCreateAndKeylessShare(t *testing.T) {
 	s, srv := teamVault(t, nil)
 	ctx := t.Context()
@@ -158,6 +177,19 @@ func TestShareRewrapPreservesSealedData(t *testing.T) {
 	}
 	if cipherWrites(srv) != 1 {
 		t.Fatal("unexpected attachment mutation")
+	}
+}
+
+func TestCheckCollectionSourceBlocksUnknownBlobFields(t *testing.T) {
+	s, srv := teamVault(t, nil)
+	s.mu.Lock()
+	s.ciphers[fakeserver.ItemGitHub].UnknownBlobFields = true
+	s.mu.Unlock()
+	if err := s.CheckCollectionSource(fakeserver.ItemGitHub); !errors.Is(err, ErrSealedField) {
+		t.Fatalf("share allowed: %v", err)
+	}
+	if cipherWrites(srv) != 0 {
+		t.Fatal("unexpected write")
 	}
 }
 

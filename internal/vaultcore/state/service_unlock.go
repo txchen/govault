@@ -42,25 +42,55 @@ func (s *Service) unlock(_ context.Context, userKey *crypto.SymmetricKey, gen ui
 	return s.unlockSnapshot(userKey, gen, snap)
 }
 
+// A locked SSO sign-in cannot establish a minimum version. Raise it on
+// first verified unlock or upgrade, but never create trust from cache data.
+func (s *Service) checkSecurityVersion(snap *store.Snapshot, key *crypto.SymmetricKey, gen uint64) error {
+	if s.cfg.Secrets == nil {
+		return nil
+	}
+	s.secretMu.Lock()
+	defer s.secretMu.Unlock()
+	if s.attemptGen() != gen {
+		return ErrLocked
+	}
+	raw, ok, err := s.cfg.Secrets.Get(signInRecordPrefix + snap.AccountID)
+	if err != nil || !ok {
+		return nil
+	} // preserve local-only unlock
+	var rec signInRecord
+	if json.Unmarshal([]byte(raw), &rec) != nil || rec.AccountID != snap.AccountID {
+		return nil
+	}
+	if rec.MinimumVersion > 2 || rec.MinimumVersion == 2 && !key.IsXAES() {
+		return crypto.ErrAccountState
+	}
+	if key.IsXAES() && rec.MinimumVersion < 2 && serverOrigin(rec.ServerURL) != "" && serverOrigin(rec.ServerURL) == serverOrigin(snap.ServerURL) {
+		return s.saveSignInRecord(rec.AccountID, rec.ServerURL, 2)
+	}
+	return nil
+}
+
 func (s *Service) unlockSnapshot(userKey *crypto.SymmetricKey, gen uint64, snap *store.Snapshot) error {
 	var syncResp api.SyncResponse
 	if err := json.Unmarshal(snap.RawSyncJSON, &syncResp); err != nil {
 		return err
 	}
 
-	ownedBytes := userKey.Bytes()
-	ownedKey, err := crypto.SymmetricKeyFromBytes(ownedBytes[:])
-	crypto.ZeroBytes(ownedBytes[:])
-	if err != nil {
-		return err
+	if syncResp.Profile.ID != "" && syncResp.Profile.ID != snap.AccountID && snap.AccountID != snap.Email {
+		return ErrDifferentAccount
 	}
-
+	ownedKey := userKey.Clone()
 	data, err := decryptSyncResponse(&syncResp, ownedKey)
 	if err != nil {
 		ownedKey.Zero()
 		return err
 	}
 
+	if err := s.checkSecurityVersion(snap, ownedKey, gen); err != nil {
+		ownedKey.Zero()
+		data.zero()
+		return err
+	}
 	// The vault decrypted, so it opens even when the saved sign-in cannot
 	// be trusted or read; it is then local only.
 	// A local-only session builds no API client, so a malformed server
@@ -120,7 +150,7 @@ func (s *Service) SetAccountBiometric(id string, attempt uint64, enable bool) er
 	if !enable {
 		return s.cfg.Secrets.Delete(userKeyPrefix + id)
 	}
-	raw := s.userKey.Bytes()
+	raw := s.userKey.Serialized()
 	defer clear(raw[:])
 	if session, ok := s.cfg.Secrets.(store.SessionUserKeys); ok {
 		session.SetUserKey(id, raw[:])
@@ -141,7 +171,7 @@ func (s *Service) EnableBiometricUnlock(secrets store.SecretStore) error {
 		return ErrLocked
 	}
 	accountID := s.accountID
-	raw := s.userKey.Bytes()
+	raw := s.userKey.Serialized()
 	defer crypto.ZeroBytes(raw[:])
 
 	if session, ok := secrets.(store.SessionUserKeys); ok {
@@ -161,7 +191,7 @@ func (s *Service) EnrollUserKey(id string, attempt uint64, enroll func([]byte, f
 		s.mu.RUnlock()
 		return ErrLocked
 	}
-	raw := s.userKey.Bytes()
+	raw := s.userKey.Serialized()
 	s.mu.RUnlock()
 	defer clear(raw[:])
 	return enroll(raw[:], func(publish func() error) error {

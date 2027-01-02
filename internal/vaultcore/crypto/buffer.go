@@ -16,6 +16,9 @@ func EncryptBuffer(plain []byte, key *SymmetricKey) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
+	if enc.Type == EncCOSE {
+		return append([]byte{7}, enc.COSE...), nil
+	}
 	out := make([]byte, 0, encBufferHeader+len(enc.CT))
 	out = append(out, byte(EncAesCbc256HmacSha256B64))
 	out = append(out, enc.IV...)
@@ -23,11 +26,14 @@ func EncryptBuffer(plain []byte, key *SymmetricKey) ([]byte, error) {
 	return append(out, enc.CT...), nil
 }
 
-// DecryptBuffer decrypts a binary EncArrayBuffer. Only the authenticated
-// type 2 is accepted; the unauthenticated legacy type 0 is rejected.
+// DecryptBuffer decrypts a binary EncArrayBuffer. Authenticated types 2
+// and 7 are accepted; the unauthenticated legacy type 0 is rejected.
 func DecryptBuffer(buf []byte, key *SymmetricKey) ([]byte, error) {
 	if len(buf) == 0 {
 		return nil, ErrInvalidEncString
+	}
+	if EncType(buf[0]) == EncCOSE {
+		return openCOSE(buf[1:], key, uint64(42))
 	}
 	if t := EncType(buf[0]); t != EncAesCbc256HmacSha256B64 {
 		return nil, fmt.Errorf("%w: %d", ErrUnsupportedEncType, t)

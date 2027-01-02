@@ -32,6 +32,9 @@ func (s *Service) DownloadAttachment(ctx context.Context, cipherID, attachmentID
 	if err != nil {
 		return nil, "", err
 	}
+	if meta.ID != "" && meta.ID != attachmentID {
+		return nil, "", ErrAttachmentNotFound
+	}
 	if meta.Key != nil && *meta.Key != "" {
 		att.Key = meta.Key
 	}
@@ -42,6 +45,14 @@ func (s *Service) DownloadAttachment(ctx context.Context, cipherID, attachmentID
 		return nil, "", err
 	}
 
+	if att.Key == nil || *att.Key == "" {
+		owner, err := o.itemKey(c.OrganizationID)
+		if err != nil {
+			return nil, "", err
+		}
+		defer owner.Zero()
+		cipherKey = owner
+	}
 	attKey, err := attachmentKey(att.Key, cipherKey)
 	if err != nil {
 		return nil, "", err
@@ -83,9 +94,7 @@ func (s *Service) UploadAttachment(ctx context.Context, cipherID, fileName strin
 		return nil, err
 	}
 	defer attKey.Zero()
-	rawAttKey := attKey.Bytes()
-	encAttKey, err := crypto.EncryptBytes(rawAttKey[:], cipherKey)
-	crypto.ZeroBytes(rawAttKey[:])
+	encAttKey, err := crypto.WrapKey(attKey, cipherKey)
 	if err != nil {
 		return nil, err
 	}
@@ -100,7 +109,7 @@ func (s *Service) UploadAttachment(ctx context.Context, cipherID, fileName strin
 
 	created, err := withAuth(o, func(ctx context.Context, tok string) (*api.AttachmentUploadResponse, error) {
 		return o.client.CreateAttachmentV2(ctx, tok, cipherID, api.AttachmentUploadRequest{
-			Key: encAttKey.String(), FileName: encName, FileSize: int64(len(data)),
+			Key: encAttKey, FileName: encName, FileSize: int64(len(data)),
 		})
 	})
 	if err != nil {
@@ -224,26 +233,14 @@ func (o *op) cipherKey(c *Cipher) (*crypto.SymmetricKey, error) {
 		return key, nil
 	}
 	defer key.Zero()
-	raw, err := decryptBytesFromString(*c.Key, key)
-	if err != nil {
-		return nil, err
-	}
-	defer crypto.ZeroBytes(raw)
-	return crypto.SymmetricKeyFromBytes(raw)
+	return crypto.UnwrapKey(*c.Key, key)
 }
 
 func attachmentKey(encKey *string, cipherKey *crypto.SymmetricKey) (*crypto.SymmetricKey, error) {
 	if encKey == nil || *encKey == "" {
-		raw := cipherKey.Bytes()
-		defer crypto.ZeroBytes(raw[:])
-		return crypto.SymmetricKeyFromBytes(raw[:])
+		return cipherKey.Clone(), nil
 	}
-	raw, err := decryptBytesFromString(*encKey, cipherKey)
-	if err != nil {
-		return nil, err
-	}
-	defer crypto.ZeroBytes(raw)
-	return crypto.SymmetricKeyFromBytes(raw)
+	return crypto.UnwrapKey(*encKey, cipherKey)
 }
 
 // refreshCipher reloads the cipher from the server, falling back to fallback,
@@ -257,6 +254,14 @@ func (o *op) refreshCipher(prev *Cipher, fallback *api.EncryptedCipher) (*Cipher
 			return nil, err
 		}
 		enc = fallback
+	}
+	if enc.ID != prev.ID || !sameOrg(enc.OrganizationID, prev.OrganizationID) || enc.Type != prev.Type {
+		return nil, ErrCipherChanged
+	}
+	if before, _ := parseBlob(prev.Data); before != nil {
+		if after, err := parseBlob(enc.Data); err != nil || after == nil {
+			return nil, ErrUnsupportedCipherFormat
+		}
 	}
 	key, err := o.itemKey(enc.OrganizationID)
 	if err != nil {

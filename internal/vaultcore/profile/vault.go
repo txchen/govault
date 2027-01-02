@@ -49,9 +49,15 @@ func (p *Profile) Unlock(ctx context.Context, req UnlockRequest) (string, error)
 	userKey, err := crypto.DecryptUserKey(snap.ProtectedKey, mk)
 	crypto.ZeroBytes(mk[:])
 	if err != nil {
-		return "", ErrInvalidPassword
+		if errors.Is(err, crypto.ErrInvalidMAC) || errors.Is(err, crypto.ErrInvalidPadding) {
+			return "", ErrInvalidPassword
+		}
+		return "", err
 	}
 	defer userKey.Zero()
+	if err := state.VerifySnapshot(snap, userKey); err != nil {
+		return "", err
+	}
 
 	var adopt *credentials
 	if acct.Credentials == backendFile && acct.Grant == GrantAPIKey && req.APIKey != nil {
@@ -309,6 +315,11 @@ func (p *Profile) syncOnce(ctx context.Context, req SyncRequest) error {
 	if errors.Is(revErr, ErrNoCredentials) || errors.Is(revErr, ErrSignInRequired) || errors.Is(revErr, ErrDifferentAccount) {
 		return revErr
 	}
+	var previous *crypto.SymmetricKey
+	if userKey != nil {
+		previous = userKey.Clone()
+		defer previous.Zero()
+	}
 	updated := *snap
 	updated.LastSyncAt = p.opts.Now().UTC()
 	if req.Force || revErr != nil || snap.RevisionDate.IsZero() || !revDate.Equal(snap.RevisionDate) {
@@ -326,9 +337,13 @@ func (p *Profile) syncOnce(ctx context.Context, req SyncRequest) error {
 		if f.resp.Profile.ID != o.acct.AccountID {
 			return ErrDifferentAccount
 		}
-		updated.RawSyncJSON = f.raw
-		if f.resp.Profile.Key != "" {
-			updated.ProtectedKey = f.resp.Profile.Key
+		if err := state.RefreshUnlock(&updated, f.resp, f.raw); err != nil {
+			return err
+		}
+		if userKey != nil {
+			if err := state.VerifySnapshot(&updated, userKey); err != nil {
+				return err
+			}
 		}
 		if revErr == nil {
 			updated.RevisionDate = revDate
@@ -348,6 +363,29 @@ func (p *Profile) syncOnce(ctx context.Context, req SyncRequest) error {
 		}
 		if seq != snap.Sequence {
 			return errSnapshotMoved
+		}
+		if previous != nil && !previous.Equal(userKey) && cur.Credentials == backendFile {
+			// Only a verified reciprocal upgrade can promote the active key.
+			// Re-seal the current credentials under the new generation, never a
+			// potentially stale refresh token from before the sync.
+			return p.withLock(credsLockFile, true, func() error {
+				creds, err := p.loadCredentials(o.ps, cur, previous)
+				if err != nil {
+					return err
+				}
+				if creds != nil {
+					if err := p.saveCredentials(o.ps, cur, creds, userKey); err != nil {
+						return err
+					}
+				}
+				if err := p.store.saveAfter(&updated, seq); err != nil {
+					if creds != nil {
+						return errors.Join(err, p.saveCredentials(o.ps, cur, creds, previous))
+					}
+					return err
+				}
+				return nil
+			})
 		}
 		return p.store.saveAfter(&updated, seq)
 	})

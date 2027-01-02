@@ -14,6 +14,7 @@ import (
 
 	govaultui "github.com/txchen/govault/cmd/govault/ui"
 	"github.com/txchen/govault/internal/vaultcore/crypto"
+	"github.com/txchen/govault/internal/vaultcore/state"
 	"github.com/txchen/govault/internal/vaultcore/store"
 )
 
@@ -129,8 +130,8 @@ func VerifyMasterPasswordOffline(dataDir, accountID string, password []byte) err
 	if err != nil {
 		return err
 	}
-	userKey.Zero()
-	return nil
+	defer userKey.Zero()
+	return state.CheckAccount(snap, userKey)
 }
 
 func ensureDataDir(scope *core.Scope) string {

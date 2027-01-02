@@ -786,6 +786,10 @@ windowMenu: Fenster
 errorTwoFactorRequired: Dieses Konto erfordert Zwei-Faktor-Authentifizierung.
 errorUnauthorized: Ungültige E-Mail oder falsches Master-Passwort.
 errorOffline: Server nicht erreichbar. Prüfe Verbindung und Server-URL.
+errorEncryptionFormat: GoVault kann dieses Verschlüsselungsformat nicht öffnen. Aktualisiere GoVault oder nutze den Bitwarden-Web-Tresor.
+errorAccountSecurity: GoVault konnte die Sicherheitsinformationen des Tresors nicht prüfen. Melde dich erneut an oder prüfe das Konto im Web-Tresor.
+errorLoginLoad: Anmeldung erfolgreich, aber der Tresor konnte nicht geladen werden. Prüfe die Verbindung und melde dich mit einem neuen Code an.
+errorLoginStorage: Anmeldung erfolgreich, aber GoVault konnte das Konto nicht speichern. Prüfe Speicherplatz und Berechtigungen und melde dich erneut an.
 errorRedirect: Der Server hat auf eine andere Adresse weitergeleitet; GoVault folgt keinen Weiterleitungen.
 errorNotFound: Der Server konnte diesen Eintrag nicht finden. Synchronisiere und versuche es erneut.
 errorRevisionConflict: Dieser Eintrag wurde auf einem anderen Gerät geändert. Synchronisiere und versuche es erneut.

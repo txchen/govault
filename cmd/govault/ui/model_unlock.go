@@ -727,7 +727,11 @@ func (m *AppModel) SubmitReprompt() {
 			}
 			m.RepromptBusy.Set(false)
 			if err != nil {
-				m.RepromptError.Set(locales.IncorrectMasterPassword(m.Scope))
+				if errors.Is(err, crypto.ErrUnsupportedFormat) || errors.Is(err, crypto.ErrAccountState) {
+					m.RepromptError.Set(m.errorText(err))
+				} else {
+					m.RepromptError.Set(locales.IncorrectMasterPassword(m.Scope))
+				}
 				return
 			}
 			cb()

@@ -786,6 +786,10 @@ windowMenu: Ventana
 errorTwoFactorRequired: Esta cuenta requiere autenticación en dos pasos.
 errorUnauthorized: Correo electrónico o contraseña maestra no válidos.
 errorOffline: Servidor inaccesible. Comprueba tu conexión y la URL del servidor.
+errorEncryptionFormat: GoVault no puede abrir este formato de cifrado. Actualiza GoVault o usa la caja fuerte web de Bitwarden.
+errorAccountSecurity: GoVault no pudo verificar la información de seguridad de la caja fuerte. Vuelve a iniciar sesión o revisa la cuenta en la web.
+errorLoginLoad: Se inició sesión, pero no se pudo cargar la caja fuerte. Comprueba la conexión e inicia sesión con un código nuevo.
+errorLoginStorage: Se inició sesión, pero GoVault no pudo guardar la cuenta. Revisa el almacenamiento y los permisos locales y vuelve a iniciar sesión.
 errorRedirect: El servidor redirigió a otra dirección; GoVault no sigue redirecciones.
 errorNotFound: El servidor no encontró este elemento. Sincroniza e inténtalo de nuevo.
 errorRevisionConflict: Este elemento cambió en otro dispositivo. Sincroniza e inténtalo de nuevo.

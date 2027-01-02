@@ -131,7 +131,7 @@ func (p *Profile) loadCredentials(ps *profileState, acct *accountState, userKey 
 }
 
 func (p *Profile) credentialsKey(userKey *crypto.SymmetricKey) ([32]byte, error) {
-	raw := userKey.Bytes()
+	raw := userKey.Serialized()
 	defer crypto.ZeroBytes(raw[:])
 	return crypto.SealKey(raw[:], credentialsInfo)
 }

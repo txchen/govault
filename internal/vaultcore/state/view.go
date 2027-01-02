@@ -82,12 +82,7 @@ func OpenVault(rawSync []byte, userKey *crypto.SymmetricKey) (*VaultView, error)
 	if err := json.Unmarshal(rawSync, &resp); err != nil {
 		return nil, err
 	}
-	raw := userKey.Bytes()
-	ownKey, err := crypto.SymmetricKeyFromBytes(raw[:])
-	crypto.ZeroBytes(raw[:])
-	if err != nil {
-		return nil, err
-	}
+	ownKey := userKey.Clone()
 	data, err := decryptSyncResponse(&resp, ownKey)
 	if err != nil {
 		ownKey.Zero()
@@ -222,16 +217,9 @@ func (v *VaultView) cipherKey(c *Cipher) (*crypto.SymmetricKey, error) {
 		}
 	}
 	if c.Key == nil || *c.Key == "" {
-		raw := base.Bytes()
-		defer crypto.ZeroBytes(raw[:])
-		return crypto.SymmetricKeyFromBytes(raw[:])
+		return base.Clone(), nil
 	}
-	raw, err := decryptBytesFromString(*c.Key, base)
-	if err != nil {
-		return nil, err
-	}
-	defer crypto.ZeroBytes(raw)
-	return crypto.SymmetricKeyFromBytes(raw)
+	return crypto.UnwrapKey(*c.Key, base)
 }
 
 // AttachmentSource fetches an attachment for DownloadAttachment.
@@ -263,6 +251,9 @@ func (v *VaultView) DownloadAttachment(ctx context.Context, src AttachmentSource
 	meta, err := src.Metadata(ctx, c.ID, attachmentID)
 	switch {
 	case err == nil:
+		if meta.ID != "" && meta.ID != attachmentID {
+			return nil, ErrAttachmentNotFound
+		}
 		url = meta.URL
 		if meta.Key != nil && *meta.Key != "" {
 			encKey = meta.Key
@@ -282,6 +273,12 @@ func (v *VaultView) DownloadAttachment(ctx context.Context, src AttachmentSource
 		return nil, err
 	}
 	defer cipherKey.Zero()
+	if encKey == nil || *encKey == "" {
+		cipherKey = v.userKey
+		if !sameOrg(c.OrganizationID, nil) {
+			cipherKey = v.orgKeys[*c.OrganizationID]
+		}
+	}
 	attKey, err := attachmentKey(encKey, cipherKey)
 	if err != nil {
 		return nil, err

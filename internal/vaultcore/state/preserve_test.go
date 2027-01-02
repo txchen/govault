@@ -393,7 +393,7 @@ func TestService_KeyChangeRefusesUnprovenEncStrings(t *testing.T) {
 		"type 0":                     "0." + b64(16) + "|" + b64(32),
 		"type 1":                     "1." + b64(16) + "|" + b64(32) + "|" + b64(32),
 		"type 2 under another key":   foreign,
-		"unknown type":               "7." + b64(48),
+		"unknown type":               "9." + b64(48),
 		"nested type 2, another key": "",
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -428,7 +428,7 @@ func TestService_KeyChangeRefusesUnknownEncStringTypes(t *testing.T) {
 	env.mu.Lock()
 	c := env.ciphers["c-1"]
 	login := *c.Login
-	login.Extra = map[string]json.RawMessage{"future": json.RawMessage(fmt.Sprintf(`{"v":%q,"plain":true}`, "7."+b64(48)))}
+	login.Extra = map[string]json.RawMessage{"future": json.RawMessage(fmt.Sprintf(`{"v":%q,"plain":true}`, "9."+b64(48)))}
 	c.Login = &login
 	env.ciphers["c-1"] = c
 	env.mu.Unlock()
@@ -501,7 +501,9 @@ func TestClassifyEncString(t *testing.T) {
 		"v2.abc":                       crypto.NotEncString,
 		"2.":                           crypto.NotEncString,
 		"https://example.com":          crypto.NotEncString,
-		"7." + b64(48):                 crypto.MaybeEncString,
+		"7." + b64(48):                 crypto.NotEncString,
+		"7.2024":                       crypto.NotEncString,
+		"9." + b64(48):                 crypto.MaybeEncString,
 		"9.2024":                       crypto.MaybeEncString,
 		"9.5":                          crypto.NotEncString,
 	} {
@@ -509,7 +511,7 @@ func TestClassifyEncString(t *testing.T) {
 			t.Errorf("ClassifyEncString(%q) = %v, want %v", s, got, want)
 		}
 		_, perr := crypto.ParseEncString(s)
-		if typ := s[:2]; typ != "1." && typ != "7." && typ != "9." && (perr == nil) != (want == crypto.IsEncString) {
+		if typ := s[:2]; typ != "1." && typ != "9." && (perr == nil) != (want == crypto.IsEncString) {
 			t.Errorf("ClassifyEncString(%q) = %v disagrees with ParseEncString (%v)", s, want, perr)
 		}
 	}

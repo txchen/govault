@@ -8,6 +8,7 @@ import (
 
 	"github.com/txchen/govault/internal/vaultcore/api"
 	"github.com/txchen/govault/internal/vaultcore/crypto"
+	"github.com/txchen/govault/internal/vaultcore/state"
 	"github.com/txchen/govault/internal/vaultcore/store"
 	"github.com/txchen/govault/internal/vaultcore/uuid"
 )
@@ -99,18 +100,20 @@ func (l *PasswordLogin) Complete(ctx context.Context, twoFactor *api.TwoFactorLo
 // as the new device verification code the server asked for with
 // *api.NewDeviceVerificationRequiredError.
 func (l *PasswordLogin) CompleteWith(ctx context.Context, opts api.PasswordLoginOptions) (string, error) {
+	return l.CompleteWithPassword(ctx, opts, nil)
+}
+
+// CompleteWithPassword borrows password only for this exchange in case
+// authenticated unlock parameters differ from the prelogin KDF.
+func (l *PasswordLogin) CompleteWithPassword(ctx context.Context, opts api.PasswordLoginOptions, password []byte) (string, error) {
 	tok, err := l.client.LoginPasswordWith(ctx, l.email, l.hash, opts)
 	if err != nil {
 		return "", err
 	}
-	userKey, err := crypto.DecryptUserKey(tok.Key, l.masterKey)
-	if err != nil {
-		return "", err
-	}
-	defer userKey.Zero()
+
 	return l.p.commitLogin(ctx, l.ps, loginResult{
 		endpoints: l.endpoints, client: l.client, token: tok, grant: GrantPassword,
-		email: l.email, kdf: l.kdf, userKey: userKey,
+		email: l.email, kdf: l.kdf, prelogin: &l.masterKey, masterPassword: password,
 	})
 }
 
@@ -210,16 +213,16 @@ func (l *SSOLogin) Authenticate(ctx context.Context, twoFactor *api.TwoFactorLog
 		return err
 	}
 	if tok.ForcePasswordReset {
-		return ErrSSOForcePasswordReset
+		return api.AfterToken(api.MetadataStage, ErrSSOForcePasswordReset)
 	}
 	if opt := tok.UserDecryptionOptions; opt != nil && !opt.HasMasterPassword {
 		switch {
 		case opt.KeyConnectorOption != nil:
-			return ErrSSOKeyConnectorUnsupported
+			return api.AfterToken(api.MetadataStage, ErrSSOKeyConnectorUnsupported)
 		case opt.TrustedDeviceOption != nil:
-			return ErrSSOTrustedDeviceUnsupported
+			return api.AfterToken(api.MetadataStage, ErrSSOTrustedDeviceUnsupported)
 		default:
-			return ErrSSOMasterPasswordRequired
+			return api.AfterToken(api.MetadataStage, ErrSSOMasterPasswordRequired)
 		}
 	}
 	l.tok = tok
@@ -234,14 +237,14 @@ func (l *SSOLogin) Commit(ctx context.Context, masterPassword []byte) (string, e
 		return "", errors.New("profile: SSO login has not authenticated yet")
 	}
 	if !l.p.HasKeyring() && len(masterPassword) == 0 {
-		return "", ErrPasswordRequiredNoKeyring
+		return "", api.AfterToken(api.PersistStage, ErrPasswordRequiredNoKeyring)
 	}
 	if err := l.checkUnchanged(); err != nil {
-		return "", err
+		return "", api.AfterToken(api.PersistStage, err)
 	}
 	return l.p.commitLogin(ctx, l.ps, loginResult{
 		endpoints: l.endpoints, client: l.client, token: l.tok, grant: GrantSSO,
-		kdfSalt: l.tok.MasterPasswordSalt(), kdf: l.tok.MasterPasswordKDF(), masterPassword: masterPassword,
+		masterPassword: masterPassword,
 	})
 }
 
@@ -270,26 +273,19 @@ func (p *Profile) LoginAPIKey(ctx context.Context, key APIKey) error {
 	if err != nil {
 		return err
 	}
-	kdf := crypto.KDFConfig{Type: crypto.KDFType(tok.KDF), Iterations: uint32(tok.KDFIters)}
-	if tok.KDFMemory != nil {
-		kdf.MemoryMB = uint32(*tok.KDFMemory)
-	}
-	if tok.KDFParallel != nil {
-		kdf.Parallelism = uint32(*tok.KDFParallel)
-	}
 	_, err = p.commitLogin(ctx, ps, loginResult{
-		endpoints: e, client: client, token: tok, grant: GrantAPIKey, kdf: kdf, apiKey: &key,
+		endpoints: e, client: client, token: tok, grant: GrantAPIKey, apiKey: &key,
 	})
 	return err
 }
 
 type loginResult struct {
+	prelogin       *[32]byte
 	endpoints      api.Endpoints
 	client         *api.Client
 	token          *api.TokenResponse
 	grant          string
 	email          string
-	kdfSalt        string
 	kdf            crypto.KDFConfig
 	userKey        *crypto.SymmetricKey // nil for an API key or locked SSO login
 	masterPassword []byte               // optional SSO unlock, derived from the snapshot being committed
@@ -298,17 +294,26 @@ type loginResult struct {
 
 // commitLogin fetches the vault with a new token and records the account.
 // It returns a session key when the vault was unlocked.
-func (p *Profile) commitLogin(ctx context.Context, startPS *profileState, r loginResult) (string, error) {
+func (p *Profile) commitLogin(ctx context.Context, startPS *profileState, r loginResult) (result string, problem error) {
+	stage := api.IdentityStage
+	defer func() {
+		if problem != nil {
+			result = ""
+			problem = api.AfterToken(stage, problem)
+		}
+	}()
 	sub, err := api.TokenSubject(r.token.AccessToken)
 	if err != nil {
 		return "", err
 	}
+	stage = api.SyncStage
 	revDate, _ := r.client.RevisionDate(ctx, r.token.AccessToken)
 	syncResp, rawSync, err := r.client.Sync(ctx, r.token.AccessToken)
 	if err != nil {
 		return "", err
 	}
-	if syncResp.Profile.ID != sub {
+	stage = api.IdentityStage
+	if syncResp.Profile.ID != sub || r.email != "" && syncResp.Profile.Email != "" && crypto.NormalizeEmail(syncResp.Profile.Email) != r.email {
 		return "", ErrDifferentAccount
 	}
 	email := r.email
@@ -336,39 +341,52 @@ func (p *Profile) commitLogin(ctx context.Context, startPS *profileState, r logi
 	if r.apiKey != nil {
 		creds.ClientID, creds.ClientSecret = r.apiKey.ClientID, r.apiKey.ClientSecret
 	}
-	protectedKey := r.token.MasterPasswordProtectedKey()
-	if protectedKey == "" {
-		protectedKey = syncResp.Profile.Key
-	}
-	if protectedKey == "" {
-		return "", ErrSSOMasterPasswordRequired
-	}
-	kdf := r.kdf
-	if kdf.Iterations == 0 {
-		kdf = crypto.KDFConfig{Type: crypto.KDFType(syncResp.Profile.KDF), Iterations: uint32(syncResp.Profile.KDFIters)}
-		if syncResp.Profile.KDFMemory != nil {
-			kdf.MemoryMB = uint32(*syncResp.Profile.KDFMemory)
-		}
-		if syncResp.Profile.KDFParallel != nil {
-			kdf.Parallelism = uint32(*syncResp.Profile.KDFParallel)
-		}
-	}
+	stage = api.MetadataStage
 	snap := &store.Snapshot{
 		SchemaVersion: store.CurrentSchemaVersion, AccountID: sub, ServerURL: r.endpoints.API, Email: email,
-		KDFSalt: r.kdfSalt, KDF: kdf, ProtectedKey: protectedKey, RevisionDate: revDate, LastSyncAt: now, RawSyncJSON: json.RawMessage(rawSync),
+		KDF: r.kdf, RevisionDate: revDate, LastSyncAt: now, RawSyncJSON: json.RawMessage(rawSync),
 	}
-	if len(r.masterPassword) > 0 {
-		mk, err := crypto.DeriveKeyFromPassword(r.masterPassword, snap.EffectiveKDFSalt(), snap.KDF)
-		if err != nil {
-			return "", err
+	if err := state.ResolveUnlock(snap, syncResp, r.token); err != nil {
+		if errors.Is(err, state.ErrSSOMasterPasswordRequired) {
+			return "", ErrSSOMasterPasswordRequired
 		}
-		defer crypto.ZeroBytes(mk[:])
+		if errors.Is(err, state.ErrSSOForcePasswordReset) {
+			return "", ErrSSOForcePasswordReset
+		}
+		return "", err
+	}
+	if r.prelogin != nil || len(r.masterPassword) > 0 {
+		var mk [32]byte
+		defer clear(mk[:])
+		if r.prelogin != nil && r.kdf == snap.KDF && snap.EffectiveKDFSalt() == email {
+			mk = *r.prelogin
+		} else {
+			if r.masterPassword == nil {
+				return "", crypto.ErrInvalidKDF
+			}
+			mk, err = crypto.DeriveKeyFromPassword(r.masterPassword, snap.EffectiveKDFSalt(), snap.KDF)
+			if err != nil {
+				return "", err
+			}
+		}
+		stage = api.UnwrapStage
 		r.userKey, err = crypto.DecryptUserKey(snap.ProtectedKey, mk)
 		if err != nil {
-			return "", ErrInvalidPassword
+			if r.grant == GrantSSO && errors.Is(err, crypto.ErrInvalidMAC) {
+				return "", ErrInvalidPassword
+			}
+			return "", err
 		}
 		defer r.userKey.Zero()
+		stage = api.AccountStage
+		if err := state.VerifySnapshot(snap, r.userKey); err != nil {
+			if !errors.Is(err, crypto.ErrAccountState) && !errors.Is(err, crypto.ErrUnsupportedFormat) {
+				stage = api.DecryptStage
+			}
+			return "", err
+		}
 	}
+	stage = api.PersistStage
 	var session string
 	err = p.exclusive(func() error {
 		if cur, err := p.loadAccount(); err == nil && cur.gone() {

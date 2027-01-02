@@ -105,37 +105,39 @@ type CipherSummary struct {
 }
 
 type Cipher struct {
-	ID               string
-	Type             api.CipherType
-	FolderID         *string
-	OrganizationID   *string
-	Favorite         bool
-	Reprompt         int
-	Key              *string
-	Name             string
-	Notes            string
-	RevisionDate     *time.Time
-	CreationDate     *time.Time
-	DeletedDate      *time.Time
-	ArchivedDate     *time.Time
-	Login            *Login
-	SecureNote       *SecureNote
-	Card             *Card
-	Identity         *Identity
-	SSHKey           *SSHKey
-	BankAccount      *BankAccount
-	DriversLicense   *DriversLicense
-	Passport         *Passport
-	Fields           []CustomField
-	PasswordHistory  []PasswordHistoryEntry
-	Attachments      []Attachment
-	Data             json.RawMessage
-	EncryptedFor     *string
-	EncryptedByKeyID *string
-	CollectionIDs    []string
-	ReadOnly         bool
-	HidePassword     bool
-	Extra            map[string]json.RawMessage
+	// UnknownBlobFields prevents lossy plaintext export and format conversion.
+	UnknownBlobFields bool
+	ID                string
+	Type              api.CipherType
+	FolderID          *string
+	OrganizationID    *string
+	Favorite          bool
+	Reprompt          int
+	Key               *string
+	Name              string
+	Notes             string
+	RevisionDate      *time.Time
+	CreationDate      *time.Time
+	DeletedDate       *time.Time
+	ArchivedDate      *time.Time
+	Login             *Login
+	SecureNote        *SecureNote
+	Card              *Card
+	Identity          *Identity
+	SSHKey            *SSHKey
+	BankAccount       *BankAccount
+	DriversLicense    *DriversLicense
+	Passport          *Passport
+	Fields            []CustomField
+	PasswordHistory   []PasswordHistoryEntry
+	Attachments       []Attachment
+	Data              json.RawMessage
+	EncryptedFor      *string
+	EncryptedByKeyID  *string
+	CollectionIDs     []string
+	ReadOnly          bool
+	HidePassword      bool
+	Extra             map[string]json.RawMessage
 	// SealedKeyID identifies the key the server copies of this item's
 	// encrypted blobs (passkeys, URI checksums, encrypted unknown fields)
 	// are sealed with. A save under the same key sends them back unchanged;
@@ -149,14 +151,16 @@ type Cipher struct {
 }
 
 type Login struct {
-	Username             string
-	Password             string
-	TOTP                 string
-	URIs                 []LoginURI
-	PasswordRevisionDate *time.Time
-	Fido2Credentials     []Fido2Credential
-	Extra                map[string]json.RawMessage
-	Shape                api.Shape
+	AutofillOnPageLoad        *bool
+	HTTPAuthenticationEnabled bool
+	Username                  string
+	Password                  string
+	TOTP                      string
+	URIs                      []LoginURI
+	PasswordRevisionDate      *time.Time
+	Fido2Credentials          []Fido2Credential
+	Extra                     map[string]json.RawMessage
+	Shape                     api.Shape
 }
 
 type LoginURI struct {

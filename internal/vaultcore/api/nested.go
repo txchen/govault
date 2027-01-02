@@ -235,6 +235,14 @@ type fido2Fields struct {
 	CreationDate    string  `json:"creationDate"`
 }
 
+// KnownCredentialFields reports whether the legacy JSON can be converted
+// without losing an unknown passkey property.
+func KnownCredentialFields(raw json.RawMessage) bool {
+	var f fido2Fields
+	var extra map[string]json.RawMessage
+	return unmarshalWithExtra(raw, &f, &extra) == nil && len(extra) == 0
+}
+
 func (f *EncryptedFido2Credential) UnmarshalJSON(data []byte) error {
 	var v fido2Fields
 	if err := json.Unmarshal(data, &v); err != nil {

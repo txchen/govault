@@ -159,7 +159,7 @@ func (m *mockVaultService) Login(_ context.Context, req state.LoginRequest) erro
 			if msg == "" {
 				msg = "Invalid TOTP code"
 			}
-			return &api.APIError{StatusCode: 400, Message: msg}
+			return &api.APIError{StatusCode: 400, Message: msg, FactorRejected: true}
 		}
 		offered := m.twoFactorOffered
 		if offered == nil {
@@ -201,7 +201,7 @@ func (m *mockVaultService) LoginSSO(_ context.Context, req state.SSOLoginRequest
 				msg = "Invalid TOTP code"
 			}
 			m.mu.Unlock()
-			return &api.APIError{StatusCode: 400, Message: msg}
+			return &api.APIError{StatusCode: 400, Message: msg, FactorRejected: true}
 		}
 		offered := m.twoFactorOffered
 		if offered == nil {

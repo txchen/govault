@@ -534,6 +534,9 @@ func cipherFromDraft(d *EditDraft) *state.Cipher {
 	base.ID = d.ID
 	base.Type = d.Type
 	base.Name = strings.TrimSpace(d.Name)
+	if src != nil && d.Name == src.Name {
+		base.Name = src.Name
+	}
 	base.Favorite = d.Favorite
 	base.Notes = d.Notes
 	if d.Reprompt {
@@ -564,7 +567,9 @@ func cipherFromDraft(d *EditDraft) *state.Cipher {
 		}
 		login.Username = d.Username
 		login.Password = d.Password
-		login.TOTP = strings.TrimSpace(d.TOTP)
+		if src == nil || src.Login == nil || d.TOTP != src.Login.TOTP {
+			login.TOTP = strings.TrimSpace(d.TOTP)
+		}
 		login.URIs = nil
 		for _, u := range d.URIs {
 			text := strings.TrimSpace(u.URI)
@@ -651,9 +656,15 @@ func cipherFromDraft(d *EditDraft) *state.Cipher {
 			cp := *src.SSHKey
 			key = &cp
 		}
-		key.PrivateKey = priv
-		key.PublicKey = strings.TrimSpace(d.SSHPublic)
-		key.KeyFingerprint = strings.TrimSpace(d.SSHFinger)
+		if key.PrivateKey != d.SSHPrivate {
+			key.PrivateKey = priv
+		}
+		if key.PublicKey != d.SSHPublic {
+			key.PublicKey = strings.TrimSpace(d.SSHPublic)
+		}
+		if key.KeyFingerprint != d.SSHFinger {
+			key.KeyFingerprint = strings.TrimSpace(d.SSHFinger)
+		}
 		base.SSHKey = key
 	case api.CipherTypeBankAccount:
 		b := d.BankAccount

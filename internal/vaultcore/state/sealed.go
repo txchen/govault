@@ -18,7 +18,7 @@ import (
 // sealedKeyID names a key without revealing it, so a save can tell whether
 // it encrypts under the key the server copies of an item were sealed with.
 func sealedKeyID(key *crypto.SymmetricKey) string {
-	raw := key.Bytes()
+	raw := key.Serialized()
 	defer crypto.ZeroBytes(raw[:])
 	sum := sha256.Sum256(raw[:])
 	return hex.EncodeToString(sum[:16])
@@ -143,6 +143,12 @@ func proveSealed(proven map[string]bool, key *crypto.SymmetricKey, extras ...map
 	walk = func(v any) {
 		switch t := v.(type) {
 		case string:
+			if key.IsXAES() {
+				if _, err := crypto.DecryptString(t, key); err == nil {
+					proven[sealedHash(t)] = true
+				}
+				return
+			}
 			if enc, err := crypto.ParseEncString(t); err == nil && enc.Type == crypto.EncAesCbc256HmacSha256B64 {
 				if plain, err := crypto.DecryptBytes(enc, key); err == nil {
 					crypto.ZeroBytes(plain)

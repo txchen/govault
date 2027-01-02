@@ -117,7 +117,7 @@ func StretchMasterKey(masterKey [32]byte) (*SymmetricKey, error) {
 	}
 	defer ZeroBytes(mac)
 
-	k := &SymmetricKey{}
+	k := &SymmetricKey{alg: legacy}
 	copy(k.Enc[:], enc)
 	copy(k.Mac[:], mac)
 	return k, nil

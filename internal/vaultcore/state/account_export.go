@@ -41,6 +41,9 @@ func (v *VaultView) ExportValidation() (string, error) {
 // key.
 func (v *VaultView) OpenAccountExport(validation string, items []api.EncryptedCipher, folders []api.EncryptedFolder) ([]*Cipher, []Folder, error) {
 	if _, err := crypto.DecryptString(validation, v.userKey); err != nil {
+		if !errors.Is(err, crypto.ErrInvalidMAC) && !errors.Is(err, crypto.ErrInvalidKeyLength) {
+			return nil, nil, err
+		}
 		return nil, nil, ErrForeignExport
 	}
 	ciphers := make([]*Cipher, 0, len(items))

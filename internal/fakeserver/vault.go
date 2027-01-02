@@ -59,12 +59,14 @@ func iso(t time.Time) string { return t.UTC().Format("2006-01-02T15:04:05.000000
 
 // keys holds the fixture account's key material.
 type keys struct {
-	masterKey [32]byte
-	userKey   *crypto.SymmetricKey
-	orgKey    *crypto.SymmetricKey
-	itemKey   *crypto.SymmetricKey
-	attKey    *crypto.SymmetricKey
-	userPriv  *rsa.PrivateKey
+	// All aliases refer to the same stored wrappers, not independent random encryptions.
+	protected, private, salt string
+	masterKey                [32]byte
+	userKey                  *crypto.SymmetricKey
+	orgKey                   *crypto.SymmetricKey
+	itemKey                  *crypto.SymmetricKey
+	attKey                   *crypto.SymmetricKey
+	userPriv                 *rsa.PrivateKey
 }
 
 func mustKey(seed byte) *crypto.SymmetricKey {
@@ -96,7 +98,7 @@ func newKeys(salt, password string, iterations int) *keys {
 	if err != nil {
 		panic(err)
 	}
-	return &keys{
+	k := &keys{salt: salt,
 		masterKey: mk,
 		userKey:   mustKey(1),
 		orgKey:    mustKey(70),
@@ -104,9 +106,15 @@ func newKeys(salt, password string, iterations int) *keys {
 		attKey:    mustKey(200),
 		userPriv:  parsePriv(userPrivateKeyB64),
 	}
+	k.protected = k.protectedUserKey()
+	k.private = k.encPrivateKey()
+	return k
 }
 
 func (k *keys) protectedUserKey() string {
+	if k.protected != "" {
+		return k.protected
+	}
 	stretched, err := crypto.StretchMasterKey(k.masterKey)
 	if err != nil {
 		panic(err)
@@ -120,6 +128,9 @@ func (k *keys) protectedUserKey() string {
 }
 
 func (k *keys) encPrivateKey() string {
+	if k.private != "" {
+		return k.private
+	}
 	der, err := x509.MarshalPKCS8PrivateKey(k.userPriv)
 	if err != nil {
 		panic(err)
@@ -234,6 +245,24 @@ func (k *keys) attachmentData() []byte {
 		panic(err)
 	}
 	return data
+}
+
+// SetLegacyLoginURI replaces a personal or organization login with a
+// keyed V1 login predating URI checksums.
+func (s *Server) SetLegacyLoginURI(id, website string) {
+	s.Mutate(id, func(it obj, _, _ func(string) any) {
+		owner := s.keys.userKey
+		if it["organizationId"] == OrgID {
+			owner = s.keys.orgKey
+		}
+		ik, err := crypto.GenerateSymmetricKey()
+		if err != nil {
+			panic(err)
+		}
+		defer ik.Zero()
+		it["name"], it["key"] = enc("Legacy login", ik), wrap(ik, owner)
+		it["login"] = login(ik, "user", "pw", "", obj{"uri": enc(website, ik), "uriChecksum": nil})
+	})
 }
 
 // seedCiphers is the fixture vault the server starts with.
@@ -402,7 +431,7 @@ func (s *Server) syncBody() []byte {
 				"kdf":                       obj{"kdfType": 0, "iterations": s.kdfIterations, "memory": nil, "parallelism": nil},
 				"masterKeyEncryptedUserKey": k.protectedUserKey(),
 				"masterKeyWrappedUserKey":   k.protectedUserKey(),
-				"salt":                      s.email,
+				"salt":                      k.salt,
 			},
 			"userKeyId": userKeyID,
 		},

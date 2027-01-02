@@ -9,6 +9,7 @@ import (
 
 	"github.com/txchen/govault/internal/vaultcore/api"
 	"github.com/txchen/govault/internal/vaultcore/crypto"
+	"github.com/txchen/govault/internal/vaultcore/state"
 )
 
 const sessionInfo = "govault-cli session v1"
@@ -59,7 +60,7 @@ func (p *Profile) newSession(ps *profileState, acct *accountState, generation ui
 	if err != nil {
 		return "", err
 	}
-	raw := userKey.Bytes()
+	raw := userKey.Serialized()
 	sealed, err := crypto.Seal(key, raw[:], ad)
 	crypto.ZeroBytes(raw[:])
 	if err != nil {
@@ -102,12 +103,27 @@ func (p *Profile) openSession(ps *profileState, acct *accountState, sessionKey s
 	if err != nil {
 		return nil, err
 	}
+	if len(rec.Sealed) < 64+28 || len(rec.Sealed) > crypto.MaxSerializedKey+28 {
+		return nil, ErrLocked
+	}
 	raw, err := crypto.Open(key, rec.Sealed, ad)
 	if err != nil {
 		return nil, ErrLocked
 	}
 	defer crypto.ZeroBytes(raw)
-	return crypto.SymmetricKeyFromBytes(raw)
+	userKey, err := crypto.SymmetricKeyFromBytes(raw)
+	if err != nil {
+		return nil, err
+	}
+	snap, err := p.store.LoadSnapshot(acct.AccountID)
+	if err == nil {
+		err = state.CheckAccount(snap, userKey)
+	}
+	if err != nil {
+		userKey.Zero()
+		return nil, err
+	}
+	return userKey, nil
 }
 
 // RandomSessionKey is a key in the session format that unlocks nothing,

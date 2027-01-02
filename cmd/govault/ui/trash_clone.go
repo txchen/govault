@@ -72,7 +72,7 @@ func (m *AppModel) EmptyTrash(cx *core.Scope) {
 // CanClone reports whether c may be copied into a new personal item: its
 // secrets must be visible to the user.
 func (m *AppModel) CanClone(c *state.Cipher) bool {
-	return c != nil && c.ValidRecordBody() && c.DeletedDate == nil && !m.PasswordHidden(c) && m.SyncState.Get() != SyncOffline
+	return c != nil && !c.UnknownBlobFields && c.ValidRecordBody() && c.DeletedDate == nil && !m.PasswordHidden(c) && m.SyncState.Get() != SyncOffline
 }
 
 // CloneActive opens the editor on a new personal copy of the selected item.

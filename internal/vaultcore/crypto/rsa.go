@@ -21,14 +21,19 @@ func DecryptPrivateKey(encPrivateKey string, userKey *SymmetricKey) (*rsa.Privat
 	if err != nil {
 		return nil, err
 	}
-	der, err := DecryptBytes(enc, userKey)
+	var der []byte
+	if enc.Type == EncCOSE {
+		der, err = openCOSE(enc.COSE, userKey, uint64(284))
+	} else {
+		der, err = DecryptBytes(enc, userKey)
+	}
 	if err != nil {
 		return nil, err
 	}
 	defer ZeroBytes(der)
 	parsed, err := x509.ParsePKCS8PrivateKey(der)
 	if err != nil {
-		return nil, fmt.Errorf("%w: %v", ErrInvalidPrivateKey, err)
+		return nil, ErrInvalidPrivateKey
 	}
 	priv, ok := parsed.(*rsa.PrivateKey)
 	if !ok {
@@ -71,6 +76,9 @@ func DecryptOrgKey(encOrgKey string, priv *rsa.PrivateKey) (*SymmetricKey, error
 		return nil, err
 	}
 	defer ZeroBytes(raw)
+	if len(raw) != 64 {
+		return nil, ErrUnsupportedFormat
+	}
 	return SymmetricKeyFromBytes(raw)
 }
 

@@ -167,7 +167,7 @@ func helloDecrypt(a helloAccount, e []byte, reason string) ([]byte, error) {
 	return helloUnwrap(a, e, reason, "unlock")
 }
 func helloUnwrap(a helloAccount, e []byte, reason, phase string) ([]byte, error) {
-	if len(e) != helloEnvelopeSize || e[4] != 3 {
+	if !validHelloEnvelope(e) {
 		return nil, errHelloUnwrap
 	}
 	name, err := nativeHelloName(a, e)
@@ -255,7 +255,7 @@ func helloCreate(a helloAccount, e, raw []byte, reason string) (err error) {
 	if err != nil {
 		return err
 	}
-	if len(raw) != 64 {
+	if !validHelloEnvelope(e) || len(raw) != len(e)-helloPayloadOffset-16 {
 		return errors.New("invalid Windows Hello user key length")
 	}
 	p, err := passport()

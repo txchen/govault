@@ -70,11 +70,14 @@ type Field struct {
 }
 
 type Login struct {
-	URIs             []URI   `json:"uris"`
-	Username         *string `json:"username"`
-	Password         *string `json:"password"`
-	TOTP             *string `json:"totp"`
-	Fido2Credentials []Fido2 `json:"fido2Credentials"`
+	AutofillOnPageLoad        *bool      `json:"autofillOnPageLoad,omitempty"`
+	HTTPAuthenticationEnabled *bool      `json:"httpAuthenticationEnabled,omitempty"`
+	PasswordRevisionDate      *time.Time `json:"passwordRevisionDate,omitempty"`
+	URIs                      []URI      `json:"uris"`
+	Username                  *string    `json:"username"`
+	Password                  *string    `json:"password"`
+	TOTP                      *string    `json:"totp"`
+	Fido2Credentials          []Fido2    `json:"fido2Credentials"`
 }
 
 // Fido2 is a passkey as Bitwarden exports it (Fido2CredentialExport): every
@@ -222,6 +225,9 @@ func fieldsFromCipher(c *state.Cipher) []Field {
 }
 
 func FromCipher(c *state.Cipher) (Item, error) {
+	if c.UnknownBlobFields {
+		return Item{}, state.ErrSealedField
+	}
 	it := Item{
 		RevisionDate: c.RevisionDate, CreationDate: c.CreationDate, ArchivedDate: c.ArchivedDate,
 		ID: c.ID, FolderID: c.FolderID, Type: c.Type, Reprompt: c.Reprompt,
@@ -232,7 +238,10 @@ func FromCipher(c *state.Cipher) (Item, error) {
 		it.PasswordHistory = append(it.PasswordHistory, PasswordHistory{LastUsedDate: h.LastUsedDate, Password: h.Password})
 	}
 	if l := c.Login; l != nil {
-		out := &Login{URIs: []URI{}, Username: opt(l.Username), Password: opt(l.Password), TOTP: opt(l.TOTP), Fido2Credentials: []Fido2{}}
+		out := &Login{AutofillOnPageLoad: l.AutofillOnPageLoad, PasswordRevisionDate: l.PasswordRevisionDate, URIs: []URI{}, Username: opt(l.Username), Password: opt(l.Password), TOTP: opt(l.TOTP), Fido2Credentials: []Fido2{}}
+		if l.HTTPAuthenticationEnabled {
+			out.HTTPAuthenticationEnabled = new(true)
+		}
 		for _, u := range l.URIs {
 			out.URIs = append(out.URIs, URI{Match: u.Match, URI: opt(u.URI)})
 		}
@@ -351,10 +360,16 @@ func mergeContent(c *state.Cipher, it Item) error {
 	}
 
 	if l := it.Login; l != nil {
-		out := &state.Login{}
+		out := &state.Login{PasswordRevisionDate: l.PasswordRevisionDate}
 		if c.Login != nil {
 			cp := *c.Login
 			out = &cp
+		}
+		if l.AutofillOnPageLoad != nil {
+			out.AutofillOnPageLoad = new(*l.AutofillOnPageLoad)
+		}
+		if l.HTTPAuthenticationEnabled != nil {
+			out.HTTPAuthenticationEnabled = *l.HTTPAuthenticationEnabled
 		}
 		out.Username, out.Password, out.TOTP = val(l.Username), val(l.Password), val(l.TOTP)
 		prev := out.URIs

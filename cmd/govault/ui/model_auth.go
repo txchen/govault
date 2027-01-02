@@ -425,6 +425,7 @@ func (m *AppModel) submitLogin(req state.LoginRequest) {
 	provider := req.TwoFactorProvider
 	verifyingDevice := req.NewDeviceOTP != ""
 	email := req.Email
+	viewGen := m.signInViewGen
 	ctx := state.WithAuthAttempt(context.Background(), m.Core.AuthAttempt())
 	gen := m.LockGeneration()
 
@@ -432,10 +433,14 @@ func (m *AppModel) submitLogin(req state.LoginRequest) {
 		defer crypto.ZeroBytes(req.MasterPassword)
 		err := m.Core.Login(ctx, req)
 		m.Scope.Post(func() {
-			if gen != m.LockGeneration() {
+			if gen != m.LockGeneration() || viewGen != m.signInViewGen {
 				return
 			}
 			m.LoginBusy.Set(false)
+			if api.Accepted(err) {
+				m.endLoginChallenge(err)
+				return
+			}
 			if err != nil && (verifyingDevice || errors.Is(err, api.ErrNewDeviceVerificationRequired)) {
 				m.newDeviceFailed(err, email)
 				return
@@ -449,13 +454,38 @@ func (m *AppModel) submitLogin(req state.LoginRequest) {
 	}()
 }
 
+// A spent factor or a rejected grant ends the challenge. Leave account
+// selection and the re-sign-in target alone.
+func (m *AppModel) endLoginChallenge(err error) {
+	m.abortSSOUI()
+	m.LoginBusy.Set(false)
+	m.TwoFactor.Set(nil)
+	m.NewDevice.Set(nil)
+	m.TwoFactorCode.Set("")
+	m.TwoFactorNotice.Set("")
+	m.TwoFactorRemember.Set(false)
+	m.LoginPassword.Set("")
+	m.ReleaseSecureInput()
+	m.LoginError.Set(m.errorText(err))
+}
+
 func (m *AppModel) loginFailed(err error, verifying bool, provider api.TwoFactorProvider) {
+	if api.Accepted(err) {
+		m.endLoginChallenge(err)
+		return
+	}
+	if verifying {
+		m.TwoFactorCode.Set("")
+	}
 	var tfErr *api.TwoFactorRequiredError
 	var apiErr *api.APIError
+	errors.As(err, &apiErr)
 	switch {
-	case verifying && (errors.As(err, &tfErr) || errors.As(err, &apiErr) && apiErr.StatusCode == http.StatusBadRequest):
-		m.TwoFactorCode.Set("")
+	case verifying && (errors.As(err, &tfErr) || apiErr != nil && apiErr.FactorRejected):
 		m.LoginError.Set(m.twoFactorRejected(provider, apiErr))
+	case verifying && (errors.Is(err, api.ErrUnauthorized) || apiErr != nil && apiErr.StatusCode == http.StatusBadRequest):
+		// A new factor cannot repair an expired grant or a changed password.
+		m.endLoginChallenge(err)
 	case errors.As(err, &tfErr):
 		m.enterTwoFactor(tfErr.Challenge)
 	default:
@@ -546,7 +576,7 @@ func (m *AppModel) SendTwoFactorEmail() {
 		go func() {
 			err := m.Core.SendEmailTwoFactorCodeSSO(context.Background(), serverURL, email, ssoToken)
 			m.Scope.Post(func() {
-				if !m.isSSOAttempt(attemptID) || gen != m.LockGeneration() {
+				if !m.isSSOAttempt(attemptID) || gen != m.LockGeneration() || m.TwoFactor.Get() != prompt {
 					return
 				}
 				m.TwoFactorSending.Set(false)
@@ -573,7 +603,7 @@ func (m *AppModel) SendTwoFactorEmail() {
 		defer crypto.ZeroBytes(req.MasterPassword)
 		err := m.Core.SendEmailTwoFactorCode(context.Background(), req)
 		m.Scope.Post(func() {
-			if gen != m.LockGeneration() {
+			if gen != m.LockGeneration() || m.TwoFactor.Get() != prompt {
 				return
 			}
 			m.TwoFactorSending.Set(false)
@@ -593,6 +623,11 @@ type NewDevicePrompt struct {
 }
 
 func (m *AppModel) newDeviceFailed(err error, email string) {
+	if api.Accepted(err) {
+		m.endLoginChallenge(err)
+		return
+	}
+	m.TwoFactorCode.Set("")
 	var tfErr *api.TwoFactorRequiredError
 	switch {
 	case errors.Is(err, api.ErrNewDeviceVerificationRequired):
@@ -653,13 +688,10 @@ func (m *AppModel) ResendNewDeviceCode() {
 		defer crypto.ZeroBytes(req.MasterPassword)
 		err := m.Core.ResendNewDeviceOTP(context.Background(), req)
 		m.Scope.Post(func() {
-			if gen != m.LockGeneration() {
+			if gen != m.LockGeneration() || m.NewDevice.Get() != prompt {
 				return
 			}
 			m.TwoFactorSending.Set(false)
-			if m.NewDevice.Get() != prompt {
-				return
-			}
 			if err != nil {
 				m.LoginError.Set(locales.TwoFactorEmailFailed(m.Scope, m.errorText(err)))
 				return
@@ -670,6 +702,7 @@ func (m *AppModel) ResendNewDeviceCode() {
 }
 
 func (m *AppModel) CancelNewDevice() {
+	m.TwoFactorSending.Set(false)
 	m.NewDevice.Set(nil)
 	m.TwoFactorCode.Set("")
 	m.TwoFactorNotice.Set("")

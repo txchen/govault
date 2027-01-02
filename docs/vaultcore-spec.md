@@ -454,7 +454,8 @@ Must reject with error:
 
 ## Risks
 
-- **Bitwarden v2 blob cipher format (`cipher.data`)**: Vaultwarden `CipherData` includes an optional sealed `data` blob for future v2 accounts; MVP supports standard v1 field-encrypted ciphers and must fail gracefully with a clear message if an unsupported v2 blob cipher is encountered.
+- **Account encryption**: Detect the key serialization and authenticate the account state, never infer a version from the server. V1 uses CBC-HMAC field encryption. V2 verifies the ML-DSA-44 signatures on the RSA public key and security version, protects keys and folder names with XAES-256-GCM, and writes personal items as sealed CipherBlobV1 CBOR. Read each item by its own format; RSA organizations retain field encryption. Preserve unknown authenticated fields on edit or refuse a lossy conversion. Unsupported account or item formats must not appear as a successful empty vault.
+- **Authentication boundary**: Once the identity service accepts a grant, later response, sync, decryption or persistence failures end the challenge. A new sign-in must not reuse the submitted code.
 - **Per-cipher key rotation / creation**: Modern official clients may create ciphers with a per-cipher `key`. GoVault MVP decrypts `cipher.key` when reading and preserves `cipher.key` when updating an existing cipher (re-encrypting fields with that same `cipherKey`).
 - **NSGo Keychain ACL trade-off**: Verified in `nsgo-dev/nsgo` (`internal/platform/apple/secrets.go` @ `1099393de136`) that `core.Secrets` uses macOS login Keychain without `SecAccessControl` (`biometryCurrentSet`) when `AccessGroup == ""`, relying on app-level `LAContext` Touch ID gating. Acceptable for MVP (works on ad-hoc/unsigned dev builds without entitlements); hardware-enforced `SecAccessControl` can be added in Phase 2 for signed release builds.
 

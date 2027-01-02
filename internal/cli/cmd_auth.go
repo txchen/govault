@@ -348,30 +348,29 @@ func (a *app) login(p *parsed) response {
 	}
 	pwBytes := []byte(pw)
 	login, err := prof.BeginPasswordLogin(a.ctx, email, pwBytes)
-	// The derived key is all the login keeps.
-	crypto.ZeroBytes(pwBytes)
+	defer crypto.ZeroBytes(pwBytes)
 	if err != nil {
 		return loginFailure(err, prof)
 	}
 	defer login.Close()
 	twoFactor := factors.initial()
-	key, err := login.Complete(a.ctx, twoFactor)
+	key, err := login.CompleteWithPassword(a.ctx, api.PasswordLoginOptions{TwoFactor: twoFactor}, pwBytes)
 	var tfErr *api.TwoFactorRequiredError
-	if errors.As(err, &tfErr) {
+	if !api.Accepted(err) && errors.As(err, &tfErr) {
 		twoFactor, problem = a.answerTwoFactor(prof, factors, tfErr.Challenge, func() error {
 			return login.SendEmailCode(a.ctx)
 		})
 		if problem != nil {
 			return *problem
 		}
-		key, err = login.Complete(a.ctx, twoFactor)
-		if errors.As(err, &tfErr) {
+		key, err = login.CompleteWithPassword(a.ctx, api.PasswordLoginOptions{TwoFactor: twoFactor}, pwBytes)
+		if !api.Accepted(err) && errors.As(err, &tfErr) {
 			return failure("Login failed.")
 		}
 	}
 	// New device verification, as bw asks for it: only by prompt, with no
 	// option to pass the code, and "Code is required." without one.
-	if errors.Is(err, api.ErrNewDeviceVerificationRequired) {
+	if !api.Accepted(err) && errors.Is(err, api.ErrNewDeviceVerificationRequired) {
 		var otp string
 		if a.canPrompt() {
 			otp, _ = a.env.Terminal.ReadLine(newDevicePrompt)
@@ -379,8 +378,8 @@ func (a *app) login(p *parsed) response {
 		if strings.TrimSpace(otp) == "" {
 			return failure("Code is required.")
 		}
-		key, err = login.CompleteWith(a.ctx, api.PasswordLoginOptions{TwoFactor: twoFactor, NewDeviceOTP: otp})
-		if errors.As(err, &tfErr) {
+		key, err = login.CompleteWithPassword(a.ctx, api.PasswordLoginOptions{TwoFactor: twoFactor, NewDeviceOTP: otp}, pwBytes)
+		if !api.Accepted(err) && errors.As(err, &tfErr) {
 			return failure("Login failed.")
 		}
 	}
@@ -512,6 +511,16 @@ func (a *app) chooseProvider(offered []int) int {
 }
 
 func loginFailure(err error, prof *profile.Profile) response {
+	var accepted *api.PostTokenError
+	if errors.As(err, &accepted) {
+		switch {
+		case errors.Is(err, crypto.ErrUnsupportedFormat), errors.Is(err, crypto.ErrUnsupportedEncType):
+			return failure("Unsupported account encryption. Update GoVault or use the Bitwarden web vault.")
+		case errors.Is(err, profile.ErrInvalidPassword), errors.Is(err, profile.ErrSSOForcePasswordReset), errors.Is(err, profile.ErrSSOKeyConnectorUnsupported), errors.Is(err, profile.ErrSSOTrustedDeviceUnsupported), errors.Is(err, profile.ErrSSOMasterPasswordRequired):
+			return errResponse(accepted.Err)
+		}
+		return failure(fmt.Sprintf("Sign-in succeeded, but %s failed. Sign in again.", accepted.Stage))
+	}
 	var apiErr *api.APIError
 	if errors.As(err, &apiErr) && apiErr.Message == "Username or password is incorrect. Try again." {
 		host := "vault.bitwarden.com"
@@ -625,7 +634,7 @@ func (a *app) loginSSO(prof *profile.Profile, p *parsed) response {
 	twoFactor := factors.initial()
 	err = login.Authenticate(a.ctx, twoFactor)
 	var tfErr *api.TwoFactorRequiredError
-	if errors.As(err, &tfErr) {
+	if !api.Accepted(err) && errors.As(err, &tfErr) {
 		twoFactor, problem = a.answerTwoFactor(prof, factors, tfErr.Challenge, func() error {
 			return login.SendEmailCode(a.ctx, tfErr.Challenge.Email, tfErr.Challenge.SSOEmail2FASessionToken)
 		})
@@ -633,7 +642,7 @@ func (a *app) loginSSO(prof *profile.Profile, p *parsed) response {
 			return *problem
 		}
 		err = login.Authenticate(a.ctx, twoFactor)
-		if errors.As(err, &tfErr) {
+		if !api.Accepted(err) && errors.As(err, &tfErr) {
 			return failure("Login failed.")
 		}
 	}

@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"strings"
 	"time"
 
 	"github.com/txchen/govault/internal/vaultcore/api"
@@ -99,21 +100,38 @@ func (o *op) commitSync(raw []byte, resp *api.SyncResponse, revDate time.Time) e
 	if !revDate.IsZero() {
 		updated.RevisionDate = revDate
 	}
-	if protectedKey := resp.Profile.Key; protectedKey != "" {
-		if cur.ProtectedKey != protectedKey {
-			if err := s.retireAccountEnrollment(cur); err != nil {
+	if resp.Profile.ID != "" && resp.Profile.ID != cur.AccountID && cur.AccountID != cur.Email {
+		return ErrDifferentAccount
+	}
+	if err := RefreshUnlock(&updated, resp, raw); err != nil {
+		return err
+	}
+	if cur.ProtectedKey != updated.ProtectedKey || cur.KDF != updated.KDF || cur.KDFSalt != updated.KDFSalt {
+		if err := s.retireAccountEnrollment(cur); err != nil {
+			return err
+		}
+		if s.cfg.Secrets != nil {
+			s.secretMu.Lock()
+			err := s.cfg.Secrets.Delete(userKeyPrefix + cur.AccountID)
+			s.secretMu.Unlock()
+			if err != nil {
 				return err
 			}
-			updated.LocalUnlock = nil
 		}
-		updated.ProtectedKey = protectedKey
+		updated.LocalUnlock = nil
 	}
 	updated.LastSyncAt = time.Now().UTC()
-	updated.RawSyncJSON = raw
 	// Retire the old enrollment even if the rotated vault no longer decrypts.
+	wasLegacy := !o.userKey.IsXAES()
 	data, err := decryptSyncResponse(resp, o.userKey)
 	if err != nil {
 		return err
+	}
+	if wasLegacy && o.userKey.IsXAES() {
+		if err := s.checkSecurityVersion(&updated, o.userKey, o.gen); err != nil {
+			data.zero()
+			return err
+		}
 	}
 	if err := s.cfg.Store.SaveSnapshot(&updated); err != nil {
 		data.zero()
@@ -124,6 +142,15 @@ func (o *op) commitSync(raw []byte, resp *api.SyncResponse, revDate time.Time) e
 	if !o.currentLocked() {
 		data.zero()
 		return ErrLocked
+	}
+	if !s.userKey.Equal(o.userKey) {
+		// Revoke old-key operations before installing the promoted generation.
+		access, unsaved := s.accessToken, s.unsavedRefresh
+		s.stopRealtimeLocked()
+		s.startSessionLocked()
+		s.accessToken, s.unsavedRefresh = access, unsaved
+		s.userKey.Zero()
+		s.userKey = o.userKey.Clone()
 	}
 	s.snapshot = &updated
 	s.snapSeq++
@@ -224,7 +251,7 @@ func (s *Service) stopRealtimeLocked() {
 }
 
 type vaultData struct {
-	// unreadable lists personal items GoVault cannot read, such as ones in
+	// unreadable lists items GoVault cannot read, such as ones in
 	// a newer format; a backup without them would be incomplete.
 	unreadable []string
 	userID     string
@@ -285,54 +312,38 @@ func (s *Service) clearDataLocked() {
 	s.archiveAbsent = false
 }
 
-// wrappedPrivateKey is the account's private key wrapped with the user
-// key: profile.privateKey, or accountKeys, which newer servers send.
-func wrappedPrivateKey(p *api.Profile) string {
-	if p.PrivateKey != nil && *p.PrivateKey != "" {
-		return *p.PrivateKey
+func decryptSyncResponse(resp *api.SyncResponse, userKey *crypto.SymmetricKey) (*vaultData, error) {
+	if err := resolveGeneration(resp, userKey); err != nil {
+		return nil, err
 	}
-	var keys struct {
-		PublicKeyEncryptionKeyPair struct {
-			WrappedPrivateKey string `json:"wrappedPrivateKey"`
-		} `json:"publicKeyEncryptionKeyPair"`
-	}
-	_ = json.Unmarshal(p.Extra["accountKeys"], &keys)
-	return keys.PublicKeyEncryptionKeyPair.WrappedPrivateKey
-}
-
-func unwrapOrgKeys(p *api.Profile, userKey *crypto.SymmetricKey) map[string]*crypto.SymmetricKey {
-	keys := map[string]*crypto.SymmetricKey{}
-	wrapped := wrappedPrivateKey(p)
-	if wrapped == "" || len(p.Organizations) == 0 {
-		return keys
-	}
-	priv, err := crypto.DecryptPrivateKey(wrapped, userKey)
+	priv, err := accountPrivate(resp, userKey)
 	if err != nil {
-		return keys
+		return nil, err
 	}
 	defer crypto.ZeroPrivateKey(priv)
-	for _, org := range p.Organizations {
-		if !org.Enabled || org.Key == "" {
-			continue
-		}
-		if k, err := crypto.DecryptOrgKey(org.Key, priv); err == nil {
-			keys[org.ID] = k
-		}
-	}
-	return keys
-}
-
-func decryptSyncResponse(resp *api.SyncResponse, userKey *crypto.SymmetricKey) (*vaultData, error) {
 	d := &vaultData{
 		ciphers:     make(map[string]*Cipher, len(resp.Ciphers)),
 		folders:     make(map[string]Folder, len(resp.Folders)),
 		orgs:        map[string]Organization{},
 		collections: map[string]Collection{},
-		orgKeys:     unwrapOrgKeys(&resp.Profile, userKey),
+		orgKeys:     map[string]*crypto.SymmetricKey{},
 		premium:     profileFlag(resp.Profile.Extra, "premium") || profileFlag(resp.Profile.Extra, "premiumFromOrganization"),
 		userID:      resp.Profile.ID,
 	}
 	for _, org := range resp.Profile.Organizations {
+		if org.Enabled && org.Key != "" && priv != nil {
+			if !strings.Contains(org.Key, ".") && userKey.IsXAES() {
+				d.zero()
+				return nil, crypto.ErrUnsupportedFormat
+			}
+			k, err := crypto.DecryptOrgKey(org.Key, priv)
+			if err == nil {
+				d.orgKeys[org.ID] = k
+			} else if userKey.IsXAES() {
+				d.zero()
+				return nil, err
+			}
+		}
 		if _, ok := d.orgKeys[org.ID]; ok {
 			d.orgs[org.ID] = Organization{ID: org.ID, Name: org.Name, Type: org.Type, Enabled: org.Enabled}
 		}
@@ -350,6 +361,12 @@ func decryptSyncResponse(resp *api.SyncResponse, userKey *crypto.SymmetricKey) (
 		}
 		c, err := decryptCipher(enc, key)
 		if err != nil {
+			// The signed V2 state has already proved the account key.
+			// A damaged item (even the only item) cannot invalidate it.
+			if userKey.IsXAES() {
+				d.unreadable = append(d.unreadable, enc.ID)
+				continue
+			}
 			if isOrg {
 				continue
 			}

@@ -146,7 +146,10 @@ func TestExportPasswordMeansEncrypted(t *testing.T) {
 // fields, and every type's body are in the account-key export.
 func TestAccountExportKeepsEveryItem(t *testing.T) {
 	g := newGV(t)
-	g.srv.Mutate(fakeserver.ItemNote, func(it map[string]any, _, _ func(string) any) { it["data"] = nil })
+	g.srv.Mutate(fakeserver.ItemNote, func(it map[string]any, _, _ func(string) any) {
+		it["data"] = nil
+		it["encryptedFor"], it["encryptedByKeyId"] = "user", "key"
+	})
 	g.srv.Mutate(fakeserver.ItemCard, func(it map[string]any, _, _ func(string) any) { it["data"] = `{"name":"legacy"}` })
 	g.srv.Mutate(fakeserver.ItemEmpty, func(it map[string]any, _, personal func(string) any) {
 		it["type"], it["login"] = 6, nil
@@ -168,6 +171,10 @@ func TestAccountExportKeepsEveryItem(t *testing.T) {
 		if seen[id] == nil {
 			t.Fatalf("item %s is missing from the export", id)
 		}
+	}
+	note := seen[fakeserver.ItemNote]
+	if note["name"] != g.srv.Item(fakeserver.ItemNote)["name"] || note["encryptedFor"] != nil || note["encryptedByKeyId"] != nil || seen[fakeserver.ItemCard]["data"] != nil {
+		t.Fatal("V1 export changed its legacy field set")
 	}
 	if seen[fakeserver.ItemEmpty]["bankAccount"] == nil {
 		t.Fatal("the bank account body is missing")

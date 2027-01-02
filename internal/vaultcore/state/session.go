@@ -78,12 +78,7 @@ func (s *Service) beginOp(ctx context.Context) (*op, error) {
 	if s.apiClient == nil || s.snapshot == nil {
 		return nil, ErrLoggedOut
 	}
-	raw := s.userKey.Bytes()
-	keyCopy, err := crypto.SymmetricKeyFromBytes(raw[:])
-	crypto.ZeroBytes(raw[:])
-	if err != nil {
-		return nil, err
-	}
+	keyCopy := s.userKey.Clone()
 	opCtx, cancel := context.WithCancel(ctx)
 	stop := context.AfterFunc(s.sessionCtx, cancel)
 	snapCopy := *s.snapshot
@@ -214,26 +209,19 @@ func withAuth[T any](o *op, fn func(ctx context.Context, token string) (T, error
 // itemKey returns a copy of the key that encrypts items owned by orgID, or
 // of the user key for personal items.
 func (o *op) itemKey(orgID *string) (*crypto.SymmetricKey, error) {
-	var raw [64]byte
-	defer crypto.ZeroBytes(raw[:])
 	if orgID == nil || *orgID == "" {
-		raw = o.userKey.Bytes()
-		return crypto.SymmetricKeyFromBytes(raw[:])
+		return o.userKey.Clone(), nil
 	}
 	o.s.mu.RLock()
-	k := o.s.orgKeys[*orgID]
-	ok := o.currentLocked()
-	if k != nil && ok {
-		raw = k.Bytes()
-	}
-	o.s.mu.RUnlock()
-	if !ok {
+	defer o.s.mu.RUnlock()
+	if !o.currentLocked() {
 		return nil, ErrLocked
 	}
+	k := o.s.orgKeys[*orgID]
 	if k == nil {
 		return nil, ErrOrganizationKeyMissing
 	}
-	return crypto.SymmetricKeyFromBytes(raw[:])
+	return k.Clone(), nil
 }
 
 // editableCipher returns a copy of the cipher with id after checking that the

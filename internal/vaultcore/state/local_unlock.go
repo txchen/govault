@@ -80,8 +80,8 @@ func validLocalUnlock(snap *store.Snapshot) *store.LocalUnlockEnrollment {
 	return enrollment
 }
 
-func localUnlockAD(enrollment *store.LocalUnlockEnrollment) []byte {
-	return fmt.Appendf(nil, "govault/local-unlock/%d/%q/%x", localUnlockVersion, enrollment.ID, enrollment.Binding)
+func localUnlockAD(enrollment *store.LocalUnlockEnrollment, version int) []byte {
+	return fmt.Appendf(nil, "govault/local-unlock/%d/%q/%x", version, enrollment.ID, enrollment.Binding)
 }
 
 func (r *localUnlockRecord) deriveKey(credential []byte) ([32]byte, error) {
@@ -166,19 +166,6 @@ func (s *Service) retainLocalUnlock(snap, old *store.Snapshot, gen uint64) error
 	return nil
 }
 
-func (s *Service) saveLoginSnapshot(snap *store.Snapshot, gen uint64) error {
-	s.persistMu.Lock()
-	defer s.persistMu.Unlock()
-	prev, err := s.previousSnapshot(snap)
-	if err != nil {
-		return err
-	}
-	if err := s.retainLocalUnlock(snap, prev, gen); err != nil {
-		return err
-	}
-	return s.cfg.Store.SaveSnapshot(snap)
-}
-
 func (s *Service) SetLocalUnlockPassword(ctx context.Context, masterPassword, password []byte, persistent bool) error {
 	if err := ValidateLocalUnlockPassword(password); err != nil {
 		return err
@@ -200,7 +187,7 @@ func (s *Service) configureLocalUnlock(ctx context.Context, masterPassword, pass
 		return ErrLocked
 	}
 	snap := s.snapshot
-	active := s.userKey.Bytes()
+	active := s.userKey.Serialized()
 	s.mu.RUnlock()
 	defer clear(active[:])
 
@@ -208,7 +195,11 @@ func (s *Service) configureLocalUnlock(ctx context.Context, masterPassword, pass
 	if err != nil {
 		return err
 	}
-	raw := verified.Bytes()
+	if err := CheckAccount(snap, verified); err != nil {
+		verified.Zero()
+		return err
+	}
+	raw := verified.Serialized()
 	verified.Zero()
 	defer clear(raw[:])
 	matches := subtle.ConstantTimeCompare(raw[:], active[:]) == 1
@@ -280,7 +271,10 @@ func sealLocalUnlock(candidate *store.LocalUnlockEnrollment, raw, credential []b
 		return record, err
 	}
 	defer clear(key[:])
-	record.SealedKey, err = crypto.Seal(key, raw, localUnlockAD(candidate))
+	if len(raw) > 64 {
+		record.Version = 2
+	}
+	record.SealedKey, err = crypto.Seal(key, raw, localUnlockAD(candidate, record.Version))
 	return record, err
 }
 
@@ -356,7 +350,7 @@ func (s *Service) openLocalUnlock(snap *store.Snapshot, gen uint64, credential [
 		return nil, err
 	}
 	defer clear(key[:])
-	raw, err := crypto.Open(key, record.SealedKey, localUnlockAD(enrollment))
+	raw, err := crypto.Open(key, record.SealedKey, localUnlockAD(enrollment, record.Version))
 	if errors.Is(err, crypto.ErrSealOpen) {
 		if record.Attempts == localUnlockAttempts {
 			return nil, errors.Join(ErrLocalUnlockDisabled, s.deleteEnrollment(snap, enrollment))
@@ -387,7 +381,7 @@ func (s *Service) readEnrollment(snap *store.Snapshot, e *store.LocalUnlockEnrol
 	if err != nil {
 		return nil, r, err
 	}
-	if json.Unmarshal(data, &r) != nil || r.Version != localUnlockVersion || len(r.Salt) != 32 || len(r.SealedKey) != 64+12+16 || r.Attempts < 0 {
+	if json.Unmarshal(data, &r) != nil || len(r.Salt) != 32 || !(r.Version == localUnlockVersion && len(r.SealedKey) == 64+28 || r.Version == 2 && len(r.SealedKey) > 64+28 && len(r.SealedKey) <= crypto.MaxSerializedKey+28) || r.Attempts < 0 {
 		return nil, r, ErrLocalUnlockUnavailable
 	}
 	if r.ID != e.ID {

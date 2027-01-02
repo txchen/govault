@@ -2,6 +2,7 @@ package state
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"slices"
 	"strings"
@@ -57,6 +58,34 @@ func (s *Service) SaveCipher(ctx context.Context, c *Cipher) (*Cipher, error) {
 		if c.Type != cur.Type {
 			return nil, ErrInvalidCipherBody
 		}
+		if o.userKey.IsXAES() && sameOrg(cur.OrganizationID, nil) {
+			if cur.ID != c.ID || cur.Edit != nil && !*cur.Edit || hidesPassword(cur) {
+				return nil, ErrReadOnlyCipher
+			}
+			if cur.RevisionDate == nil || c.RevisionDate == nil || !c.RevisionDate.Equal(*cur.RevisionDate) {
+				return nil, ErrCipherChanged
+			}
+			source, err := decryptCipher(cur, o.userKey)
+			if err != nil {
+				return nil, err
+			}
+			if existing != nil && existing.SealedKeyID != source.SealedKeyID {
+				return nil, ErrCipherChanged
+			}
+			if existing != nil {
+				before, _ := parseBlob(existing.Data)
+				after, _ := parseBlob(source.Data)
+				if before != nil && after == nil {
+					return nil, ErrCipherChanged
+				}
+			}
+			if !source.hasCipherBody() {
+				return nil, ErrInvalidCipherBody
+			}
+			c.Data, c.Key, c.Attachments, c.UnknownBlobFields = source.Data, source.Key, source.Attachments, source.UnknownBlobFields
+			c.Extra, c.SealedKeyID, c.ProvenSealed = source.Extra, source.SealedKeyID, source.ProvenSealed
+			existing = source
+		}
 		s.noteArchiveEvidence(cur)
 		c.ArchivedDate = cloneTimePtr(cur.ArchivedDate)
 		if cur.ArchivedDate != nil && !premium && cur.Favorite != c.Favorite {
@@ -93,6 +122,29 @@ func (s *Service) SaveCipher(ctx context.Context, c *Cipher) (*Cipher, error) {
 		return nil, err
 	}
 
+	if payload.Data != "" && (len(encResp.Data) == 0 || string(encResp.Data) == "null" || encResp.Key == nil) && encResp.ID != "" {
+		encResp, err = withAuth(o, func(ctx context.Context, tok string) (*api.EncryptedCipher, error) {
+			return o.client.GetCipher(ctx, tok, encResp.ID)
+		})
+		if err != nil {
+			return nil, &LocalCopyError{Err: err}
+		}
+	}
+	if payload.Data != "" {
+		if encResp.ID == "" || c.ID != "" && encResp.ID != c.ID || encResp.Type != c.Type || !sameOrg(encResp.OrganizationID, nil) {
+			return nil, &LocalCopyError{Err: ErrInvalidCipherBody}
+		}
+		got, err := parseBlob(encResp.Data)
+		if err != nil || got == nil || encResp.Key == nil || *encResp.Key != *payload.Key ||
+			encResp.Edit != nil && !*encResp.Edit || hidesPassword(encResp) ||
+			encResp.EncryptedByKeyID != nil && *encResp.EncryptedByKeyID != *payload.EncryptedByKeyID {
+			return nil, &LocalCopyError{Err: ErrInvalidCipherBody}
+		}
+		var sent sealedBlob
+		if json.Unmarshal([]byte(payload.Data), &sent) != nil || sent != *got {
+			return nil, &LocalCopyError{Err: ErrInvalidCipherBody}
+		}
+	}
 	if encResp.Type != c.Type {
 		return nil, ErrInvalidCipherBody
 	}
@@ -101,6 +153,9 @@ func (s *Service) SaveCipher(ctx context.Context, c *Cipher) (*Cipher, error) {
 	}
 	decrypted, err := decryptCipher(encResp, key)
 	if err != nil {
+		if payload.Data != "" {
+			return nil, &LocalCopyError{Err: err}
+		}
 		return nil, err
 	}
 	if len(decrypted.CollectionIDs) == 0 {
@@ -393,6 +448,9 @@ func (s *Service) SaveFolder(ctx context.Context, f *Folder) (*Folder, error) {
 		return nil, err
 	}
 
+	if encResp.ID == "" || f.ID != "" && encResp.ID != f.ID || encResp.Name == "" {
+		return nil, &LocalCopyError{Err: ErrInvalidCipherBody}
+	}
 	decrypted, err := decryptFolder(encResp, o.userKey)
 	if err != nil {
 		return nil, err
