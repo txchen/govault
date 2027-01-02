@@ -1182,6 +1182,7 @@ promptAutomaticallyDetail: "Ask for {method} as soon as the locked window opens.
 # Menus
 
 openGoVault: Open GoVault
+settingsMenu: Settings…
 checkForUpdatesMenu: Check for Updates…
 syncNowMenu:
   message: Sync Now

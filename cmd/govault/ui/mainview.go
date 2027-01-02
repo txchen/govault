@@ -2,6 +2,7 @@ package ui
 
 import (
 	"strings"
+	"sync"
 
 	"github.com/nsgo-dev/nsgo/base"
 	"github.com/nsgo-dev/nsgo/core"
@@ -25,6 +26,7 @@ func MainWindowView(cx *core.Scope, m *AppModel) core.Node {
 			m.shareDialog.Set(nil)
 			m.finishSSHApproval(false)
 			m.closeLocalUnlockSetup()
+			m.windowPrompts.Set(0)
 			m.windowScope = nil
 		}
 		if prompt := m.pendingBiometric; prompt != nil && prompt.window == window {
@@ -38,6 +40,38 @@ func MainWindowView(cx *core.Scope, m *AppModel) core.Node {
 	return core.Dynamic(func(cx *core.Scope) core.Node {
 		i18n.Language(cx)
 		return core.Func(func(cx *core.Scope) core.Node { return mainWindowContent(m) })
+	})
+}
+
+func (m *AppModel) hasNativePrompt() bool {
+	return m.windowPrompts.Get() > 0 || m.appPrompts.Get() > 0
+}
+
+// Native prompts don't suspend the application menu. App prompts outlive
+// the window; a late sheet reply must not release a new window's prompt.
+// Both starting and finishing a prompt run on the UI thread.
+func (m *AppModel) beginNativePrompt(cx *core.Scope) func() {
+	count := m.appPrompts
+	var owner *core.Scope
+	if cx.CurrentWindow() != nil {
+		count = m.windowPrompts
+		owner = m.windowScope
+	}
+	count.Update(func(n int) int { return n + 1 })
+	return sync.OnceFunc(func() {
+		if owner == nil || owner == m.windowScope {
+			count.Update(func(n int) int { return n - 1 })
+		}
+	})
+}
+
+func (m *AppModel) showAlert(cx *core.Scope, alert core.AlertConfig, done func(int)) {
+	finish := m.beginNativePrompt(cx)
+	cx.ShowAlert(alert, func(index int) {
+		finish()
+		if done != nil {
+			done(index)
+		}
 	})
 }
 
@@ -164,11 +198,10 @@ func bindMainWindowShortcuts(cx *core.Scope, m *AppModel) {
 			m.SyncNow(false)
 		}
 	})
-	cx.OnKeyWith("mod+,", core.KeyOptions{When: core.KeyAlways}, func() {
-		if m.LockState.Get() == state.StatusUnlocked {
-			m.GuardDirty(cx, func() { m.Route.Set(RouteSettings) })
-		}
-	})
+	// On macOS the application menu owns this shortcut, even without a window.
+	if cx.Env().OS() != core.OSMacOS {
+		cx.OnKeyWith("mod+,", core.KeyOptions{When: core.KeyAlways}, m.OpenSettings)
+	}
 	for _, key := range []string{"backspace", "delete"} {
 		cx.OnKeyWith(key, core.KeyOptions{When: core.KeyNotEditing, FocusWithin: &m.listRef}, func() {
 			if m.LockState.Get() == state.StatusUnlocked && m.Route.Get() == RouteVault && !m.draggingItems() {

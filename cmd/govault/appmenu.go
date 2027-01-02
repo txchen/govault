@@ -3,29 +3,39 @@ package main
 import (
 	"slices"
 
-	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/desktop"
 	"github.com/txchen/govault/cmd/govault/locales"
 )
 
-// installApplicationMenu sets the menu bar for goos, again in each
-// language the app shows as it changes. accounts, when not nil, gives the
-// items of an Account menu, which is left out while it gives none.
-func installApplicationMenu(app *core.Scope, goos string, checkUpdates func(), accounts func() []desktop.MenuItem) {
+// Rebuild the menu when the language, available actions or accounts change.
+func (s *DesktopShell) installApplicationMenu(goos string, checkUpdates func()) {
+	app := s.scope
 	app.Effect(func() {
 		msgs := locales.For(app)
-		menu := applicationMenu(msgs, goos, checkUpdates)
-		if accounts != nil {
-			if items := accounts(); len(items) > 0 {
-				at := len(menu)
-				if goos == "darwin" {
-					at-- // before the Window menu
-				}
-				menu = slices.Insert(menu, at, desktop.MenuItem{Label: msgs.Account(), Items: items})
+		var settings func()
+		if goos == "darwin" && s.model.CanOpenSettings() {
+			settings = s.openSettings
+		}
+		menu := applicationMenu(msgs, goos, checkUpdates, settings)
+		if items := s.accountMenu(); len(items) > 0 {
+			at := len(menu)
+			if goos == "darwin" {
+				at-- // before the Window menu
 			}
+			menu = slices.Insert(menu, at, desktop.MenuItem{Label: msgs.Account(), Items: items})
 		}
 		desktop.SetApplicationMenu(app, menu)
 	})
+}
+
+func (s *DesktopShell) openSettings() {
+	// A selection may arrive after the menu was built. Don't reveal a
+	// locked vault, and restore the window before asking about a draft.
+	if !s.model.CanOpenSettings() {
+		return
+	}
+	s.OpenMainWindow()
+	s.model.OpenSettings()
 }
 
 // applicationMenu is the menu bar for goos, in the language of msgs. Check for Updates does not depend
@@ -37,7 +47,7 @@ func installApplicationMenu(app *core.Scope, goos string, checkUpdates func(), a
 // down the responder chain exactly as NSGo's default menu does. Elsewhere the
 // window draws the menu bar itself; it stays hidden until Alt (see
 // OpenMainWindow), so it only offers the app items.
-func applicationMenu(msgs locales.Messages, goos string, checkUpdates func()) []desktop.MenuItem {
+func applicationMenu(msgs locales.Messages, goos string, checkUpdates, settings func()) []desktop.MenuItem {
 	update := desktop.MenuItem{Label: msgs.CheckForUpdatesMenu(), OnSelect: checkUpdates}
 	if goos != "darwin" {
 		return []desktop.MenuItem{{Label: "GoVault", Items: []desktop.MenuItem{
@@ -49,6 +59,8 @@ func applicationMenu(msgs locales.Messages, goos string, checkUpdates func()) []
 	return []desktop.MenuItem{
 		{Label: "GoVault", Items: []desktop.MenuItem{
 			{Role: desktop.MenuAbout},
+			{Separator: true},
+			{Label: msgs.SettingsMenu(), Shortcut: "mod+,", Disabled: settings == nil, OnSelect: settings},
 			{Separator: true},
 			update,
 			{Separator: true},

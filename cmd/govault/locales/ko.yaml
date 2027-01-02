@@ -775,6 +775,7 @@ promptAutomaticallyDetail: "잠금 창이 열리면 즉시 {method} 인증을 �
 # Menus
 
 openGoVault: GoVault 열기
+settingsMenu: 설정…
 checkForUpdatesMenu: 업데이트 확인…
 syncNowMenu: 지금 동기화
 lockNow: 지금 잠금

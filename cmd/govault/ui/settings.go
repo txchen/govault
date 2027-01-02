@@ -374,7 +374,7 @@ func (m *AppModel) showUpdateInstallError() {
 	// A failed install stays staged. Use its page, not a later check's result.
 	staged, _, ok := core.StagedUpdate(m.Scope)
 	if !ok || staged.Version == "" || staged.URL == "" {
-		cx.ShowAlert(alert, nil)
+		m.showAlert(cx, alert, nil)
 		return
 	}
 	alert.Message = msgs.InstallErrorMessage(cmp.Or(staged.App, "GoVault"), staged.Version)
@@ -383,7 +383,7 @@ func (m *AppModel) showUpdateInstallError() {
 		{Label: msgs.Later(), Role: core.AlertCancel},
 	}
 	alert.Cancelable = true
-	cx.ShowAlert(alert, func(index int) {
+	m.showAlert(cx, alert, func(index int) {
 		if index == 0 {
 			m.Scope.OpenURL(staged.URL, nil)
 		}

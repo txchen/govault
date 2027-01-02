@@ -138,7 +138,11 @@ func (m *AppModel) confirmDirty(cx *core.Scope, proceed func()) {
 		proceed()
 		return
 	}
-	cx.ShowAlert(core.AlertConfig{
+	if m.hasNativePrompt() {
+		return
+	}
+	gen, session := m.LockGeneration(), m.draftSeq
+	m.showAlert(cx, core.AlertConfig{
 		Title:   locales.DiscardChangesTitle(m.Scope),
 		Message: locales.DiscardChangesMessage(m.Scope),
 		Actions: []core.AlertAction{
@@ -147,7 +151,9 @@ func (m *AppModel) confirmDirty(cx *core.Scope, proceed func()) {
 		},
 		Cancelable: true,
 	}, func(idx int) {
-		if idx == 1 {
+		// A lock (even followed by an unlock) invalidates the decision.
+		// Check before GuardDirty can discard a newer draft.
+		if idx == 1 && m.StillUnlocked(gen) && m.draftSeq == session && !m.EditBusy.Get() {
 			proceed()
 		}
 	})
@@ -343,7 +349,7 @@ func (m *AppModel) SaveDraft(cx *core.Scope) {
 			}
 			if err != nil && !localCopyFailed {
 				if errors.Is(err, api.ErrRevisionConflict) {
-					cx.ShowAlert(core.AlertConfig{
+					m.showAlert(cx, core.AlertConfig{
 						Title:   locales.ItemChangedTitle(m.Scope),
 						Message: locales.ItemChangedMessage(m.Scope),
 						Actions: []core.AlertAction{

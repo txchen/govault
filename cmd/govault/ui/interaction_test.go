@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/nsgo-dev/nsgo/core"
+	"github.com/nsgo-dev/nsgo/desktop"
 	"github.com/nsgo-dev/nsgo/nsgotest"
 	"github.com/txchen/govault/internal/vaultcore/api"
 	"github.com/txchen/govault/internal/vaultcore/state"
@@ -244,6 +245,69 @@ func TestCancelledVerificationCannotCompleteNewPrompt(t *testing.T) {
 	})
 }
 
+func TestNativePromptWindowLifetime(t *testing.T) {
+	var m *AppModel
+	app := nsgotest.StartApp(t, func(cx *core.Scope) {
+		m = NewAppModel(cx, newMockVaultService(state.StatusUnlocked), PlatformHooks{})
+		desktop.SetShutdownMode(cx, desktop.ShutdownOnExplicit)
+	}, nsgotest.Environment(core.Environment{OS: core.OSMacOS, Idiom: core.IdiomDesktop}))
+	open := func() *desktop.Window {
+		return desktop.OpenWindow(m.Scope, desktop.WindowOptions{}, func(cx *core.Scope) core.Node {
+			return MainWindowView(cx, m)
+		})
+	}
+	app.Post(func() {
+		w := open()
+		endApp := m.beginNativePrompt(m.Scope)
+		late := m.beginNativePrompt(m.windowScope)
+		w.Close()
+		if m.CanOpenSettings() {
+			t.Error("closing a window released the app prompt")
+		}
+		endApp()
+		if !m.CanOpenSettings() {
+			t.Error("closed window left a pending prompt")
+		}
+		open()
+		end := m.beginNativePrompt(m.windowScope)
+		late()
+		if m.CanOpenSettings() {
+			t.Error("old reply released the reopened window's prompt")
+		}
+		end()
+		end()
+		if !m.CanOpenSettings() {
+			t.Error("prompt not released")
+		}
+	})
+	app.Settle()
+}
+
+func TestFilePanelsBlockSettings(t *testing.T) {
+	svc := newMockVaultService(state.StatusUnlocked)
+	app, m, cx := startSecurityApp(t, svc, PlatformHooks{})
+	for _, panel := range []struct {
+		name string
+		open func()
+	}{
+		{"import", func() { m.StartImport(cx) }},
+		{"attach", func() { m.AttachFile(cx, svc.ciphers["c-github"]) }},
+		{"save", func() { m.choosePrivateFile(m.LockGeneration(), "file.txt", nil, "", nil) }},
+	} {
+		app.Post(func() {
+			panel.open()
+			m.OpenSettings()
+			if m.CanOpenSettings() || m.Route.Get() != RouteVault {
+				t.Errorf("%s panel did not block Settings", panel.name)
+			}
+		})
+		app.Settle() // The headless file picker cancels by default.
+		if !m.CanOpenSettings() {
+			t.Errorf("Settings still blocked after cancelling %s", panel.name)
+		}
+	}
+}
+
 func TestCancelledBiometricReprompt(t *testing.T) {
 	svc := newMockVaultService(state.StatusUnlocked)
 	svc.ciphers["c-github"].Reprompt = 1
@@ -262,6 +326,19 @@ func TestCancelledBiometricReprompt(t *testing.T) {
 	app.Settle()
 	if len(app.AuthenticationRequests) != 1 || m.EditMode.Get() || m.Reprompt.Get().Open || m.pendingBiometric != nil {
 		t.Fatal("cancelled biometric reprompt was not invalidated")
+	}
+
+	app.Post(func() {
+		m.StartEditCipher(cx)
+		m.OpenSettings()
+		if m.CanOpenSettings() || m.Route.Get() != RouteVault {
+			t.Error("Settings bypassed a biometric reprompt")
+		}
+		m.Route.Set(RouteGenerator)
+	})
+	app.Settle()
+	if len(app.AuthenticationRequests) != 2 || m.EditMode.Get() || m.Reprompt.Get().Open || !m.CanOpenSettings() {
+		t.Fatal("leaving the vault did not revoke the pending biometric edit")
 	}
 }
 

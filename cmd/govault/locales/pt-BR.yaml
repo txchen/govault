@@ -775,6 +775,7 @@ promptAutomaticallyDetail: "Solicitar {method} assim que a janela bloqueada abri
 # Menus
 
 openGoVault: Abrir GoVault
+settingsMenu: Configurações…
 checkForUpdatesMenu: Verificar atualizações…
 syncNowMenu: Sincronizar agora
 lockNow: Bloquear agora

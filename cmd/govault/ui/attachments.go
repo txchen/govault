@@ -73,7 +73,9 @@ func (m *AppModel) DownloadAttachment(cx *core.Scope, c *state.Cipher, att state
 
 func (m *AppModel) choosePrivateFile(gen uint64, name string, data []byte, failure string, saved func(string)) {
 	cx := m.navScope()
+	finish := m.beginNativePrompt(cx)
 	cx.ChooseSaveDestination(core.SaveOptions{Name: name}, func(path string, err error) {
+		finish()
 		if err != nil || path == "" || !m.StillUnlocked(gen) {
 			crypto.ZeroBytes(data)
 			if err != nil {
@@ -121,7 +123,9 @@ func (m *AppModel) AttachFile(cx *core.Scope, c *state.Cipher) {
 	}
 	m.ResetIdleTimer()
 	cipherID := c.ID
+	finish := m.beginNativePrompt(cx)
 	cx.PickFiles(core.PickFilesOptions{Title: locales.AttachFile(cx), Button: locales.AttachButton(cx)}, func(files []core.File, err error) {
+		finish()
 		if err != nil {
 			m.ShowToast(ui.ToastError, locales.CouldNotOpenFile(cx), m.errorText(err))
 			return
@@ -189,7 +193,7 @@ func (m *AppModel) DeleteAttachment(cx *core.Scope, c *state.Cipher, att state.A
 		return
 	}
 	cipherID := c.ID
-	cx.ShowAlert(core.AlertConfig{
+	m.showAlert(cx, core.AlertConfig{
 		Title:   locales.DeleteAttachmentTitle(cx),
 		Message: locales.DeleteAttachmentMessage(cx, att.FileName),
 		Actions: []core.AlertAction{

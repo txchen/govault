@@ -3460,6 +3460,7 @@ const (
 	textBiometricHardware
 	textPromptAutomatically
 	textOpenGoVault
+	textSettingsMenu
 	textCheckForUpdatesMenu
 	textSyncNowMenu
 	textLockNow
@@ -4151,6 +4152,7 @@ var keyOfText = [numTexts]string{
 	"biometricHardware",
 	"promptAutomatically",
 	"openGoVault",
+	"settingsMenu",
 	"checkForUpdatesMenu",
 	"syncNowMenu",
 	"lockNow",
@@ -4840,6 +4842,7 @@ Keeps a wrapped key in the system keychain for fast unlock.
 Hardware-enforced: macOS releases the key only after Touch ID.
 Prompt automatically
 Open GoVault
+Settings…
 Check for Updates…
 Sync Now
 Lock Now
@@ -5529,6 +5532,7 @@ Speichert einen geschützten Schlüssel im System-Schlüsselbund zum schnellen E
 Hardware-Schutz: macOS gibt den Schlüssel erst nach Touch ID frei.
 Automatisch abfragen
 GoVault öffnen
+Einstellungen…
 Nach Updates suchen…
 Jetzt synchronisieren
 Jetzt sperren
@@ -6218,6 +6222,7 @@ Guarda una clave envuelta en el llavero del sistema para desbloquear rápido.
 Protección por hardware: macOS solo libera la clave tras Touch ID.
 Solicitar automáticamente
 Abrir GoVault
+Ajustes…
 Buscar actualizaciones…
 Sincronizar ahora
 Bloquear ahora
@@ -6907,6 +6912,7 @@ Conserve une clé chiffrée dans le trousseau système pour un déverrouillage r
 Protection matérielle : macOS ne libère la clé qu’après Touch ID.
 Demander automatiquement
 Ouvrir GoVault
+Paramètres…
 Rechercher des mises à jour…
 Synchroniser maintenant
 Verrouiller maintenant
@@ -7596,6 +7602,7 @@ Windows Hello を利用できません。Windows のサインイン オプショ
 ハードウェアレベルの保護：macOS は Touch ID 認証後にのみキーを解放します。
 自動で認証を求める
 GoVault を開く
+設定…
 アップデートを確認…
 今すぐ同期
 今すぐロック
@@ -8285,6 +8292,7 @@ Windows Hello를 사용할 수 없습니다. Windows 로그인 옵션을 확인�
 하드웨어 수준 보호: macOS는 Touch ID 인증 후에만 키를 해제합니다.
 자동으로 요청
 GoVault 열기
+설정…
 업데이트 확인…
 지금 동기화
 지금 잠금
@@ -8974,6 +8982,7 @@ Mantém uma chave protegida nas chaves do sistema para desbloqueio rápido.
 Proteção por hardware: o macOS libera a chave somente após Touch ID.
 Solicitar automaticamente
 Abrir GoVault
+Configurações…
 Verificar atualizações…
 Sincronizar agora
 Bloquear agora
@@ -9663,6 +9672,7 @@ Windows Hello недоступен. Проверьте параметры вхо
 Аппаратная защита: macOS выдаёт ключ только после проверки Touch ID.
 Запрашивать автоматически
 Открыть GoVault
+Настройки…
 Проверить обновления…
 Синхронизировать
 Заблокировать
@@ -10352,6 +10362,7 @@ Windows Hello 不可用。请检查 Windows 登录选项。
 硬件级保护：macOS 仅在通过 Touch ID 验证后释放密钥。
 自动提示
 打开 GoVault
+设置…
 检查更新…
 立即同步
 立即锁定
@@ -11041,6 +11052,7 @@ gv 指令在此期間已變更。請檢視其狀態後重試。
 硬體級保護：macOS 僅在通過 Touch ID 驗證後釋放金鑰。
 自動提示
 開啟 GoVault
+設定…
 檢查更新…
 立即同步
 立即鎖定
@@ -26363,6 +26375,13 @@ func OpenGoVault(cx *core.Scope) string { return textFor(cx, textOpenGoVault) }
 
 // OpenGoVault is the package's OpenGoVault in the language of msgs.
 func (msgs Messages) OpenGoVault() string { return msgs.text(textOpenGoVault) }
+
+// SettingsMenu says "Settings…"
+// in the language the app shows under cx.
+func SettingsMenu(cx *core.Scope) string { return textFor(cx, textSettingsMenu) }
+
+// SettingsMenu is the package's SettingsMenu in the language of msgs.
+func (msgs Messages) SettingsMenu() string { return msgs.text(textSettingsMenu) }
 
 // CheckForUpdatesMenu says "Check for Updates…"
 // in the language the app shows under cx.

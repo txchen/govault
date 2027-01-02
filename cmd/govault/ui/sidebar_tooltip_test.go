@@ -25,6 +25,7 @@ func TestSidebarRowsShowTheirLabelAsATooltip(t *testing.T) {
 	}, nsgotest.Size(1100, 720), nsgotest.Environment(core.Environment{OS: core.OSMacOS, Idiom: core.IdiomDesktop, Locale: "en-US"}))
 
 	for _, c := range []struct{ row, label string }{
+		{"id:sidebar-settings", "Settings"},
 		{"id:sidebar-health", "Vault Health"},
 		{"id:sidebar-archive", "Archive"},
 		{"id:sidebar-type-note", "Secure Notes"},

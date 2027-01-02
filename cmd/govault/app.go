@@ -216,7 +216,7 @@ func (s *DesktopShell) finishSetup() {
 	shell := s
 	clip := s.clipboard
 
-	installApplicationMenu(app, runtime.GOOS, func() { updater.Check(app) }, shell.accountMenu)
+	shell.installApplicationMenu(runtime.GOOS, func() { updater.Check(app) })
 
 	p := shell.model.Prefs.Get()
 	shell.restoreHiddenDock()

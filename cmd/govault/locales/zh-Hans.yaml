@@ -775,6 +775,7 @@ promptAutomaticallyDetail: "锁定窗口打开后立即请求 {method}。"
 # Menus
 
 openGoVault: 打开 GoVault
+settingsMenu: 设置…
 checkForUpdatesMenu: 检查更新…
 syncNowMenu: 立即同步
 lockNow: 立即锁定

@@ -162,7 +162,9 @@ func (m *AppModel) StartImport(cx *core.Scope) {
 	}
 	m.ResetIdleTimer()
 	gen := m.LockGeneration()
+	finish := m.beginNativePrompt(cx)
 	cx.PickFiles(core.PickFilesOptions{Title: locales.ImportBackupTitle(cx), Button: locales.ImportButton(cx), Types: []string{".json", ".csv"}}, func(files []core.File, err error) {
+		finish()
 		if err != nil {
 			m.ShowToast(ui.ToastError, locales.CouldNotOpenFile(m.Scope), m.errorText(err))
 			return

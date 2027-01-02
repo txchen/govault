@@ -775,6 +775,7 @@ promptAutomaticallyDetail: "ロック画面が開いたらすぐに {method} を
 # Menus
 
 openGoVault: GoVault を開く
+settingsMenu: 設定…
 checkForUpdatesMenu: アップデートを確認…
 syncNowMenu: 今すぐ同期
 lockNow: 今すぐロック

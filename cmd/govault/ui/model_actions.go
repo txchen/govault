@@ -178,7 +178,7 @@ func (m *AppModel) HardDeleteActive(cx *core.Scope) {
 	}
 	id := c.ID
 	name := c.Name
-	cx.ShowAlert(core.AlertConfig{
+	m.showAlert(cx, core.AlertConfig{
 		Title:   locales.DeletePermanentlyTitle(m.Scope),
 		Message: locales.DeletePermanentlyMessage(m.Scope, name),
 		Actions: []core.AlertAction{
@@ -245,7 +245,7 @@ func (m *AppModel) SaveFolderModal() {
 }
 
 func (m *AppModel) DeleteFolder(cx *core.Scope, f state.Folder) {
-	cx.ShowAlert(core.AlertConfig{
+	m.showAlert(cx, core.AlertConfig{
 		Title:   locales.DeleteFolderTitle(m.Scope),
 		Message: locales.DeleteFolderMessage(m.Scope, f.Name),
 		Actions: []core.AlertAction{

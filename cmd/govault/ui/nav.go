@@ -122,6 +122,31 @@ func (m *AppModel) navScope() *core.Scope {
 	return m.Scope
 }
 
+// CanOpenSettings also gates the native menu, which, unlike a window key
+// binding, is not automatically suspended by the main window's dialogs.
+func (m *AppModel) CanOpenSettings() bool {
+	return m.LockState.Get() == state.StatusUnlocked &&
+		!m.EditBusy.Get() && !m.ImportBusy.Get() && !m.hasNativePrompt() &&
+		!m.RecordingShortcut.Get() && !m.draggingItems() &&
+		!m.Reprompt.Get().Open && m.sshApproval.Get() == nil &&
+		m.BackupDialog.Get() == BackupNone && m.BulkDialog.Get() == nil &&
+		m.shareDialog.Get() == nil && !m.FolderDialog.Get().Open &&
+		!m.UsernameGenOpen.Get() && !m.PasswordGenOpen.Get() &&
+		(m.localUnlock == nil || m.localUnlock.setup.Get() == nil)
+}
+
+func (m *AppModel) OpenSettings() {
+	if !m.CanOpenSettings() {
+		return
+	}
+	m.GuardDirty(m.navScope(), func() {
+		if m.CanOpenSettings() {
+			m.ResetIdleTimer()
+			m.Route.Set(RouteSettings)
+		}
+	})
+}
+
 func (m *AppModel) navigate(cx *core.Scope, dir int) {
 	if m.LockState.Get() != state.StatusUnlocked {
 		return

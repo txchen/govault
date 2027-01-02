@@ -154,6 +154,7 @@ func (m *AppModel) authenticate(cx *core.Scope, reason string, done func(core.Bi
 	if m.pendingBiometric != nil || cx.Disposed() {
 		return
 	}
+	release := m.beginNativePrompt(cx)
 	prompt := &biometricPrompt{window: cx.CurrentWindow()}
 	gen, id, attempt := m.LockGeneration(), m.Prefs.Get().AccountID, m.Core.AuthAttempt()
 	finish := func(result core.BiometricResult) {
@@ -161,6 +162,7 @@ func (m *AppModel) authenticate(cx *core.Scope, reason string, done func(core.Bi
 			return
 		}
 		m.pendingBiometric = nil
+		release()
 		if gen != m.LockGeneration() {
 			return
 		}
@@ -579,7 +581,7 @@ func (m *AppModel) clearAuthInputs() {
 
 func (m *AppModel) Logout(cx *core.Scope) {
 	id, attempt := m.Prefs.Get().AccountID, m.Core.AuthAttempt()
-	cx.ShowAlert(core.AlertConfig{
+	m.showAlert(cx, core.AlertConfig{
 		Title:   locales.LogOutTitle(m.Scope),
 		Message: locales.LogOutMessage(m.Scope),
 		Actions: []core.AlertAction{

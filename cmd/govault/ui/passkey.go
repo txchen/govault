@@ -61,7 +61,7 @@ func (m *AppModel) ConfirmRemovePasskey(cx *core.Scope, i int) {
 	if i < 0 || i >= len(d.DraftPasskeys()) || d.PasskeyRemoved(i) {
 		return
 	}
-	cx.ShowAlert(core.AlertConfig{
+	m.showAlert(cx, core.AlertConfig{
 		Title:   locales.RemovePasskeyTitle(cx),
 		Message: locales.RemovePasskeyMessage(cx),
 		Actions: []core.AlertAction{

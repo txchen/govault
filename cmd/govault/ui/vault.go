@@ -419,14 +419,19 @@ func sidebarView(cx *core.Scope, m *AppModel) core.Node {
 									active: vaultActive(func(f state.SearchFilter) bool { return f.Category == state.FilterTrash }),
 									press:  func() { m.SetSidebarFilter(state.SearchFilter{Category: state.FilterTrash}) },
 								}),
-								sidebarRow(m, sidebarEntry{
-									testID: "sidebar-settings", label: locales.Settings(cx), glyph: lucide.Settings, tint: 0x7c7c84,
-									active: func() bool { return m.Route.Get() == RouteSettings },
-									press:  route(RouteSettings),
-								}),
 							}}
 						},
 					},
+				},
+			},
+			core.View{
+				Class: "px-2.5 py-1.5",
+				Children: []core.Node{
+					sidebarRow(m, sidebarEntry{
+						testID: "sidebar-settings", label: locales.Settings(cx), glyph: lucide.Settings, tint: 0x7c7c84,
+						active: func() bool { return m.Route.Get() == RouteSettings },
+						press:  m.OpenSettings,
+					}),
 				},
 			},
 			syncFooter(m),

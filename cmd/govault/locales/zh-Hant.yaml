@@ -775,6 +775,7 @@ promptAutomaticallyDetail: "鎖定視窗開啟時立即要求 {method}。"
 # Menus
 
 openGoVault: 開啟 GoVault
+settingsMenu: 設定…
 checkForUpdatesMenu: 檢查更新…
 syncNowMenu: 立即同步
 lockNow: 立即鎖定

@@ -24,7 +24,7 @@ func (m *AppModel) EmptyTrash(cx *core.Scope) {
 	if n == 0 {
 		return
 	}
-	cx.ShowAlert(core.AlertConfig{
+	m.showAlert(cx, core.AlertConfig{
 		Title:   locales.EmptyTrashTitle(cx),
 		Message: locales.EmptyTrashMessage(cx, n),
 		Actions: []core.AlertAction{

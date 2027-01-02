@@ -274,8 +274,10 @@ type AppModel struct {
 	lockGen   atomic.Uint64
 	publishMu sync.Mutex
 
-	nav         navHistory
-	windowScope *core.Scope
+	nav           navHistory
+	windowScope   *core.Scope
+	windowPrompts *core.Signal[int]
+	appPrompts    *core.Signal[int]
 }
 
 func (m *AppModel) LockGeneration() uint64 { return m.lockGen.Load() }
@@ -380,6 +382,8 @@ func NewAppModel(app *core.Scope, coreSvc DesktopVault, hooks PlatformHooks) *Ap
 		EditDirty:           core.NewSignal(app, false),
 		EditBusy:            core.NewSignal(app, false),
 		EditError:           core.NewSignal(app, ""),
+		windowPrompts:       core.NewSignal(app, 0),
+		appPrompts:          core.NewSignal(app, 0),
 		UsernameGenOpen:     core.NewSignal(app, false),
 		UsernameGenResult:   core.NewSignal(app, ""),
 		UsernameGenEmail:    core.NewSignal(app, ""),
@@ -462,10 +466,16 @@ func NewAppModel(app *core.Scope, coreSvc DesktopVault, hooks PlatformHooks) *Ap
 			}
 		})
 	})
-	// Leaving the vault drops a selection of several.
+	// A single selection survives leaving the vault, but an outstanding
+	// biometric check must not act on that item from another route.
 	app.Effect(func() {
 		if m.Route.Get() != RouteVault {
-			app.Untrack(m.clearMultiSelection)
+			app.Untrack(func() {
+				if m.repromptBiometric != nil {
+					m.CloseReprompt()
+				}
+				m.clearMultiSelection()
+			})
 		}
 	})
 	m.clearHistory()
