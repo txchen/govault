@@ -60,6 +60,11 @@
     <display_length compare="ge">768</display_length>
   </requires>
   <releases>
+    <release version="0.10.2" date="2027-01-01">
+      <description>
+        <p>Use new Bitwarden Cloud and Vaultwarden 1.38.0+ accounts with V2 encryption. If sign-in fails after your two-factor code is accepted, GoVault now reports what failed instead of asking for the code again.</p>
+      </description>
+    </release>
     <release version="0.10.1" date="2026-12-20">
       <description>
         <p>Collapse Categories and Tools independently in the sidebar. GoVault remembers which sections you leave open.</p>

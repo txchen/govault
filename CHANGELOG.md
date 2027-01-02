@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.2 — 2027-01-01
+
+- **Bitwarden V2 account encryption**: full support for new Bitwarden Cloud and Vaultwarden 1.38.0+ accounts, including COSE user keys, Type 7 XAES-256-GCM and reading and writing V2 CBOR cipher blobs. V1 accounts and RSA organizations remain fully compatible.
+- If sign-in fails after the server accepts your 2FA code, GoVault now reports which step failed instead of asking you to reuse the code (#50).
+
 ## 0.10.1 — 2026-12-20
 
 - Collapse **Categories** and **Tools** independently in the sidebar. Both start expanded, and GoVault remembers your choices between launches.
