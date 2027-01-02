@@ -349,16 +349,21 @@ func (m *AppModel) passwordField(cx *core.Scope, in base.Input, height core.Poin
 		},
 	}
 	controls = append(controls, trailing...)
+	// Change visibility in place so the input keeps its selection and IME preedit.
+	in.Masked = false
+	in.MaskedFunc = func() bool { return !show.Get() }
+	onBlur := in.OnBlur
+	in.OnBlur = func() {
+		if onBlur != nil {
+			onBlur()
+		}
+		m.settleSecureInput()
+	}
+	in.Style = core.Style{Padding: core.Edges{Left: 10, Right: inset}}.Merge(in.Style)
 	return core.View{
 		Class: "relative",
 		Children: []core.Node{
-			core.Dynamic(func(cx *core.Scope) core.Node {
-				field := in
-				field.Masked = !show.Get()
-				field.OnBlur = m.settleSecureInput
-				field.Style = core.Style{Padding: core.Edges{Left: 10, Right: inset}}.Merge(field.Style)
-				return sizedInput(field, height)
-			}),
+			sizedInput(in, height),
 			core.View{
 				Class:    "absolute right-1 top-0 bottom-0 flex-row items-center gap-0.5",
 				Children: controls,

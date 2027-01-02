@@ -495,6 +495,12 @@ generateSSHKey: 產生 Ed25519 金鑰
 sshKeyGenerateFailed: "無法產生 SSH 金鑰：{reason}"
 fieldTypeText: 文字
 fieldTypeHidden: 隱藏
+fieldTypeBoolean: 布林值
+fieldTypeLinked: 連結
+reorderField: 調整欄位順序
+fieldPosition: "第 {position, number, integer} 個欄位，共 {total, number, integer} 個"
+moveFieldUp: 上移
+moveFieldDown: 下移
 fieldName: 欄位名稱
 fieldValue: 值
 removeField: 移除欄位

@@ -3,6 +3,7 @@ package ui
 import (
 	"fmt"
 	"slices"
+	"strconv"
 	"strings"
 
 	"github.com/nsgo-dev/nsgo/base"
@@ -698,83 +699,118 @@ func (m *AppModel) GenerateDraftSSHKey() {
 }
 
 func editorCustomFieldsSection(cx *core.Scope, m *AppModel) core.Node {
-	var addingField bool
-	fieldCount := draftCount(cx, m, func(d *EditDraft) int { return len(d.Fields) })
-	return section(locales.CustomFields(cx), core.Dynamic(func(cx *core.Scope) core.Node {
-		n := fieldCount.Get()
-		focusLast := addingField
-		addingField = false
-		rows := make([]core.Node, 0, n+1)
-		for i := range n {
-			idx := i
-			field := func(part string, get func(EditFieldDraft) string, set func(*EditFieldDraft, string), placeholder string) core.Node {
-				return flexed(sizedInput(base.Input{
-					TestID:        fmt.Sprintf("editor-field-%d-%s", idx, part),
-					AutoFocus:     focusLast && idx == n-1 && part == "name",
-					Disabled:      m.EditBusy.Get,
-					Placeholder:   placeholder,
-					NoAutoCorrect: true,
-					Value: func() string {
-						cur := m.EditDraft.Get()
-						if cur == nil || idx >= len(cur.Fields) {
-							return ""
-						}
-						return get(cur.Fields[idx])
-					},
-					OnChange: func(v string) {
-						m.MutateDraft(func(d *EditDraft) {
-							if idx < len(d.Fields) {
-								set(&d.Fields[idx], v)
-							}
-						})
-					},
-				}, editorFieldHeight))
-			}
-			rows = append(rows, core.View{
-				Class: "flex-row items-center gap-2 pl-4 pr-2 py-2",
-				Children: []core.Node{
-					ui.Select[int]{
-						Disabled: m.EditBusy.Get,
-						Style:    core.Style{Width: core.Pt(92)},
-						Options: []ui.Option[int]{
-							{Value: 0, Label: locales.FieldTypeText(cx)},
-							{Value: 1, Label: locales.FieldTypeHidden(cx)},
-						},
-						Value: func() int {
-							cur := m.EditDraft.Get()
-							if cur == nil || idx >= len(cur.Fields) {
-								return 0
-							}
-							return cur.Fields[idx].Type
-						},
-						OnChange: func(t int) {
-							m.MutateDraft(func(d *EditDraft) {
-								if idx < len(d.Fields) {
-									d.Fields[idx].Type = t
-								}
-							})
-						},
-					},
-					field("name", func(f EditFieldDraft) string { return f.Name }, func(f *EditFieldDraft, v string) { f.Name = v }, locales.FieldName(cx)),
-					field("value", func(f EditFieldDraft) string { return f.Value }, func(f *EditFieldDraft, v string) { f.Value = v }, locales.FieldValue(cx)),
-					removeButton(cx, m, locales.RemoveField(cx), func() {
-						m.MutateDraft(func(d *EditDraft) {
-							if idx < len(d.Fields) {
-								d.Fields = append(d.Fields[:idx], d.Fields[idx+1:]...)
-							}
-						})
-					}),
-				},
-			})
+	fields := &fieldEditor{
+		cx: cx, m: m,
+		count: draftCount(cx, m, func(d *EditDraft) int { return len(d.Fields) }),
+	}
+	rows := core.EachFunc(func() []EditFieldDraft {
+		if d := m.EditDraft.Get(); d != nil {
+			return d.Fields
 		}
-		rows = append(rows, addRow(m, "editor-add-field", locales.AddField(cx), func() {
-			m.MutateDraft(func(d *EditDraft) {
-				addingField = true
-				d.Fields = append(d.Fields, EditFieldDraft{})
-			})
-		}))
-		return card(rows...)
-	}))
+		return nil
+	}, func(f EditFieldDraft) int { return f.rowID },
+		func(a, b EditFieldDraft) bool { return a == b }, fields.row)
+
+	add := addRow(m, "editor-add-field", locales.AddField(cx), func() {
+		m.MutateDraft(func(d *EditDraft) {
+			fields.adding = true
+			d.appendField(EditFieldDraft{})
+		})
+	})
+	return section(locales.CustomFields(cx), card(core.Group{rows, add}))
+}
+
+func (ed *fieldEditor) row(cx *core.Scope, field func() EditFieldDraft, index func() int) core.Node {
+	m := ed.m
+	row := &editorFieldRow{id: field().rowID, index: index}
+	prefix := fmt.Sprintf("editor-field-%d-", row.id)
+	kind := core.NewMemo(cx, func() int { return field().Type })
+	change := func(fn func(*EditFieldDraft)) {
+		m.MutateDraft(func(d *EditDraft) {
+			if i := d.fieldIndex(row.id); i >= 0 {
+				fn(&d.Fields[i])
+			}
+		})
+	}
+	input := func(cx *core.Scope, part, label string, get func() string, set func(*EditFieldDraft, string)) base.Input {
+		in := base.Input{
+			TestID: prefix + part, Label: label, Placeholder: label,
+			Disabled: m.EditBusy.Get, NoAutoCorrect: true, Value: get,
+			OnChange: func(v string) { change(func(f *EditFieldDraft) { set(f, v) }) },
+		}
+		ed.trackComposition(cx, &in)
+		return in
+	}
+	name := input(cx, "name", locales.FieldName(cx), func() string { return field().Name },
+		func(f *EditFieldDraft, v string) { f.Name = v })
+	name.AutoFocus = ed.adding
+	ed.adding = false
+
+	value := core.Dynamic(func(cx *core.Scope) core.Node {
+		label := locales.FieldValue(cx)
+		if kind.Get() == 2 {
+			return ui.Switch{
+				TestID: prefix + "value", Label: label, Disabled: m.EditBusy.Get,
+				Checked:  func() bool { return strings.EqualFold(field().Value, "true") },
+				OnChange: func(v bool) { change(func(f *EditFieldDraft) { f.Value = strconv.FormatBool(v) }) },
+			}
+		}
+		in := input(cx, "value", label, func() string { return field().Value },
+			func(f *EditFieldDraft, v string) { f.Value = v })
+		if kind.Get() == 1 {
+			return m.passwordField(cx, in, editorFieldHeight, core.NewSignal(cx, false), prefix+"reveal")
+		}
+		return sizedInput(in, editorFieldHeight)
+	})
+
+	options := []ui.Option[int]{
+		{Value: 0, Label: locales.FieldTypeText(cx)},
+		{Value: 1, Label: locales.FieldTypeHidden(cx)},
+	}
+	// Show existing Boolean and Linked types without offering a conversion
+	// that would need a new value or a link target.
+	switch field().Type {
+	case 2:
+		options = append(options, ui.Option[int]{Value: 2, Label: locales.FieldTypeBoolean(cx)})
+	case 3:
+		options = append(options, ui.Option[int]{Value: 3, Label: locales.FieldTypeLinked(cx)})
+	}
+	view := core.View{
+		Ref: &row.ref, TestID: prefix + "row",
+		ClassFunc: func() string {
+			const base = "relative flex-row items-center gap-2 pr-2 py-2 "
+			if ed.count.Get() > 1 {
+				return base + "pl-2"
+			}
+			return base + "pl-4"
+		},
+		Children: []core.Node{
+			// Rebuild only the grips on count changes to cancel an active drag.
+			// Otherwise a removed target can drop onto the row that replaced it.
+			core.Dynamic(func(cx *core.Scope) core.Node {
+				if ed.count.Get() < 2 {
+					return nil
+				}
+				return ed.grip(cx, row, prefix+"grip")
+			}),
+			ui.Select[int]{
+				TestID: prefix + "type", Label: locales.Type(cx), Disabled: m.EditBusy.Get,
+				Style: core.Style{Width: core.Pt(92)}, Options: options, Value: kind.Get,
+				OnChange: func(t int) { change(func(f *EditFieldDraft) { f.Type = t }) },
+			},
+			flexed(sizedInput(name, editorFieldHeight)),
+			flexed(value),
+			removeButton(cx, m, locales.RemoveField(cx), func() {
+				m.MutateDraft(func(d *EditDraft) {
+					if i := d.fieldIndex(row.id); i >= 0 {
+						d.Fields = slices.Delete(d.Fields, i, i+1)
+					}
+				})
+			}),
+			core.View{Class: "absolute bottom-0 left-4 right-0 h-px bg-gv-line-soft"},
+		},
+	}
+	return ed.dropTarget(cx, row, view)
 }
 
 // usernameField is the login's username input with the button that opens

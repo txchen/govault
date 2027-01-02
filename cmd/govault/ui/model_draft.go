@@ -44,6 +44,7 @@ type EditFieldDraft struct {
 	Value string
 	Type  int
 	orig  *state.CustomField
+	rowID int // Stable for this editor session only, never part of the cipher.
 }
 
 type EditDraft struct {
@@ -90,6 +91,7 @@ type EditDraft struct {
 	DriversLicense state.DriversLicense
 	PassportDoc    state.Passport
 	Fields         []EditFieldDraft
+	nextFieldID    int
 	Source         *state.Cipher
 	// session identifies one opening of the editor; edits keep it, so a
 	// save that finishes late knows whether its draft is still open.
@@ -504,9 +506,38 @@ func draftFromCipher(c *state.Cipher) *EditDraft {
 	}
 	for _, f := range c.Fields {
 		orig := f
-		d.Fields = append(d.Fields, EditFieldDraft{Name: f.Name, Value: f.Value, Type: f.Type, orig: &orig})
+		d.appendField(EditFieldDraft{Name: f.Name, Value: f.Value, Type: f.Type, orig: &orig})
 	}
 	return d
+}
+
+func (d *EditDraft) appendField(f EditFieldDraft) {
+	f.rowID = d.nextFieldID
+	d.nextFieldID++
+	d.Fields = append(d.Fields, f)
+}
+
+func (d *EditDraft) fieldIndex(id int) int {
+	if d == nil {
+		return -1
+	}
+	return slices.IndexFunc(d.Fields, func(f EditFieldDraft) bool { return f.rowID == id })
+}
+
+// to is the final index, not a gap in the original list. Check before
+// MutateDraft: even an empty mutation marks the editor dirty.
+func (m *AppModel) moveDraftField(id, to int) bool {
+	d := m.EditDraft.Get()
+	from := d.fieldIndex(id)
+	if from < 0 || from == to || to < 0 || to >= len(d.Fields) || m.EditBusy.Get() {
+		return false
+	}
+	m.MutateDraft(func(d *EditDraft) {
+		field := d.Fields[from]
+		d.Fields = slices.Delete(d.Fields, from, from+1)
+		d.Fields = slices.Insert(d.Fields, to, field)
+	})
+	return true
 }
 
 func cloneDraft(d *EditDraft) *EditDraft {

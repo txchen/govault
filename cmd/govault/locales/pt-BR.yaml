@@ -495,6 +495,12 @@ generateSSHKey: Gerar chave Ed25519
 sshKeyGenerateFailed: "Não foi possível gerar a chave SSH: {reason}"
 fieldTypeText: Texto
 fieldTypeHidden: Oculto
+fieldTypeBoolean: Booleano
+fieldTypeLinked: Vinculado
+reorderField: Reordenar campo
+fieldPosition: "Campo {position, number, integer} de {total, number, integer}"
+moveFieldUp: Mover para cima
+moveFieldDown: Mover para baixo
 fieldName: Nome do campo
 fieldValue: Valor
 removeField: Remover campo

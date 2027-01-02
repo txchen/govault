@@ -495,6 +495,12 @@ generateSSHKey: 生成 Ed25519 密钥
 sshKeyGenerateFailed: "无法生成 SSH 密钥：{reason}"
 fieldTypeText: 文本
 fieldTypeHidden: 隐藏
+fieldTypeBoolean: 布尔值
+fieldTypeLinked: 关联
+reorderField: 调整字段顺序
+fieldPosition: "第 {position, number, integer} 个字段，共 {total, number, integer} 个"
+moveFieldUp: 上移
+moveFieldDown: 下移
 fieldName: 字段名称
 fieldValue: 值
 removeField: 移除字段

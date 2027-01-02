@@ -495,6 +495,12 @@ generateSSHKey: Ed25519 鍵を生成
 sshKeyGenerateFailed: "SSH キーを生成できませんでした：{reason}"
 fieldTypeText: テキスト
 fieldTypeHidden: 非表示
+fieldTypeBoolean: 真偽値
+fieldTypeLinked: リンク
+reorderField: フィールドを並べ替える
+fieldPosition: "全 {total, number, integer} 件中 {position, number, integer} 番目のフィールド"
+moveFieldUp: 上に移動
+moveFieldDown: 下に移動
 fieldName: フィールド名
 fieldValue: 値
 removeField: フィールドを削除

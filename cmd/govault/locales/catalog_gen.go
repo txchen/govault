@@ -2643,6 +2643,7 @@ var Parameters = map[string][]string{
 	"NewItemOfType":              {"kind"},
 	"EditItemOfType":             {"kind"},
 	"SshKeyGenerateFailed":       {"reason"},
+	"FieldPosition":              {"position", "total"},
 	"PasskeySiteCreated":         {"site", "date"},
 	"PasskeyCreated":             {"date"},
 	"DownloadFile":               {"file"},
@@ -2772,6 +2773,7 @@ type Translation struct {
 	NewItemOfType              func(kind string) string
 	EditItemOfType             func(kind string) string
 	SshKeyGenerateFailed       func(reason string) string
+	FieldPosition              func(position int, total int) string
 	PasskeySiteCreated         func(hc string, site string, date time.Time) string
 	PasskeyCreated             func(hc string, date time.Time) string
 	DownloadFile               func(file string) string
@@ -3249,6 +3251,11 @@ const (
 	textGenerateSSHKey
 	textFieldTypeText
 	textFieldTypeHidden
+	textFieldTypeBoolean
+	textFieldTypeLinked
+	textReorderField
+	textMoveFieldUp
+	textMoveFieldDown
 	textFieldName
 	textFieldValue
 	textRemoveField
@@ -3944,6 +3951,11 @@ var keyOfText = [numTexts]string{
 	"generateSSHKey",
 	"fieldTypeText",
 	"fieldTypeHidden",
+	"fieldTypeBoolean",
+	"fieldTypeLinked",
+	"reorderField",
+	"moveFieldUp",
+	"moveFieldDown",
 	"fieldName",
 	"fieldValue",
 	"removeField",
@@ -4637,6 +4649,11 @@ Country
 Generate Ed25519 Key
 Text
 Hidden
+Boolean
+Linked
+Reorder field
+Move up
+Move down
 Field name
 Value
 Remove field
@@ -5330,6 +5347,11 @@ Land
 Ed25519-Schlüssel erzeugen
 Text
 Verdeckt
+Boolesch
+Verknüpft
+Feld verschieben
+Nach oben
+Nach unten
 Feldname
 Wert
 Feld entfernen
@@ -6023,6 +6045,11 @@ País
 Generar clave Ed25519
 Texto
 Oculto
+Booleano
+Vinculado
+Reordenar campo
+Subir
+Bajar
 Nombre del campo
 Valor
 Quitar campo
@@ -6716,6 +6743,11 @@ Pays
 Générer une clé Ed25519
 Texte
 Masqué
+Booléen
+Lié
+Déplacer le champ
+Monter
+Descendre
 Nom du champ
 Valeur
 Retirer le champ
@@ -7409,6 +7441,11 @@ CVV
 Ed25519 鍵を生成
 テキスト
 非表示
+真偽値
+リンク
+フィールドを並べ替える
+上に移動
+下に移動
 フィールド名
 値
 フィールドを削除
@@ -8102,6 +8139,11 @@ CVV
 Ed25519 키 생성
 텍스트
 숨김
+불리언
+연결됨
+필드 순서 변경
+위로 이동
+아래로 이동
 필드 이름
 값
 필드 제거
@@ -8795,6 +8837,11 @@ País
 Gerar chave Ed25519
 Texto
 Oculto
+Booleano
+Vinculado
+Reordenar campo
+Mover para cima
+Mover para baixo
 Nome do campo
 Valor
 Remover campo
@@ -9488,6 +9535,11 @@ CVV
 Создать ключ Ed25519
 Текст
 Скрытое
+Логическое
+Связанное
+Переместить поле
+Переместить вверх
+Переместить вниз
 Имя поля
 Значение
 Удалить поле
@@ -10181,6 +10233,11 @@ CVV
 生成 Ed25519 密钥
 文本
 隐藏
+布尔值
+关联
+调整字段顺序
+上移
+下移
 字段名称
 值
 移除字段
@@ -10874,6 +10931,11 @@ CVV
 產生 Ed25519 金鑰
 文字
 隱藏
+布林值
+連結
+調整欄位順序
+上移
+下移
 欄位名稱
 值
 移除欄位
@@ -11303,6 +11365,7 @@ func init() {
 		i18n.MessageSpec{Key: "newItemOfType", Params: []i18n.Param{{Name: "kind", Kind: i18n.ParamString}}},
 		i18n.MessageSpec{Key: "editItemOfType", Params: []i18n.Param{{Name: "kind", Kind: i18n.ParamString}}},
 		i18n.MessageSpec{Key: "sshKeyGenerateFailed", Params: []i18n.Param{{Name: "reason", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "fieldPosition", Params: []i18n.Param{{Name: "position", Kind: i18n.ParamInt}, {Name: "total", Kind: i18n.ParamInt}}},
 		i18n.MessageSpec{Key: "passkeySiteCreated", Params: []i18n.Param{{Name: "site", Kind: i18n.ParamString}, {Name: "date", Kind: i18n.ParamTime}}},
 		i18n.MessageSpec{Key: "passkeyCreated", Params: []i18n.Param{{Name: "date", Kind: i18n.ParamTime}}},
 		i18n.MessageSpec{Key: "downloadFile", Params: []i18n.Param{{Name: "file", Kind: i18n.ParamString}}},
@@ -11556,6 +11619,9 @@ func Supply(lang string, t Translation) {
 	}
 	if t.SshKeyGenerateFailed != nil {
 		s.SshKeyGenerateFailed = t.SshKeyGenerateFailed
+	}
+	if t.FieldPosition != nil {
+		s.FieldPosition = t.FieldPosition
 	}
 	if t.PasskeySiteCreated != nil {
 		s.PasskeySiteCreated = t.PasskeySiteCreated
@@ -20301,6 +20367,102 @@ func FieldTypeHidden(cx *core.Scope) string { return textFor(cx, textFieldTypeHi
 
 // FieldTypeHidden is the package's FieldTypeHidden in the language of msgs.
 func (msgs Messages) FieldTypeHidden() string { return msgs.text(textFieldTypeHidden) }
+
+// FieldTypeBoolean says "Boolean"
+// in the language the app shows under cx.
+func FieldTypeBoolean(cx *core.Scope) string { return textFor(cx, textFieldTypeBoolean) }
+
+// FieldTypeBoolean is the package's FieldTypeBoolean in the language of msgs.
+func (msgs Messages) FieldTypeBoolean() string { return msgs.text(textFieldTypeBoolean) }
+
+// FieldTypeLinked says "Linked"
+// in the language the app shows under cx.
+func FieldTypeLinked(cx *core.Scope) string { return textFor(cx, textFieldTypeLinked) }
+
+// FieldTypeLinked is the package's FieldTypeLinked in the language of msgs.
+func (msgs Messages) FieldTypeLinked() string { return msgs.text(textFieldTypeLinked) }
+
+// ReorderField says "Reorder field"
+// in the language the app shows under cx.
+func ReorderField(cx *core.Scope) string { return textFor(cx, textReorderField) }
+
+// ReorderField is the package's ReorderField in the language of msgs.
+func (msgs Messages) ReorderField() string { return msgs.text(textReorderField) }
+
+// FieldPosition says "Field {position, number, integer} of {total, number, integer}"
+// in the language the app shows under cx.
+func FieldPosition(cx *core.Scope, position int, total int) string {
+	return For(cx).FieldPosition(position, total)
+}
+
+// FieldPosition is the package's FieldPosition in the language of msgs.
+func (msgs Messages) FieldPosition(position int, total int) string {
+	if i18n.IsPseudo(msgs.lang) {
+		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.FieldPosition(position, total))
+	}
+	s := supplied.Load()
+	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "fieldPosition", position, total); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].FieldPosition; f != nil {
+					return f(position, total)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "fieldPosition", position, total); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].FieldPosition; f != nil {
+					return f(position, total)
+				}
+			}
+		}
+		switch lang {
+		case "", "en":
+			return "Field " + msgs.arg(i18n.FormatInteger("en", float64(position))) + " of " + msgs.arg(i18n.FormatInteger("en", float64(total)))
+		case "de":
+			return "Feld " + i18n.FormatInteger("de", float64(position)) + " von " + i18n.FormatInteger("de", float64(total))
+		case "es":
+			return "Campo " + i18n.FormatInteger("es", float64(position)) + " de " + i18n.FormatInteger("es", float64(total))
+		case "fr":
+			return "Champ " + i18n.FormatInteger("fr", float64(position)) + " sur " + i18n.FormatInteger("fr", float64(total))
+		case "ja":
+			return "全 " + i18n.FormatInteger("ja", float64(total)) + " 件中 " + i18n.FormatInteger("ja", float64(position)) + " 番目のフィールド"
+		case "ko":
+			return "필드 " + i18n.FormatInteger("ko", float64(total)) + "개 중 " + i18n.FormatInteger("ko", float64(position)) + "번째"
+		case "pt-BR":
+			return "Campo " + i18n.FormatInteger("pt-BR", float64(position)) + " de " + i18n.FormatInteger("pt-BR", float64(total))
+		case "ru":
+			return "Поле " + i18n.FormatInteger("ru", float64(position)) + " из " + i18n.FormatInteger("ru", float64(total))
+		case "zh-Hans":
+			return "第 " + i18n.FormatInteger("zh-Hans", float64(position)) + " 个字段，共 " + i18n.FormatInteger("zh-Hans", float64(total)) + " 个"
+		case "zh-Hant":
+			return "第 " + i18n.FormatInteger("zh-Hant", float64(position)) + " 個欄位，共 " + i18n.FormatInteger("zh-Hant", float64(total)) + " 個"
+		}
+	}
+}
+
+// MoveFieldUp says "Move up"
+// in the language the app shows under cx.
+func MoveFieldUp(cx *core.Scope) string { return textFor(cx, textMoveFieldUp) }
+
+// MoveFieldUp is the package's MoveFieldUp in the language of msgs.
+func (msgs Messages) MoveFieldUp() string { return msgs.text(textMoveFieldUp) }
+
+// MoveFieldDown says "Move down"
+// in the language the app shows under cx.
+func MoveFieldDown(cx *core.Scope) string { return textFor(cx, textMoveFieldDown) }
+
+// MoveFieldDown is the package's MoveFieldDown in the language of msgs.
+func (msgs Messages) MoveFieldDown() string { return msgs.text(textMoveFieldDown) }
 
 // FieldName says "Field name"
 // in the language the app shows under cx.

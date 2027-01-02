@@ -495,6 +495,12 @@ generateSSHKey: Ed25519-Schlüssel erzeugen
 sshKeyGenerateFailed: "SSH-Schlüssel konnte nicht erzeugt werden: {reason}"
 fieldTypeText: Text
 fieldTypeHidden: Verdeckt
+fieldTypeBoolean: Boolesch
+fieldTypeLinked: Verknüpft
+reorderField: Feld verschieben
+fieldPosition: "Feld {position, number, integer} von {total, number, integer}"
+moveFieldUp: Nach oben
+moveFieldDown: Nach unten
 fieldName: Feldname
 fieldValue: Wert
 removeField: Feld entfernen

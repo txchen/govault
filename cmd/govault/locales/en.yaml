@@ -740,6 +740,12 @@ fieldTypeText:
 fieldTypeHidden:
   message: Hidden
   description: A custom field type whose value is masked until revealed.
+fieldTypeBoolean: Boolean
+fieldTypeLinked: Linked
+reorderField: Reorder field
+fieldPosition: "Field {position, number, integer} of {total, number, integer}"
+moveFieldUp: Move up
+moveFieldDown: Move down
 fieldName: Field name
 fieldValue: Value
 removeField: Remove field
