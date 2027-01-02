@@ -54,11 +54,11 @@ Or download a DMG from [Releases](https://github.com/txchen/govault/releases/lat
 
 **Linux (x86_64 and arm64)** · Shell:
 ```sh
-curl -fsSL https://raw.githubusercontent.com/txchen/govault/v0.10.2/scripts/install-linux.sh | sh
+curl -fsSL https://raw.githubusercontent.com/txchen/govault/v0.10.3/scripts/install-linux.sh | sh
 ```
 Requires GTK 4, OpenSSH 8.1+ for verification and FUSE 2 for AppImage. The script uses pacman (`.pkg.tar.gz` on Arch, Manjaro and EndeavourOS), apt (`.deb` on Debian, Ubuntu and derivatives) or AppImage with a launcher and icon elsewhere. Before installation, the script verifies `checksums.txt` with `ssh-keygen` and the [pinned release key](scripts/release-signing-key.pub), then checks the download’s SHA-256 against the signed list.
 
-**Linux options** after `sh -s --`: `--version v0.10.2` (signed releases from v0.3.0; default: latest), `--appimage` (any distribution), `--system` (AppImage under `/usr/local` for all users), `--uninstall` (keeps cache and settings).<br>Example: `curl -fsSL https://raw.githubusercontent.com/txchen/govault/v0.10.2/scripts/install-linux.sh | sh -s -- --appimage`
+**Linux options** after `sh -s --`: `--version v0.10.3` (signed releases from v0.3.0; default: latest), `--appimage` (any distribution), `--system` (AppImage under `/usr/local` for all users), `--uninstall` (keeps cache and settings).<br>Example: `curl -fsSL https://raw.githubusercontent.com/txchen/govault/v0.10.3/scripts/install-linux.sh | sh -s -- --appimage`
 
 **Windows (x64 and arm64)** · PowerShell:
 ```powershell

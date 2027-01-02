@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.3 — 2027-01-01
+
+- Downloaded updates now install when you quit from the tray or close the last window to exit. Tray Quit uses `RequestQuit()`. To install immediately, choose **Restart to update** in the tray or Settings (#51).
+- On Linux, Settings no longer reports clipboard concealment as active. GoVault still requests concealment and clears copied secrets on schedule, but clipboard managers may retain them (#58).
+- Upgraded to NSGo v0.8.0 for stronger updater security, performance improvements and pure-Go DMG creation.
+
 ## 0.10.2 — 2027-01-01
 
 - **Bitwarden V2 account encryption**: full support for new Bitwarden Cloud and Vaultwarden 1.38.0+ accounts, including COSE user keys, Type 7 XAES-256-GCM and reading and writing V2 CBOR cipher blobs. V1 accounts and RSA organizations remain fully compatible.
