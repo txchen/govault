@@ -1,6 +1,6 @@
 name: GoVault
 id: dev.txchen.govault
-version: 0.10.3
+version: 0.11.0
 
 icon:
   png: assets/Icon.png

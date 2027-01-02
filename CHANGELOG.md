@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0 — 2027-01-02
+
+- **Windows SSH agent:** Windows OpenSSH can use GoVault without configuration. If `\\.\pipe\openssh-ssh-agent` is busy, GoVault falls back to a pipe scoped to your logon session. Both pipes use exclusive creation and a protected DACL that grants access to your logon SID and explicitly denies NETWORK access. Connection limits and idle timeouts bound resource use (#56, thanks @Yumeo0).
+- **Reorder custom fields** in the item editor. Drag a field by its grip, follow the insertion marker and press Escape to cancel. Or focus the grip and use ArrowUp or ArrowDown to keep the moved field focused and in view. Hidden fields are masked in place without interrupting IME composition. Encrypted saves and sync preserve field order in both V1 and V2 vaults (#53, thanks @Honguan).
+- **Settings** is pinned above Account and Sync in the sidebar. On macOS, choose **GoVault → Settings…** (⌘,) to bring the window back and open Settings. The shortcut respects vault locks, active prompts and imports (#57, thanks @pucicu).
+
 ## 0.10.3 — 2027-01-01
 
 - Downloaded updates now install when you quit from the tray or close the last window to exit. Tray Quit uses `RequestQuit()`. To install immediately, choose **Restart to update** in the tray or Settings (#51).

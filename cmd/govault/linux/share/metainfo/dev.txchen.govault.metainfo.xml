@@ -60,6 +60,11 @@
     <display_length compare="ge">768</display_length>
   </requires>
   <releases>
+    <release version="0.11.0" date="2027-01-02">
+      <description>
+        <p>Reorder custom fields by dragging the grip or using the arrow keys. Settings stays pinned above Account and Sync in the sidebar. Windows OpenSSH can now use the GoVault SSH agent, and macOS adds a Settings menu item.</p>
+      </description>
+    </release>
     <release version="0.10.3" date="2027-01-01">
       <description>
         <p>Downloaded updates now install on quit. Choose Restart to update in the tray or Settings to install immediately. On Linux, Settings no longer reports clipboard concealment as active.</p>
