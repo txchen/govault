@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"path/filepath"
 	"sync"
 
@@ -14,42 +15,31 @@ type sshAgentHost struct {
 	srv *sshagent.Server
 }
 
-// newSSHAgentHost returns nil where SSH clients do not use a Unix socket
-// agent: on Windows, OpenSSH talks to a named pipe. A nil host does nothing.
 func newSSHAgentHost(goos, dataDir string) *sshAgentHost {
 	if goos == "windows" {
-		return nil
+		return &sshAgentHost{path: sshagent.WindowsPipe}
 	}
 	return &sshAgentHost{path: filepath.Join(dataDir, "ssh-agent.sock")}
 }
 
-func (h *sshAgentHost) SocketPath() string { return h.path }
-
-func (h *sshAgentHost) Start(confirm sshagent.ConfirmSign) error {
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	if h.srv != nil {
-		return nil
-	}
+// Run owns one listener lifetime on a worker. Never hold the key lock while
+// opening the endpoint or waiting for the listener and clients to shut down.
+func (h *sshAgentHost) Run(ctx context.Context, confirm sshagent.ConfirmSign, ready func(string)) error {
 	srv, err := sshagent.Listen(h.path, confirm)
 	if err != nil {
 		return err
 	}
-	h.srv = srv
-	return nil
-}
-
-func (h *sshAgentHost) Stop() {
-	if h == nil {
-		return
-	}
+	defer srv.Close()
 	h.mu.Lock()
-	srv := h.srv
+	h.srv = srv
+	h.mu.Unlock()
+
+	ready(srv.Path())
+	err = srv.Wait(ctx)
+	h.mu.Lock()
 	h.srv = nil
 	h.mu.Unlock()
-	if srv != nil {
-		_ = srv.Close()
-	}
+	return err
 }
 
 func (h *sshAgentHost) SetKeys(keys []sshagent.Key, followVault bool) {

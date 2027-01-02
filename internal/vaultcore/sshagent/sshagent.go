@@ -1,5 +1,5 @@
 // Package sshagent serves the SSH keys of the unlocked vault over a local,
-// read-only ssh-agent socket.
+// read-only ssh-agent socket or named pipe.
 package sshagent
 
 import (
@@ -21,12 +21,16 @@ import (
 )
 
 var (
-	errKeyNotFound = errors.New("sshagent: key not found")
-	ErrReadOnly    = errors.New("sshagent: keys are managed by the vault")
-	ErrInUse       = errors.New("sshagent: socket is already served by another process")
-	ErrNotSocket   = errors.New("sshagent: socket path exists and is not a socket")
-	ErrUnsupported = errors.New("sshagent: unix sockets are not supported on this platform")
+	errKeyNotFound     = errors.New("sshagent: key not found")
+	ErrReadOnly        = errors.New("sshagent: keys are managed by the vault")
+	ErrInUse           = errors.New("sshagent: another process is already serving this address")
+	ErrNotSocket       = errors.New("sshagent: socket path exists and is not a socket")
+	ErrPipeUnavailable = errors.New("sshagent: pipe is in use or Windows denied access")
+	ErrUnsupported     = errors.New("sshagent: local agents are not supported on this platform")
 )
+
+// WindowsPipe is the address native Windows OpenSSH uses without SSH_AUTH_SOCK.
+const WindowsPipe = `\\.\pipe\openssh-ssh-agent`
 
 type Key struct {
 	PrivateKey string
@@ -51,12 +55,18 @@ type SignRequest struct {
 // ConfirmSign must return false on cancellation and stop waiting when ctx is done.
 type ConfirmSign func(ctx context.Context, request SignRequest) bool
 
-const approvalTimeout = 30 * time.Second
+const (
+	approvalTimeout   = 30 * time.Second
+	maxClients        = 32
+	clientIdleTimeout = 5 * time.Minute
+)
 
 type Server struct {
-	path    string
-	ln      net.Listener
-	confirm ConfirmSign
+	ln        net.Listener
+	confirm   ConfirmSign
+	stop      chan struct{}
+	done      chan struct{}
+	acceptErr error // published by closing done
 
 	mu            sync.RWMutex
 	followVault   bool
@@ -72,25 +82,41 @@ type Server struct {
 	wg            sync.WaitGroup
 }
 
-// Listen starts serving an empty agent on a user-private Unix socket at path.
+// Listen starts an empty agent on a private Unix socket or Windows named pipe.
+// If WindowsPipe is unavailable, Path reports the logon-specific fallback.
 // Without an approval callback, signing requests are denied.
 func Listen(path string, confirm ConfirmSign) (*Server, error) {
 	ln, err := listen(path)
 	if err != nil {
 		return nil, err
 	}
+	return serve(ln, confirm), nil
+}
+
+func serve(ln net.Listener, confirm ConfirmSign) *Server {
 	ctx, cancel := context.WithCancel(context.Background())
 	unlockCtx, cancelUnlock := context.WithCancel(context.Background())
 	s := &Server{
-		path: path, ln: ln, confirm: confirm, keyContext: ctx, cancelKeys: cancel,
+		ln: ln, confirm: confirm, keyContext: ctx, cancelKeys: cancel,
+		stop: make(chan struct{}), done: make(chan struct{}),
 		conns: map[net.Conn]struct{}{}, unlockContext: unlockCtx, cancelUnlock: cancelUnlock,
 	}
 	s.wg.Add(1)
 	go s.acceptLoop()
-	return s, nil
+	return s
 }
 
-func (s *Server) Path() string { return s.path }
+func (s *Server) Path() string { return s.ln.Addr().String() }
+
+// Wait reports a listener failure or context cancellation. The caller owns Close.
+func (s *Server) Wait(ctx context.Context) error {
+	select {
+	case <-s.done:
+		return s.acceptErr
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
 
 // SetKeys replaces the served keys and returns how many could be loaded.
 // Keys that fail to parse, including passphrase-protected ones, are skipped.
@@ -163,52 +189,111 @@ func (s *Server) resetUnlockContext() {
 }
 
 func (s *Server) Close() error {
+	err := s.shutdown()
+	s.wg.Wait()
+	return err
+}
+
+// shutdown is also called by the accept loop, which cannot wait for itself.
+func (s *Server) shutdown() error {
 	s.mu.Lock()
 	if s.closed {
 		s.mu.Unlock()
 		return nil
 	}
 	s.closed = true
+	close(s.stop)
 	s.cancelKeys()
 	s.cancelUnlock()
 	s.parked = nil
 	old := s.keys
 	s.keys = nil
-	for c := range s.conns {
-		_ = c.Close()
-	}
+	conns := s.conns
+	s.conns = nil
 	s.mu.Unlock()
 	zeroKeys(old)
 	err := s.ln.Close()
-	s.wg.Wait()
+	for c := range conns {
+		_ = c.Close()
+	}
 	return err
 }
 
 func (s *Server) acceptLoop() {
 	defer s.wg.Done()
+	defer close(s.done)
+	var failures int
 	for {
 		conn, err := s.ln.Accept()
 		if err != nil {
-			return
+			select {
+			case <-s.stop:
+				return
+			default:
+			}
+			// A new pipe instance is allocated for every Accept. Give transient
+			// resource failures a bounded retry window, interruptible by Close.
+			if errors.Is(err, net.ErrClosed) || failures == 6 {
+				s.acceptErr = err
+				_ = s.shutdown()
+				return
+			}
+			select {
+			case <-s.stop:
+				return
+			case <-time.After(10 * time.Millisecond << failures):
+				failures++
+				continue
+			}
 		}
+		failures = 0
 		s.mu.Lock()
 		if s.closed {
 			s.mu.Unlock()
 			_ = conn.Close()
 			return
 		}
+		// Refuse excess clients before starting a worker or reading a frame.
+		if len(s.conns) >= maxClients {
+			s.mu.Unlock()
+			_ = conn.Close()
+			continue
+		}
 		s.conns[conn] = struct{}{}
 		s.mu.Unlock()
 		s.wg.Add(1)
 		go func() {
 			defer s.wg.Done()
-			_ = agent.ServeAgent(readOnlyAgent{s}, conn)
+			_ = agent.ServeAgent(readOnlyAgent{s}, idleConn{conn, clientIdleTimeout})
+			// Stop any outstanding go-winio deadline timers on short-lived clients.
+			_ = conn.SetDeadline(time.Time{})
 			_ = conn.Close()
 			s.mu.Lock()
 			delete(s.conns, conn)
 			s.mu.Unlock()
 		}()
 	}
+}
+
+// Refresh each deadline at the start of I/O. In particular, time spent
+// waiting for a signing decision doesn't consume the reply's write budget.
+type idleConn struct {
+	net.Conn
+	timeout time.Duration
+}
+
+func (c idleConn) Read(p []byte) (int, error) {
+	if err := c.SetReadDeadline(time.Now().Add(c.timeout)); err != nil {
+		return 0, err
+	}
+	return c.Conn.Read(p)
+}
+
+func (c idleConn) Write(p []byte) (int, error) {
+	if err := c.SetWriteDeadline(time.Now().Add(c.timeout)); err != nil {
+		return 0, err
+	}
+	return c.Conn.Write(p)
 }
 
 type readOnlyAgent struct{ s *Server }

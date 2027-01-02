@@ -3436,8 +3436,11 @@ const (
 	textSshFollowVaultDetail
 	textSshUnlockTitle
 	textSocket
+	textNamedPipe
 	textCopySSHAuthSock
 	textSshAgentInUse
+	textSshAgentPipeUnavailable
+	textSshAgentPipeFallback
 	textSshAgentNotSocket
 	textSshAgentUnsupported
 	textCommandLine
@@ -4128,8 +4131,11 @@ var keyOfText = [numTexts]string{
 	"sshFollowVaultDetail",
 	"sshUnlockTitle",
 	"socket",
+	"namedPipe",
 	"copySSHAuthSock",
 	"sshAgentInUse",
+	"sshAgentPipeUnavailable",
+	"sshAgentPipeFallback",
 	"sshAgentNotSocket",
 	"sshAgentUnsupported",
 	"commandLine",
@@ -4818,10 +4824,13 @@ Follow vault lock
 Ask before every signature when off. When on, sign while unlocked and ask you to unlock for a matching request after lock. Public keys stay available to local agent clients while locked.
 Unlock to approve this SSH signing request
 Socket
+Named pipe
 Copy SSH_AUTH_SOCK
 Another process already serves this socket.
+Windows denied access to the named pipe or another process is using it.
+The default pipe is unavailable. Select Copy SSH_AUTH_SOCK and run the command in PowerShell to use GoVault in that shell.
 The socket path exists and is not a socket.
-Unix sockets are not supported on this system.
+This system does not support a local SSH agent.
 Command Line
 gv command-line tool
 Use your vault from Terminal and scripts with Bitwarden CLI commands. Installing adds a link at /usr/local/bin/gv.
@@ -5508,10 +5517,13 @@ Tresorsperre beachten
 Wenn deaktiviert, vor jeder Signatur nachfragen. Wenn aktiviert, bei entsperrtem Tresor signieren und bei gesperrtem Tresor für passende Anfragen zum Entsperren auffordern. Öffentliche Schlüssel bleiben für lokale Agent-Clients auch bei gesperrtem Tresor verfügbar.
 Tresor entsperren, um diese SSH-Signaturanfrage zu genehmigen
 Socket
+Benannte Pipe
 SSH_AUTH_SOCK kopieren
 Ein anderer Prozess verwendet diesen Socket bereits.
+Windows hat den Zugriff auf die benannte Pipe verweigert oder ein anderer Prozess verwendet sie.
+Die Standard-Pipe ist nicht verfügbar. Wählen Sie „SSH_AUTH_SOCK kopieren“ und führen Sie den Befehl in PowerShell aus, um GoVault dort zu verwenden.
 Der Socket-Pfad existiert und ist kein Socket.
-Unix-Sockets werden auf diesem System nicht unterstützt.
+Dieses System unterstützt keinen lokalen SSH-Agenten.
 Befehlszeile
 Befehlszeilentool gv
 Nutze deinen Tresor im Terminal und in Skripten mit Bitwarden-CLI-Befehlen. Die Installation legt einen Link unter /usr/local/bin/gv an.
@@ -6198,10 +6210,13 @@ Seguir el bloqueo de la bóveda
 Si se desactiva, se pide permiso antes de cada firma. Si se activa, se firma con la bóveda desbloqueada y se pide desbloquearla cuando una solicitud coincide con una clave. Las claves públicas siguen disponibles para los clientes locales del agente mientras la bóveda está bloqueada.
 Desbloquea la bóveda para aprobar esta solicitud de firma SSH
 Socket
+Canalización con nombre
 Copiar SSH_AUTH_SOCK
 Otro proceso ya está usando este socket.
+Windows ha denegado el acceso a la canalización con nombre u otro proceso la está usando.
+La canalización predeterminada no está disponible. Selecciona «Copiar SSH_AUTH_SOCK» y ejecuta el comando en PowerShell para usar GoVault en esa sesión.
 La ruta del socket existe y no es un socket.
-Los sockets Unix no son compatibles en este sistema.
+Este sistema no admite un agente SSH local.
 Línea de comandos
 Herramienta de línea de comandos gv
 Usa tu caja fuerte desde Terminal y scripts con comandos de Bitwarden CLI. Al instalar se añade un enlace en /usr/local/bin/gv.
@@ -6888,10 +6903,13 @@ Suivre le verrouillage du coffre
 Si cette option est désactivée, chaque signature nécessite votre accord. Sinon, l’agent signe lorsque le coffre est déverrouillé et demande de le déverrouiller pour toute demande correspondant à une clé. Les clés publiques restent accessibles aux clients locaux de l’agent lorsque le coffre est verrouillé.
 Déverrouillez le coffre pour approuver cette demande de signature SSH
 Socket
+Canal nommé
 Copier SSH_AUTH_SOCK
 Un autre processus utilise déjà ce socket.
+Windows a refusé l’accès au canal nommé ou un autre processus l’utilise.
+Le canal par défaut est indisponible. Sélectionnez « Copier SSH_AUTH_SOCK » et exécutez la commande dans PowerShell pour utiliser GoVault dans cette session.
 Ce chemin existe et n’est pas un socket.
-Les sockets Unix ne sont pas pris en charge sur ce système.
+Ce système ne prend pas en charge les agents SSH locaux.
 Ligne de commande
 Outil en ligne de commande gv
 Utilisez votre coffre dans Terminal et vos scripts avec des commandes Bitwarden CLI. L’installation crée un lien dans /usr/local/bin/gv.
@@ -7578,10 +7596,13 @@ SSH エージェントのクライアントが保管庫のこの鍵で署名し�
 オフの場合は署名のたびに確認します。オンの場合はロック解除中はそのまま署名し、ロック中に該当する鍵の要求があるとロック解除を求めます。ロック中もローカルのエージェントクライアントは公開鍵を取得できます。
 この SSH 署名要求を承認するにはロックを解除してください
 ソケット
+名前付きパイプ
 SSH_AUTH_SOCK をコピー
 別のプロセスがこのソケットを使用中です。
+Windows により名前付きパイプへのアクセスが拒否されたか、別のプロセスが使用中です。
+既定のパイプを使用できません。「SSH_AUTH_SOCK をコピー」を選択し、PowerShell でコマンドを実行すると、そのセッションで GoVault を使用できます。
 このパスは既に存在し、ソケットではありません。
-このシステムでは Unix ソケットがサポートされていません。
+このシステムはローカル SSH エージェントに対応していません。
 コマンドライン
 gv コマンドラインツール
 ターミナルやスクリプトから Bitwarden CLI コマンドで保管庫を利用できます。インストールすると /usr/local/bin/gv にリンクを作成します。
@@ -8268,10 +8289,13 @@ SSH 에이전트 클라이언트가 이 보관함 키로 서명을 요청했습�
 끄면 서명할 때마다 확인합니다. 켜면 잠금 해제 상태에서는 바로 서명하고, 잠금 상태에서 해당 키로 요청이 들어오면 잠금 해제를 요청합니다. 잠금 상태에서도 로컬 에이전트 클라이언트는 공개 키를 조회할 수 있습니다.
 이 SSH 서명 요청을 승인하려면 잠금을 해제하세요
 소켓
+명명된 파이프
 SSH_AUTH_SOCK 복사
 다른 프로세스가 이미 이 소켓을 사용 중입니다.
+Windows에서 명명된 파이프에 대한 액세스를 거부했거나 다른 프로세스가 사용 중입니다.
+기본 파이프를 사용할 수 없습니다. ‘SSH_AUTH_SOCK 복사’를 선택하고 PowerShell에서 명령을 실행하면 해당 세션에서 GoVault를 사용할 수 있습니다.
 해당 경로가 이미 존재하며 소켓이 아닙니다.
-이 시스템에서는 Unix 소켓이 지원되지 않습니다.
+이 시스템은 로컬 SSH 에이전트를 지원하지 않습니다.
 명령줄
 gv 명령줄 도구
 터미널과 스크립트에서 Bitwarden CLI 명령으로 보관함을 사용합니다. 설치하면 /usr/local/bin/gv에 링크가 추가됩니다.
@@ -8958,10 +8982,13 @@ Seguir o bloqueio do cofre
 Quando desativado, pede autorização antes de cada assinatura. Quando ativado, assina com o cofre desbloqueado e pede para desbloqueá-lo se uma solicitação corresponder a uma chave. As chaves públicas continuam disponíveis para clientes locais do agente enquanto o cofre está bloqueado.
 Desbloqueie o cofre para aprovar esta solicitação de assinatura SSH
 Socket
+Pipe nomeado
 Copiar SSH_AUTH_SOCK
 Outro processo já está usando este socket.
+O Windows negou o acesso ao pipe nomeado ou outro processo está usando esse pipe.
+O pipe padrão não está disponível. Selecione “Copiar SSH_AUTH_SOCK” e execute o comando no PowerShell para usar o GoVault nessa sessão.
 O caminho do socket existe e não é um socket.
-Sockets Unix não são suportados neste sistema.
+Este sistema não oferece suporte a um agente SSH local.
 Linha de comando
 Ferramenta de linha de comando gv
 Use seu cofre no Terminal e em scripts com comandos do Bitwarden CLI. A instalação cria um link em /usr/local/bin/gv.
@@ -9648,10 +9675,13 @@ SSH-агент
 Если параметр отключён, каждая подпись требует подтверждения. Если включён, агент подписывает без запроса при разблокированном хранилище, а после блокировки просит разблокировать его для запроса с подходящим ключом. Открытые ключи доступны локальным клиентам агента даже при заблокированном хранилище.
 Разблокируйте хранилище, чтобы подтвердить этот запрос подписи SSH
 Сокет
+Именованный канал
 Копировать SSH_AUTH_SOCK
 Этот сокет уже используется другим процессом.
+Windows отказала в доступе к именованному каналу или его использует другой процесс.
+Канал по умолчанию недоступен. Выберите «Копировать SSH_AUTH_SOCK» и выполните команду в PowerShell, чтобы использовать GoVault в этом сеансе.
 Путь существует и не является сокетом.
-Unix-сокеты не поддерживаются в этой системе.
+Эта система не поддерживает локальный SSH-агент.
 Командная строка
 Утилита командной строки gv
 Работайте с хранилищем из Терминала и скриптов командами Bitwarden CLI. Установка создаст ссылку /usr/local/bin/gv.
@@ -10338,10 +10368,13 @@ SSH 代理
 关闭时每次签名都需要审批。开启后，密码库未锁定时直接签名，锁定后只有匹配到密钥的请求才会要求解锁。锁定期间本地代理客户端仍可读取公钥。
 解锁以批准本次 SSH 签名请求
 套接字
+命名管道
 复制 SSH_AUTH_SOCK
 另一个进程已占用此套接字。
+Windows 拒绝访问命名管道，或其他进程正在使用该管道。
+默认管道不可用。请选择“复制 SSH_AUTH_SOCK”，然后在 PowerShell 中运行该命令，即可在当前会话中使用 GoVault。
 该路径已存在，且不是套接字文件。
-此系统不支持 Unix 套接字。
+此系统不支持本地 SSH 代理。
 命令行
 gv 命令行工具
 在“终端”和脚本中使用 Bitwarden CLI 命令访问密码库。安装后会在 /usr/local/bin/gv 创建链接。
@@ -11028,10 +11061,13 @@ SSH 代理程式
 關閉時每次簽章都需核准。開啟後，密碼庫未鎖定時直接簽章，鎖定後只有符合金鑰的要求才會提示解鎖。鎖定期間本機代理程式用戶端仍可讀取公開金鑰。
 解鎖以核准本次 SSH 簽章要求
 通訊端
+具名管道
 複製 SSH_AUTH_SOCK
 另一個程序已使用此通訊端。
+Windows 拒絕存取具名管道，或其他程序正在使用該管道。
+預設管道無法使用。請選取「複製 SSH_AUTH_SOCK」，然後在 PowerShell 中執行該命令，即可在目前的工作階段中使用 GoVault。
 該路徑已存在，且不是通訊端檔案。
-此系統不支援 Unix 通訊端。
+此系統不支援本機 SSH 代理程式。
 命令列
 gv 命令列工具
 在「終端機」與指令碼中使用 Bitwarden CLI 指令存取密碼庫。安裝會在 /usr/local/bin/gv 建立連結。
@@ -25554,6 +25590,15 @@ func Socket(cx *core.Scope) string { return textFor(cx, textSocket) }
 // Socket is the package's Socket in the language of msgs.
 func (msgs Messages) Socket() string { return msgs.text(textSocket) }
 
+// NamedPipe says "Named pipe"
+// in the language the app shows under cx.
+//
+// The Windows OpenSSH agent's named pipe path.
+func NamedPipe(cx *core.Scope) string { return textFor(cx, textNamedPipe) }
+
+// NamedPipe is the package's NamedPipe in the language of msgs.
+func (msgs Messages) NamedPipe() string { return msgs.text(textNamedPipe) }
+
 // CopySSHAuthSock says "Copy SSH_AUTH_SOCK"
 // in the language the app shows under cx.
 func CopySSHAuthSock(cx *core.Scope) string { return textFor(cx, textCopySSHAuthSock) }
@@ -25631,6 +25676,20 @@ func SshAgentInUse(cx *core.Scope) string { return textFor(cx, textSshAgentInUse
 // SshAgentInUse is the package's SshAgentInUse in the language of msgs.
 func (msgs Messages) SshAgentInUse() string { return msgs.text(textSshAgentInUse) }
 
+// SshAgentPipeUnavailable says "Windows denied access to the named pipe or another process is using it."
+// in the language the app shows under cx.
+func SshAgentPipeUnavailable(cx *core.Scope) string { return textFor(cx, textSshAgentPipeUnavailable) }
+
+// SshAgentPipeUnavailable is the package's SshAgentPipeUnavailable in the language of msgs.
+func (msgs Messages) SshAgentPipeUnavailable() string { return msgs.text(textSshAgentPipeUnavailable) }
+
+// SshAgentPipeFallback says "The default pipe is unavailable. Select Copy SSH_AUTH_SOCK and run the command in PowerShell to use GoVault in that shell."
+// in the language the app shows under cx.
+func SshAgentPipeFallback(cx *core.Scope) string { return textFor(cx, textSshAgentPipeFallback) }
+
+// SshAgentPipeFallback is the package's SshAgentPipeFallback in the language of msgs.
+func (msgs Messages) SshAgentPipeFallback() string { return msgs.text(textSshAgentPipeFallback) }
+
 // SshAgentNotSocket says "The socket path exists and is not a socket."
 // in the language the app shows under cx.
 func SshAgentNotSocket(cx *core.Scope) string { return textFor(cx, textSshAgentNotSocket) }
@@ -25638,7 +25697,7 @@ func SshAgentNotSocket(cx *core.Scope) string { return textFor(cx, textSshAgentN
 // SshAgentNotSocket is the package's SshAgentNotSocket in the language of msgs.
 func (msgs Messages) SshAgentNotSocket() string { return msgs.text(textSshAgentNotSocket) }
 
-// SshAgentUnsupported says "Unix sockets are not supported on this system."
+// SshAgentUnsupported says "This system does not support a local SSH agent."
 // in the language the app shows under cx.
 func SshAgentUnsupported(cx *core.Scope) string { return textFor(cx, textSshAgentUnsupported) }
 

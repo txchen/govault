@@ -12,6 +12,7 @@ import (
 	"github.com/nsgo-dev/nsgo/desktop"
 	"github.com/nsgo-dev/nsgo/nsgotest"
 	"github.com/nsgo-dev/nsgo/ui"
+	"github.com/txchen/govault/cmd/govault/locales"
 	"github.com/txchen/govault/internal/vaultcore/api"
 	"github.com/txchen/govault/internal/vaultcore/gen"
 	"github.com/txchen/govault/internal/vaultcore/sshagent"
@@ -19,19 +20,28 @@ import (
 )
 
 type fakeAgentHost struct {
+	path    string
 	mu      sync.Mutex
 	running bool
 	keys    []sshagent.Key
 }
 
-func (h *fakeAgentHost) SocketPath() string { return "/tmp/govault-test/ssh-agent.sock" }
-func (h *fakeAgentHost) Start(sshagent.ConfirmSign) error {
+func (h *fakeAgentHost) Run(ctx context.Context, _ sshagent.ConfirmSign, ready func(string)) error {
 	h.mu.Lock()
 	h.running = true
 	h.mu.Unlock()
-	return nil
+	path := h.path
+	if path == "" {
+		path = "/tmp/govault-test/ssh-agent.sock"
+	}
+	ready(path)
+	<-ctx.Done()
+	h.mu.Lock()
+	h.running, h.keys = false, nil
+	h.mu.Unlock()
+	return ctx.Err()
 }
-func (h *fakeAgentHost) Stop() { h.mu.Lock(); h.running, h.keys = false, nil; h.mu.Unlock() }
+
 func (h *fakeAgentHost) SetKeys(k []sshagent.Key, _ bool) {
 	h.mu.Lock()
 	h.keys = k
@@ -45,6 +55,132 @@ func (h *fakeAgentHost) state() (bool, []sshagent.Key) {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	return h.running, h.keys
+}
+
+type scriptedAgentHost struct {
+	fakeAgentHost
+	run func(context.Context, func(string)) error
+}
+
+func (h *scriptedAgentHost) Run(ctx context.Context, _ sshagent.ConfirmSign, ready func(string)) error {
+	return h.run(ctx, ready)
+}
+
+func TestSSHAgentRestartWhileStopping(t *testing.T) {
+	firstStarted := make(chan struct{})
+	release := make(chan struct{})
+	fail := make(chan struct{})
+	var calls atomic.Int32
+	host := &scriptedAgentHost{run: func(ctx context.Context, ready func(string)) error {
+		switch calls.Add(1) {
+		case 1:
+			close(firstStarted)
+			// Simulate a slow bind that completes after the user toggles off/on.
+			select {
+			case <-release:
+			case <-t.Context().Done():
+				return t.Context().Err()
+			}
+			ready("/stale.sock")
+			return sshagent.ErrInUse
+		case 2:
+			ready("/current.sock")
+			select {
+			case <-fail:
+				return sshagent.ErrInUse
+			case <-ctx.Done():
+				return ctx.Err()
+			}
+		default:
+			ready("/restarted.sock")
+			<-ctx.Done()
+			return ctx.Err()
+		}
+	}}
+	app, m, _ := startSecurityApp(t, newMockVaultService(state.StatusUnlocked), PlatformHooks{SSHAgent: host})
+	app.Post(func() { m.Route.Set(RouteSettings); m.SetSSHAgentEnabled(true) })
+	app.WaitFor("id:settings-ssh-agent", 2*time.Second)
+	select {
+	case <-firstStarted:
+	case <-time.After(2 * time.Second):
+		t.Fatal("agent did not start")
+	}
+	app.Press("id:settings-ssh-agent")
+	app.Press("id:settings-ssh-agent")
+	if calls.Load() != 1 || app.Exists("id:settings-ssh-agent-copy") {
+		t.Fatal("second bind started or an address was offered before the first bind finished")
+	}
+	close(release)
+	app.WaitFor("text:/current.sock", 2*time.Second)
+	if app.Exists("id:settings-ssh-agent-error") {
+		t.Fatal("stale failure replaced the new listener")
+	}
+	close(fail)
+	app.WaitFor("id:settings-ssh-agent-error", 2*time.Second)
+	if app.Exists("id:settings-ssh-agent-copy") {
+		t.Fatal("failed listener still reports a usable address")
+	}
+	app.Press("id:settings-ssh-agent")
+	app.Press("id:settings-ssh-agent")
+	app.WaitFor("text:/restarted.sock", 2*time.Second)
+}
+
+func TestSSHAgentErrorFollowsLanguage(t *testing.T) {
+	for _, failure := range []error{sshagent.ErrInUse, sshagent.ErrPipeUnavailable, sshagent.ErrUnsupported} {
+		t.Run(failure.Error(), func(t *testing.T) {
+			host := &scriptedAgentHost{run: func(context.Context, func(string)) error { return failure }}
+			app, model, _ := startSecurityApp(t, newMockVaultService(state.StatusUnlocked), PlatformHooks{SSHAgent: host})
+			app.Post(func() { model.Route.Set(RouteSettings); model.SetSSHAgentEnabled(true) })
+			app.WaitFor("id:settings-ssh-agent-error", 2*time.Second)
+			for _, lang := range []string{"en", "de"} {
+				app.Post(func() { model.SetLanguage(lang) })
+				app.Settle()
+				msgs := locales.In(lang)
+				reason := msgs.SshAgentInUse()
+				switch failure {
+				case sshagent.ErrPipeUnavailable:
+					reason = msgs.SshAgentPipeUnavailable()
+				case sshagent.ErrUnsupported:
+					reason = msgs.SshAgentUnsupported()
+				}
+				if got := app.Find("id:settings-ssh-agent-error").Text; got != msgs.SshAgentUnavailable(reason) {
+					t.Fatalf("unexpected agent message in %s: %q", lang, got)
+				}
+				if app.Exists("id:settings-ssh-agent-copy") {
+					t.Fatal("offered to copy an unavailable address")
+				}
+			}
+		})
+	}
+}
+
+func TestSSHAgentSettingsUseBoundAddress(t *testing.T) {
+	for _, tc := range []struct {
+		name, path, label, cmd string
+		fallback               bool
+	}{
+		{"socket", "/tmp/user's $dir/agent.sock", "Socket", `export SSH_AUTH_SOCK='/tmp/user'\''s $dir/agent.sock'`, false},
+		{"default pipe", sshagent.WindowsPipe, "Named pipe", `$env:SSH_AUTH_SOCK = '\\.\pipe\openssh-ssh-agent'`, false},
+		{"fallback", `\\.\pipe\govault-test`, "Named pipe", `$env:SSH_AUTH_SOCK = '\\.\pipe\govault-test'`, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			host := &fakeAgentHost{path: tc.path}
+			app, model, _ := startSecurityApp(t, newMockVaultService(state.StatusUnlocked), PlatformHooks{SSHAgent: host})
+			app.Post(func() { model.Route.Set(RouteSettings); model.SetSSHAgentEnabled(true) })
+			app.WaitFor("id:settings-ssh-agent-copy", 2*time.Second)
+			app.Find("text:" + tc.label)
+			if got := app.Find("id:settings-ssh-agent-socket").Text; got != tc.path {
+				t.Fatalf("displayed address %q, want %q", got, tc.path)
+			}
+			if app.Exists("id:settings-ssh-agent-fallback") != tc.fallback {
+				t.Fatalf("wrong fallback instructions for %q", tc.path)
+			}
+			app.Press("id:settings-ssh-agent-copy")
+			if app.Clipboard != tc.cmd || app.ClipboardSensitive {
+				t.Fatalf("copied %q (sensitive=%v), want %q", app.Clipboard, app.ClipboardSensitive, tc.cmd)
+			}
+		})
+	}
 }
 
 type parkedAgent struct{ fakeAgentHost }

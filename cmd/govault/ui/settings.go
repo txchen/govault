@@ -10,6 +10,7 @@ import (
 	"github.com/nsgo-dev/nsgo/updater"
 	updatelocales "github.com/nsgo-dev/nsgo/updater/locales"
 	"github.com/txchen/govault/cmd/govault/locales"
+	"github.com/txchen/govault/internal/vaultcore/sshagent"
 )
 
 // addAccountRow offers Add Account, nil without an account switcher.
@@ -415,18 +416,36 @@ func sshAgentSection(m *AppModel) core.Node {
 				OnChange: m.SetSSHAgentFollowVault,
 			},
 		))
+		status := m.sshAgentStatus.Get()
+		if status.err != nil {
+			rows = append(rows, core.View{
+				Class: "flex-row items-center gap-2 px-4 py-2.5",
+				Children: []core.Node{
+					icon(lucide.TriangleAlert(), 13, "text-gv-warn"),
+					core.Text{TestID: "settings-ssh-agent-error", Class: "flex-1 text-[12px] text-gv-fg2", Content: locales.SshAgentUnavailable(cx, errorText(cx, status.err))},
+				},
+			})
+			return card(rows...)
+		}
+		if status.path == "" {
+			return card(rows...)
+		}
+		label := locales.Socket(cx)
+		if status.namedPipe() {
+			label = locales.NamedPipe(cx)
+		}
 		rows = append(rows, core.View{
 			Class: "flex-row items-center gap-3 pl-4 pr-2.5 py-2.5",
 			Children: []core.Node{
 				core.View{
 					Class: "flex-1 gap-[3px] overflow-hidden",
 					Children: []core.Node{
-						core.Text{Class: "text-[13px] text-gv-fg", Content: locales.Socket(cx)},
+						core.Text{Class: "text-[13px] text-gv-fg", Content: label},
 						core.Text{
 							TestID:     "settings-ssh-agent-socket",
 							Class:      "text-[12px] font-mono text-gv-fg2",
 							Selectable: core.SelectableOn,
-							Content:    m.SSHAgentSocketPath(),
+							Content:    status.path,
 						},
 					},
 				},
@@ -439,13 +458,11 @@ func sshAgentSection(m *AppModel) core.Node {
 				},
 			},
 		})
-		if msg := m.SSHAgentError.Get(); msg != "" {
-			rows = append(rows, core.View{
-				Class: "flex-row items-center gap-2 px-4 py-2.5",
-				Children: []core.Node{
-					icon(lucide.TriangleAlert(), 13, "text-gv-warn"),
-					core.Text{TestID: "settings-ssh-agent-error", Class: "flex-1 text-[12px] text-gv-fg2", Content: locales.SshAgentUnavailable(cx, msg)},
-				},
+		if status.namedPipe() && status.path != sshagent.WindowsPipe {
+			rows = append(rows, core.Text{
+				TestID:  "settings-ssh-agent-fallback",
+				Class:   "text-[12px] text-gv-fg2 px-4 py-2.5",
+				Content: locales.SshAgentPipeFallback(cx),
 			})
 		}
 		return card(rows...)

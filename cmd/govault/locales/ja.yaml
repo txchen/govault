@@ -738,11 +738,14 @@ sshFollowVault: "保管庫のロックと連動"
 sshFollowVaultDetail: "オフの場合は署名のたびに確認します。オンの場合はロック解除中はそのまま署名し、ロック中に該当する鍵の要求があるとロック解除を求めます。ロック中もローカルのエージェントクライアントは公開鍵を取得できます。"
 sshUnlockTitle: "この SSH 署名要求を承認するにはロックを解除してください"
 socket: ソケット
+namedPipe: 名前付きパイプ
 copySSHAuthSock: SSH_AUTH_SOCK をコピー
 sshAgentUnavailable: "エージェントを利用できません：{reason}"
 sshAgentInUse: 別のプロセスがこのソケットを使用中です。
+sshAgentPipeUnavailable: Windows により名前付きパイプへのアクセスが拒否されたか、別のプロセスが使用中です。
+sshAgentPipeFallback: 既定のパイプを使用できません。「SSH_AUTH_SOCK をコピー」を選択し、PowerShell でコマンドを実行すると、そのセッションで GoVault を使用できます。
 sshAgentNotSocket: このパスは既に存在し、ソケットではありません。
-sshAgentUnsupported: このシステムでは Unix ソケットがサポートされていません。
+sshAgentUnsupported: このシステムはローカル SSH エージェントに対応していません。
 commandLine: コマンドライン
 commandLineTool: gv コマンドラインツール
 commandLineToolNotInstalled: ターミナルやスクリプトから Bitwarden CLI コマンドで保管庫を利用できます。インストールすると /usr/local/bin/gv にリンクを作成します。

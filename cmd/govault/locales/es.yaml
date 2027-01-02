@@ -738,11 +738,14 @@ sshFollowVault: "Seguir el bloqueo de la bóveda"
 sshFollowVaultDetail: "Si se desactiva, se pide permiso antes de cada firma. Si se activa, se firma con la bóveda desbloqueada y se pide desbloquearla cuando una solicitud coincide con una clave. Las claves públicas siguen disponibles para los clientes locales del agente mientras la bóveda está bloqueada."
 sshUnlockTitle: "Desbloquea la bóveda para aprobar esta solicitud de firma SSH"
 socket: Socket
+namedPipe: Canalización con nombre
 copySSHAuthSock: Copiar SSH_AUTH_SOCK
 sshAgentUnavailable: "Agente no disponible: {reason}"
 sshAgentInUse: Otro proceso ya está usando este socket.
+sshAgentPipeUnavailable: Windows ha denegado el acceso a la canalización con nombre u otro proceso la está usando.
+sshAgentPipeFallback: La canalización predeterminada no está disponible. Selecciona «Copiar SSH_AUTH_SOCK» y ejecuta el comando en PowerShell para usar GoVault en esa sesión.
 sshAgentNotSocket: La ruta del socket existe y no es un socket.
-sshAgentUnsupported: Los sockets Unix no son compatibles en este sistema.
+sshAgentUnsupported: Este sistema no admite un agente SSH local.
 commandLine: Línea de comandos
 commandLineTool: Herramienta de línea de comandos gv
 commandLineToolNotInstalled: Usa tu caja fuerte desde Terminal y scripts con comandos de Bitwarden CLI. Al instalar se añade un enlace en /usr/local/bin/gv.

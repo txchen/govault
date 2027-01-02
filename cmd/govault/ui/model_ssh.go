@@ -1,7 +1,8 @@
 package ui
 
 import (
-	"fmt"
+	"context"
+	"strings"
 
 	"github.com/txchen/govault/cmd/govault/locales"
 	"github.com/txchen/govault/internal/vaultcore/api"
@@ -9,11 +10,14 @@ import (
 	"github.com/txchen/govault/internal/vaultcore/state"
 )
 
-func (m *AppModel) SSHAgentSocketPath() string {
-	if m.Hooks.SSHAgent == nil {
-		return ""
-	}
-	return m.Hooks.SSHAgent.SocketPath()
+type sshAgentStatus struct {
+	path string
+	err  error
+}
+
+func (s sshAgentStatus) namedPipe() bool {
+	const prefix = `\\.\pipe\`
+	return len(s.path) >= len(prefix) && strings.EqualFold(s.path[:len(prefix)], prefix)
 }
 
 func (m *AppModel) SetSSHAgentEnabled(on bool) {
@@ -31,8 +35,54 @@ func (m *AppModel) SetSSHAgentFollowVault(on bool) {
 }
 
 func (m *AppModel) CopySSHAuthSock() {
-	if path := m.SSHAgentSocketPath(); path != "" {
-		m.CopyPlainValue(locales.Copied(m.Scope, "SSH_AUTH_SOCK"), fmt.Sprintf("export SSH_AUTH_SOCK=%q", path))
+	status := m.sshAgentStatus.Get()
+	if status.path == "" {
+		return
+	}
+	var cmd string
+	if status.namedPipe() {
+		cmd = "$env:SSH_AUTH_SOCK = '" + strings.ReplaceAll(status.path, "'", "''") + "'"
+	} else {
+		cmd = "export SSH_AUTH_SOCK='" + strings.ReplaceAll(status.path, "'", `'\''`) + "'"
+	}
+	m.CopyPlainValue(locales.Copied(m.Scope, "SSH_AUTH_SOCK"), cmd)
+}
+
+func (m *AppModel) stopSSHAgent() {
+	if m.sshAgentCancel != nil {
+		// Revoke before the worker can detach the listener and close clients.
+		m.Hooks.SSHAgent.Clear()
+		m.sshAgentCancel()
+		m.sshAgentCancel = nil
+	}
+}
+
+func (m *AppModel) runSSHAgent(ctx context.Context, host SSHAgentHost) {
+	// A rapid off/on must wait for the old listener to release its address.
+	// Only workers take this mutex. Locking the vault never waits for I/O.
+	m.sshAgentRunMu.Lock()
+	defer m.sshAgentRunMu.Unlock()
+	if ctx.Err() != nil {
+		return
+	}
+	err := host.Run(ctx, m.confirmSSHSign, func(path string) {
+		m.Scope.Post(func() {
+			if ctx.Err() != nil {
+				return
+			}
+			m.sshAgentStatus.Set(sshAgentStatus{path: path})
+			// Read the current vault and preferences, never a pre-start snapshot.
+			m.syncSSHAgent()
+		})
+	})
+	if ctx.Err() == nil {
+		m.Scope.Post(func() {
+			if ctx.Err() != nil {
+				return
+			}
+			m.stopSSHAgent()
+			m.sshAgentStatus.Set(sshAgentStatus{err: err})
+		})
 	}
 }
 
@@ -42,15 +92,20 @@ func (m *AppModel) syncSSHAgent() {
 		return
 	}
 	if !m.Prefs.Get().SSHAgentEnabled {
-		host.Stop()
-		m.SSHAgentError.Set("")
+		m.stopSSHAgent()
+		m.sshAgentStatus.Set(sshAgentStatus{})
 		return
 	}
-	if err := host.Start(m.confirmSSHSign); err != nil {
-		m.SSHAgentError.Set(m.errorText(err))
+	if m.sshAgentCancel == nil {
+		ctx, cancel := context.WithCancel(context.Background())
+		m.sshAgentCancel = cancel
+		m.sshAgentStatus.Set(sshAgentStatus{})
+		go m.runSSHAgent(ctx, host)
 		return
 	}
-	m.SSHAgentError.Set("")
+	if m.sshAgentStatus.Get().path == "" {
+		return
+	}
 	prefs := m.Prefs.Get()
 	gen := m.LockGeneration()
 	switch m.Core.Status() {

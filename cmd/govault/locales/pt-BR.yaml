@@ -738,11 +738,14 @@ sshFollowVault: "Seguir o bloqueio do cofre"
 sshFollowVaultDetail: "Quando desativado, pede autorização antes de cada assinatura. Quando ativado, assina com o cofre desbloqueado e pede para desbloqueá-lo se uma solicitação corresponder a uma chave. As chaves públicas continuam disponíveis para clientes locais do agente enquanto o cofre está bloqueado."
 sshUnlockTitle: "Desbloqueie o cofre para aprovar esta solicitação de assinatura SSH"
 socket: Socket
+namedPipe: Pipe nomeado
 copySSHAuthSock: Copiar SSH_AUTH_SOCK
 sshAgentUnavailable: "Agente indisponível: {reason}"
 sshAgentInUse: Outro processo já está usando este socket.
+sshAgentPipeUnavailable: O Windows negou o acesso ao pipe nomeado ou outro processo está usando esse pipe.
+sshAgentPipeFallback: O pipe padrão não está disponível. Selecione “Copiar SSH_AUTH_SOCK” e execute o comando no PowerShell para usar o GoVault nessa sessão.
 sshAgentNotSocket: O caminho do socket existe e não é um socket.
-sshAgentUnsupported: Sockets Unix não são suportados neste sistema.
+sshAgentUnsupported: Este sistema não oferece suporte a um agente SSH local.
 commandLine: Linha de comando
 commandLineTool: Ferramenta de linha de comando gv
 commandLineToolNotInstalled: Use seu cofre no Terminal e em scripts com comandos do Bitwarden CLI. A instalação cria um link em /usr/local/bin/gv.

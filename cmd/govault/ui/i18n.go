@@ -411,6 +411,8 @@ func errorText(cx *core.Scope, err error) string {
 		return locales.BackupAccountRestricted(cx)
 	case errors.Is(err, sshagent.ErrInUse):
 		return locales.SshAgentInUse(cx)
+	case errors.Is(err, sshagent.ErrPipeUnavailable):
+		return locales.SshAgentPipeUnavailable(cx)
 	case errors.Is(err, sshagent.ErrNotSocket):
 		return locales.SshAgentNotSocket(cx)
 	case errors.Is(err, sshagent.ErrUnsupported):

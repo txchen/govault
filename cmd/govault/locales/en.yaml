@@ -1117,13 +1117,18 @@ sshUnlockTitle: "Unlock to approve this SSH signing request"
 socket:
   message: Socket
   description: The SSH agent's socket path.
+namedPipe:
+  message: Named pipe
+  description: The Windows OpenSSH agent's named pipe path.
 copySSHAuthSock: Copy SSH_AUTH_SOCK
 sshAgentUnavailable:
   message: "Agent unavailable: {reason}"
   description: reason says what went wrong.
 sshAgentInUse: Another process already serves this socket.
+sshAgentPipeUnavailable: Windows denied access to the named pipe or another process is using it.
+sshAgentPipeFallback: The default pipe is unavailable. Select Copy SSH_AUTH_SOCK and run the command in PowerShell to use GoVault in that shell.
 sshAgentNotSocket: The socket path exists and is not a socket.
-sshAgentUnsupported: Unix sockets are not supported on this system.
+sshAgentUnsupported: This system does not support a local SSH agent.
 commandLine:
   message: Command Line
   description: The Settings section for the gv command-line tool.

@@ -738,11 +738,14 @@ sshFollowVault: "Suivre le verrouillage du coffre"
 sshFollowVaultDetail: "Si cette option est désactivée, chaque signature nécessite votre accord. Sinon, l’agent signe lorsque le coffre est déverrouillé et demande de le déverrouiller pour toute demande correspondant à une clé. Les clés publiques restent accessibles aux clients locaux de l’agent lorsque le coffre est verrouillé."
 sshUnlockTitle: "Déverrouillez le coffre pour approuver cette demande de signature SSH"
 socket: Socket
+namedPipe: Canal nommé
 copySSHAuthSock: Copier SSH_AUTH_SOCK
 sshAgentUnavailable: "Agent indisponible : {reason}"
 sshAgentInUse: Un autre processus utilise déjà ce socket.
+sshAgentPipeUnavailable: Windows a refusé l’accès au canal nommé ou un autre processus l’utilise.
+sshAgentPipeFallback: Le canal par défaut est indisponible. Sélectionnez « Copier SSH_AUTH_SOCK » et exécutez la commande dans PowerShell pour utiliser GoVault dans cette session.
 sshAgentNotSocket: Ce chemin existe et n’est pas un socket.
-sshAgentUnsupported: Les sockets Unix ne sont pas pris en charge sur ce système.
+sshAgentUnsupported: Ce système ne prend pas en charge les agents SSH locaux.
 commandLine: Ligne de commande
 commandLineTool: Outil en ligne de commande gv
 commandLineToolNotInstalled: Utilisez votre coffre dans Terminal et vos scripts avec des commandes Bitwarden CLI. L’installation crée un lien dans /usr/local/bin/gv.
